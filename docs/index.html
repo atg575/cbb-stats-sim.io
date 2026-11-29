@@ -33,11 +33,18 @@
     :root {
       --hdr-h: 68px;
       --paper-bg: #f5f0e4;
-      --paper-edge: #e9e0cc;
+      --paper-layer-1: #ede5d3;
+      --paper-layer-2: #e3dac4;
+      --paper-layer-3: #d8ccb3;
       --ink-main: #181512;
       --ink-sub: #4a443b;
       --ink-muted: #6f675b;
       --ink-rule: #1f1b17;
+      --accent-ink: #9a3412;
+      --fold-radius-x: 34px;
+      --fold-radius-y: 16px;
+      --fold-shade: 1;
+      --crease-opacity: 0;
     }
 
     html { scroll-behavior: smooth; }
@@ -49,11 +56,11 @@
     ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
     /* ===================================================================== */
-    /* CLOUD OPENING & "THE UNI" NEWSPAPER STAGE                             */
+    /* CLOUD OPENING & STICKY SCROLL-UNFOLD STAGE                            */
     /* ===================================================================== */
     #uni-scroll-stage {
       position: relative;
-      height: 225vh;
+      height: 330vh;
     }
 
     #uni-sticky-viewport {
@@ -61,19 +68,16 @@
       top: var(--hdr-h);
       height: calc(100vh - var(--hdr-h));
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       background:
-        radial-gradient(ellipse 90% 65% at 50% 35%, rgba(186, 214, 240, 0.22) 0%, rgba(15, 23, 42, 0.92) 72%, #0b1120 100%);
+        radial-gradient(ellipse 92% 66% at 50% 34%, rgba(186, 214, 240, 0.22) 0%, rgba(15, 23, 42, 0.93) 72%, #0b1120 100%);
     }
 
     html:not(.dark) #uni-sticky-viewport {
       background:
-        radial-gradient(ellipse 95% 70% at 50% 32%, #ffffff 0%, #dbeafe 42%, #cbd5e1 85%, #f8fafc 100%);
+        radial-gradient(ellipse 96% 70% at 50% 32%, #ffffff 0%, #dbeafe 42%, #cbd5e1 85%, #f8fafc 100%);
     }
 
-    /* Atmospheric drifting cloud layers behind & around the newspaper */
+    /* Atmospheric drifting cloud layers behind the newspaper */
     .sky-clouds-wrap {
       position: absolute;
       inset: -12%;
@@ -85,37 +89,34 @@
     .cloud-puff {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(42px);
+      filter: blur(44px);
       will-change: transform, opacity;
     }
 
     .cloud-a {
-      width: 58vw; height: 34vh;
-      top: -6%; left: -12%;
+      width: 58vw; height: 34vh; top: -6%; left: -12%;
       background: radial-gradient(circle, rgba(241, 245, 249, 0.42) 0%, rgba(226, 232, 240, 0.14) 55%, transparent 75%);
       animation: cloudDriftRight 26s ease-in-out infinite alternate;
     }
     .cloud-b {
-      width: 62vw; height: 38vh;
-      top: 12%; right: -16%;
+      width: 62vw; height: 38vh; top: 12%; right: -16%;
       background: radial-gradient(circle, rgba(248, 250, 252, 0.36) 0%, rgba(203, 213, 225, 0.12) 55%, transparent 75%);
       animation: cloudDriftLeft 31s ease-in-out infinite alternate;
     }
     .cloud-c {
-      width: 70vw; height: 36vh;
-      bottom: -8%; left: 10%;
+      width: 70vw; height: 36vh; bottom: -8%; left: 10%;
       background: radial-gradient(circle, rgba(241, 245, 249, 0.30) 0%, rgba(148, 163, 184, 0.10) 58%, transparent 78%);
       animation: cloudDriftRight 22s ease-in-out infinite alternate-reverse;
     }
 
     html:not(.dark) .cloud-a {
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(241, 245, 249, 0.45) 55%, transparent 75%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.94) 0%, rgba(241, 245, 249, 0.45) 55%, transparent 75%);
     }
     html:not(.dark) .cloud-b {
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(226, 232, 240, 0.40) 55%, transparent 75%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.88) 0%, rgba(226, 232, 240, 0.40) 55%, transparent 75%);
     }
     html:not(.dark) .cloud-c {
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.88) 0%, rgba(226, 232, 240, 0.35) 58%, transparent 78%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.90) 0%, rgba(226, 232, 240, 0.35) 58%, transparent 78%);
     }
 
     @keyframes cloudDriftRight {
@@ -170,15 +171,16 @@
       100% { background: transparent; opacity: 0; visibility: hidden; }
     }
 
-    /* Entrance blur-to-focus wrapper (decoupled from scroll transform) */
+    /* Entrance blur-to-focus wrapper (positioned at top for deterministic scroll math) */
     #uni-entrance-wrap {
-      position: relative;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
       z-index: 10;
-      width: 100%;
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 0 16px;
+      padding: 0 24px;
       animation: uniFocusIn 1.85s cubic-bezier(0.16, 1, 0.3, 1) both;
       will-change: opacity, filter, transform;
     }
@@ -187,7 +189,7 @@
       0% {
         opacity: 0;
         filter: blur(14px);
-        transform: translate3d(0, 28px, 0) scale(0.86);
+        transform: translate3d(0, 26px, 0) scale(0.88);
       }
       55% {
         opacity: 0.94;
@@ -200,36 +202,237 @@
       }
     }
 
-    /* Off-White Broadsheet Paper Surface */
-    #uni-paper {
+    /* ===================================================================== */
+    /* MULTI-PAGE STACKED & FOLDED BROADSHEET ("THE UNI")                    */
+    /* ===================================================================== */
+    #uni-paper-stack {
       position: relative;
       width: 100%;
       max-width: 1040px;
+      will-change: transform;
+      transform: translate3d(0, 60px, 0) rotate(-17deg) scale(0.76);
+    }
+
+    /* Shared paper grain texture */
+    .uni-newsprint-surface {
       background-color: var(--paper-bg);
       background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 253, 248, 0.72) 0%, rgba(245, 240, 228, 0.2) 60%, rgba(219, 208, 186, 0.36) 100%),
+        radial-gradient(ellipse at 50% 0%, rgba(255, 253, 248, 0.72) 0%, rgba(245, 240, 228, 0.22) 62%, rgba(219, 208, 186, 0.34) 100%),
         url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
       color: var(--ink-main);
+    }
+
+    /* UPPER FOLDED HALF WRAPPER (holds extra stacked pages behind the front page) */
+    #uni-top-shell {
+      position: relative;
+      z-index: 4;
+    }
+
+    /* 3 Stacked Extra Pages peeking out behind the front sheet */
+    .uni-back-page {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-top-left-radius: 2px;
+      border-top-right-radius: 2px;
+      border-bottom-left-radius: var(--fold-radius-x) var(--fold-radius-y);
+      border-bottom-right-radius: var(--fold-radius-x) var(--fold-radius-y);
+      border: 1px solid rgba(31, 27, 23, 0.24);
+    }
+    .uni-back-page-1 {
+      z-index: 3;
+      background-color: var(--paper-layer-1);
+      transform: translate3d(6px, 5px, 0) rotate(0.45deg);
+      box-shadow: 0 10px 24px -10px rgba(2, 6, 23, 0.42);
+    }
+    .uni-back-page-2 {
+      z-index: 2;
+      background-color: var(--paper-layer-2);
+      transform: translate3d(13px, 10px, 0) rotate(0.95deg);
+      box-shadow: 0 18px 36px -12px rgba(2, 6, 23, 0.48);
+    }
+    .uni-back-page-3 {
+      z-index: 1;
+      background-color: var(--paper-layer-3);
+      transform: translate3d(20px, 15px, 0) rotate(1.45deg);
+      box-shadow: 0 32px 68px -14px rgba(2, 6, 23, 0.65);
+    }
+
+    /* Front upper broadsheet */
+    #uni-top-half {
+      position: relative;
+      z-index: 5;
       border: 1px solid #cfc4ad;
+      border-top-left-radius: 2px;
+      border-top-right-radius: 2px;
+      border-bottom-left-radius: var(--fold-radius-x) var(--fold-radius-y);
+      border-bottom-right-radius: var(--fold-radius-x) var(--fold-radius-y);
       box-shadow:
-        0 32px 70px -15px rgba(2, 6, 23, 0.65),
-        0 12px 28px -8px rgba(2, 6, 23, 0.45),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.55);
-      transform-origin: center center;
-      transform: translate3d(0, 0, 0) rotate(-17deg) scale(0.8);
-      will-change: transform;
+        0 20px 44px -14px rgba(2, 6, 23, 0.52),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.52);
+      overflow: hidden;
+    }
+
+    /* Curved cylindrical paper-roll highlight & shadow at the folded bottom edge */
+    #uni-top-fold-curve {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 44px;
+      pointer-events: none;
+      opacity: var(--fold-shade);
+      background: linear-gradient(
+        to bottom,
+        rgba(24, 21, 18, 0) 0%,
+        rgba(255, 254, 249, 0.45) 36%,
+        rgba(140, 124, 98, 0.14) 72%,
+        rgba(38, 31, 22, 0.30) 94%,
+        rgba(24, 21, 18, 0.42) 100%
+      );
+      border-bottom-left-radius: inherit;
+      border-bottom-right-radius: inherit;
+    }
+
+    /* Curved concentric folded page-edge lip tucked directly beneath the fold */
+    #uni-fold-lip {
+      position: relative;
+      z-index: 3;
+      height: 18px;
+      margin: -6px 12px 0;
+      pointer-events: none;
+      opacity: var(--fold-shade);
+      overflow: visible;
+    }
+    .uni-fold-arc {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 14px;
+      border-bottom-left-radius: 50% 14px;
+      border-bottom-right-radius: 50% 14px;
+      border-left: 1px solid rgba(31, 27, 23, 0.22);
+      border-right: 1px solid rgba(31, 27, 23, 0.22);
+      border-bottom: 1px solid rgba(31, 27, 23, 0.32);
+    }
+    .uni-fold-arc-1 { top: 0px; left: 4px; right: 4px; background: linear-gradient(to bottom, #ddd3bc, #ece4d2); }
+    .uni-fold-arc-2 { top: 4px; left: 10px; right: 10px; background: linear-gradient(to bottom, #d2c6ad, #e3dac4); }
+    .uni-fold-arc-3 { top: 8px; left: 16px; right: 16px; background: linear-gradient(to bottom, #c5b89c, #d9ceb5); box-shadow: 0 10px 18px -4px rgba(2, 6, 23, 0.45); }
+
+    /* Center crease line that appears smoothly once unfolded */
+    #uni-center-crease {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 8px;
+      pointer-events: none;
+      opacity: var(--crease-opacity);
+      background: linear-gradient(
+        to bottom,
+        rgba(24, 21, 18, 0) 0%,
+        rgba(24, 21, 18, 0.14) 80%,
+        rgba(24, 21, 18, 0.26) 100%
+      );
+    }
+
+    /* ===================================================================== */
+    /* UNFOLDING LOWER HALF OF "THE UNI"                                     */
+    /* ===================================================================== */
+    #uni-bottom-stage {
+      position: relative;
+      z-index: 2;
+      margin-top: -12px; /* flush with bottom crease once fold lip hides */
+      perspective: 2400px;
+      perspective-origin: 50% 0%;
+      /* Clips anything above the exact fold line (top: 0) while leaving room for 3D swing & stacked pages */
+      clip-path: inset(0px -60px -90px -60px);
+    }
+
+    #uni-bottom-hinge {
+      position: relative;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transform: rotateX(-118deg);
+      will-change: transform, opacity;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Stacked extra pages peeking out behind the unfolded lower half */
+    .uni-bottom-back-page {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-bottom-left-radius: 3px;
+      border-bottom-right-radius: 3px;
+      border: 1px solid rgba(31, 27, 23, 0.22);
+      border-top: none;
+    }
+    .uni-bottom-back-1 {
+      z-index: 2;
+      background-color: var(--paper-layer-1);
+      transform: translate3d(6px, 5px, -1px);
+      box-shadow: 0 12px 24px -10px rgba(2, 6, 23, 0.4);
+    }
+    .uni-bottom-back-2 {
+      z-index: 1;
+      background-color: var(--paper-layer-2);
+      transform: translate3d(13px, 10px, -2px);
+      box-shadow: 0 22px 42px -12px rgba(2, 6, 23, 0.5);
+    }
+
+    /* Printed lower broadsheet face */
+    #uni-bottom-half {
+      position: relative;
+      z-index: 4;
+      backface-visibility: hidden;
+      border: 1px solid #cfc4ad;
+      border-top: 1px solid rgba(31, 27, 23, 0.35);
+      border-bottom-left-radius: 3px;
+      border-bottom-right-radius: 3px;
+      box-shadow:
+        0 26px 56px -14px rgba(2, 6, 23, 0.58),
+        inset 0 10px 18px -10px rgba(24, 21, 18, 0.22);
+      overflow: hidden;
+    }
+
+    /* Dynamic fold-lighting shadow overlay on lower half (clears to 0 as it unfolds flat) */
+    #uni-bottom-fold-shadow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      background: linear-gradient(
+        to bottom,
+        rgba(24, 21, 18, 0.52) 0%,
+        rgba(24, 21, 18, 0.28) 38%,
+        rgba(24, 21, 18, 0.14) 100%
+      );
+      opacity: 1;
+    }
+
+    /* Reverse blank newsprint back-face (visible briefly between -118deg and -90deg during the flip) */
+    #uni-bottom-backface {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      backface-visibility: hidden;
+      transform: rotateX(180deg);
+      background-color: #ebe3cf;
+      background-image: linear-gradient(to top, rgba(24, 21, 18, 0.22), rgba(24, 21, 18, 0.04));
+      border: 1px solid #cfc4ad;
     }
 
     /* Singular crisp ink rules (never double) */
     .uni-rule-b { border-bottom: 1px solid var(--ink-rule); }
     .uni-rule-t { border-top: 1px solid var(--ink-rule); }
     .uni-rule-r { border-right: 1px solid var(--ink-rule); }
-    .uni-rule-soft-b { border-bottom: 1px solid rgba(31, 27, 23, 0.22); }
     .uni-ink { color: var(--ink-main); }
     .uni-sub { color: var(--ink-sub); }
     .uni-muted { color: var(--ink-muted); }
 
-    /* Newspaper outcome grade stamps (ink-friendly palette on off-white paper) */
+    /* Newspaper outcome grade stamps & pills */
     .stamp-super-all { background: #f3e8ff; color: #6b21a8; border: 1px solid #9333ea; }
     .stamp-all { background: #d1fae5; color: #065f46; border: 1px solid #059669; }
     .stamp-team-diff { background: #e0f2fe; color: #075985; border: 1px solid #0284c7; }
@@ -238,22 +441,36 @@
     .stamp-wrong { background: #ffe4e6; color: #9f1239; border: 1px solid #e11d48; }
     .stamp-upcoming { background: #ede6d6; color: #4a443b; border: 1px solid #9c917d; }
 
-    .uni-row-hover:hover { background-color: rgba(24, 21, 18, 0.045); }
+    .uni-row-hover:hover { background-color: rgba(24, 21, 18, 0.05); }
 
-    /* Scroll cue pill */
+    /* Newspaper filter pills for Stock Watch */
+    .uni-tab-active { background-color: #181512; color: #f5f0e4; }
+    .uni-tab-inactive { background-color: transparent; color: #4a443b; }
+    .uni-tab-inactive:hover { background-color: rgba(24, 21, 18, 0.08); color: #181512; }
+
+    /* Floating scroll stage guide pill */
     #scroll-cue {
       position: absolute;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 20;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      z-index: 25;
+      transition: opacity 0.3s ease;
     }
 
+    /* Mobile / narrow screens: clean flat stacked broadsheet without sticky clipping */
     @media (max-width: 900px) {
-      #uni-scroll-stage { height: auto; padding: 28px 0 36px; }
-      #uni-sticky-viewport { position: relative; top: 0; height: auto; overflow: visible; padding: 20px 0; }
-      #uni-paper { transform: none !important; }
+      #uni-scroll-stage { height: auto; }
+      #uni-sticky-viewport { position: relative; top: 0; height: auto; overflow: visible; padding: 24px 0 40px; }
+      #uni-entrance-wrap { position: relative; padding: 0 12px; }
+      #uni-paper-stack { transform: none !important; }
+      #uni-top-half { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+      #uni-top-fold-curve, #uni-fold-lip { display: none !important; }
+      #uni-center-crease { opacity: 0.7 !important; }
+      #uni-bottom-stage { margin-top: 0; clip-path: none; perspective: none; }
+      #uni-bottom-hinge { transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
+      #uni-bottom-fold-shadow, #uni-bottom-backface { display: none !important; }
+      .uni-back-page-2, .uni-back-page-3, .uni-bottom-back-2 { display: none; }
       #scroll-cue { display: none; }
     }
 
@@ -263,35 +480,20 @@
       .cloud-puff { animation: none; }
     }
 
-    /* Light Mode Overrides for lower dashboard sections (paper stays off-white) */
+    /* Light Mode Overrides (scoped so off-white paper stays crisp newsprint) */
     html:not(.dark) body { background-color: #f8fafc; color: #0f172a; }
     html:not(.dark) header { background-color: rgba(255, 255, 255, 0.94) !important; border-bottom-color: #e2e8f0 !important; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06) !important; }
-    html:not(.dark) .bg-slate-900, html:not(.dark) .bg-slate-900\/95, html:not(.dark) .bg-slate-850,
-    html:not(.dark) .from-slate-900, html:not(.dark) .via-slate-850, html:not(.dark) .to-slate-900 { background-color: #ffffff !important; background-image: none !important; }
-    html:not(.dark) .bg-slate-950, html:not(.dark) .bg-slate-950\/90, html:not(.dark) .bg-slate-950\/80, html:not(.dark) .bg-slate-950\/70, html:not(.dark) .bg-slate-950\/50 { background-color: #f1f5f9 !important; }
-    html:not(.dark) .bg-slate-800, html:not(.dark) .bg-slate-800\/90, html:not(.dark) .bg-slate-800\/80 { background-color: #e2e8f0 !important; }
-    html:not(.dark) .hover\:bg-slate-850:hover, html:not(.dark) .hover\:bg-slate-800:hover, html:not(.dark) .hover\:bg-slate-800\/80:hover, html:not(.dark) .hover\:bg-slate-800\/70:hover, html:not(.dark) .hover\:bg-slate-700:hover { background-color: #e2e8f0 !important; }
-    html:not(.dark) .border-slate-800, html:not(.dark) .border-slate-800\/80, html:not(.dark) .border-slate-700, html:not(.dark) .border-slate-700\/80 { border-color: #cbd5e1 !important; }
-    html:not(.dark) .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]) { border-color: #e2e8f0 !important; }
-    html:not(.dark) .text-white { color: #0f172a !important; }
-    html:not(.dark) .bg-orange-500, html:not(.dark) .bg-orange-500 *,
-    html:not(.dark) .bg-emerald-500, html:not(.dark) .bg-emerald-500 *,
-    html:not(.dark) .bg-sky-500, html:not(.dark) .bg-sky-500 *,
-    html:not(.dark) .bg-gradient-to-br.from-orange-500 { color: #ffffff !important; }
-    html:not(.dark) .text-slate-100, html:not(.dark) .text-slate-200 { color: #1e293b !important; }
-    html:not(.dark) .text-slate-300 { color: #334155 !important; }
-    html:not(.dark) .text-slate-400 { color: #475569 !important; }
-    html:not(.dark) .text-slate-500 { color: #64748b !important; }
-    html:not(.dark) .text-orange-300, html:not(.dark) .text-orange-400 { color: #c2410c !important; }
-    html:not(.dark) .text-emerald-300, html:not(.dark) .text-emerald-400 { color: #047857 !important; }
-    html:not(.dark) .text-sky-300, html:not(.dark) .text-sky-400 { color: #0369a1 !important; }
-    html:not(.dark) .text-amber-300, html:not(.dark) .text-amber-400 { color: #b45309 !important; }
-    html:not(.dark) .text-rose-300, html:not(.dark) .text-rose-400 { color: #be123c !important; }
-    html:not(.dark) .text-purple-300, html:not(.dark) .text-purple-400 { color: #7e22ce !important; }
+    html:not(.dark) header .bg-slate-800\/90, html:not(.dark) #team-modal .bg-slate-800 { background-color: #e2e8f0 !important; }
+    html:not(.dark) header .border-slate-700\/80, html:not(.dark) #team-modal .border-slate-700, html:not(.dark) #team-modal .border-slate-800 { border-color: #cbd5e1 !important; }
+    html:not(.dark) header .text-white, html:not(.dark) #team-modal .text-white { color: #0f172a !important; }
+    html:not(.dark) header .text-slate-300, html:not(.dark) #team-modal .text-slate-300 { color: #334155 !important; }
+    html:not(.dark) header .text-slate-400, html:not(.dark) #team-modal .text-slate-400 { color: #475569 !important; }
+    html:not(.dark) header .bg-orange-500, html:not(.dark) header .bg-orange-500 *, html:not(.dark) #team-modal .bg-orange-500 { color: #ffffff !important; }
+    html:not(.dark) #team-modal .bg-slate-900 { background-color: #ffffff !important; }
+    html:not(.dark) #team-modal .bg-slate-950 { background-color: #f1f5f9 !important; }
+    html:not(.dark) #team-modal { background-color: rgba(15, 23, 42, 0.45) !important; }
     html:not(.dark) ::-webkit-scrollbar-track { background: #f1f5f9; }
     html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; }
-    html:not(.dark) #team-modal { background-color: rgba(15, 23, 42, 0.45) !important; }
-    html:not(.dark) .shadow-xl, html:not(.dark) .shadow-lg { box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
@@ -368,9 +570,9 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- SCROLL-DRIVEN NEWSPAPER HERO: "THE UNI" EMERGING FROM THE CLOUDS        -->
+  <!-- SCROLL-DRIVEN FOLDED & UNFOLDING NEWSPAPER: "THE UNI"                   -->
   <!-- ======================================================================= -->
-  <section id="uni-scroll-stage" aria-label="The Uni Front Page">
+  <main id="uni-scroll-stage" aria-label="The Uni Broadsheet">
     <div id="uni-sticky-viewport">
       <!-- Drifting Sky Clouds Backdrop -->
       <div id="sky-clouds" class="sky-clouds-wrap" aria-hidden="true">
@@ -379,167 +581,216 @@
         <div class="cloud-puff cloud-c"></div>
       </div>
 
-      <!-- Opening Cloud Veil that parts and reveals the tilted newspaper -->
+      <!-- Opening Cloud Veil that parts & reveals the tilted newspaper -->
       <div id="cloud-opening-veil" aria-hidden="true"></div>
 
       <!-- Entrance Blur-to-Focus Container -->
       <div id="uni-entrance-wrap">
-        <!-- The Off-White Newspaper Front Page (starts rotated -17deg) -->
-        <article id="uni-paper" class="px-5 sm:px-8 py-5 sm:py-6 rounded-[2px]">
-          <!-- Masthead -->
-          <div class="uni-rule-b pb-2.5 text-center">
-            <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] uni-muted mb-1">
-              <span id="uni-vol-label">Vol. 2026-27 • Daily Edition</span>
-              <span id="uni-date-label">Loading Date...</span>
-              <span id="uni-slate-count" class="hidden sm:inline">365 D1 Teams • 6 Sim Engines</span>
-            </div>
-            <h2 class="font-masthead text-5xl sm:text-6xl lg:text-[68px] leading-none tracking-normal uni-ink py-0.5 select-none">
-              The Uni
-            </h2>
-          </div>
+        <!-- Entire Newspaper Stack (transforms: -17deg -> 0deg zoom -> unfold pan) -->
+        <div id="uni-paper-stack">
 
-          <!-- Sub-Dateline Strip (singular line below) -->
-          <div class="uni-rule-b py-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] uni-sub">
-            <span id="uni-kicker-tag" class="font-bold text-[#9a3412]">● Front Page Dispatch</span>
-            <span id="uni-model-pulse">Syncing 6-Model Performance...</span>
-            <span id="uni-edition-tag" class="hidden md:inline">The Consensus CBB</span>
-          </div>
+          <!-- =============================================================== -->
+          <!-- UPPER HALF (FRONT PAGE ABOVE THE FOLD) + EXTRA PAGE LAYERS      -->
+          <!-- =============================================================== -->
+          <div id="uni-top-shell">
+            <!-- 3 Extra Stacked Broadsheet Pages peeking behind the front page -->
+            <div class="uni-back-page uni-back-page-3" aria-hidden="true"></div>
+            <div class="uni-back-page uni-back-page-2" aria-hidden="true"></div>
+            <div class="uni-back-page uni-back-page-1" aria-hidden="true"></div>
 
-          <!-- Dynamic Main Headline (singular line below) -->
-          <div class="uni-rule-b py-3.5 sm:py-4 text-center space-y-1.5">
-            <h3 id="uni-main-headline" class="font-headline font-black text-2xl sm:text-4xl lg:text-[42px] leading-[1.06] tracking-tight uni-ink">
-              Loading Today's Front Page Headline...
-            </h3>
-            <p id="uni-sub-headline" class="font-editorial italic text-sm sm:text-base uni-sub max-w-3xl mx-auto leading-snug">
-              Synthesizing 365 Division I teams, daily Monte Carlo simulations, and the 2027 76-team NCAA Tournament landscape.
-            </p>
-          </div>
-
-          <!-- FOCUS ZONE: BIGGEST GAMES TODAY (LEFT) + CURRENT TOP 10 (RIGHT) -->
-          <div id="uni-focus-zone" class="grid grid-cols-1 lg:grid-cols-12 pt-3.5">
-            <!-- Left Column: Biggest Games Today -->
-            <div class="lg:col-span-8 lg:pr-5 lg:border-r lg:border-[#1f1b17] pb-4 lg:pb-0">
-              <div class="uni-rule-b pb-1.5 mb-2 flex items-baseline justify-between gap-2">
-                <div>
-                  <span id="uni-games-kicker" class="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#9a3412]">Today's Marquee Slate</span>
-                  <h4 id="uni-games-heading" class="font-headline font-extrabold text-lg sm:text-xl uni-ink leading-tight">
-                    Biggest Games Today &amp; Results
-                  </h4>
+            <!-- Front Upper Broadsheet Page -->
+            <article id="uni-top-half" class="uni-newsprint-surface px-5 sm:px-8 pt-5 pb-6">
+              <!-- Masthead -->
+              <div class="uni-rule-b pb-2 text-center">
+                <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] uni-muted mb-0.5">
+                  <span id="uni-vol-label">Vol. 2026-27 • Daily Edition</span>
+                  <span id="uni-date-label">Loading Date...</span>
+                  <span id="uni-slate-count" class="hidden sm:inline">365 D1 Teams • 6 Sim Engines</span>
                 </div>
-                <a href="models.html" class="text-[11px] font-mono font-semibold uni-sub hover:text-[#9a3412] underline underline-offset-2 shrink-0">
-                  Full Slate →
-                </a>
+                <h2 class="font-masthead text-5xl sm:text-6xl lg:text-[66px] leading-none tracking-normal uni-ink py-0.5 select-none">
+                  The Uni
+                </h2>
               </div>
 
-              <div id="uni-games-list" class="divide-y divide-[#1f1b17]/20">
-                <div class="py-6 text-center text-xs font-mono uni-muted">Loading today's biggest matchups...</div>
+              <!-- Sub-Dateline Strip (singular rule below) -->
+              <div class="uni-rule-b py-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] uni-sub">
+                <span id="uni-kicker-tag" class="font-bold text-[#9a3412]">● Front Page Dispatch</span>
+                <span id="uni-model-pulse">Syncing 6-Model Performance...</span>
+                <span class="hidden md:inline">The Consensus CBB</span>
               </div>
-            </div>
 
-            <!-- Right Column: Current Top 10 Teams -->
-            <div class="lg:col-span-4 lg:pl-5 pt-4 lg:pt-0 border-t border-[#1f1b17] lg:border-t-0 flex flex-col justify-between">
-              <div>
-                <div class="uni-rule-b pb-1.5 mb-2 flex items-baseline justify-between gap-2">
-                  <div>
-                    <span class="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#9a3412]">AV Poll • Net Score</span>
-                    <h4 class="font-headline font-extrabold text-lg sm:text-xl uni-ink leading-tight">
-                      Current Top 10
-                    </h4>
+              <!-- Dynamic Main Headline (singular rule below) -->
+              <div class="uni-rule-b py-3 sm:py-3.5 text-center space-y-1">
+                <h3 id="uni-main-headline" class="font-headline font-black text-2xl sm:text-3xl lg:text-[40px] leading-[1.06] tracking-tight uni-ink">
+                  Loading Today's Front Page Headline...
+                </h3>
+                <p id="uni-sub-headline" class="font-editorial italic text-sm sm:text-[15px] uni-sub max-w-3xl mx-auto leading-snug">
+                  Synthesizing 365 Division I teams, daily Monte Carlo simulations, and the 2027 76-team NCAA Tournament landscape.
+                </p>
+              </div>
+
+              <!-- FOCUS ZONE: BIGGEST GAMES TODAY (LEFT) + CURRENT TOP 10 (RIGHT) -->
+              <div id="uni-focus-zone" class="grid grid-cols-1 lg:grid-cols-12 pt-3">
+                <!-- Left Column: Biggest Games Today -->
+                <div class="lg:col-span-8 lg:pr-5 lg:border-r lg:border-[#1f1b17] pb-4 lg:pb-0">
+                  <div class="uni-rule-b pb-1.5 mb-1.5 flex items-baseline justify-between gap-2">
+                    <div>
+                      <span id="uni-games-kicker" class="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#9a3412]">Today's Marquee Slate</span>
+                      <h4 id="uni-games-heading" class="font-headline font-extrabold text-lg sm:text-xl uni-ink leading-tight">
+                        Biggest Games Today &amp; Results
+                      </h4>
+                    </div>
+                    <a href="models.html" class="text-[11px] font-mono font-semibold uni-sub hover:text-[#9a3412] underline underline-offset-2 shrink-0">
+                      Full Slate →
+                    </a>
                   </div>
-                  <a href="ratings.html" class="text-[11px] font-mono font-semibold uni-sub hover:text-[#9a3412] underline underline-offset-2 shrink-0">
-                    All 365 →
-                  </a>
+
+                  <div id="uni-games-list" class="divide-y divide-[#1f1b17]/20">
+                    <div class="py-6 text-center text-xs font-mono uni-muted">Loading today's biggest matchups...</div>
+                  </div>
                 </div>
 
-                <ol id="uni-top10-list" class="divide-y divide-[#1f1b17]/20">
-                  <li class="py-6 text-center text-xs font-mono uni-muted">Loading Top 10...</li>
-                </ol>
+                <!-- Right Column: Current Top 10 Teams -->
+                <div class="lg:col-span-4 lg:pl-5 pt-4 lg:pt-0 border-t border-[#1f1b17] lg:border-t-0 flex flex-col justify-between">
+                  <div>
+                    <div class="uni-rule-b pb-1.5 mb-1.5 flex items-baseline justify-between gap-2">
+                      <div>
+                        <span class="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#9a3412]">AV Poll • Net Score</span>
+                        <h4 class="font-headline font-extrabold text-lg sm:text-xl uni-ink leading-tight">
+                          Current Top 10
+                        </h4>
+                      </div>
+                      <a href="ratings.html" class="text-[11px] font-mono font-semibold uni-sub hover:text-[#9a3412] underline underline-offset-2 shrink-0">
+                        All 365 →
+                      </a>
+                    </div>
+
+                    <ol id="uni-top10-list" class="divide-y divide-[#1f1b17]/20">
+                      <li class="py-6 text-center text-xs font-mono uni-muted">Loading Top 10...</li>
+                    </ol>
+                  </div>
+
+                  <div class="uni-rule-t mt-2 pt-1.5 flex items-center justify-between text-[10px] font-mono uni-muted">
+                    <span>Click any team for dossier</span>
+                    <a href="climate.html#matchup-simulator-card" class="font-bold text-[#9a3412] hover:underline">Sim Lab →</a>
+                  </div>
+                </div>
               </div>
 
-              <div class="uni-rule-t mt-2.5 pt-2 flex items-center justify-between text-[10px] font-mono uni-muted">
-                <span>Click any team for dossier</span>
-                <a href="climate.html#matchup-simulator-card" class="font-bold text-[#9a3412] hover:underline">Sim Lab →</a>
-              </div>
+              <!-- Curved Paper-Roll Fold Shading (fades out as paper unfolds) -->
+              <div id="uni-top-fold-curve" aria-hidden="true"></div>
+              <!-- Subtle Center Crease Line (appears once unfolded) -->
+              <div id="uni-center-crease" aria-hidden="true"></div>
+            </article>
+          </div>
+
+          <!-- Concentric Curved Folded Page-Edge Lip (visible while folded) -->
+          <div id="uni-fold-lip" aria-hidden="true">
+            <div class="uni-fold-arc uni-fold-arc-3"></div>
+            <div class="uni-fold-arc uni-fold-arc-2"></div>
+            <div class="uni-fold-arc uni-fold-arc-1"></div>
+          </div>
+
+          <!-- =============================================================== -->
+          <!-- UNFOLDING LOWER HALF (STOCK WATCH, BUBBLE PULSE & 4 SECTIONS)   -->
+          <!-- =============================================================== -->
+          <div id="uni-bottom-stage">
+            <div id="uni-bottom-hinge">
+              <!-- Extra Stacked Pages behind unfolded lower broadsheet -->
+              <div class="uni-bottom-back-page uni-bottom-back-2" aria-hidden="true"></div>
+              <div class="uni-bottom-back-page uni-bottom-back-1" aria-hidden="true"></div>
+
+              <!-- Reverse Blank Newsprint Back Face (briefly visible during 3D swing) -->
+              <div id="uni-bottom-backface" aria-hidden="true"></div>
+
+              <!-- Printed Lower Broadsheet Content -->
+              <section id="uni-bottom-half" class="uni-newsprint-surface px-5 sm:px-8 pt-4 pb-5">
+                <!-- Dynamic fold shadow that clears to 0 as paper unfolds flat -->
+                <div id="uni-bottom-fold-shadow" aria-hidden="true"></div>
+
+                <!-- Below-the-Fold Kicker Strip -->
+                <div class="uni-rule-b pb-1.5 mb-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.14em] uni-muted">
+                  <span class="font-bold text-[#9a3412]">Below the Fold • Continued from Page A1</span>
+                  <span id="uni-bottom-cutline-strip">32 Auto-Bids + 44 At-Large • 76-Team Projection</span>
+                </div>
+
+                <!-- 2-COLUMN SPLIT: STOCK WATCH (LEFT) | 2027 BUBBLE PULSE (RIGHT) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 uni-rule-b pb-4">
+                  <!-- Left: Stock Watch -->
+                  <div class="lg:col-span-6 lg:pr-5 lg:border-r lg:border-[#1f1b17] pb-4 lg:pb-0 flex flex-col justify-between space-y-3">
+                    <div class="space-y-2.5">
+                      <div class="uni-rule-b pb-1.5 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <span class="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#065f46]">Stock Watch</span>
+                          <h4 class="font-headline font-extrabold text-lg uni-ink leading-tight">Trending Up &amp; Trending Down</h4>
+                          <p id="home-trend-sub" class="text-[11px] font-editorial italic uni-muted">Biggest movers across AV Poll, Consensus, and Live.</p>
+                        </div>
+                        <div class="flex items-center border border-[#1f1b17]/40 rounded-[2px] p-0.5 gap-0.5 shrink-0">
+                          <button id="home-trend-av_poll" type="button" onclick="setHomeTrendCat('av_poll')" class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase uni-tab-active transition">AV Poll</button>
+                          <button id="home-trend-consensus" type="button" onclick="setHomeTrendCat('consensus')" class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase uni-tab-inactive transition">Consensus</button>
+                          <button id="home-trend-live" type="button" onclick="setHomeTrendCat('live')" class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase uni-tab-inactive transition">Live</button>
+                        </div>
+                      </div>
+
+                      <div id="home-stock-watch-body" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+
+                    <div class="pt-1.5 border-t border-[#1f1b17]/20 flex items-center justify-between text-[10.5px] font-mono">
+                      <span class="uni-muted">Click any team for full dossier</span>
+                      <a href="climate.html" class="font-bold text-[#9a3412] hover:underline">Climate &amp; Injury Watchlist →</a>
+                    </div>
+                  </div>
+
+                  <!-- Right: 2027 NCAA Tournament Bubble Pulse -->
+                  <div class="lg:col-span-6 lg:pl-5 pt-4 lg:pt-0 border-t border-[#1f1b17] lg:border-t-0 flex flex-col justify-between space-y-3">
+                    <div class="space-y-2.5">
+                      <div class="uni-rule-b pb-1.5 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <span class="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#9a3412]">76-Team Cutline</span>
+                          <h4 class="font-headline font-extrabold text-lg uni-ink leading-tight">2027 NCAA Tournament Bubble Pulse</h4>
+                          <p class="text-[11px] font-editorial italic uni-muted">Projected #1 seeds and the Opening Round cutline (Net Score).</p>
+                        </div>
+                        <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 border border-[#1f1b17]/40 uni-sub">32 AQ + 44 AL</span>
+                      </div>
+
+                      <!-- Top 4 #1 Seeds Strip -->
+                      <div id="home-top1-seeds" class="grid grid-cols-2 sm:grid-cols-4 border border-[#1f1b17]/30 divide-x divide-y sm:divide-y-0 divide-[#1f1b17]/30"></div>
+
+                      <!-- Last 4 In vs First 4 Out -->
+                      <div id="home-bubble-split" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+
+                    <div class="pt-1.5 border-t border-[#1f1b17]/20 flex items-center justify-between text-[10.5px] font-mono">
+                      <span id="home-bubble-footer-note" class="uni-muted">Final Four: Detroit, MI</span>
+                      <a href="bracket.html" class="font-bold text-[#9a3412] hover:underline">Full 76-Team Bracket →</a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4-SECTION BROADSHEET DIRECTORY ("INSIDE THE UNI") -->
+                <div class="pt-3">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#9a3412]">Inside Today's Edition • Analytics Workspaces</span>
+                    <span class="text-[10px] font-mono uni-muted">theconsensuscbb.com</span>
+                  </div>
+                  <div id="home-directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#1f1b17]/30 border-t border-[#1f1b17]"></div>
+                </div>
+              </section>
             </div>
           </div>
-        </article>
+
+        </div>
       </div>
 
-      <!-- Subtle Scroll Cue -->
-      <div id="scroll-cue" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/85 border border-slate-700/80 backdrop-blur-md text-[11px] font-mono text-slate-200 shadow-lg">
-        <span>Scroll down to zoom into Today's Games &amp; Top 10</span>
-        <span class="text-orange-400 animate-bounce">↓</span>
+      <!-- Scroll Stage Guide & Quick-Jump Pill -->
+      <div id="scroll-cue" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/88 border border-slate-700/80 backdrop-blur-md text-[11px] font-mono text-slate-200 shadow-lg">
+        <button id="stage-dot-0" type="button" onclick="scrollToPaperPhase(0)" class="px-2 py-0.5 rounded-full bg-orange-500 text-white font-bold transition">1. Front Page</button>
+        <span class="text-slate-600">•</span>
+        <button id="stage-dot-1" type="button" onclick="scrollToPaperPhase(0.45)" class="px-2 py-0.5 rounded-full text-slate-300 hover:text-white transition">2. Games &amp; Top 10</button>
+        <span class="text-slate-600">•</span>
+        <button id="stage-dot-2" type="button" onclick="scrollToPaperPhase(0.95)" class="px-2 py-0.5 rounded-full text-slate-300 hover:text-white transition">3. Unfold Inside ↓</button>
       </div>
     </div>
-  </section>
-
-  <!-- ======================================================================= -->
-  <!-- LOWER HUB: STOCK WATCH, 76-TEAM BUBBLE PULSE & 4-PAGE DIRECTORY         -->
-  <!-- ======================================================================= -->
-  <main id="below-fold-hub" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
-    <!-- STOCK WATCH & 76-TEAM BUBBLE PULSE (2-COLUMN SPLIT) -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-      <!-- Left: Stock Watch -->
-      <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-xl flex flex-col justify-between space-y-4">
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Stock Watch</span>
-              <h3 class="text-base sm:text-lg font-extrabold text-white">Trending Up &amp; Trending Down</h3>
-              <p id="home-trend-sub" class="text-xs text-slate-400">Biggest movers across AV Poll, Consensus, and Live.</p>
-            </div>
-            <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 gap-1">
-              <button id="home-trend-av_poll" type="button" onclick="setHomeTrendCat('av_poll')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500 text-white">AV Poll</button>
-              <button id="home-trend-consensus" type="button" onclick="setHomeTrendCat('consensus')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white">Consensus</button>
-              <button id="home-trend-live" type="button" onclick="setHomeTrendCat('live')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white">Live</button>
-            </div>
-          </div>
-
-          <div id="home-stock-watch-body" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        </div>
-
-        <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
-          <span class="text-slate-400">Click any team for full dossier</span>
-          <a href="climate.html" class="font-bold text-emerald-400 hover:text-emerald-300">Open Climate &amp; Injury Watchlist →</a>
-        </div>
-      </div>
-
-      <!-- Right: 76-Team Bubble Pulse -->
-      <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-xl flex flex-col justify-between space-y-4">
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">76-Team Cutline</span>
-              <h3 class="text-base sm:text-lg font-extrabold text-white">2027 NCAA Tournament Bubble Pulse</h3>
-              <p class="text-xs text-slate-400">Projected #1 seeds and the Opening Round cutline (Net Score).</p>
-            </div>
-            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950 text-orange-300 border border-slate-800">
-              32 AQ + 44 AL
-            </span>
-          </div>
-
-          <div id="home-top1-seeds" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
-          <div id="home-bubble-split" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        </div>
-
-        <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
-          <span id="home-bubble-footer-note" class="text-slate-400 mono-num">Final Four: Detroit, MI</span>
-          <a href="bracket.html" class="font-bold text-amber-400 hover:text-amber-300">Explore Full 76-Team Bracket →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4-PAGE DIRECTORY -->
-    <section class="space-y-3">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Explore the Platform</span>
-          <h3 class="text-base sm:text-lg font-extrabold text-white">Jump Into Any Analytics Workspace</h3>
-        </div>
-      </div>
-
-      <div id="home-directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-    </section>
   </main>
 
   <!-- TEAM DOSSIER MODAL -->
@@ -773,7 +1024,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // "THE UNI" NEWSPAPER FRONT PAGE ENGINE
+    // "THE UNI" NEWSPAPER FRONT PAGE & UNFOLDED INSIDE SECTIONS
     // -----------------------------------------------------------------------
     function getTodayCombinedSlate() {
       const todayKey = RAW_DATA.build_date;
@@ -828,7 +1079,6 @@
       const con1 = [...teams].sort((a, b) => a.con_rk - b.con_rk)[0];
       const live1 = [...teams].sort((a, b) => a.live_rk - b.live_rk)[0];
 
-      // Check for a major upset on today's/latest slate
       const majorUpset = slateInfo.slate.find(g => {
         if (!g.completed) return false;
         const m = g.m && (g.m['Live Morey Z'] || Object.values(g.m)[0]);
@@ -841,13 +1091,11 @@
         return (!favWon && favWp >= 72) || (loser && loser.av_rk <= 10);
       });
 
-      // Check for a marquee clash on today's slate
       const topGame = slateInfo.slate[0] || null;
       const topG1 = topGame ? TEAM_MAP.get(topGame.t1.toLowerCase()) : null;
       const topG2 = topGame ? TEAM_MAP.get(topGame.t2.toLowerCase()) : null;
       const isBlockbuster = topGame && topG1 && topG2 && ((topG1.av_rk <= 25 && topG2.av_rk <= 25) || (Math.min(topG1.av_rk, topG2.av_rk) <= 10 && Math.max(topG1.av_rk, topG2.av_rk) <= 40));
 
-      // Check for a notable falling or surging team
       const bigFaller = [...teams]
         .filter(t => typeof t.av_rk_delta === 'number' && t.av_rk_delta <= -4 && (t.av_rk <= 75 || (t.av_rk + t.av_rk_delta) <= 45))
         .sort((a, b) => a.av_rk_delta - b.av_rk_delta)[0];
@@ -859,7 +1107,6 @@
       const lastIn = bubble.lastFourIn[bubble.lastFourIn.length - 1];
       const firstOut = bubble.firstFourOut[0];
 
-      // Priority 1: New #1 Team in the AV Poll
       if (typeof av1.av_rk_delta === 'number' && av1.av_rk_delta > 0) {
         return {
           kicker: '● New No. 1 In Division I',
@@ -868,7 +1115,6 @@
         };
       }
 
-      // Priority 2: Major Upset Completed Today
       if (majorUpset) {
         const wTeam = majorUpset.s1 > majorUpset.s2 ? majorUpset.t1 : majorUpset.t2;
         const lTeam = majorUpset.s1 > majorUpset.s2 ? majorUpset.t2 : majorUpset.t1;
@@ -882,9 +1128,8 @@
         };
       }
 
-      // Priority 3: Blockbuster Matchup on Today's Slate
       if (isBlockbuster) {
-        const m = topGame.m && (topGame.m['Live Morey Z'] || Object.values(topGame.m)[0]);
+        const m = topGame.m && (topGame.m['Live Morey Z'] || Object.values(g.m)[0]);
         const spreadTxt = m && typeof m[2] === 'number' && typeof m[3] === 'number'
           ? (m[2] >= m[3] ? `${topGame.t1} -${(m[2] - m[3]).toFixed(1)}` : `${topGame.t2} -${(m[3] - m[2]).toFixed(1)}`)
           : 'tight projection';
@@ -899,7 +1144,6 @@
         };
       }
 
-      // Priority 4: Ranked / Contender Falling Steeply in the Rankings
       if (bigFaller) {
         return {
           kicker: '● Rankings Slide • Stock Watch',
@@ -908,7 +1152,6 @@
         };
       }
 
-      // Priority 5: Split at #1 between Consensus & Injury-Adjusted Live
       if (con1.team !== live1.team) {
         return {
           kicker: '● Divided Summit • Consensus vs. Live',
@@ -917,11 +1160,10 @@
         };
       }
 
-      // Fallback: Steady #1 + Top Model + Cutline
       return {
         kicker: '● National Edition • Morning Dispatch',
         headline: `NO. 1 ${av1.team.toUpperCase()} HOLDS FIRM AS ${modelStats.bestModel.toUpperCase()} HITS ${modelStats.bestPct.toFixed(1)}%`,
-        subhead: `${av1.team} (${av1.w}-${av1.l}, +${av1.net_score.toFixed(2)} Net) paces Division I across ${slateInfo.slate.length} featured games; ${lastIn ? lastIn.team : '—'} clings to the final 76-team Dayton bid ahead of ${firstOut ? firstOut.team : '—'}.`
+        subhead: `${av1.team} (${av1.w}-${av1.l}, +${av1.net_score.toFixed(2)} Net) paces Division I across ${slateInfo.slate.length} featured games; ${lastIn ? lastIn.team : '—'} clings to the final 76-team bid ahead of ${firstOut ? firstOut.team : '—'}.`
       };
     }
 
@@ -939,7 +1181,6 @@
       const slateInfo = getTodayCombinedSlate();
       const hl = buildNewspaperHeadline(modelStats, bubble, slateInfo);
 
-      // Masthead & Dateline
       document.getElementById('uni-vol-label').textContent = `Vol. 2026-27 • No. ${Math.max(1, modelStats.totalDays)}`;
       document.getElementById('uni-date-label').textContent = formatDisplayDate(RAW_DATA.build_date);
       document.getElementById('uni-slate-count').textContent = `${slateInfo.doneCount} Final • ${slateInfo.upCount} Upcoming Today`;
@@ -951,7 +1192,6 @@
       document.getElementById('uni-main-headline').textContent = hl.headline;
       document.getElementById('uni-sub-headline').textContent = hl.subhead;
 
-      // Games Column Header
       const gamesKicker = document.getElementById('uni-games-kicker');
       const gamesHeading = document.getElementById('uni-games-heading');
       if (slateInfo.isFallbackDate) {
@@ -962,7 +1202,6 @@
         gamesHeading.textContent = 'Biggest Games Today & Results';
       }
 
-      // Render Top 6 Marquee Games
       const gamesList = document.getElementById('uni-games-list');
       const topGames = slateInfo.slate.slice(0, 6);
 
@@ -994,7 +1233,7 @@
             const grade = gradeStampMeta(m ? m[4] : '');
             const modelsRight = MODEL_NAMES.filter(mn => g.m && g.m[mn] && ['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL'].includes(g.m[mn][4])).length;
             return `
-              <div class="py-2 px-1 uni-row-hover transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+              <div class="py-1.5 px-1 uni-row-hover transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
                 <div class="min-w-0 space-y-0.5">
                   <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px]">
                     <span onclick="openTeamModalByName('${escJs(g.t1)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline ${t1Won ? 'font-extrabold uni-ink' : 'font-medium uni-sub'}">
@@ -1024,7 +1263,7 @@
             const favTeam = wp1 >= wp2 ? g.t1 : g.t2;
             const agreeCount = picks.filter(p => p === favTeam).length;
             return `
-              <div class="py-2 px-1 uni-row-hover transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+              <div class="py-1.5 px-1 uni-row-hover transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
                 <div class="min-w-0 space-y-0.5">
                   <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px]">
                     <span onclick="openTeamModalByName('${escJs(g.t1)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline font-bold uni-ink">
@@ -1055,7 +1294,6 @@
         }).join('');
       }
 
-      // Render Current Top 10 Teams
       const top10 = [...RAW_DATA.teams].sort((a, b) => a.av_rk - b.av_rk).slice(0, 10);
       document.getElementById('uni-top10-list').innerHTML = top10.map(t => {
         const d = typeof t.av_rk_delta === 'number' ? t.av_rk_delta : null;
@@ -1082,139 +1320,17 @@
     }
 
     // -----------------------------------------------------------------------
-    // SMOOTH SCROLL-DRIVEN ZOOM & UN-ROTATE (-17deg -> 0deg onto Focus Zone)
-    // -----------------------------------------------------------------------
-    const ZOOM_CTRL = {
-      targetProgress: 0,
-      currentProgress: 0,
-      rafId: null,
-      metrics: { startScale: 0.78, endScale: 1.05, focusOffsetY: -65 }
-    };
-
-    function measurePaperMetrics() {
-      const header = document.getElementById('site-header');
-      if (header) {
-        document.documentElement.style.setProperty('--hdr-h', `${header.offsetHeight}px`);
-      }
-
-      if (window.innerWidth <= 900) return;
-
-      const viewport = document.getElementById('uni-sticky-viewport');
-      const paper = document.getElementById('uni-paper');
-      const focusZone = document.getElementById('uni-focus-zone');
-      if (!viewport || !paper || !focusZone) return;
-
-      const vw = viewport.clientWidth;
-      const vh = viewport.clientHeight;
-      const pw = paper.offsetWidth || 1040;
-      const ph = paper.offsetHeight || 680;
-
-      // Bounding box height of a -17deg rotated rectangle: W*sin(17) + H*cos(17)
-      const rad = 17 * Math.PI / 180;
-      const rotW = pw * Math.cos(rad) + ph * Math.sin(rad);
-      const rotH = pw * Math.sin(rad) + ph * Math.cos(rad);
-
-      const startScale = Math.max(0.56, Math.min(0.84, (vw * 0.88) / rotW, (vh * 0.90) / rotH));
-
-      // Compute zoom scale so the Focus Zone (Games + Top 10) fills the viewport cleanly
-      const fzH = focusZone.offsetHeight || 420;
-      const maxWidthScale = (vw * 0.94) / pw;
-      const maxHeightScale = (vh * 0.90) / fzH;
-      const endScale = Math.max(0.94, Math.min(1.12, maxWidthScale, maxHeightScale));
-
-      // Vertical shift needed (in unscaled paper coordinates) to center #uni-focus-zone in viewport
-      const focusCenterInPaper = focusZone.offsetTop + (fzH / 2);
-      const paperCenter = ph / 2;
-      const focusOffsetY = (paperCenter - focusCenterInPaper) * endScale;
-
-      ZOOM_CTRL.metrics = { startScale, endScale, focusOffsetY };
-    }
-
-    function updateScrollTarget() {
-      if (window.innerWidth <= 900) {
-        ZOOM_CTRL.targetProgress = 0;
-        return;
-      }
-      const stage = document.getElementById('uni-scroll-stage');
-      const viewport = document.getElementById('uni-sticky-viewport');
-      if (!stage || !viewport) return;
-
-      const rect = stage.getBoundingClientRect();
-      const hdrH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 68;
-      const scrollableDist = Math.max(1, stage.offsetHeight - viewport.offsetHeight);
-      const scrolled = Math.max(0, hdrH - rect.top);
-      // Reach full zoom around 82% of stage scroll so the reader has a steady resting pause at full zoom
-      ZOOM_CTRL.targetProgress = Math.max(0, Math.min(1, scrolled / (scrollableDist * 0.82)));
-    }
-
-    function easeInOutCubic(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
-
-    function tickPaperZoom() {
-      const paper = document.getElementById('uni-paper');
-      const clouds = document.getElementById('sky-clouds');
-      const cue = document.getElementById('scroll-cue');
-
-      if (window.innerWidth > 900 && paper) {
-        // Exponential damping for ultra-smooth wheel & trackpad motion
-        const diff = ZOOM_CTRL.targetProgress - ZOOM_CTRL.currentProgress;
-        ZOOM_CTRL.currentProgress += Math.abs(diff) < 0.0004 ? diff : diff * 0.095;
-
-        const e = easeInOutCubic(ZOOM_CTRL.currentProgress);
-        const { startScale, endScale, focusOffsetY } = ZOOM_CTRL.metrics;
-
-        const rotDeg = -17 * (1 - e);
-        const scale = startScale + (endScale - startScale) * e;
-        const translateY = focusOffsetY * e;
-
-        paper.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) rotate(${rotDeg.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
-
-        if (clouds) {
-          clouds.style.opacity = (1 - e * 0.65).toFixed(3);
-        }
-        if (cue) {
-          const cueAlpha = Math.max(0, 1 - ZOOM_CTRL.currentProgress * 3.5);
-          cue.style.opacity = cueAlpha.toFixed(2);
-          cue.style.pointerEvents = cueAlpha < 0.05 ? 'none' : 'auto';
-        }
-      }
-
-      ZOOM_CTRL.rafId = requestAnimationFrame(tickPaperZoom);
-    }
-
-    function initScrollZoom() {
-      measurePaperMetrics();
-      updateScrollTarget();
-      ZOOM_CTRL.currentProgress = ZOOM_CTRL.targetProgress;
-
-      window.addEventListener('scroll', updateScrollTarget, { passive: true });
-      window.addEventListener('resize', () => {
-        measurePaperMetrics();
-        updateScrollTarget();
-      });
-
-      if (!ZOOM_CTRL.rafId) {
-        ZOOM_CTRL.rafId = requestAnimationFrame(tickPaperZoom);
-      }
-    }
-
-    // -----------------------------------------------------------------------
-    // LOWER HUB SECTIONS (STOCK WATCH, BUBBLE PULSE, 4-PAGE DIRECTORY)
+    // UNFOLDED LOWER HALF: STOCK WATCH, BUBBLE PULSE & 4-SECTION DIRECTORY
     // -----------------------------------------------------------------------
     function setHomeTrendCat(cat) {
       STATE.trendCat = cat;
-      const styles = {
-        av_poll: 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500 text-white',
-        consensus: 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-orange-500 text-white',
-        live: 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-500 text-white'
-      };
-      const inactive = 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white';
       ['av_poll', 'consensus', 'live'].forEach(k => {
         const btn = document.getElementById('home-trend-' + k);
-        if (btn) btn.className = k === cat ? styles[k] : inactive;
+        if (!btn) return;
+        btn.className = `px-2 py-0.5 text-[10px] font-mono font-bold uppercase transition ${k === cat ? 'uni-tab-active' : 'uni-tab-inactive'}`;
       });
       renderHomeStockWatch();
+      requestAnimationFrame(() => { measurePaperMetrics(); updateScrollTarget(); });
     }
 
     function renderHomeStockWatch() {
@@ -1232,7 +1348,7 @@
       let usingFallback = false;
       if (withDelta.length === 0) {
         usingFallback = true;
-        sub.textContent = 'Showing Consensus vs. Live rank shifts until 2+ days of rank history accumulate.';
+        sub.textContent = 'Consensus vs. Live shifts (daily trend history populates after 2+ days).';
         withDelta = RAW_DATA.teams
           .filter(t => t.con_rk <= 75 || t.live_rk <= 75)
           .map(t => ({ t, delta: t.con_rk - t.live_rk }))
@@ -1245,25 +1361,25 @@
       const fallers = withDelta.filter(x => x.delta < 0).sort((a, b) => a.delta - b.delta).slice(0, 4);
 
       const row = ({ t, delta }, isUp) => `
-        <div onclick="openTeamModalByName('${escJs(t.team)}')" class="p-2 rounded-lg bg-slate-950/80 hover:bg-slate-800/80 border border-slate-800/80 cursor-pointer transition flex items-center justify-between gap-2">
+        <div onclick="openTeamModalByName('${escJs(t.team)}')" class="py-1.5 px-1 uni-row-hover cursor-pointer transition flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 min-w-0">
-            ${logoHtml(t.team, 'w-4 h-4')}
-            <span class="text-xs font-bold text-white truncate">${esc(t.team)}</span>
-            <span class="text-[10px] text-slate-400 mono-num shrink-0">#${t[rkKey]}</span>
+            ${logoHtml(t.team, 'w-4 h-4', true)}
+            <span class="text-xs font-bold uni-ink truncate">${esc(t.team)}</span>
+            <span class="text-[10px] uni-muted mono-num shrink-0">#${t[rkKey]}</span>
           </div>
-          <span class="text-[11px] font-mono font-bold shrink-0 ${isUp ? 'text-emerald-400' : 'text-rose-400'}">
-            ${isUp ? '▲ +' + delta : '▼ ' + delta}
+          <span class="text-[11px] font-mono font-bold shrink-0 ${isUp ? 'text-[#065f46]' : 'text-[#9f1239]'}">
+            ${isUp ? '▲+' + delta : '▼' + delta}
           </span>
         </div>`;
 
       box.innerHTML = `
-        <div class="bg-slate-950/50 rounded-xl p-3 border border-emerald-500/30 space-y-2">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">${usingFallback ? '📈 Higher in Live' : '📈 Trending Up'}</div>
-          <div class="space-y-1.5">${risers.map(x => row(x, true)).join('') || '<div class="text-xs text-slate-500">None</div>'}</div>
+        <div class="border-t border-[#1f1b17]/30 pt-1.5">
+          <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#065f46] pb-1 uni-rule-b">${usingFallback ? '▲ Higher in Live' : '▲ Trending Up'}</div>
+          <div class="divide-y divide-[#1f1b17]/20">${risers.map(x => row(x, true)).join('') || '<div class="py-2 text-xs uni-muted">None</div>'}</div>
         </div>
-        <div class="bg-slate-950/50 rounded-xl p-3 border border-rose-500/30 space-y-2">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">${usingFallback ? '📉 Lower in Live' : '📉 Trending Down'}</div>
-          <div class="space-y-1.5">${fallers.map(x => row(x, false)).join('') || '<div class="text-xs text-slate-500">None</div>'}</div>
+        <div class="border-t border-[#1f1b17]/30 pt-1.5">
+          <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#9f1239] pb-1 uni-rule-b">${usingFallback ? '▼ Lower in Live' : '▼ Trending Down'}</div>
+          <div class="divide-y divide-[#1f1b17]/20">${fallers.map(x => row(x, false)).join('') || '<div class="py-2 text-xs uni-muted">None</div>'}</div>
         </div>
       `;
     }
@@ -1271,38 +1387,40 @@
     function renderHomeBubblePulse(bubble) {
       const regions = ['Midwest', 'East', 'South', 'West'];
       document.getElementById('home-top1-seeds').innerHTML = bubble.top1Seeds.map((t, i) => `
-        <div onclick="openTeamModalByName('${escJs(t.team)}')" class="p-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-800/80 border border-slate-800 cursor-pointer transition">
-          <div class="text-[10px] font-mono text-orange-400 font-bold">#1 ${regions[i]}</div>
-          <div class="flex items-center gap-1.5 mt-1">
-            ${logoHtml(t.team, 'w-4 h-4')}
-            <span class="text-xs font-extrabold text-white truncate">${esc(t.team)}</span>
+        <div onclick="openTeamModalByName('${escJs(t.team)}')" class="p-2 uni-row-hover cursor-pointer transition">
+          <div class="text-[9.5px] font-mono text-[#9a3412] font-bold uppercase">#1 ${regions[i]}</div>
+          <div class="flex items-center gap-1 mt-0.5">
+            ${logoHtml(t.team, 'w-3.5 h-3.5', true)}
+            <span class="text-[11.5px] font-extrabold uni-ink truncate">${esc(t.team)}</span>
           </div>
         </div>
       `).join('');
 
       const bRow = (t, tag, cls) => `
-        <div onclick="openTeamModalByName('${escJs(t.team)}')" class="p-2 rounded-lg bg-slate-950/80 hover:bg-slate-800/80 border border-slate-800/80 cursor-pointer transition flex items-center justify-between gap-2">
+        <div onclick="openTeamModalByName('${escJs(t.team)}')" class="py-1.5 px-1 uni-row-hover cursor-pointer transition flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 min-w-0">
-            <span class="text-[10px] font-mono ${cls} shrink-0">${tag}</span>
-            ${logoHtml(t.team, 'w-4 h-4')}
-            <span class="text-xs font-bold text-white truncate">${esc(t.team)}</span>
+            <span class="text-[9.5px] font-mono font-bold ${cls} shrink-0">${tag}</span>
+            ${logoHtml(t.team, 'w-4 h-4', true)}
+            <span class="text-xs font-bold uni-ink truncate">${esc(t.team)}</span>
           </div>
-          <span class="text-[10px] font-mono text-slate-400 shrink-0">#${t.av_rk}</span>
+          <span class="text-[10px] font-mono uni-muted shrink-0">#${t.av_rk}</span>
         </div>`;
 
       document.getElementById('home-bubble-split').innerHTML = `
-        <div class="bg-slate-950/50 rounded-xl p-3 border border-orange-500/30 space-y-2">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-400">Last 4 In</div>
-          <div class="space-y-1.5">${bubble.lastFourIn.map(t => bRow(t, 'IN', 'text-orange-400')).join('')}</div>
+        <div class="border-t border-[#1f1b17]/30 pt-1.5">
+          <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#9a3412] pb-1 uni-rule-b">Last 4 In</div>
+          <div class="divide-y divide-[#1f1b17]/20">${bubble.lastFourIn.map(t => bRow(t, 'IN', 'text-[#9a3412]')).join('')}</div>
         </div>
-        <div class="bg-slate-950/50 rounded-xl p-3 border border-rose-500/30 space-y-2">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">First 4 Out</div>
-          <div class="space-y-1.5">${bubble.firstFourOut.map(t => bRow(t, 'OUT', 'text-rose-400')).join('')}</div>
+        <div class="border-t border-[#1f1b17]/30 pt-1.5">
+          <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#9f1239] pb-1 uni-rule-b">First 4 Out</div>
+          <div class="divide-y divide-[#1f1b17]/20">${bubble.firstFourOut.map(t => bRow(t, 'OUT', 'text-[#9f1239]')).join('')}</div>
         </div>
       `;
 
       document.getElementById('home-bubble-footer-note').textContent =
         `Most Bids: ${bubble.topBidConfName} (${bubble.topBidConfCount} Teams)`;
+      document.getElementById('uni-bottom-cutline-strip').textContent =
+        `Most Bids: ${bubble.topBidConfName} (${bubble.topBidConfCount}) • Last In: ${bubble.lastFourIn[bubble.lastFourIn.length - 1]?.team || '—'}`;
     }
 
     function renderHomeDirectory(modelStats, bubble) {
@@ -1310,50 +1428,228 @@
       const topInj = [...RAW_DATA.teams].filter(t => t.inj_delta_pct < 0).sort((a, b) => a.inj_delta_pct - b.inj_delta_pct)[0];
 
       document.getElementById('home-directory-grid').innerHTML = `
-        <a href="ratings.html" class="group bg-slate-900 hover:bg-slate-850 rounded-2xl p-5 border border-slate-800 hover:border-orange-500/50 transition shadow-lg flex flex-col justify-between space-y-3">
-          <div class="space-y-2">
-            <span class="text-[11px] font-mono font-bold uppercase text-orange-400">Page 1</span>
-            <h4 class="text-base font-extrabold text-white group-hover:text-orange-300 transition">Power Ratings</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">365 D1 teams across Consensus, Live, and AV Poll, plus NCAA NET and AP/Coaches comparisons.</p>
+        <a href="ratings.html" class="group py-2.5 sm:px-3 first:sm:pl-0 uni-row-hover transition flex flex-col justify-between space-y-1.5">
+          <div>
+            <span class="text-[9.5px] font-mono font-bold uppercase text-[#9a3412]">Section A</span>
+            <h5 class="font-headline font-extrabold text-sm uni-ink group-hover:underline">Power Ratings →</h5>
+            <p class="text-[11px] font-editorial uni-sub leading-snug">All 365 D1 teams across Consensus, Live, AV Poll, NET &amp; AP/Coaches.</p>
           </div>
-          <div class="pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-300">
-            Top 3: ${top3.map((t, i) => `#${i + 1} ${esc(t.team)}`).join(', ')}
-          </div>
+          <div class="text-[10px] font-mono uni-muted truncate">Top 3: ${top3.map((t, i) => `#${i + 1} ${esc(t.team)}`).join(', ')}</div>
         </a>
 
-        <a href="models.html" class="group bg-slate-900 hover:bg-slate-850 rounded-2xl p-5 border border-slate-800 hover:border-sky-500/50 transition shadow-lg flex flex-col justify-between space-y-3">
-          <div class="space-y-2">
-            <span class="text-[11px] font-mono font-bold uppercase text-sky-400">Page 2</span>
-            <h4 class="text-base font-extrabold text-white group-hover:text-sky-300 transition">Model Performance</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">6-model × 10-category matrix, unanimous agreement accuracy, daily completed results &amp; upcoming picks.</p>
+        <a href="models.html" class="group py-2.5 sm:px-3 uni-row-hover transition flex flex-col justify-between space-y-1.5">
+          <div>
+            <span class="text-[9.5px] font-mono font-bold uppercase text-[#075985]">Section B</span>
+            <h5 class="font-headline font-extrabold text-sm uni-ink group-hover:underline">Model Performance →</h5>
+            <p class="text-[11px] font-editorial uni-sub leading-snug">6-model × 10-category matrix, agreement rates &amp; daily grades.</p>
           </div>
-          <div class="pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-300">
-            ${modelStats.windowDays}d Leader: <strong class="text-emerald-400">${esc(modelStats.bestModel)} (${modelStats.bestPct.toFixed(1)}%)</strong>
-          </div>
+          <div class="text-[10px] font-mono text-[#065f46] font-bold truncate">${modelStats.windowDays}d Leader: ${esc(modelStats.bestModel)} (${modelStats.bestPct.toFixed(1)}%)</div>
         </a>
 
-        <a href="climate.html" class="group bg-slate-900 hover:bg-slate-850 rounded-2xl p-5 border border-slate-800 hover:border-emerald-500/50 transition shadow-lg flex flex-col justify-between space-y-3">
-          <div class="space-y-2">
-            <span class="text-[11px] font-mono font-bold uppercase text-emerald-400">Page 3</span>
-            <h4 class="text-base font-extrabold text-white group-hover:text-emerald-300 transition">Climate &amp; Matchup Lab</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">Conference power hierarchy, risers &amp; fallers, injury watchlist, and custom Monte Carlo simulator.</p>
+        <a href="climate.html" class="group py-2.5 sm:px-3 uni-row-hover transition flex flex-col justify-between space-y-1.5">
+          <div>
+            <span class="text-[9.5px] font-mono font-bold uppercase text-[#065f46]">Section C</span>
+            <h5 class="font-headline font-extrabold text-sm uni-ink group-hover:underline">Climate &amp; Matchup Lab →</h5>
+            <p class="text-[11px] font-editorial uni-sub leading-snug">Conference power rankings, injury watchlist &amp; Monte Carlo sim lab.</p>
           </div>
-          <div class="pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-300">
-            Top Injury Δ: <strong class="text-rose-400">${topInj ? `${esc(topInj.team)} (${topInj.inj_delta_pct.toFixed(1)}%)` : 'None'}</strong>
-          </div>
+          <div class="text-[10px] font-mono text-[#9f1239] font-bold truncate">Top Inj Δ: ${topInj ? `${esc(topInj.team)} (${topInj.inj_delta_pct.toFixed(1)}%)` : 'None'}</div>
         </a>
 
-        <a href="bracket.html" class="group bg-slate-900 hover:bg-slate-850 rounded-2xl p-5 border border-slate-800 hover:border-purple-500/50 transition shadow-lg flex flex-col justify-between space-y-3">
-          <div class="space-y-2">
-            <span class="text-[11px] font-mono font-bold uppercase text-purple-400">Page 4</span>
-            <h4 class="text-base font-extrabold text-white group-hover:text-purple-300 transition">2027 Bracketology</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">Interactive 76-team visual bracket, Opening Round, bubble watch, and CBS/ESPN/JNG comparison.</p>
+        <a href="bracket.html" class="group py-2.5 sm:px-3 last:sm:pr-0 uni-row-hover transition flex flex-col justify-between space-y-1.5">
+          <div>
+            <span class="text-[9.5px] font-mono font-bold uppercase text-[#6b21a8]">Section D</span>
+            <h5 class="font-headline font-extrabold text-sm uni-ink group-hover:underline">2027 Bracketology →</h5>
+            <p class="text-[11px] font-editorial uni-sub leading-snug">Interactive 76-team visual bracket, Opening Round &amp; CBS/ESPN compare.</p>
           </div>
-          <div class="pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-300">
-            Most Bids: <strong class="text-purple-300">${esc(bubble.topBidConfName)} (${bubble.topBidConfCount})</strong>
-          </div>
+          <div class="text-[10px] font-mono uni-sub font-bold truncate">Most Bids: ${esc(bubble.topBidConfName)} (${bubble.topBidConfCount})</div>
         </a>
       `;
+    }
+
+    // -----------------------------------------------------------------------
+    // TWO-PHASE SMOOTH SCROLL CONTROLLER:
+    //   Phase 1 (0.00 -> 0.44): Un-tilt -17deg -> 0deg & Zoom into Games + Top 10
+    //   Phase 2 (0.44 -> 0.90): Flatten Fold & 3D Unfold Lower Half + Pan Down
+    // -----------------------------------------------------------------------
+    const ZOOM_CTRL = {
+      targetP: 0,
+      currentP: 0,
+      rafId: null,
+      m: {
+        topH: 640,
+        bottomH: 520,
+        originY: 320,
+        startScale: 0.75,
+        zoomScale: 1.04,
+        unfoldScale: 0.96,
+        ty0: 60,
+        ty1: -50,
+        ty2: -460
+      }
+    };
+
+    function measurePaperMetrics() {
+      const header = document.getElementById('site-header');
+      if (header) {
+        document.documentElement.style.setProperty('--hdr-h', `${header.offsetHeight}px`);
+      }
+      if (window.innerWidth <= 900) return;
+
+      const viewport = document.getElementById('uni-sticky-viewport');
+      const paperStack = document.getElementById('uni-paper-stack');
+      const topHalf = document.getElementById('uni-top-half');
+      const focusZone = document.getElementById('uni-focus-zone');
+      const bottomHalf = document.getElementById('uni-bottom-half');
+      if (!viewport || !paperStack || !topHalf || !focusZone || !bottomHalf) return;
+
+      const vw = viewport.clientWidth;
+      const vh = viewport.clientHeight;
+      const pw = paperStack.offsetWidth || 1040;
+      const topH = topHalf.offsetHeight || 640;
+      const bottomH = bottomHalf.offsetHeight || 520;
+      const originY = topH / 2;
+
+      // Keep rotation pivot at the visual center of the folded front page
+      paperStack.style.transformOrigin = `50% ${originY.toFixed(1)}px`;
+
+      // Bounding box of the -17deg rotated folded paper + extra page stack margin
+      const rad = 17 * Math.PI / 180;
+      const stackW = pw + 26;
+      const stackH = topH + 28;
+      const rotW = stackW * Math.cos(rad) + stackH * Math.sin(rad);
+      const rotH = stackW * Math.sin(rad) + stackH * Math.cos(rad);
+      const startScale = Math.max(0.54, Math.min(0.84, (vw * 0.86) / rotW, (vh * 0.86) / rotH));
+
+      // Phase 1 target: zoom smoothly onto #uni-focus-zone (Biggest Games + Current Top 10)
+      const fzH = focusZone.offsetHeight || 410;
+      const fzCenterY = focusZone.offsetTop + fzH / 2;
+      const zoomScale = Math.max(0.92, Math.min(1.10, (vw * 0.94) / pw, (vh * 0.88) / fzH));
+
+      // Phase 2 target: comfortably frame the newly unfolded #uni-bottom-half (Stock Watch + Bubble + Directory)
+      const unfoldScale = Math.max(0.78, Math.min(1.02, (vw * 0.94) / pw, (vh * 0.88) / bottomH));
+      const bottomCenterY = topH + bottomH / 2;
+
+      // Exact translateY(targetY, scale) so targetY lands vertically centered (slightly above bottom pill)
+      const centerLine = (vh - 28) / 2;
+      const ty0 = centerLine - originY;
+      const ty1 = centerLine - originY - (fzCenterY - originY) * zoomScale;
+      const ty2 = centerLine - originY - (bottomCenterY - originY) * unfoldScale;
+
+      ZOOM_CTRL.m = { topH, bottomH, originY, startScale, zoomScale, unfoldScale, ty0, ty1, ty2 };
+    }
+
+    function updateScrollTarget() {
+      if (window.innerWidth <= 900) {
+        ZOOM_CTRL.targetP = 0;
+        return;
+      }
+      const stage = document.getElementById('uni-scroll-stage');
+      const viewport = document.getElementById('uni-sticky-viewport');
+      if (!stage || !viewport) return;
+
+      const rect = stage.getBoundingClientRect();
+      const hdrH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 68;
+      const scrollableDist = Math.max(1, stage.offsetHeight - viewport.offsetHeight);
+      const scrolled = Math.max(0, hdrH - rect.top);
+      ZOOM_CTRL.targetP = Math.max(0, Math.min(1, scrolled / scrollableDist));
+    }
+
+    function scrollToPaperPhase(targetProgress) {
+      if (window.innerWidth <= 900) return;
+      const stage = document.getElementById('uni-scroll-stage');
+      const viewport = document.getElementById('uni-sticky-viewport');
+      if (!stage || !viewport) return;
+      const scrollableDist = Math.max(1, stage.offsetHeight - viewport.offsetHeight);
+      const stageTop = stage.getBoundingClientRect().top + window.scrollY;
+      const hdrH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 68;
+      window.scrollTo({
+        top: Math.max(0, stageTop - hdrH + targetProgress * scrollableDist),
+        behavior: 'smooth'
+      });
+    }
+
+    function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+    function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function updateStageButtons(p) {
+      const activeIdx = p < 0.25 ? 0 : (p < 0.65 ? 1 : 2);
+      [0, 1, 2].forEach(i => {
+        const btn = document.getElementById('stage-dot-' + i);
+        if (!btn) return;
+        btn.className = i === activeIdx
+          ? 'px-2 py-0.5 rounded-full bg-orange-500 text-white font-bold transition'
+          : 'px-2 py-0.5 rounded-full text-slate-300 hover:text-white transition';
+      });
+    }
+
+    function tickPaperAnimation() {
+      const paperStack = document.getElementById('uni-paper-stack');
+      const bottomHinge = document.getElementById('uni-bottom-hinge');
+      const bottomShadow = document.getElementById('uni-bottom-fold-shadow');
+      const clouds = document.getElementById('sky-clouds');
+
+      if (window.innerWidth > 900 && paperStack && bottomHinge) {
+        const diff = ZOOM_CTRL.targetP - ZOOM_CTRL.currentP;
+        ZOOM_CTRL.currentP += Math.abs(diff) < 0.00035 ? diff : diff * 0.095;
+
+        const p = ZOOM_CTRL.currentP;
+        const m = ZOOM_CTRL.m;
+
+        // Phase 1 (0.00 -> 0.42): Un-tilt -17deg -> 0deg & Zoom into Games + Top 10
+        const p1 = easeInOutCubic(clamp01(p / 0.42));
+        // Phase 2 (0.48 -> 0.90): Unfold bottom half & pan smoothly down to Stock Watch / Bubble / Directory
+        const p2 = easeInOutCubic(clamp01((p - 0.48) / 0.42));
+
+        const rotDeg = -17 * (1 - p1);
+        const scale = p <= 0.45 ? lerp(m.startScale, m.zoomScale, p1) : lerp(m.zoomScale, m.unfoldScale, p2);
+        const translateY = p <= 0.45 ? lerp(m.ty0, m.ty1, p1) : lerp(m.ty1, m.ty2, p2);
+
+        paperStack.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) rotate(${rotDeg.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+
+        // Flatten curved folded bottom edge & fade fold lip into center crease as p2 opens
+        const foldCurveFactor = 1 - clamp01(p2 * 1.45);
+        const rootStyle = document.documentElement.style;
+        rootStyle.setProperty('--fold-radius-x', `${(34 * foldCurveFactor).toFixed(1)}px`);
+        rootStyle.setProperty('--fold-radius-y', `${(16 * foldCurveFactor).toFixed(1)}px`);
+        rootStyle.setProperty('--fold-shade', foldCurveFactor.toFixed(3));
+        rootStyle.setProperty('--crease-opacity', (clamp01(p2 * 1.3) * 0.72).toFixed(3));
+
+        // 3D Unfold lower half from tucked behind crease (-118deg) to flat (0deg)
+        const unfoldAngle = -118 * (1 - p2);
+        bottomHinge.style.transform = `rotateX(${unfoldAngle.toFixed(2)}deg)`;
+        bottomHinge.style.opacity = clamp01(p2 * 4.5).toFixed(3);
+        bottomHinge.style.pointerEvents = p2 > 0.35 ? 'auto' : 'none';
+
+        // Clear the dynamic crease shadow smoothly as the lower sheet opens into the light
+        if (bottomShadow) {
+          bottomShadow.style.opacity = Math.pow(1 - p2, 1.35).toFixed(3);
+        }
+
+        if (clouds) {
+          clouds.style.opacity = (1 - p1 * 0.55 - p2 * 0.25).toFixed(3);
+        }
+
+        updateStageButtons(p);
+      }
+
+      ZOOM_CTRL.rafId = requestAnimationFrame(tickPaperAnimation);
+    }
+
+    function initScrollZoom() {
+      measurePaperMetrics();
+      updateScrollTarget();
+      ZOOM_CTRL.currentP = ZOOM_CTRL.targetP;
+
+      window.addEventListener('scroll', updateScrollTarget, { passive: true });
+      window.addEventListener('resize', () => {
+        measurePaperMetrics();
+        updateScrollTarget();
+      });
+
+      if (!ZOOM_CTRL.rafId) {
+        ZOOM_CTRL.rafId = requestAnimationFrame(tickPaperAnimation);
+      }
     }
 
     // -----------------------------------------------------------------------
@@ -1441,7 +1737,7 @@
       renderHomeBubblePulse(bubble);
       renderHomeDirectory(modelStats, bubble);
 
-      // Re-measure paper & focus-zone height after real data populates
+      // Re-measure both halves once live data renders so zoom & unfold centering are exact
       requestAnimationFrame(() => {
         measurePaperMetrics();
         updateScrollTarget();
