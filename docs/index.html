@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Uni • The Consensus CBB 2026-27</title>
+  <title>The Consensus • 2026-27 CBB Analytics</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,6 @@
       --ink-sub: #4a443b;
       --ink-muted: #6f675b;
       --ink-rule: #1f1b17;
-      --accent-ink: #9a3412;
       --fold-radius-x: 34px;
       --fold-radius-y: 16px;
       --fold-shade: 1;
@@ -171,7 +170,7 @@
       100% { background: transparent; opacity: 0; visibility: hidden; }
     }
 
-    /* Entrance blur-to-focus wrapper (positioned at top for deterministic scroll math) */
+    /* Entrance blur-to-focus wrapper */
     #uni-entrance-wrap {
       position: absolute;
       top: 0;
@@ -180,7 +179,7 @@
       z-index: 10;
       display: flex;
       justify-content: center;
-      padding: 0 24px;
+      padding: 0 28px;
       animation: uniFocusIn 1.85s cubic-bezier(0.16, 1, 0.3, 1) both;
       will-change: opacity, filter, transform;
     }
@@ -203,7 +202,7 @@
     }
 
     /* ===================================================================== */
-    /* MULTI-PAGE STACKED & FOLDED BROADSHEET ("THE UNI")                    */
+    /* MULTI-PAGE STACKED & FOLDED BROADSHEET ("THE CONSENSUS")              */
     /* ===================================================================== */
     #uni-paper-stack {
       position: relative;
@@ -213,67 +212,98 @@
       transform: translate3d(0, 60px, 0) rotate(-17deg) scale(0.76);
     }
 
-    /* Shared paper grain texture */
+    /* Uniform newsprint surface so top & unfolded bottom merge seamlessly into one sheet */
     .uni-newsprint-surface {
       background-color: var(--paper-bg);
       background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 253, 248, 0.72) 0%, rgba(245, 240, 228, 0.22) 62%, rgba(219, 208, 186, 0.34) 100%),
         url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
       color: var(--ink-main);
     }
 
-    /* UPPER FOLDED HALF WRAPPER (holds extra stacked pages behind the front page) */
-    #uni-top-shell {
-      position: relative;
-      z-index: 4;
+    /* --------------------------------------------------------------------- */
+    /* EXTRA STACKED PAGES: STRICTLY BEHIND ENTIRE PAPER AT THE TOP-LEFT     */
+    /* --------------------------------------------------------------------- */
+    #uni-back-stack {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 620px; /* synced to topHalf height in JS */
+      z-index: 1;
+      pointer-events: none;
     }
 
-    /* 3 Stacked Extra Pages peeking out behind the front sheet */
     .uni-back-page {
       position: absolute;
-      inset: 0;
-      pointer-events: none;
-      border-top-left-radius: 2px;
-      border-top-right-radius: 2px;
-      border-bottom-left-radius: var(--fold-radius-x) var(--fold-radius-y);
-      border-bottom-right-radius: var(--fold-radius-x) var(--fold-radius-y);
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 22px; /* terminates well above the fold so it NEVER appears at the center seam */
+      border-radius: 2px;
       border: 1px solid rgba(31, 27, 23, 0.24);
+      transform-origin: bottom right;
     }
     .uni-back-page-1 {
       z-index: 3;
       background-color: var(--paper-layer-1);
-      transform: translate3d(6px, 5px, 0) rotate(0.45deg);
-      box-shadow: 0 10px 24px -10px rgba(2, 6, 23, 0.42);
+      transform: translate3d(-7px, -6px, 0) rotate(0.28deg);
+      box-shadow: -6px -4px 16px -6px rgba(2, 6, 23, 0.34);
     }
     .uni-back-page-2 {
       z-index: 2;
       background-color: var(--paper-layer-2);
-      transform: translate3d(13px, 10px, 0) rotate(0.95deg);
-      box-shadow: 0 18px 36px -12px rgba(2, 6, 23, 0.48);
+      transform: translate3d(-14px, -12px, 0) rotate(0.56deg);
+      box-shadow: -10px -6px 24px -8px rgba(2, 6, 23, 0.40);
     }
     .uni-back-page-3 {
       z-index: 1;
       background-color: var(--paper-layer-3);
-      transform: translate3d(20px, 15px, 0) rotate(1.45deg);
-      box-shadow: 0 32px 68px -14px rgba(2, 6, 23, 0.65);
+      transform: translate3d(-21px, -18px, 0) rotate(0.84deg);
+      box-shadow: -16px -10px 42px -10px rgba(2, 6, 23, 0.52);
     }
 
-    /* Front upper broadsheet */
+    /* --------------------------------------------------------------------- */
+    /* UPPER HALF (FRONT PAGE ABOVE THE FOLD)                                */
+    /* --------------------------------------------------------------------- */
+    #uni-top-shell {
+      position: relative;
+      z-index: 5;
+    }
+
     #uni-top-half {
       position: relative;
       z-index: 5;
-      border: 1px solid #cfc4ad;
+      border-top: 1px solid #cfc4ad;
+      border-left: 1px solid #cfc4ad;
+      border-right: 1px solid #cfc4ad;
+      border-bottom: 1px solid rgba(207, 196, 173, var(--fold-shade));
       border-top-left-radius: 2px;
       border-top-right-radius: 2px;
       border-bottom-left-radius: var(--fold-radius-x) var(--fold-radius-y);
       border-bottom-right-radius: var(--fold-radius-x) var(--fold-radius-y);
+      /* Lateral & top shadow only — never casts a dark bar onto the unfolded bottom half */
       box-shadow:
-        0 20px 44px -14px rgba(2, 6, 23, 0.52),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.52);
+        16px 0 34px -18px rgba(2, 6, 23, 0.48),
+        -16px 0 34px -18px rgba(2, 6, 23, 0.48),
+        0 -8px 26px -12px rgba(2, 6, 23, 0.28);
       overflow: hidden;
     }
 
-    /* Curved cylindrical paper-roll highlight & shadow at the folded bottom edge */
+    /* Folded-only bottom drop shadow (fades to 0 as soon as paper unfolds) */
+    #uni-folded-drop-shadow {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: -4px;
+      height: 28px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: var(--fold-shade);
+      border-radius: 50%;
+      box-shadow: 0 20px 36px 4px rgba(2, 6, 23, 0.56);
+    }
+
+    /* Curved cylindrical paper-roll highlight & shading at the folded bottom edge */
     #uni-top-fold-curve {
       position: absolute;
       left: 0;
@@ -285,24 +315,27 @@
       background: linear-gradient(
         to bottom,
         rgba(24, 21, 18, 0) 0%,
-        rgba(255, 254, 249, 0.45) 36%,
+        rgba(255, 254, 249, 0.44) 36%,
         rgba(140, 124, 98, 0.14) 72%,
-        rgba(38, 31, 22, 0.30) 94%,
-        rgba(24, 21, 18, 0.42) 100%
+        rgba(38, 31, 22, 0.28) 94%,
+        rgba(24, 21, 18, 0.38) 100%
       );
       border-bottom-left-radius: inherit;
       border-bottom-right-radius: inherit;
     }
 
-    /* Curved concentric folded page-edge lip tucked directly beneath the fold */
+    /* Concentric curved folded page-edge lip (out of flow so bottom half sits flush with zero gap) */
     #uni-fold-lip {
-      position: relative;
-      z-index: 3;
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: calc(100% - 6px);
       height: 18px;
-      margin: -6px 12px 0;
+      z-index: 3;
       pointer-events: none;
       opacity: var(--fold-shade);
-      overflow: visible;
+      transform-origin: top center;
+      transform: scaleY(var(--fold-shade));
     }
     .uni-fold-arc {
       position: absolute;
@@ -317,87 +350,65 @@
     }
     .uni-fold-arc-1 { top: 0px; left: 4px; right: 4px; background: linear-gradient(to bottom, #ddd3bc, #ece4d2); }
     .uni-fold-arc-2 { top: 4px; left: 10px; right: 10px; background: linear-gradient(to bottom, #d2c6ad, #e3dac4); }
-    .uni-fold-arc-3 { top: 8px; left: 16px; right: 16px; background: linear-gradient(to bottom, #c5b89c, #d9ceb5); box-shadow: 0 10px 18px -4px rgba(2, 6, 23, 0.45); }
+    .uni-fold-arc-3 { top: 8px; left: 16px; right: 16px; background: linear-gradient(to bottom, #c5b89c, #d9ceb5); }
 
-    /* Center crease line that appears smoothly once unfolded */
+    /* Ultra-subtle hairline paper crease once unfolded flat */
     #uni-center-crease {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 8px;
+      height: 2px;
       pointer-events: none;
       opacity: var(--crease-opacity);
       background: linear-gradient(
         to bottom,
-        rgba(24, 21, 18, 0) 0%,
-        rgba(24, 21, 18, 0.14) 80%,
-        rgba(24, 21, 18, 0.26) 100%
+        rgba(24, 21, 18, 0.08),
+        rgba(255, 255, 255, 0.22)
       );
     }
 
-    /* ===================================================================== */
-    /* UNFOLDING LOWER HALF OF "THE UNI"                                     */
-    /* ===================================================================== */
+    /* --------------------------------------------------------------------- */
+    /* UNFOLDING LOWER HALF (MERGES INTO ONE SEAMLESS PAGE)                  */
+    /* --------------------------------------------------------------------- */
     #uni-bottom-stage {
       position: relative;
-      z-index: 2;
-      margin-top: -12px; /* flush with bottom crease once fold lip hides */
+      z-index: 4;
+      margin-top: -1px; /* eliminates any 1px subpixel seam between top & bottom halves */
       perspective: 2400px;
       perspective-origin: 50% 0%;
-      /* Clips anything above the exact fold line (top: 0) while leaving room for 3D swing & stacked pages */
-      clip-path: inset(0px -60px -90px -60px);
+      clip-path: inset(0px -50px -90px -50px);
     }
 
     #uni-bottom-hinge {
       position: relative;
       transform-origin: top center;
       transform-style: preserve-3d;
-      transform: rotateX(-118deg);
+      transform: rotateX(-114deg);
       will-change: transform, opacity;
       opacity: 0;
       pointer-events: none;
     }
 
-    /* Stacked extra pages peeking out behind the unfolded lower half */
-    .uni-bottom-back-page {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      border-bottom-left-radius: 3px;
-      border-bottom-right-radius: 3px;
-      border: 1px solid rgba(31, 27, 23, 0.22);
-      border-top: none;
-    }
-    .uni-bottom-back-1 {
-      z-index: 2;
-      background-color: var(--paper-layer-1);
-      transform: translate3d(6px, 5px, -1px);
-      box-shadow: 0 12px 24px -10px rgba(2, 6, 23, 0.4);
-    }
-    .uni-bottom-back-2 {
-      z-index: 1;
-      background-color: var(--paper-layer-2);
-      transform: translate3d(13px, 10px, -2px);
-      box-shadow: 0 22px 42px -12px rgba(2, 6, 23, 0.5);
-    }
-
-    /* Printed lower broadsheet face */
+    /* Printed lower broadsheet face — single continuous sheet with matching left/right edges */
     #uni-bottom-half {
       position: relative;
       z-index: 4;
       backface-visibility: hidden;
-      border: 1px solid #cfc4ad;
-      border-top: 1px solid rgba(31, 27, 23, 0.35);
-      border-bottom-left-radius: 3px;
-      border-bottom-right-radius: 3px;
+      border-left: 1px solid #cfc4ad;
+      border-right: 1px solid #cfc4ad;
+      border-bottom: 1px solid #cfc4ad;
+      border-top: none;
+      border-bottom-left-radius: 2px;
+      border-bottom-right-radius: 2px;
       box-shadow:
-        0 26px 56px -14px rgba(2, 6, 23, 0.58),
-        inset 0 10px 18px -10px rgba(24, 21, 18, 0.22);
+        16px 0 34px -18px rgba(2, 6, 23, 0.48),
+        -16px 0 34px -18px rgba(2, 6, 23, 0.48),
+        0 28px 54px -14px rgba(2, 6, 23, 0.56);
       overflow: hidden;
     }
 
-    /* Dynamic fold-lighting shadow overlay on lower half (clears to 0 as it unfolds flat) */
+    /* Dynamic fold-lighting shadow overlay (clears completely to 0 when flat) */
     #uni-bottom-fold-shadow {
       position: absolute;
       inset: 0;
@@ -405,14 +416,14 @@
       z-index: 10;
       background: linear-gradient(
         to bottom,
-        rgba(24, 21, 18, 0.52) 0%,
-        rgba(24, 21, 18, 0.28) 38%,
-        rgba(24, 21, 18, 0.14) 100%
+        rgba(24, 21, 18, 0.42) 0%,
+        rgba(24, 21, 18, 0.20) 40%,
+        rgba(24, 21, 18, 0.08) 100%
       );
       opacity: 1;
     }
 
-    /* Reverse blank newsprint back-face (visible briefly between -118deg and -90deg during the flip) */
+    /* Reverse blank newsprint back-face (briefly visible during 3D swing) */
     #uni-bottom-backface {
       position: absolute;
       inset: 0;
@@ -424,7 +435,7 @@
       border: 1px solid #cfc4ad;
     }
 
-    /* Singular crisp ink rules (never double) */
+    /* Singular crisp ink rules */
     .uni-rule-b { border-bottom: 1px solid var(--ink-rule); }
     .uni-rule-t { border-top: 1px solid var(--ink-rule); }
     .uni-rule-r { border-right: 1px solid var(--ink-rule); }
@@ -458,19 +469,19 @@
       transition: opacity 0.3s ease;
     }
 
-    /* Mobile / narrow screens: clean flat stacked broadsheet without sticky clipping */
+    /* Mobile / narrow screens: clean flat broadsheet */
     @media (max-width: 900px) {
       #uni-scroll-stage { height: auto; }
-      #uni-sticky-viewport { position: relative; top: 0; height: auto; overflow: visible; padding: 24px 0 40px; }
+      #uni-sticky-viewport { position: relative; top: 0; height: auto; overflow: visible; padding: 28px 0 40px; }
       #uni-entrance-wrap { position: relative; padding: 0 12px; }
       #uni-paper-stack { transform: none !important; }
-      #uni-top-half { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
-      #uni-top-fold-curve, #uni-fold-lip { display: none !important; }
-      #uni-center-crease { opacity: 0.7 !important; }
-      #uni-bottom-stage { margin-top: 0; clip-path: none; perspective: none; }
+      #uni-top-half { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; border-bottom: none !important; }
+      #uni-top-fold-curve, #uni-fold-lip, #uni-folded-drop-shadow { display: none !important; }
+      #uni-center-crease { opacity: 0.25 !important; }
+      #uni-bottom-stage { margin-top: -1px; clip-path: none; perspective: none; }
       #uni-bottom-hinge { transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
       #uni-bottom-fold-shadow, #uni-bottom-backface { display: none !important; }
-      .uni-back-page-2, .uni-back-page-3, .uni-bottom-back-2 { display: none; }
+      .uni-back-page-2, .uni-back-page-3 { display: none; }
       #scroll-cue { display: none; }
     }
 
@@ -570,9 +581,9 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- SCROLL-DRIVEN FOLDED & UNFOLDING NEWSPAPER: "THE UNI"                   -->
+  <!-- SCROLL-DRIVEN FOLDED & UNFOLDING NEWSPAPER: "THE CONSENSUS"             -->
   <!-- ======================================================================= -->
-  <main id="uni-scroll-stage" aria-label="The Uni Broadsheet">
+  <main id="uni-scroll-stage" aria-label="The Consensus Broadsheet">
     <div id="uni-sticky-viewport">
       <!-- Drifting Sky Clouds Backdrop -->
       <div id="sky-clouds" class="sky-clouds-wrap" aria-hidden="true">
@@ -589,17 +600,29 @@
         <!-- Entire Newspaper Stack (transforms: -17deg -> 0deg zoom -> unfold pan) -->
         <div id="uni-paper-stack">
 
+          <!-- 3 Extra Stacked Broadsheet Pages peeking behind at the TOP-LEFT only -->
+          <div id="uni-back-stack" aria-hidden="true">
+            <div class="uni-back-page uni-back-page-3"></div>
+            <div class="uni-back-page uni-back-page-2"></div>
+            <div class="uni-back-page uni-back-page-1"></div>
+          </div>
+
           <!-- =============================================================== -->
-          <!-- UPPER HALF (FRONT PAGE ABOVE THE FOLD) + EXTRA PAGE LAYERS      -->
+          <!-- UPPER HALF (FRONT PAGE ABOVE THE FOLD)                          -->
           <!-- =============================================================== -->
           <div id="uni-top-shell">
-            <!-- 3 Extra Stacked Broadsheet Pages peeking behind the front page -->
-            <div class="uni-back-page uni-back-page-3" aria-hidden="true"></div>
-            <div class="uni-back-page uni-back-page-2" aria-hidden="true"></div>
-            <div class="uni-back-page uni-back-page-1" aria-hidden="true"></div>
+            <!-- Folded-only bottom drop shadow (clears to 0 when unfolded) -->
+            <div id="uni-folded-drop-shadow" aria-hidden="true"></div>
+
+            <!-- Concentric Curved Folded Page-Edge Lip (out-of-flow, vanishes on unfold) -->
+            <div id="uni-fold-lip" aria-hidden="true">
+              <div class="uni-fold-arc uni-fold-arc-3"></div>
+              <div class="uni-fold-arc uni-fold-arc-2"></div>
+              <div class="uni-fold-arc uni-fold-arc-1"></div>
+            </div>
 
             <!-- Front Upper Broadsheet Page -->
-            <article id="uni-top-half" class="uni-newsprint-surface px-5 sm:px-8 pt-5 pb-6">
+            <article id="uni-top-half" class="uni-newsprint-surface px-5 sm:px-8 pt-5 pb-5">
               <!-- Masthead -->
               <div class="uni-rule-b pb-2 text-center">
                 <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] uni-muted mb-0.5">
@@ -608,7 +631,7 @@
                   <span id="uni-slate-count" class="hidden sm:inline">365 D1 Teams • 6 Sim Engines</span>
                 </div>
                 <h2 class="font-masthead text-5xl sm:text-6xl lg:text-[66px] leading-none tracking-normal uni-ink py-0.5 select-none">
-                  The Uni
+                  The Consensus
                 </h2>
               </div>
 
@@ -616,7 +639,7 @@
               <div class="uni-rule-b py-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] uni-sub">
                 <span id="uni-kicker-tag" class="font-bold text-[#9a3412]">● Front Page Dispatch</span>
                 <span id="uni-model-pulse">Syncing 6-Model Performance...</span>
-                <span class="hidden md:inline">The Consensus CBB</span>
+                <span class="hidden md:inline">2026-27 National Edition</span>
               </div>
 
               <!-- Dynamic Main Headline (singular rule below) -->
@@ -677,39 +700,28 @@
                 </div>
               </div>
 
-              <!-- Curved Paper-Roll Fold Shading (fades out as paper unfolds) -->
+              <!-- Curved Paper-Roll Fold Shading (fades out cleanly as paper unfolds) -->
               <div id="uni-top-fold-curve" aria-hidden="true"></div>
-              <!-- Subtle Center Crease Line (appears once unfolded) -->
+              <!-- Subtle Hairline Crease once unfolded flat -->
               <div id="uni-center-crease" aria-hidden="true"></div>
             </article>
           </div>
 
-          <!-- Concentric Curved Folded Page-Edge Lip (visible while folded) -->
-          <div id="uni-fold-lip" aria-hidden="true">
-            <div class="uni-fold-arc uni-fold-arc-3"></div>
-            <div class="uni-fold-arc uni-fold-arc-2"></div>
-            <div class="uni-fold-arc uni-fold-arc-1"></div>
-          </div>
-
           <!-- =============================================================== -->
-          <!-- UNFOLDING LOWER HALF (STOCK WATCH, BUBBLE PULSE & 4 SECTIONS)   -->
+          <!-- UNFOLDING LOWER HALF (CONTINUOUS SINGLE PAGE BELOW THE FOLD)    -->
           <!-- =============================================================== -->
           <div id="uni-bottom-stage">
             <div id="uni-bottom-hinge">
-              <!-- Extra Stacked Pages behind unfolded lower broadsheet -->
-              <div class="uni-bottom-back-page uni-bottom-back-2" aria-hidden="true"></div>
-              <div class="uni-bottom-back-page uni-bottom-back-1" aria-hidden="true"></div>
-
               <!-- Reverse Blank Newsprint Back Face (briefly visible during 3D swing) -->
               <div id="uni-bottom-backface" aria-hidden="true"></div>
 
               <!-- Printed Lower Broadsheet Content -->
-              <section id="uni-bottom-half" class="uni-newsprint-surface px-5 sm:px-8 pt-4 pb-5">
-                <!-- Dynamic fold shadow that clears to 0 as paper unfolds flat -->
+              <section id="uni-bottom-half" class="uni-newsprint-surface px-5 sm:px-8 pt-0 pb-5">
+                <!-- Dynamic fold shadow that clears completely to 0 when unfolded flat -->
                 <div id="uni-bottom-fold-shadow" aria-hidden="true"></div>
 
-                <!-- Below-the-Fold Kicker Strip -->
-                <div class="uni-rule-b pb-1.5 mb-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.14em] uni-muted">
+                <!-- Single crisp ink rule separating the upper and lower sections of the single page -->
+                <div class="uni-rule-t uni-rule-b py-1.5 mb-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.14em] uni-muted">
                   <span class="font-bold text-[#9a3412]">Below the Fold • Continued from Page A1</span>
                   <span id="uni-bottom-cutline-strip">32 Auto-Bids + 44 At-Large • 76-Team Projection</span>
                 </div>
@@ -767,7 +779,7 @@
                   </div>
                 </div>
 
-                <!-- 4-SECTION BROADSHEET DIRECTORY ("INSIDE THE UNI") -->
+                <!-- 4-SECTION BROADSHEET DIRECTORY -->
                 <div class="pt-3">
                   <div class="flex items-center justify-between mb-2">
                     <span class="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#9a3412]">Inside Today's Edition • Analytics Workspaces</span>
@@ -786,7 +798,7 @@
       <div id="scroll-cue" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/88 border border-slate-700/80 backdrop-blur-md text-[11px] font-mono text-slate-200 shadow-lg">
         <button id="stage-dot-0" type="button" onclick="scrollToPaperPhase(0)" class="px-2 py-0.5 rounded-full bg-orange-500 text-white font-bold transition">1. Front Page</button>
         <span class="text-slate-600">•</span>
-        <button id="stage-dot-1" type="button" onclick="scrollToPaperPhase(0.45)" class="px-2 py-0.5 rounded-full text-slate-300 hover:text-white transition">2. Games &amp; Top 10</button>
+        <button id="stage-dot-1" type="button" onclick="scrollToPaperPhase(0.44)" class="px-2 py-0.5 rounded-full text-slate-300 hover:text-white transition">2. Games &amp; Top 10</button>
         <span class="text-slate-600">•</span>
         <button id="stage-dot-2" type="button" onclick="scrollToPaperPhase(0.95)" class="px-2 py-0.5 rounded-full text-slate-300 hover:text-white transition">3. Unfold Inside ↓</button>
       </div>
@@ -1024,7 +1036,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // "THE UNI" NEWSPAPER FRONT PAGE & UNFOLDED INSIDE SECTIONS
+    // "THE CONSENSUS" NEWSPAPER FRONT PAGE & UNFOLDED INSIDE SECTIONS
     // -----------------------------------------------------------------------
     function getTodayCombinedSlate() {
       const todayKey = RAW_DATA.build_date;
@@ -1129,7 +1141,7 @@
       }
 
       if (isBlockbuster) {
-        const m = topGame.m && (topGame.m['Live Morey Z'] || Object.values(g.m)[0]);
+        const m = topGame.m && (topGame.m['Live Morey Z'] || Object.values(topGame.m)[0]);
         const spreadTxt = m && typeof m[2] === 'number' && typeof m[3] === 'number'
           ? (m[2] >= m[3] ? `${topGame.t1} -${(m[2] - m[3]).toFixed(1)}` : `${topGame.t2} -${(m[3] - m[2]).toFixed(1)}`)
           : 'tight projection';
@@ -1468,8 +1480,8 @@
 
     // -----------------------------------------------------------------------
     // TWO-PHASE SMOOTH SCROLL CONTROLLER:
-    //   Phase 1 (0.00 -> 0.44): Un-tilt -17deg -> 0deg & Zoom into Games + Top 10
-    //   Phase 2 (0.44 -> 0.90): Flatten Fold & 3D Unfold Lower Half + Pan Down
+    //   Phase 1 (0.00 -> 0.42): Un-tilt -17deg -> 0deg & Zoom into Games + Top 10
+    //   Phase 2 (0.46 -> 0.90): Flatten Fold & Unfold Seamlessly into One Page
     // -----------------------------------------------------------------------
     const ZOOM_CTRL = {
       targetP: 0,
@@ -1493,11 +1505,17 @@
       if (header) {
         document.documentElement.style.setProperty('--hdr-h', `${header.offsetHeight}px`);
       }
+
+      const topHalf = document.getElementById('uni-top-half');
+      const backStack = document.getElementById('uni-back-stack');
+      if (topHalf && backStack) {
+        backStack.style.height = `${topHalf.offsetHeight}px`;
+      }
+
       if (window.innerWidth <= 900) return;
 
       const viewport = document.getElementById('uni-sticky-viewport');
       const paperStack = document.getElementById('uni-paper-stack');
-      const topHalf = document.getElementById('uni-top-half');
       const focusZone = document.getElementById('uni-focus-zone');
       const bottomHalf = document.getElementById('uni-bottom-half');
       if (!viewport || !paperStack || !topHalf || !focusZone || !bottomHalf) return;
@@ -1509,13 +1527,12 @@
       const bottomH = bottomHalf.offsetHeight || 520;
       const originY = topH / 2;
 
-      // Keep rotation pivot at the visual center of the folded front page
       paperStack.style.transformOrigin = `50% ${originY.toFixed(1)}px`;
 
-      // Bounding box of the -17deg rotated folded paper + extra page stack margin
+      // Bounding box of the -17deg rotated folded paper + top-left extra pages
       const rad = 17 * Math.PI / 180;
-      const stackW = pw + 26;
-      const stackH = topH + 28;
+      const stackW = pw + 32;
+      const stackH = topH + 34;
       const rotW = stackW * Math.cos(rad) + stackH * Math.sin(rad);
       const rotH = stackW * Math.sin(rad) + stackH * Math.cos(rad);
       const startScale = Math.max(0.54, Math.min(0.84, (vw * 0.86) / rotW, (vh * 0.86) / rotH));
@@ -1525,13 +1542,12 @@
       const fzCenterY = focusZone.offsetTop + fzH / 2;
       const zoomScale = Math.max(0.92, Math.min(1.10, (vw * 0.94) / pw, (vh * 0.88) / fzH));
 
-      // Phase 2 target: comfortably frame the newly unfolded #uni-bottom-half (Stock Watch + Bubble + Directory)
+      // Phase 2 target: cleanly frame the unfolded lower half
       const unfoldScale = Math.max(0.78, Math.min(1.02, (vw * 0.94) / pw, (vh * 0.88) / bottomH));
       const bottomCenterY = topH + bottomH / 2;
 
-      // Exact translateY(targetY, scale) so targetY lands vertically centered (slightly above bottom pill)
       const centerLine = (vh - 28) / 2;
-      const ty0 = centerLine - originY;
+      const ty0 = centerLine - originY + 8;
       const ty1 = centerLine - originY - (fzCenterY - originY) * zoomScale;
       const ty2 = centerLine - originY - (bottomCenterY - originY) * unfoldScale;
 
@@ -1598,32 +1614,32 @@
 
         // Phase 1 (0.00 -> 0.42): Un-tilt -17deg -> 0deg & Zoom into Games + Top 10
         const p1 = easeInOutCubic(clamp01(p / 0.42));
-        // Phase 2 (0.48 -> 0.90): Unfold bottom half & pan smoothly down to Stock Watch / Bubble / Directory
-        const p2 = easeInOutCubic(clamp01((p - 0.48) / 0.42));
+        // Phase 2 (0.46 -> 0.90): Flatten Fold & Unfold Seamlessly into One Page
+        const p2 = easeInOutCubic(clamp01((p - 0.46) / 0.44));
 
         const rotDeg = -17 * (1 - p1);
-        const scale = p <= 0.45 ? lerp(m.startScale, m.zoomScale, p1) : lerp(m.zoomScale, m.unfoldScale, p2);
-        const translateY = p <= 0.45 ? lerp(m.ty0, m.ty1, p1) : lerp(m.ty1, m.ty2, p2);
+        const scale = p <= 0.44 ? lerp(m.startScale, m.zoomScale, p1) : lerp(m.zoomScale, m.unfoldScale, p2);
+        const translateY = p <= 0.44 ? lerp(m.ty0, m.ty1, p1) : lerp(m.ty1, m.ty2, p2);
 
         paperStack.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) rotate(${rotDeg.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
 
-        // Flatten curved folded bottom edge & fade fold lip into center crease as p2 opens
-        const foldCurveFactor = 1 - clamp01(p2 * 1.45);
+        // Rapidly flatten curved bottom edge, fold lip, and fold shadow as soon as unfolding starts
+        const foldCurveFactor = 1 - clamp01(p2 * 2.2);
         const rootStyle = document.documentElement.style;
         rootStyle.setProperty('--fold-radius-x', `${(34 * foldCurveFactor).toFixed(1)}px`);
         rootStyle.setProperty('--fold-radius-y', `${(16 * foldCurveFactor).toFixed(1)}px`);
         rootStyle.setProperty('--fold-shade', foldCurveFactor.toFixed(3));
-        rootStyle.setProperty('--crease-opacity', (clamp01(p2 * 1.3) * 0.72).toFixed(3));
+        rootStyle.setProperty('--crease-opacity', (clamp01(p2 * 1.4) * 0.35).toFixed(3));
 
-        // 3D Unfold lower half from tucked behind crease (-118deg) to flat (0deg)
-        const unfoldAngle = -118 * (1 - p2);
+        // 3D Unfold lower half from tucked behind fold (-114deg) to flat (0deg)
+        const unfoldAngle = -114 * (1 - p2);
         bottomHinge.style.transform = `rotateX(${unfoldAngle.toFixed(2)}deg)`;
         bottomHinge.style.opacity = clamp01(p2 * 4.5).toFixed(3);
         bottomHinge.style.pointerEvents = p2 > 0.35 ? 'auto' : 'none';
 
-        // Clear the dynamic crease shadow smoothly as the lower sheet opens into the light
+        // Clear the dynamic crease shadow completely by the end of unfold
         if (bottomShadow) {
-          bottomShadow.style.opacity = Math.pow(1 - p2, 1.35).toFixed(3);
+          bottomShadow.style.opacity = Math.pow(1 - p2, 1.8).toFixed(3);
         }
 
         if (clouds) {
