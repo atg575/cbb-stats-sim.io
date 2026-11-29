@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Consensus CBB • 2026-27 Analytics &amp; Simulation Hub</title>
+  <title>The Uni • The Consensus CBB 2026-27</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -18,6 +18,9 @@
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
+            masthead: ['"UnifrakturMaguntia"', 'Georgia', 'serif'],
+            headline: ['"Playfair Display"', 'Georgia', 'serif'],
+            editorial: ['"Newsreader"', 'Georgia', 'serif'],
           },
           colors: {
             slate: { 850: '#151e2e', 925: '#0b1120' }
@@ -27,14 +30,240 @@
     };
   </script>
   <style>
-    body { background-color: #0b1120; color: #f1f5f9; font-family: 'Inter', sans-serif; }
+    :root {
+      --hdr-h: 68px;
+      --paper-bg: #f5f0e4;
+      --paper-edge: #e9e0cc;
+      --ink-main: #181512;
+      --ink-sub: #4a443b;
+      --ink-muted: #6f675b;
+      --ink-rule: #1f1b17;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background-color: #0b1120; color: #f1f5f9; font-family: 'Inter', sans-serif; overflow-x: clip; }
     .mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #0f172a; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
-    /* Light Mode Overrides */
+    /* ===================================================================== */
+    /* CLOUD OPENING & "THE UNI" NEWSPAPER STAGE                             */
+    /* ===================================================================== */
+    #uni-scroll-stage {
+      position: relative;
+      height: 225vh;
+    }
+
+    #uni-sticky-viewport {
+      position: sticky;
+      top: var(--hdr-h);
+      height: calc(100vh - var(--hdr-h));
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 90% 65% at 50% 35%, rgba(186, 214, 240, 0.22) 0%, rgba(15, 23, 42, 0.92) 72%, #0b1120 100%);
+    }
+
+    html:not(.dark) #uni-sticky-viewport {
+      background:
+        radial-gradient(ellipse 95% 70% at 50% 32%, #ffffff 0%, #dbeafe 42%, #cbd5e1 85%, #f8fafc 100%);
+    }
+
+    /* Atmospheric drifting cloud layers behind & around the newspaper */
+    .sky-clouds-wrap {
+      position: absolute;
+      inset: -12%;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.25s ease-out;
+    }
+
+    .cloud-puff {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(42px);
+      will-change: transform, opacity;
+    }
+
+    .cloud-a {
+      width: 58vw; height: 34vh;
+      top: -6%; left: -12%;
+      background: radial-gradient(circle, rgba(241, 245, 249, 0.42) 0%, rgba(226, 232, 240, 0.14) 55%, transparent 75%);
+      animation: cloudDriftRight 26s ease-in-out infinite alternate;
+    }
+    .cloud-b {
+      width: 62vw; height: 38vh;
+      top: 12%; right: -16%;
+      background: radial-gradient(circle, rgba(248, 250, 252, 0.36) 0%, rgba(203, 213, 225, 0.12) 55%, transparent 75%);
+      animation: cloudDriftLeft 31s ease-in-out infinite alternate;
+    }
+    .cloud-c {
+      width: 70vw; height: 36vh;
+      bottom: -8%; left: 10%;
+      background: radial-gradient(circle, rgba(241, 245, 249, 0.30) 0%, rgba(148, 163, 184, 0.10) 58%, transparent 78%);
+      animation: cloudDriftRight 22s ease-in-out infinite alternate-reverse;
+    }
+
+    html:not(.dark) .cloud-a {
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(241, 245, 249, 0.45) 55%, transparent 75%);
+    }
+    html:not(.dark) .cloud-b {
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(226, 232, 240, 0.40) 55%, transparent 75%);
+    }
+    html:not(.dark) .cloud-c {
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.88) 0%, rgba(226, 232, 240, 0.35) 58%, transparent 78%);
+    }
+
+    @keyframes cloudDriftRight {
+      0% { transform: translate3d(-3%, 0, 0) scale(1); }
+      100% { transform: translate3d(5%, 2%, 0) scale(1.06); }
+    }
+    @keyframes cloudDriftLeft {
+      0% { transform: translate3d(4%, -1%, 0) scale(1.04); }
+      100% { transform: translate3d(-4%, 2%, 0) scale(0.98); }
+    }
+
+    /* Foreground cloud veil that parts & fades out on page open */
+    #cloud-opening-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      overflow: hidden;
+      animation: veilFadeOut 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #cloud-opening-veil::before,
+    #cloud-opening-veil::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      width: 85%;
+      height: 140%;
+      border-radius: 50%;
+      filter: blur(48px);
+      background: radial-gradient(circle, rgba(248, 250, 252, 0.96) 0%, rgba(226, 232, 240, 0.82) 48%, rgba(203, 213, 225, 0.25) 75%, transparent 100%);
+    }
+    #cloud-opening-veil::before {
+      left: -15%;
+      animation: veilPartLeft 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #cloud-opening-veil::after {
+      right: -15%;
+      animation: veilPartRight 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes veilPartLeft {
+      0% { transform: translate3d(18%, 0, 0) scale(1.25); opacity: 1; }
+      100% { transform: translate3d(-55%, -6%, 0) scale(1.05); opacity: 0; }
+    }
+    @keyframes veilPartRight {
+      0% { transform: translate3d(-18%, 0, 0) scale(1.25); opacity: 1; }
+      100% { transform: translate3d(55%, 6%, 0) scale(1.05); opacity: 0; }
+    }
+    @keyframes veilFadeOut {
+      0% { background: rgba(226, 232, 240, 0.94); opacity: 1; }
+      45% { background: rgba(226, 232, 240, 0.35); opacity: 0.85; }
+      100% { background: transparent; opacity: 0; visibility: hidden; }
+    }
+
+    /* Entrance blur-to-focus wrapper (decoupled from scroll transform) */
+    #uni-entrance-wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+      animation: uniFocusIn 1.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: opacity, filter, transform;
+    }
+
+    @keyframes uniFocusIn {
+      0% {
+        opacity: 0;
+        filter: blur(14px);
+        transform: translate3d(0, 28px, 0) scale(0.86);
+      }
+      55% {
+        opacity: 0.94;
+        filter: blur(2px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    /* Off-White Broadsheet Paper Surface */
+    #uni-paper {
+      position: relative;
+      width: 100%;
+      max-width: 1040px;
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 253, 248, 0.72) 0%, rgba(245, 240, 228, 0.2) 60%, rgba(219, 208, 186, 0.36) 100%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+      color: var(--ink-main);
+      border: 1px solid #cfc4ad;
+      box-shadow:
+        0 32px 70px -15px rgba(2, 6, 23, 0.65),
+        0 12px 28px -8px rgba(2, 6, 23, 0.45),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      transform-origin: center center;
+      transform: translate3d(0, 0, 0) rotate(-17deg) scale(0.8);
+      will-change: transform;
+    }
+
+    /* Singular crisp ink rules (never double) */
+    .uni-rule-b { border-bottom: 1px solid var(--ink-rule); }
+    .uni-rule-t { border-top: 1px solid var(--ink-rule); }
+    .uni-rule-r { border-right: 1px solid var(--ink-rule); }
+    .uni-rule-soft-b { border-bottom: 1px solid rgba(31, 27, 23, 0.22); }
+    .uni-ink { color: var(--ink-main); }
+    .uni-sub { color: var(--ink-sub); }
+    .uni-muted { color: var(--ink-muted); }
+
+    /* Newspaper outcome grade stamps (ink-friendly palette on off-white paper) */
+    .stamp-super-all { background: #f3e8ff; color: #6b21a8; border: 1px solid #9333ea; }
+    .stamp-all { background: #d1fae5; color: #065f46; border: 1px solid #059669; }
+    .stamp-team-diff { background: #e0f2fe; color: #075985; border: 1px solid #0284c7; }
+    .stamp-team { background: #ccfbf1; color: #115e59; border: 1px solid #0d9488; }
+    .stamp-total { background: #fef3c7; color: #92400e; border: 1px solid #d97706; }
+    .stamp-wrong { background: #ffe4e6; color: #9f1239; border: 1px solid #e11d48; }
+    .stamp-upcoming { background: #ede6d6; color: #4a443b; border: 1px solid #9c917d; }
+
+    .uni-row-hover:hover { background-color: rgba(24, 21, 18, 0.045); }
+
+    /* Scroll cue pill */
+    #scroll-cue {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    @media (max-width: 900px) {
+      #uni-scroll-stage { height: auto; padding: 28px 0 36px; }
+      #uni-sticky-viewport { position: relative; top: 0; height: auto; overflow: visible; padding: 20px 0; }
+      #uni-paper { transform: none !important; }
+      #scroll-cue { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #cloud-opening-veil { display: none; }
+      #uni-entrance-wrap { animation: none; }
+      .cloud-puff { animation: none; }
+    }
+
+    /* Light Mode Overrides for lower dashboard sections (paper stays off-white) */
     html:not(.dark) body { background-color: #f8fafc; color: #0f172a; }
     html:not(.dark) header { background-color: rgba(255, 255, 255, 0.94) !important; border-bottom-color: #e2e8f0 !important; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06) !important; }
     html:not(.dark) .bg-slate-900, html:not(.dark) .bg-slate-900\/95, html:not(.dark) .bg-slate-850,
@@ -68,7 +297,7 @@
 <body class="min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
 
   <!-- TOP HEADER & MULTI-PAGE NAVIGATION -->
-  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+  <header id="site-header" class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand -->
       <div class="flex items-center gap-3">
@@ -89,7 +318,7 @@
       </div>
 
       <!-- Page Links -->
-      <nav class="flex flex-wrap items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 gap-1" aria-label="Main Navigation">
+      <nav id="main-nav" class="flex flex-wrap items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 gap-1" aria-label="Main Navigation">
         <a href="index.html" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
           Home
         </a>
@@ -118,7 +347,7 @@
     </div>
   </header>
 
-<script>
+  <script>
     (() => {
       const page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
       document.querySelectorAll('#main-nav a').forEach(a => {
@@ -129,65 +358,126 @@
         }
       });
     })();
-</script>
+  </script>
 
-  <!-- MAIN CONTENT: CONCEPT B — EDITORIAL MORNING BRIEFING -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-    <div id="data-load-banner" class="hidden rounded-xl px-4 py-3 border border-amber-500/40 bg-amber-500/10 text-xs text-amber-200 mono-num">
+  <!-- Data Load Error Banner (hidden on success) -->
+  <div id="data-load-banner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
+    <div id="data-load-banner-inner" class="rounded-xl px-4 py-3 border border-amber-500/40 bg-amber-500/10 text-xs text-amber-200 mono-num">
       Loading 2026-27 CBB dataset (data.json)...
     </div>
+  </div>
 
-    <!-- HERO: EDITORIAL MORNING BRIEFING -->
-    <section class="bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-800 shadow-xl space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="briefing-date-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-500/20 text-orange-400 border border-orange-500/30 mono-num">
-            Daily Morning Briefing
-          </span>
-          <span id="briefing-slate-pill" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mono-num">
-            Syncing slate...
-          </span>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5 text-xs">
-          <a href="ratings.html" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700 transition">Ratings →</a>
-          <a href="models.html" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700 transition">Models →</a>
-          <a href="climate.html#matchup-simulator-card" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700 transition">Matchup Lab →</a>
-          <a href="bracket.html" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700 transition">Bracket →</a>
-        </div>
+  <!-- ======================================================================= -->
+  <!-- SCROLL-DRIVEN NEWSPAPER HERO: "THE UNI" EMERGING FROM THE CLOUDS        -->
+  <!-- ======================================================================= -->
+  <section id="uni-scroll-stage" aria-label="The Uni Front Page">
+    <div id="uni-sticky-viewport">
+      <!-- Drifting Sky Clouds Backdrop -->
+      <div id="sky-clouds" class="sky-clouds-wrap" aria-hidden="true">
+        <div class="cloud-puff cloud-a"></div>
+        <div class="cloud-puff cloud-b"></div>
+        <div class="cloud-puff cloud-c"></div>
       </div>
 
-      <div class="space-y-2.5">
-        <h2 id="briefing-headline" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
-          Loading today's college basketball briefing...
-        </h2>
-        <p id="briefing-subhead" class="text-sm sm:text-base text-slate-300 max-w-4xl leading-relaxed">
-          Synthesizing 365 Division I teams across Consensus, Injury-Adjusted Live, and AV Poll ratings, 6 daily simulation engines, and the 2027 76-team NCAA Tournament projection.
-        </p>
+      <!-- Opening Cloud Veil that parts and reveals the tilted newspaper -->
+      <div id="cloud-opening-veil" aria-hidden="true"></div>
+
+      <!-- Entrance Blur-to-Focus Container -->
+      <div id="uni-entrance-wrap">
+        <!-- The Off-White Newspaper Front Page (starts rotated -17deg) -->
+        <article id="uni-paper" class="px-5 sm:px-8 py-5 sm:py-6 rounded-[2px]">
+          <!-- Masthead -->
+          <div class="uni-rule-b pb-2.5 text-center">
+            <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] uni-muted mb-1">
+              <span id="uni-vol-label">Vol. 2026-27 • Daily Edition</span>
+              <span id="uni-date-label">Loading Date...</span>
+              <span id="uni-slate-count" class="hidden sm:inline">365 D1 Teams • 6 Sim Engines</span>
+            </div>
+            <h2 class="font-masthead text-5xl sm:text-6xl lg:text-[68px] leading-none tracking-normal uni-ink py-0.5 select-none">
+              The Uni
+            </h2>
+          </div>
+
+          <!-- Sub-Dateline Strip (singular line below) -->
+          <div class="uni-rule-b py-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] uni-sub">
+            <span id="uni-kicker-tag" class="font-bold text-[#9a3412]">● Front Page Dispatch</span>
+            <span id="uni-model-pulse">Syncing 6-Model Performance...</span>
+            <span id="uni-edition-tag" class="hidden md:inline">The Consensus CBB</span>
+          </div>
+
+          <!-- Dynamic Main Headline (singular line below) -->
+          <div class="uni-rule-b py-3.5 sm:py-4 text-center space-y-1.5">
+            <h3 id="uni-main-headline" class="font-headline font-black text-2xl sm:text-4xl lg:text-[42px] leading-[1.06] tracking-tight uni-ink">
+              Loading Today's Front Page Headline...
+            </h3>
+            <p id="uni-sub-headline" class="font-editorial italic text-sm sm:text-base uni-sub max-w-3xl mx-auto leading-snug">
+              Synthesizing 365 Division I teams, daily Monte Carlo simulations, and the 2027 76-team NCAA Tournament landscape.
+            </p>
+          </div>
+
+          <!-- FOCUS ZONE: BIGGEST GAMES TODAY (LEFT) + CURRENT TOP 10 (RIGHT) -->
+          <div id="uni-focus-zone" class="grid grid-cols-1 lg:grid-cols-12 pt-3.5">
+            <!-- Left Column: Biggest Games Today -->
+            <div class="lg:col-span-8 lg:pr-5 lg:border-r lg:border-[#1f1b17] pb-4 lg:pb-0">
+              <div class="uni-rule-b pb-1.5 mb-2 flex items-baseline justify-between gap-2">
+                <div>
+                  <span id="uni-games-kicker" class="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#9a3412]">Today's Marquee Slate</span>
+                  <h4 id="uni-games-heading" class="font-headline font-extrabold text-lg sm:text-xl uni-ink leading-tight">
+                    Biggest Games Today &amp; Results
+                  </h4>
+                </div>
+                <a href="models.html" class="text-[11px] font-mono font-semibold uni-sub hover:text-[#9a3412] underline underline-offset-2 shrink-0">
+                  Full Slate →
+                </a>
+              </div>
+
+              <div id="uni-games-list" class="divide-y divide-[#1f1b17]/20">
+                <div class="py-6 text-center text-xs font-mono uni-muted">Loading today's biggest matchups...</div>
+              </div>
+            </div>
+
+            <!-- Right Column: Current Top 10 Teams -->
+            <div class="lg:col-span-4 lg:pl-5 pt-4 lg:pt-0 border-t border-[#1f1b17] lg:border-t-0 flex flex-col justify-between">
+              <div>
+                <div class="uni-rule-b pb-1.5 mb-2 flex items-baseline justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#9a3412]">AV Poll • Net Score</span>
+                    <h4 class="font-headline font-extrabold text-lg sm:text-xl uni-ink leading-tight">
+                      Current Top 10
+                    </h4>
+                  </div>
+                  <a href="ratings.html" class="text-[11px] font-mono font-semibold uni-sub hover:text-[#9a3412] underline underline-offset-2 shrink-0">
+                    All 365 →
+                  </a>
+                </div>
+
+                <ol id="uni-top10-list" class="divide-y divide-[#1f1b17]/20">
+                  <li class="py-6 text-center text-xs font-mono uni-muted">Loading Top 10...</li>
+                </ol>
+              </div>
+
+              <div class="uni-rule-t mt-2.5 pt-2 flex items-center justify-between text-[10px] font-mono uni-muted">
+                <span>Click any team for dossier</span>
+                <a href="climate.html#matchup-simulator-card" class="font-bold text-[#9a3412] hover:underline">Sim Lab →</a>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
 
-      <!-- 4-Tile Briefing Pulse Strip -->
-      <div id="briefing-kpi-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-1"></div>
-    </section>
-
-    <!-- SECTION 1: TODAY'S SLATE SPOTLIGHT -->
-    <section class="bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-xl space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-        <div>
-          <span id="spotlight-eyebrow" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Today's Slate Spotlight</span>
-          <h3 id="spotlight-title" class="text-base sm:text-lg font-extrabold text-white">Marquee Matchups &amp; 6-Model Consensus</h3>
-          <p id="spotlight-desc" class="text-xs text-slate-400">
-            Highest-rated matchups on today's schedule with Live Morey Z projections and cross-model agreement.
-          </p>
-        </div>
-        <a href="models.html" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-orange-300 border border-slate-700 transition">
-          Full Daily Slate &amp; Grades →
-        </a>
+      <!-- Subtle Scroll Cue -->
+      <div id="scroll-cue" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/85 border border-slate-700/80 backdrop-blur-md text-[11px] font-mono text-slate-200 shadow-lg">
+        <span>Scroll down to zoom into Today's Games &amp; Top 10</span>
+        <span class="text-orange-400 animate-bounce">↓</span>
       </div>
+    </div>
+  </section>
 
-      <div id="spotlight-games-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- SECTION 2: STOCK WATCH & 76-TEAM BUBBLE PULSE (2-COLUMN SPLIT) -->
+  <!-- ======================================================================= -->
+  <!-- LOWER HUB: STOCK WATCH, 76-TEAM BUBBLE PULSE & 4-PAGE DIRECTORY         -->
+  <!-- ======================================================================= -->
+  <main id="below-fold-hub" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <!-- STOCK WATCH & 76-TEAM BUBBLE PULSE (2-COLUMN SPLIT) -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
       <!-- Left: Stock Watch -->
       <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-xl flex flex-col justify-between space-y-4">
@@ -228,10 +518,7 @@
             </span>
           </div>
 
-          <!-- Top 4 #1 Seeds Strip -->
           <div id="home-top1-seeds" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
-
-          <!-- Last 4 In vs First 4 Out -->
           <div id="home-bubble-split" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
 
@@ -242,7 +529,7 @@
       </div>
     </section>
 
-    <!-- SECTION 3: 4-PAGE DIRECTORY -->
+    <!-- 4-PAGE DIRECTORY -->
     <section class="space-y-3">
       <div class="flex items-center justify-between">
         <div>
@@ -295,18 +582,20 @@
     const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const escJs = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
-    function logoHtml(name, size = 'w-5 h-5') {
+    function logoHtml(name, size = 'w-5 h-5', paperStyle = false) {
       const t = TEAM_MAP.get(String(name || '').toLowerCase());
       if (!t || !t.logo) return '';
-      return `<span class="${size} rounded bg-white/95 p-0.5 inline-flex items-center justify-center shrink-0 shadow-sm">
+      const bgCls = paperStyle ? 'bg-transparent' : 'bg-white/95 p-0.5 shadow-sm';
+      return `<span class="${size} rounded ${bgCls} inline-flex items-center justify-center shrink-0">
         <img src="${esc(t.logo)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-full object-contain" />
       </span>`;
     }
 
     async function loadDashboardData() {
-      const banner = document.getElementById('data-load-banner');
-      banner.textContent = 'Loading 2026-27 CBB dataset (data.json)...';
-      banner.classList.remove('hidden');
+      const wrap = document.getElementById('data-load-banner');
+      const inner = document.getElementById('data-load-banner-inner');
+      inner.textContent = 'Loading 2026-27 CBB dataset (data.json)...';
+      wrap.classList.remove('hidden');
 
       try {
         const resp = await fetch(`data.json?v=${Date.now()}`, { cache: 'no-store' });
@@ -324,12 +613,12 @@
         };
         ensureAVPollRanks();
         TEAM_MAP = new Map(RAW_DATA.teams.map(t => [t.team.toLowerCase(), t]));
-        banner.classList.add('hidden');
+        wrap.classList.add('hidden');
         const badge = document.getElementById('header-counts-badge');
         if (badge) badge.textContent = `${RAW_DATA.teams.length} D1 Teams • ${RAW_DATA.games.length} Graded Sims`;
         return true;
       } catch (err) {
-        banner.textContent = `Could not load data.json (${err.message}). Run python3 build_pages_site.py to generate docs/data.json.`;
+        inner.textContent = `Could not load data.json (${err.message}). Run python3 build_pages_site.py to generate docs/data.json.`;
         return false;
       }
     }
@@ -437,7 +726,6 @@
         }
       });
 
-      // All-6 Unanimous agreement accuracy in last 7 days
       let agreeTot = 0, agreeWins = 0;
       windowGames.forEach(g => {
         if (!g.m || !MODEL_NAMES.every(mn => g.m[mn])) return;
@@ -448,6 +736,7 @@
       });
 
       return {
+        totalDays: dates.length,
         windowDays: Math.min(7, dates.length),
         windowGamesCount: windowGames.length,
         bestModel, bestPct, bestRight, bestTot,
@@ -484,184 +773,435 @@
     }
 
     // -----------------------------------------------------------------------
-    // RENDER SECTIONS
+    // "THE UNI" NEWSPAPER FRONT PAGE ENGINE
     // -----------------------------------------------------------------------
-    function renderMorningBriefingHero(modelStats, bubble) {
+    function getTodayCombinedSlate() {
+      const todayKey = RAW_DATA.build_date;
+      const doneToday = RAW_DATA.games
+        .filter(g => String(g.d || '').startsWith(todayKey))
+        .map(g => ({ ...g, completed: true }));
+      const upToday = RAW_DATA.upcoming_games
+        .filter(g => String(g.d || '').startsWith(todayKey))
+        .map(g => ({ ...g, completed: false }));
+
+      let slate = [...doneToday, ...upToday];
+      let slateDateLabel = todayKey;
+      let isFallbackDate = false;
+
+      if (slate.length === 0) {
+        if (RAW_DATA.upcoming_games.length > 0) {
+          slate = RAW_DATA.upcoming_games.map(g => ({ ...g, completed: false }));
+          slateDateLabel = slate[0].d || todayKey;
+        } else if (RAW_DATA.games.length > 0) {
+          const latestDate = Array.from(new Set(RAW_DATA.games.map(g => g.d))).sort().pop();
+          slate = RAW_DATA.games.filter(g => g.d === latestDate).map(g => ({ ...g, completed: true }));
+          slateDateLabel = latestDate;
+          isFallbackDate = true;
+        }
+      }
+
+      const marqueeScore = (g) => {
+        const t1 = TEAM_MAP.get(String(g.t1 || '').toLowerCase());
+        const t2 = TEAM_MAP.get(String(g.t2 || '').toLowerCase());
+        const r1 = t1 ? t1.av_rk : 260;
+        const r2 = t2 ? t2.av_rk : 260;
+        let score = r1 + r2 + Math.abs(r1 - r2) * 0.35;
+        if (r1 <= 25 && r2 <= 25) score -= 28;
+        else if (r1 <= 50 && r2 <= 50) score -= 12;
+        return score;
+      };
+
+      slate.sort((a, b) => marqueeScore(a) - marqueeScore(b));
+      return { slate, slateDateLabel, isFallbackDate, doneCount: doneToday.length, upCount: upToday.length };
+    }
+
+    function formatDisplayDate(isoStr) {
+      const m = String(isoStr || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return isoStr || '';
+      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    }
+
+    function buildNewspaperHeadline(modelStats, bubble, slateInfo) {
       const teams = RAW_DATA.teams;
       const av1 = [...teams].sort((a, b) => a.av_rk - b.av_rk)[0];
       const con1 = [...teams].sort((a, b) => a.con_rk - b.con_rk)[0];
       const live1 = [...teams].sort((a, b) => a.live_rk - b.live_rk)[0];
-      const todayKey = RAW_DATA.build_date;
 
-      const todayCompleted = RAW_DATA.games.filter(g => String(g.d || '').startsWith(todayKey));
-      const todayUpcoming = RAW_DATA.upcoming_games.filter(g => String(g.d || '').startsWith(todayKey));
+      // Check for a major upset on today's/latest slate
+      const majorUpset = slateInfo.slate.find(g => {
+        if (!g.completed) return false;
+        const m = g.m && (g.m['Live Morey Z'] || Object.values(g.m)[0]);
+        const t1 = TEAM_MAP.get(g.t1.toLowerCase());
+        const t2 = TEAM_MAP.get(g.t2.toLowerCase());
+        const winnerIs1 = g.s1 > g.s2;
+        const loser = winnerIs1 ? t2 : t1;
+        const favWp = m ? Math.max(m[0], m[1]) : 50;
+        const favWon = m ? ((m[0] >= m[1] && winnerIs1) || (m[1] > m[0] && !winnerIs1)) : true;
+        return (!favWon && favWp >= 72) || (loser && loser.av_rk <= 10);
+      });
 
-      document.getElementById('briefing-date-pill').textContent = `Morning Briefing • ${todayKey}`;
-      document.getElementById('briefing-slate-pill').textContent =
-        `Today: ${todayCompleted.length} Final • ${todayUpcoming.length} Upcoming`;
+      // Check for a marquee clash on today's slate
+      const topGame = slateInfo.slate[0] || null;
+      const topG1 = topGame ? TEAM_MAP.get(topGame.t1.toLowerCase()) : null;
+      const topG2 = topGame ? TEAM_MAP.get(topGame.t2.toLowerCase()) : null;
+      const isBlockbuster = topGame && topG1 && topG2 && ((topG1.av_rk <= 25 && topG2.av_rk <= 25) || (Math.min(topG1.av_rk, topG2.av_rk) <= 10 && Math.max(topG1.av_rk, topG2.av_rk) <= 40));
 
-      document.getElementById('briefing-headline').innerHTML =
-        `<span class="text-orange-400">${esc(av1.team)}</span> holds #1 in the AV Poll (+${av1.net_score.toFixed(2)}), while <span class="text-emerald-400">${esc(modelStats.bestModel)}</span> leads the last ${modelStats.windowDays} days at ${modelStats.bestPct.toFixed(1)}%.`;
+      // Check for a notable falling or surging team
+      const bigFaller = [...teams]
+        .filter(t => typeof t.av_rk_delta === 'number' && t.av_rk_delta <= -4 && (t.av_rk <= 75 || (t.av_rk + t.av_rk_delta) <= 45))
+        .sort((a, b) => a.av_rk_delta - b.av_rk_delta)[0];
+
+      const bigRiser = [...teams]
+        .filter(t => typeof t.av_rk_delta === 'number' && t.av_rk_delta >= 5 && t.av_rk <= 50)
+        .sort((a, b) => b.av_rk_delta - a.av_rk_delta)[0];
 
       const lastIn = bubble.lastFourIn[bubble.lastFourIn.length - 1];
       const firstOut = bubble.firstFourOut[0];
-      const splitNote = con1.team === live1.team
-        ? `${con1.team} sits atop both Consensus (+${con1.con_net.toFixed(1)}) and Injury-Adjusted Live (+${live1.live_net.toFixed(1)}).`
-        : `${con1.team} tops Consensus (+${con1.con_net.toFixed(1)}) while ${live1.team} leads Injury-Adjusted Live (+${live1.live_net.toFixed(1)}).`;
 
-      document.getElementById('briefing-subhead').textContent =
-        `${splitNote} On the 2027 76-team bracket cutline, ${lastIn ? lastIn.team : '—'} currently claims the final Dayton play-in spot ahead of ${firstOut ? firstOut.team : '—'}.`;
+      // Priority 1: New #1 Team in the AV Poll
+      if (typeof av1.av_rk_delta === 'number' && av1.av_rk_delta > 0) {
+        return {
+          kicker: '● New No. 1 In Division I',
+          headline: `NEW KING AT THE TOP: ${av1.team.toUpperCase()} SEIZES NO. 1 IN THE AV POLL`,
+          subhead: `${av1.team} (${av1.w}-${av1.l}, +${av1.net_score.toFixed(2)} Net) climbs ${av1.av_rk_delta} spot${av1.av_rk_delta === 1 ? '' : 's'} to claim the summit${bigFaller ? `, while ${bigFaller.team} slides ${Math.abs(bigFaller.av_rk_delta)} places to No. ${bigFaller.av_rk}` : ''}.`
+        };
+      }
 
-      document.getElementById('briefing-kpi-strip').innerHTML = `
-        <div onclick="openTeamModalByName('${escJs(av1.team)}')" class="bg-slate-950/80 hover:bg-slate-800/70 cursor-pointer transition rounded-xl p-3.5 border border-slate-800">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">#1 AV Poll Team</div>
-          <div class="flex items-center gap-2 mt-1">
-            ${logoHtml(av1.team, 'w-5 h-5')}
-            <span class="text-base font-extrabold text-white truncate">${esc(av1.team)}</span>
-          </div>
-          <div class="text-[11px] mono-num text-emerald-400 mt-1">+${av1.net_score.toFixed(2)} Net • ${av1.w}-${av1.l} (${esc(av1.conf_short)})</div>
-        </div>
+      // Priority 2: Major Upset Completed Today
+      if (majorUpset) {
+        const wTeam = majorUpset.s1 > majorUpset.s2 ? majorUpset.t1 : majorUpset.t2;
+        const lTeam = majorUpset.s1 > majorUpset.s2 ? majorUpset.t2 : majorUpset.t1;
+        const lObj = TEAM_MAP.get(lTeam.toLowerCase());
+        const wScore = Math.max(majorUpset.s1, majorUpset.s2);
+        const lScore = Math.min(majorUpset.s1, majorUpset.s2);
+        return {
+          kicker: '● Upset Watch • Final Result',
+          headline: `UPSET ALERT: ${wTeam.toUpperCase()} TOPPLES ${lObj ? 'NO. ' + lObj.av_rk + ' ' : ''}${lTeam.toUpperCase()}, ${wScore}-${lScore}`,
+          subhead: `Shockwaves hit the 2026-27 rankings as ${av1.team} holds No. 1 overall and ${modelStats.bestModel} paces the simulation engines at ${modelStats.bestPct.toFixed(1)}%.`
+        };
+      }
 
-        <a href="models.html" class="bg-slate-950/80 hover:bg-slate-800/70 transition rounded-xl p-3.5 border border-slate-800 block">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Top Model (${modelStats.windowDays}d Window)</div>
-          <div class="text-base font-extrabold text-white mt-1 truncate">${esc(modelStats.bestModel)}</div>
-          <div class="text-[11px] mono-num text-orange-400 mt-1">${modelStats.bestPct.toFixed(1)}% (${modelStats.bestRight}/${modelStats.bestTot}) • 6/6 Agree: ${modelStats.unanimousPct.toFixed(1)}%</div>
-        </a>
+      // Priority 3: Blockbuster Matchup on Today's Slate
+      if (isBlockbuster) {
+        const m = topGame.m && (topGame.m['Live Morey Z'] || Object.values(topGame.m)[0]);
+        const spreadTxt = m && typeof m[2] === 'number' && typeof m[3] === 'number'
+          ? (m[2] >= m[3] ? `${topGame.t1} -${(m[2] - m[3]).toFixed(1)}` : `${topGame.t2} -${(m[3] - m[2]).toFixed(1)}`)
+          : 'tight projection';
+        const ouTxt = m && typeof m[2] === 'number' && typeof m[3] === 'number' ? `O/U ${(m[2] + m[3]).toFixed(1)}` : '';
+        const verb = topGame.completed ? 'SHOWDOWN DECIDED' : 'MARQUEE CLASH';
+        return {
+          kicker: topGame.completed ? '● Headline Result & Implications' : '● Big Game Today • Seeding Stakes',
+          headline: `${verb}: NO. ${topG1.av_rk} ${topGame.t1.toUpperCase()} vs. NO. ${topG2.av_rk} ${topGame.t2.toUpperCase()}`,
+          subhead: topGame.completed
+            ? `Final ${topGame.s1}-${topGame.s2} (proj. ${spreadTxt}${ouTxt ? ', ' + ouTxt : ''}) headlines a ${slateInfo.slate.length}-game slate with major Top-10 and NCAA Tournament seed-line implications.`
+            : `Live Morey Z opens at ${spreadTxt}${ouTxt ? ' (' + ouTxt + ')' : ''} in today's headliner, while No. 1 ${av1.team} (+${av1.net_score.toFixed(1)}) sets the national pace.`
+        };
+      }
 
-        <a href="models.html" class="bg-slate-950/80 hover:bg-slate-800/70 transition rounded-xl p-3.5 border border-slate-800 block">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Today's Slate (${todayKey})</div>
-          <div class="text-base font-extrabold text-white mono-num mt-1">${todayUpcoming.length} Upcoming • ${todayCompleted.length} Final</div>
-          <div class="text-[11px] mono-num text-sky-400 mt-1">${RAW_DATA.games.length} total graded sims this season</div>
-        </a>
+      // Priority 4: Ranked / Contender Falling Steeply in the Rankings
+      if (bigFaller) {
+        return {
+          kicker: '● Rankings Slide • Stock Watch',
+          headline: `${bigFaller.team.toUpperCase()} CONTINUES SLIDE, DROPPING ${Math.abs(bigFaller.av_rk_delta)} SPOTS TO NO. ${bigFaller.av_rk}`,
+          subhead: `${bigFaller.team} (${bigFaller.w}-${bigFaller.l}) slips to +${bigFaller.net_score.toFixed(2)} Net as No. 1 ${av1.team} holds the top line${bigRiser ? ` and ${bigRiser.team} surges +${bigRiser.av_rk_delta} to No. ${bigRiser.av_rk}` : ''}.`
+        };
+      }
 
-        <a href="bracket.html" class="bg-slate-950/80 hover:bg-slate-800/70 transition rounded-xl p-3.5 border border-slate-800 block">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">2027 Dayton Cutline</div>
-          <div class="text-base font-extrabold text-white mt-1 truncate">Last In: ${lastIn ? esc(lastIn.team) : '—'}</div>
-          <div class="text-[11px] mono-num text-rose-400 mt-1">First Out: ${firstOut ? esc(firstOut.team) : '—'} (#${firstOut ? firstOut.av_rk : '—'})</div>
-        </a>
-      `;
+      // Priority 5: Split at #1 between Consensus & Injury-Adjusted Live
+      if (con1.team !== live1.team) {
+        return {
+          kicker: '● Divided Summit • Consensus vs. Live',
+          headline: `SPLIT AT NO. 1: ${con1.team.toUpperCase()} AND ${live1.team.toUpperCase()} DUEL FOR THE CROWN`,
+          subhead: `${con1.team} (+${con1.con_net.toFixed(2)}) leads the 4-system Consensus while ${live1.team} (+${live1.live_net.toFixed(2)}) holds Injury-Adjusted Live; ${av1.team} sits atop the AV Poll.`
+        };
+      }
+
+      // Fallback: Steady #1 + Top Model + Cutline
+      return {
+        kicker: '● National Edition • Morning Dispatch',
+        headline: `NO. 1 ${av1.team.toUpperCase()} HOLDS FIRM AS ${modelStats.bestModel.toUpperCase()} HITS ${modelStats.bestPct.toFixed(1)}%`,
+        subhead: `${av1.team} (${av1.w}-${av1.l}, +${av1.net_score.toFixed(2)} Net) paces Division I across ${slateInfo.slate.length} featured games; ${lastIn ? lastIn.team : '—'} clings to the final 76-team Dayton bid ahead of ${firstOut ? firstOut.team : '—'}.`
+      };
     }
 
-    function renderSlateSpotlight() {
-      const grid = document.getElementById('spotlight-games-grid');
-      const eyebrow = document.getElementById('spotlight-eyebrow');
-      const title = document.getElementById('spotlight-title');
-      const desc = document.getElementById('spotlight-desc');
-      const todayKey = RAW_DATA.build_date;
+    function gradeStampMeta(acc) {
+      const a = String(acc || '').toUpperCase();
+      if (a === 'SUPER ALL') return { cls: 'stamp-super-all', label: 'SUPER ALL' };
+      if (a === 'ALL') return { cls: 'stamp-all', label: 'ALL' };
+      if (a === 'TEAM AND DIFF') return { cls: 'stamp-team-diff', label: 'TEAM+DIFF' };
+      if (a === 'TEAM') return { cls: 'stamp-team', label: 'TEAM' };
+      if (a === 'TOTAL') return { cls: 'stamp-total', label: 'TOTAL' };
+      return { cls: 'stamp-wrong', label: a || 'WRONG' };
+    }
 
-      const upcomingToday = RAW_DATA.upcoming_games.filter(g => String(g.d || '').startsWith(todayKey));
-      const upcomingPool = upcomingToday.length > 0 ? upcomingToday : RAW_DATA.upcoming_games;
+    function renderUniNewspaper(modelStats, bubble) {
+      const slateInfo = getTodayCombinedSlate();
+      const hl = buildNewspaperHeadline(modelStats, bubble, slateInfo);
 
-      const matchupScore = (g) => {
-        const t1 = TEAM_MAP.get(String(g.t1 || '').toLowerCase());
-        const t2 = TEAM_MAP.get(String(g.t2 || '').toLowerCase());
-        const r1 = t1 ? t1.av_rk : 250;
-        const r2 = t2 ? t2.av_rk : 250;
-        return r1 + r2 + Math.abs(r1 - r2) * 0.35; // lower = better marquee game
-      };
+      // Masthead & Dateline
+      document.getElementById('uni-vol-label').textContent = `Vol. 2026-27 • No. ${Math.max(1, modelStats.totalDays)}`;
+      document.getElementById('uni-date-label').textContent = formatDisplayDate(RAW_DATA.build_date);
+      document.getElementById('uni-slate-count').textContent = `${slateInfo.doneCount} Final • ${slateInfo.upCount} Upcoming Today`;
 
-      if (upcomingPool.length > 0) {
-        const topGames = [...upcomingPool].sort((a, b) => matchupScore(a) - matchupScore(b)).slice(0, 6);
-        grid.innerHTML = topGames.map(g => {
+      document.getElementById('uni-kicker-tag').textContent = hl.kicker;
+      document.getElementById('uni-model-pulse').textContent =
+        `${modelStats.bestModel}: ${modelStats.bestPct.toFixed(1)}% (${modelStats.windowDays}d) • 6/6 Agree: ${modelStats.unanimousPct.toFixed(1)}%`;
+
+      document.getElementById('uni-main-headline').textContent = hl.headline;
+      document.getElementById('uni-sub-headline').textContent = hl.subhead;
+
+      // Games Column Header
+      const gamesKicker = document.getElementById('uni-games-kicker');
+      const gamesHeading = document.getElementById('uni-games-heading');
+      if (slateInfo.isFallbackDate) {
+        gamesKicker.textContent = `Latest Graded Slate • ${slateInfo.slateDateLabel}`;
+        gamesHeading.textContent = 'Biggest Recent Games & Model Grades';
+      } else {
+        gamesKicker.textContent = `Today's Slate • ${slateInfo.slateDateLabel} (${slateInfo.doneCount} Final, ${slateInfo.upCount} Scheduled)`;
+        gamesHeading.textContent = 'Biggest Games Today & Results';
+      }
+
+      // Render Top 6 Marquee Games
+      const gamesList = document.getElementById('uni-games-list');
+      const topGames = slateInfo.slate.slice(0, 6);
+
+      if (topGames.length === 0) {
+        gamesList.innerHTML = `<div class="py-6 text-center text-xs font-mono uni-muted">No games scheduled or graded yet for this slate.</div>`;
+      } else {
+        gamesList.innerHTML = topGames.map(g => {
           const m = (g.m && (g.m['Live Morey Z'] || Object.values(g.m)[0])) || null;
-          const p1 = m ? m[2] : '—';
-          const p2 = m ? m[3] : '—';
+          const ps1 = m ? m[2] : null;
+          const ps2 = m ? m[3] : null;
           const wp1 = m ? m[0] : 50;
           const wp2 = m ? m[1] : 50;
           const cert = m ? m[5] : '';
-          const tot = (typeof p1 === 'number' && typeof p2 === 'number') ? (p1 + p2).toFixed(1) : '—';
-          const spread = (typeof p1 === 'number' && typeof p2 === 'number')
-            ? (p1 >= p2 ? `${g.t1} -${(p1 - p2).toFixed(1)}` : `${g.t2} -${(p2 - p1).toFixed(1)}`)
+          const spreadStr = (typeof ps1 === 'number' && typeof ps2 === 'number')
+            ? (ps1 >= ps2 ? `${g.t1} -${(ps1 - ps2).toFixed(1)}` : `${g.t2} -${(ps2 - ps1).toFixed(1)}`)
             : '—';
+          const totalStr = (typeof ps1 === 'number' && typeof ps2 === 'number')
+            ? (ps1 + ps2).toFixed(1)
+            : '—';
+          const projScoreStr = (typeof ps1 === 'number' && typeof ps2 === 'number') ? `${ps1}-${ps2}` : '—';
 
-          // Count 6-model agreement
-          const picks = MODEL_NAMES.filter(mn => g.m && g.m[mn]).map(mn => (g.m[mn][0] >= g.m[mn][1] ? g.t1 : g.t2));
-          const favTeam = wp1 >= wp2 ? g.t1 : g.t2;
-          const agreeCount = picks.filter(p => p === favTeam).length;
           const t1Obj = TEAM_MAP.get(g.t1.toLowerCase());
           const t2Obj = TEAM_MAP.get(g.t2.toLowerCase());
+          const r1Tag = t1Obj ? `<span class="text-[10px] font-mono uni-muted mr-1">#${t1Obj.av_rk}</span>` : '';
+          const r2Tag = t2Obj ? `<span class="text-[10px] font-mono uni-muted mr-1">#${t2Obj.av_rk}</span>` : '';
 
-          return `
-            <div class="rounded-xl bg-slate-950/80 border border-slate-800 hover:border-orange-500/40 transition p-4 flex flex-col justify-between space-y-3">
-              <div class="space-y-2.5">
-                <div class="flex items-center justify-between text-[11px] font-mono">
-                  <span class="text-slate-400">${esc(g.d)}</span>
-                  <span class="px-2 py-0.5 rounded ${agreeCount === picks.length ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-300'} font-bold">
-                    ${agreeCount}/${picks.length} Models Agree
+          if (g.completed) {
+            const t1Won = g.s1 > g.s2;
+            const grade = gradeStampMeta(m ? m[4] : '');
+            const modelsRight = MODEL_NAMES.filter(mn => g.m && g.m[mn] && ['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL'].includes(g.m[mn][4])).length;
+            return `
+              <div class="py-2 px-1 uni-row-hover transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px]">
+                    <span onclick="openTeamModalByName('${escJs(g.t1)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline ${t1Won ? 'font-extrabold uni-ink' : 'font-medium uni-sub'}">
+                      ${logoHtml(g.t1, 'w-4 h-4', true)}${r1Tag}${esc(g.t1)} <span class="mono-num font-bold">${g.s1}</span>
+                    </span>
+                    <span class="text-[10px] font-mono uni-muted">vs.</span>
+                    <span onclick="openTeamModalByName('${escJs(g.t2)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline ${!t1Won ? 'font-extrabold uni-ink' : 'font-medium uni-sub'}">
+                      ${logoHtml(g.t2, 'w-4 h-4', true)}${r2Tag}${esc(g.t2)} <span class="mono-num font-bold">${g.s2}</span>
+                    </span>
+                  </div>
+                  <div class="text-[10.5px] font-mono uni-muted flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                    <span>Proj: <strong class="uni-sub">${esc(spreadStr)}</strong></span>
+                    <span>O/U <strong class="uni-sub">${totalStr}</strong> <span class="opacity-75">(${projScoreStr})</span></span>
+                    <span>• ${modelsRight}/6 Right</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase tracking-wider ${grade.cls}">
+                    ${esc(grade.label)}
                   </span>
-                </div>
-                <div class="space-y-1.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <div onclick="openTeamModalByName('${escJs(g.t1)}')" class="flex items-center gap-2 min-w-0 cursor-pointer hover:text-orange-300">
-                      ${logoHtml(g.t1, 'w-5 h-5')}
-                      <span class="text-sm font-bold text-white truncate">${t1Obj ? '#' + t1Obj.av_rk + ' ' : ''}${esc(g.t1)}</span>
-                    </div>
-                    <span class="mono-num text-sm font-extrabold text-emerald-400">${p1}</span>
-                  </div>
-                  <div class="flex items-center justify-between gap-2">
-                    <div onclick="openTeamModalByName('${escJs(g.t2)}')" class="flex items-center gap-2 min-w-0 cursor-pointer hover:text-orange-300">
-                      ${logoHtml(g.t2, 'w-5 h-5')}
-                      <span class="text-sm font-bold text-white truncate">${t2Obj ? '#' + t2Obj.av_rk + ' ' : ''}${esc(g.t2)}</span>
-                    </div>
-                    <span class="mono-num text-sm font-extrabold text-sky-400">${p2}</span>
-                  </div>
+                  <span class="text-[10px] font-mono font-bold uni-muted">FINAL</span>
                 </div>
               </div>
-              <div class="pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono">
-                <span class="text-slate-300"><strong class="text-white">${esc(spread)}</strong> • O/U ${tot} ${cert ? `(${esc(cert)})` : ''}</span>
-                <a href="climate.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}#matchup-simulator-card" class="text-orange-400 hover:text-orange-300 font-bold shrink-0">Sim →</a>
+            `;
+          } else {
+            const picks = MODEL_NAMES.filter(mn => g.m && g.m[mn]).map(mn => (g.m[mn][0] >= g.m[mn][1] ? g.t1 : g.t2));
+            const favTeam = wp1 >= wp2 ? g.t1 : g.t2;
+            const agreeCount = picks.filter(p => p === favTeam).length;
+            return `
+              <div class="py-2 px-1 uni-row-hover transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px]">
+                    <span onclick="openTeamModalByName('${escJs(g.t1)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline font-bold uni-ink">
+                      ${logoHtml(g.t1, 'w-4 h-4', true)}${r1Tag}${esc(g.t1)}
+                    </span>
+                    <span class="text-[10px] font-mono uni-muted">vs.</span>
+                    <span onclick="openTeamModalByName('${escJs(g.t2)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline font-bold uni-ink">
+                      ${logoHtml(g.t2, 'w-4 h-4', true)}${r2Tag}${esc(g.t2)}
+                    </span>
+                  </div>
+                  <div class="text-[10.5px] font-mono uni-muted flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                    <span>Spread: <strong class="uni-ink">${esc(spreadStr)}</strong></span>
+                    <span>O/U <strong class="uni-ink">${totalStr}</strong> <span class="opacity-75">(${projScoreStr}${cert ? ' • ' + esc(cert) : ''})</span></span>
+                    <span>• ${agreeCount}/${picks.length} Agree</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase tracking-wider stamp-upcoming">
+                    TODAY
+                  </span>
+                  <a href="climate.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}#matchup-simulator-card" class="text-[10.5px] font-mono font-bold text-[#9a3412] hover:underline">
+                    Sim →
+                  </a>
+                </div>
               </div>
-            </div>
-          `;
+            `;
+          }
         }).join('');
-        return;
       }
 
-      // Fallback when all games for today are complete: spotlight most recent graded slate
-      const latestDate = Array.from(new Set(RAW_DATA.games.map(g => g.d))).sort().pop();
-      const recentGames = RAW_DATA.games
-        .filter(g => g.d === latestDate)
-        .sort((a, b) => matchupScore(a) - matchupScore(b))
-        .slice(0, 6);
-
-      eyebrow.textContent = `Section 1 • Recent Slate Recap (${latestDate || todayKey})`;
-      title.textContent = 'Marquee Final Results & Model Grades';
-      desc.textContent = 'All scheduled games for today are final. Here are the top matchups from the latest graded slate.';
-
-      if (recentGames.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-xs text-slate-400 mono-num p-4 bg-slate-950/70 rounded-xl border border-slate-800 text-center">No games scheduled or graded yet.</div>`;
-        return;
-      }
-
-      grid.innerHTML = recentGames.map(g => {
-        const m = g.m && g.m['Live Morey Z'];
-        const rightCount = MODEL_NAMES.filter(mn => g.m && g.m[mn] && ['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL'].includes(g.m[mn][4])).length;
-        const t1Won = g.s1 > g.s2;
+      // Render Current Top 10 Teams
+      const top10 = [...RAW_DATA.teams].sort((a, b) => a.av_rk - b.av_rk).slice(0, 10);
+      document.getElementById('uni-top10-list').innerHTML = top10.map(t => {
+        const d = typeof t.av_rk_delta === 'number' ? t.av_rk_delta : null;
+        const deltaHtml = d === null || d === 0
+          ? `<span class="text-[10px] font-mono uni-muted">—</span>`
+          : (d > 0
+            ? `<span class="text-[10px] font-mono font-bold text-[#065f46]">▲${d}</span>`
+            : `<span class="text-[10px] font-mono font-bold text-[#9f1239]">▼${Math.abs(d)}</span>`);
         return `
-          <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4 space-y-2.5">
-            <div class="flex items-center justify-between text-[11px] font-mono">
-              <span class="text-slate-400">FINAL • ${esc(g.d)}</span>
-              <span class="px-2 py-0.5 rounded ${rightCount >= 4 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'} font-bold">${rightCount}/6 Right</span>
+          <li onclick="openTeamModalByName('${escJs(t.team)}')" class="py-1.5 px-1 uni-row-hover cursor-pointer transition flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-5 text-right font-mono font-extrabold text-[11px] text-[#9a3412] shrink-0">${t.av_rk}.</span>
+              ${logoHtml(t.team, 'w-4 h-4', true)}
+              <span class="font-bold uni-ink truncate">${esc(t.team)}</span>
+              <span class="text-[10px] font-mono uni-muted shrink-0">(${t.w}-${t.l})</span>
             </div>
-            <div class="space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">${logoHtml(g.t1, 'w-5 h-5')}<span class="text-sm ${t1Won ? 'font-extrabold text-white' : 'text-slate-400'} truncate">${esc(g.t1)}</span></div>
-                <span class="mono-num text-sm ${t1Won ? 'font-extrabold text-emerald-400' : 'text-slate-400'}">${g.s1}</span>
-              </div>
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">${logoHtml(g.t2, 'w-5 h-5')}<span class="text-sm ${!t1Won ? 'font-extrabold text-white' : 'text-slate-400'} truncate">${esc(g.t2)}</span></div>
-                <span class="mono-num text-sm ${!t1Won ? 'font-extrabold text-emerald-400' : 'text-slate-400'}">${g.s2}</span>
-              </div>
+            <div class="flex items-center gap-2 shrink-0 mono-num">
+              <span class="text-[11px] font-bold uni-sub">+${t.net_score.toFixed(1)}</span>
+              <span class="w-6 text-right">${deltaHtml}</span>
             </div>
-            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>Live Morey: ${m ? `${m[2]}-${m[3]}` : '—'}</span>
-              <span class="text-orange-300 font-bold">${m ? esc(m[4]) : '—'}</span>
-            </div>
-          </div>
+          </li>
         `;
       }).join('');
     }
 
+    // -----------------------------------------------------------------------
+    // SMOOTH SCROLL-DRIVEN ZOOM & UN-ROTATE (-17deg -> 0deg onto Focus Zone)
+    // -----------------------------------------------------------------------
+    const ZOOM_CTRL = {
+      targetProgress: 0,
+      currentProgress: 0,
+      rafId: null,
+      metrics: { startScale: 0.78, endScale: 1.05, focusOffsetY: -65 }
+    };
+
+    function measurePaperMetrics() {
+      const header = document.getElementById('site-header');
+      if (header) {
+        document.documentElement.style.setProperty('--hdr-h', `${header.offsetHeight}px`);
+      }
+
+      if (window.innerWidth <= 900) return;
+
+      const viewport = document.getElementById('uni-sticky-viewport');
+      const paper = document.getElementById('uni-paper');
+      const focusZone = document.getElementById('uni-focus-zone');
+      if (!viewport || !paper || !focusZone) return;
+
+      const vw = viewport.clientWidth;
+      const vh = viewport.clientHeight;
+      const pw = paper.offsetWidth || 1040;
+      const ph = paper.offsetHeight || 680;
+
+      // Bounding box height of a -17deg rotated rectangle: W*sin(17) + H*cos(17)
+      const rad = 17 * Math.PI / 180;
+      const rotW = pw * Math.cos(rad) + ph * Math.sin(rad);
+      const rotH = pw * Math.sin(rad) + ph * Math.cos(rad);
+
+      const startScale = Math.max(0.56, Math.min(0.84, (vw * 0.88) / rotW, (vh * 0.90) / rotH));
+
+      // Compute zoom scale so the Focus Zone (Games + Top 10) fills the viewport cleanly
+      const fzH = focusZone.offsetHeight || 420;
+      const maxWidthScale = (vw * 0.94) / pw;
+      const maxHeightScale = (vh * 0.90) / fzH;
+      const endScale = Math.max(0.94, Math.min(1.12, maxWidthScale, maxHeightScale));
+
+      // Vertical shift needed (in unscaled paper coordinates) to center #uni-focus-zone in viewport
+      const focusCenterInPaper = focusZone.offsetTop + (fzH / 2);
+      const paperCenter = ph / 2;
+      const focusOffsetY = (paperCenter - focusCenterInPaper) * endScale;
+
+      ZOOM_CTRL.metrics = { startScale, endScale, focusOffsetY };
+    }
+
+    function updateScrollTarget() {
+      if (window.innerWidth <= 900) {
+        ZOOM_CTRL.targetProgress = 0;
+        return;
+      }
+      const stage = document.getElementById('uni-scroll-stage');
+      const viewport = document.getElementById('uni-sticky-viewport');
+      if (!stage || !viewport) return;
+
+      const rect = stage.getBoundingClientRect();
+      const hdrH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 68;
+      const scrollableDist = Math.max(1, stage.offsetHeight - viewport.offsetHeight);
+      const scrolled = Math.max(0, hdrH - rect.top);
+      // Reach full zoom around 82% of stage scroll so the reader has a steady resting pause at full zoom
+      ZOOM_CTRL.targetProgress = Math.max(0, Math.min(1, scrolled / (scrollableDist * 0.82)));
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function tickPaperZoom() {
+      const paper = document.getElementById('uni-paper');
+      const clouds = document.getElementById('sky-clouds');
+      const cue = document.getElementById('scroll-cue');
+
+      if (window.innerWidth > 900 && paper) {
+        // Exponential damping for ultra-smooth wheel & trackpad motion
+        const diff = ZOOM_CTRL.targetProgress - ZOOM_CTRL.currentProgress;
+        ZOOM_CTRL.currentProgress += Math.abs(diff) < 0.0004 ? diff : diff * 0.095;
+
+        const e = easeInOutCubic(ZOOM_CTRL.currentProgress);
+        const { startScale, endScale, focusOffsetY } = ZOOM_CTRL.metrics;
+
+        const rotDeg = -17 * (1 - e);
+        const scale = startScale + (endScale - startScale) * e;
+        const translateY = focusOffsetY * e;
+
+        paper.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) rotate(${rotDeg.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+
+        if (clouds) {
+          clouds.style.opacity = (1 - e * 0.65).toFixed(3);
+        }
+        if (cue) {
+          const cueAlpha = Math.max(0, 1 - ZOOM_CTRL.currentProgress * 3.5);
+          cue.style.opacity = cueAlpha.toFixed(2);
+          cue.style.pointerEvents = cueAlpha < 0.05 ? 'none' : 'auto';
+        }
+      }
+
+      ZOOM_CTRL.rafId = requestAnimationFrame(tickPaperZoom);
+    }
+
+    function initScrollZoom() {
+      measurePaperMetrics();
+      updateScrollTarget();
+      ZOOM_CTRL.currentProgress = ZOOM_CTRL.targetProgress;
+
+      window.addEventListener('scroll', updateScrollTarget, { passive: true });
+      window.addEventListener('resize', () => {
+        measurePaperMetrics();
+        updateScrollTarget();
+      });
+
+      if (!ZOOM_CTRL.rafId) {
+        ZOOM_CTRL.rafId = requestAnimationFrame(tickPaperZoom);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // LOWER HUB SECTIONS (STOCK WATCH, BUBBLE PULSE, 4-PAGE DIRECTORY)
+    // -----------------------------------------------------------------------
     function setHomeTrendCat(cat) {
       STATE.trendCat = cat;
       const styles = {
@@ -753,11 +1293,11 @@
       document.getElementById('home-bubble-split').innerHTML = `
         <div class="bg-slate-950/50 rounded-xl p-3 border border-orange-500/30 space-y-2">
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-400">Last 4 In</div>
-          <div class="space-y-1.5">${bubble.lastFourIn.map((t, i) => bRow(t, `IN`, 'text-orange-400')).join('')}</div>
+          <div class="space-y-1.5">${bubble.lastFourIn.map(t => bRow(t, 'IN', 'text-orange-400')).join('')}</div>
         </div>
         <div class="bg-slate-950/50 rounded-xl p-3 border border-rose-500/30 space-y-2">
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">First 4 Out</div>
-          <div class="space-y-1.5">${bubble.firstFourOut.map((t, i) => bRow(t, `OUT`, 'text-rose-400')).join('')}</div>
+          <div class="space-y-1.5">${bubble.firstFourOut.map(t => bRow(t, 'OUT', 'text-rose-400')).join('')}</div>
         </div>
       `;
 
@@ -889,16 +1429,23 @@
     window.addEventListener('DOMContentLoaded', async () => {
       initThemeSystem();
       fetchLastMainCommitDate();
+      initScrollZoom();
+
       const ok = await loadDashboardData();
       if (!ok) return;
 
       const modelStats = computeRecentModelSummary();
       const bubble = computeQuickBubble76();
-      renderMorningBriefingHero(modelStats, bubble);
-      renderSlateSpotlight();
+      renderUniNewspaper(modelStats, bubble);
       renderHomeStockWatch();
       renderHomeBubblePulse(bubble);
       renderHomeDirectory(modelStats, bubble);
+
+      // Re-measure paper & focus-zone height after real data populates
+      requestAnimationFrame(() => {
+        measurePaperMetrics();
+        updateScrollTarget();
+      });
     });
   </script>
 </body>
