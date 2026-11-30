@@ -2468,44 +2468,56 @@
     {
       "t1": "incarnate word",
       "t2": "grand canyon",
-      "s1": null,
-      "s2": null,
+      "s1": 71,
+      "s2": 91,
       "models": {
         "Live Morey Z": {
           "wp1": 0.0264,
           "wp2": 0.9736,
           "ps1": 69,
-          "ps2": 96
+          "ps2": 96,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.0164,
           "wp2": 0.9836,
           "ps1": 62,
-          "ps2": 93
+          "ps2": 93,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.0178,
           "wp2": 0.9822,
           "ps1": 63,
-          "ps2": 93
+          "ps2": 93,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.016,
           "wp2": 0.984,
           "ps1": 62,
-          "ps2": 93
+          "ps2": 93,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.0325,
           "wp2": 0.9674,
           "ps1": 69,
-          "ps2": 96
+          "ps2": 96,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Base": {
           "wp1": 0.0293,
           "wp2": 0.9707,
           "ps1": 72,
-          "ps2": 100
+          "ps2": 100,
+          "acc": "ALL",
+          "cert": "90%+"
         }
       }
     }
