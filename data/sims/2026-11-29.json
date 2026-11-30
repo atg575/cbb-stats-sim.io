@@ -1572,44 +1572,56 @@
     {
       "t1": "tarleton state",
       "t2": "texas southern",
-      "s1": null,
-      "s2": null,
+      "s1": 76,
+      "s2": 55,
       "models": {
         "Live Morey Z": {
           "wp1": 0.9913,
           "wp2": 0.0087,
           "ps1": 100,
-          "ps2": 66
+          "ps2": 66,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.9955,
           "wp2": 0.0045,
           "ps1": 97,
-          "ps2": 59
+          "ps2": 59,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.9952,
           "wp2": 0.0048,
           "ps1": 98,
-          "ps2": 60
+          "ps2": 60,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.9954,
           "wp2": 0.0046,
           "ps1": 97,
-          "ps2": 59
+          "ps2": 59,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.9799,
           "wp2": 0.0201,
           "ps1": 94,
-          "ps2": 65
+          "ps2": 65,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Base": {
           "wp1": 0.7348,
           "wp2": 0.2651,
           "ps1": 87,
-          "ps2": 78
+          "ps2": 78,
+          "acc": "TEAM",
+          "cert": "60%+"
         }
       }
     },
@@ -1728,44 +1740,56 @@
     {
       "t1": "william & mary",
       "t2": "james madison",
-      "s1": null,
-      "s2": null,
+      "s1": 86,
+      "s2": 90,
       "models": {
         "Live Morey Z": {
           "wp1": 0.2011,
           "wp2": 0.7987,
           "ps1": 73,
-          "ps2": 86
+          "ps2": 86,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.1108,
           "wp2": 0.8891,
           "ps1": 68,
-          "ps2": 85
+          "ps2": 85,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.1357,
           "wp2": 0.8642,
           "ps1": 69,
-          "ps2": 85
+          "ps2": 85,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.1106,
           "wp2": 0.8894,
           "ps1": 68,
-          "ps2": 85
+          "ps2": 85,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.2084,
           "wp2": 0.7915,
           "ps1": 73,
-          "ps2": 85
+          "ps2": 85,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.4393,
           "wp2": 0.5606,
           "ps1": 92,
-          "ps2": 94
+          "ps2": 94,
+          "acc": "ALL",
+          "cert": "50%+"
         }
       }
     },
@@ -1884,44 +1908,56 @@
     {
       "t1": "grambling state",
       "t2": "southern miss",
-      "s1": null,
-      "s2": null,
+      "s1": 70,
+      "s2": 59,
       "models": {
         "Live Morey Z": {
           "wp1": 0.336,
           "wp2": 0.664,
           "ps1": 78,
-          "ps2": 84
+          "ps2": 84,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.3115,
           "wp2": 0.6884,
           "ps1": 75,
-          "ps2": 82
+          "ps2": 82,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.3161,
           "wp2": 0.6839,
           "ps1": 75,
-          "ps2": 83
+          "ps2": 83,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.312,
           "wp2": 0.6878,
           "ps1": 75,
-          "ps2": 82
+          "ps2": 82,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.353,
           "wp2": 0.6468,
           "ps1": 79,
-          "ps2": 84
+          "ps2": 84,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.593,
           "wp2": 0.4069,
           "ps1": 88,
-          "ps2": 84
+          "ps2": 84,
+          "acc": "TEAM",
+          "cert": "50%+"
         }
       }
     },
@@ -2096,264 +2132,336 @@
     {
       "t1": "fgcu",
       "t2": "lsu new orleans",
-      "s1": null,
-      "s2": null,
+      "s1": 95,
+      "s2": 86,
       "models": {
         "Live Morey Z": {
           "wp1": 0.9188,
           "wp2": 0.0812,
           "ps1": 92,
-          "ps2": 72
+          "ps2": 72,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.9497,
           "wp2": 0.0502,
           "ps1": 89,
-          "ps2": 66
+          "ps2": 66,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.9476,
           "wp2": 0.0523,
           "ps1": 90,
-          "ps2": 67
+          "ps2": 67,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.9511,
           "wp2": 0.0489,
           "ps1": 89,
-          "ps2": 66
+          "ps2": 66,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.8973,
           "wp2": 0.1027,
           "ps1": 90,
-          "ps2": 72
+          "ps2": 72,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.895,
           "wp2": 0.105,
           "ps1": 92,
-          "ps2": 74
+          "ps2": 74,
+          "acc": "TEAM",
+          "cert": "75%+"
         }
       }
     },
     {
       "t1": "nicholls",
       "t2": "texas state",
-      "s1": null,
-      "s2": null,
+      "s1": 61,
+      "s2": 82,
       "models": {
         "Live Morey Z": {
           "wp1": 0.013,
           "wp2": 0.987,
           "ps1": 63,
-          "ps2": 94
+          "ps2": 94,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.005,
           "wp2": 0.995,
           "ps1": 57,
-          "ps2": 94
+          "ps2": 94,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.0042,
           "wp2": 0.9958,
           "ps1": 57,
-          "ps2": 95
+          "ps2": 95,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.0042,
           "wp2": 0.9958,
           "ps1": 57,
-          "ps2": 94
+          "ps2": 94,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.0309,
           "wp2": 0.9691,
           "ps1": 62,
-          "ps2": 87
+          "ps2": 87,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Base": {
           "wp1": 0.0137,
           "wp2": 0.9863,
           "ps1": 75,
-          "ps2": 108
+          "ps2": 108,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         }
       }
     },
     {
       "t1": "lipscomb",
       "t2": "ohio state",
-      "s1": null,
-      "s2": null,
+      "s1": 71,
+      "s2": 93,
       "models": {
         "Live Morey Z": {
           "wp1": 0.1074,
           "wp2": 0.8924,
           "ps1": 85,
-          "ps2": 103
+          "ps2": 103,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.0692,
           "wp2": 0.9307,
           "ps1": 80,
-          "ps2": 102
+          "ps2": 102,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.0874,
           "wp2": 0.9126,
           "ps1": 81,
-          "ps2": 101
+          "ps2": 101,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.0719,
           "wp2": 0.9281,
           "ps1": 80,
-          "ps2": 101
+          "ps2": 101,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.1034,
           "wp2": 0.8966,
           "ps1": 84,
-          "ps2": 103
+          "ps2": 103,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.1132,
           "wp2": 0.8867,
           "ps1": 75,
-          "ps2": 93
+          "ps2": 93,
+          "acc": "ALL",
+          "cert": "75%+"
         }
       }
     },
     {
       "t1": "south dakota state",
       "t2": "fresno state",
-      "s1": null,
-      "s2": null,
+      "s1": 79,
+      "s2": 81,
       "models": {
         "Live Morey Z": {
           "wp1": 0.8186,
           "wp2": 0.1814,
           "ps1": 89,
-          "ps2": 76
+          "ps2": 76,
+          "acc": "TOTAL",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.827,
           "wp2": 0.1729,
           "ps1": 87,
-          "ps2": 73
+          "ps2": 73,
+          "acc": "TOTAL",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.831,
           "wp2": 0.1689,
           "ps1": 88,
-          "ps2": 74
+          "ps2": 74,
+          "acc": "TOTAL",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.8221,
           "wp2": 0.1778,
           "ps1": 87,
-          "ps2": 73
+          "ps2": 73,
+          "acc": "TOTAL",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.8003,
           "wp2": 0.1997,
           "ps1": 88,
-          "ps2": 76
+          "ps2": 76,
+          "acc": "TOTAL",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.3368,
           "wp2": 0.6631,
           "ps1": 85,
-          "ps2": 91
+          "ps2": 91,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "drake",
       "t2": "north texas",
-      "s1": null,
-      "s2": null,
+      "s1": 47,
+      "s2": 62,
       "models": {
         "Live Morey Z": {
           "wp1": 0.2159,
           "wp2": 0.784,
           "ps1": 80,
-          "ps2": 91
+          "ps2": 91,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.2015,
           "wp2": 0.7984,
           "ps1": 76,
-          "ps2": 88
+          "ps2": 88,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.2366,
           "wp2": 0.7632,
           "ps1": 78,
-          "ps2": 88
+          "ps2": 88,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.1999,
           "wp2": 0.7999,
           "ps1": 76,
-          "ps2": 88
+          "ps2": 88,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.2078,
           "wp2": 0.7922,
           "ps1": 75,
-          "ps2": 86
+          "ps2": 86,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.6942,
           "wp2": 0.3056,
           "ps1": 84,
-          "ps2": 76
+          "ps2": 76,
+          "acc": "WRONG",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "norfolk state",
       "t2": "washington",
-      "s1": null,
-      "s2": null,
+      "s1": 59,
+      "s2": 68,
       "models": {
         "Live Morey Z": {
           "wp1": 0.002,
           "wp2": 0.9979,
           "ps1": 69,
-          "ps2": 112
+          "ps2": 112,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.0004,
           "wp2": 0.9996,
           "ps1": 63,
-          "ps2": 114
+          "ps2": 114,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.0006,
           "wp2": 0.9994,
           "ps1": 65,
-          "ps2": 114
+          "ps2": 114,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.0005,
           "wp2": 0.9995,
           "ps1": 63,
-          "ps2": 114
+          "ps2": 114,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.0062,
           "wp2": 0.9938,
           "ps1": 70,
-          "ps2": 107
+          "ps2": 107,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Base": {
           "wp1": 0.0327,
           "wp2": 0.9673,
           "ps1": 67,
-          "ps2": 93
+          "ps2": 93,
+          "acc": "TEAM",
+          "cert": "90%+"
         }
       }
     },
