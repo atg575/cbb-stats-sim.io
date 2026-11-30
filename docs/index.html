@@ -40,8 +40,6 @@
       --ink-sub: #4a443b;
       --ink-muted: #6f675b;
       --ink-rule: #1f1b17;
-      --fold-radius-bl-x: 26px;
-      --fold-radius-bl-y: 16px;
       --fold-radius-br-x: 24px;
       --fold-radius-br-y: 14px;
       --fold-shade: 1;
@@ -272,7 +270,7 @@
       top: -4px;
       left: -46px;
       width: 56px;
-      height: 618px;
+      height: 616px;
       z-index: 1;
       pointer-events: none;
       opacity: var(--fold-shade);
@@ -283,7 +281,7 @@
     .curl-outer-sheet {
       position: absolute;
       inset: 0;
-      border-radius: 10px 0 0 34px / 18% 0 0 54px;
+      border-radius: 10px 0 0 32px / 18% 0 0 50px;
       border-left: 1px solid rgba(31, 27, 23, 0.34);
       border-top: 1px solid rgba(31, 27, 23, 0.24);
       border-bottom: 1px solid rgba(31, 27, 23, 0.36);
@@ -316,7 +314,7 @@
       bottom: 4px;
       left: 9px;
       right: 4px;
-      border-radius: 6px 0 0 26px / 18% 0 0 42px;
+      border-radius: 6px 0 0 24px / 18% 0 0 40px;
       border-left: 1px solid rgba(31, 27, 23, 0.24);
       border-bottom: 1px solid rgba(31, 27, 23, 0.24);
       background: linear-gradient(
@@ -333,7 +331,7 @@
       bottom: 8px;
       left: 18px;
       right: 2px;
-      border-radius: 4px 0 0 18px / 16% 0 0 32px;
+      border-radius: 4px 0 0 18px / 16% 0 0 30px;
       border-left: 1px solid rgba(31, 27, 23, 0.26);
       border-bottom: 1px solid rgba(31, 27, 23, 0.26);
       background: linear-gradient(
@@ -350,7 +348,7 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 618px;
+      height: 616px;
       z-index: 3;
       pointer-events: none;
     }
@@ -360,7 +358,7 @@
       bottom: 0;
       border-top-left-radius: 2px;
       border-top-right-radius: 2px;
-      border-bottom-left-radius: var(--fold-radius-bl-x) var(--fold-radius-bl-y);
+      border-bottom-left-radius: 0;
       border-bottom-right-radius: var(--fold-radius-br-x) var(--fold-radius-br-y);
       border-top: 1px solid rgba(31, 27, 23, 0.25);
       border-left: 1px solid rgba(31, 27, 23, 0.25);
@@ -388,9 +386,9 @@
 
     #uni-folded-cast-shadow {
       position: absolute;
-      left: 6px;
+      left: -14px;
       right: 6px;
-      bottom: -2px;
+      bottom: -4px;
       height: 36px;
       z-index: 0;
       pointer-events: none;
@@ -473,7 +471,7 @@
       border: 1px solid rgba(31, 27, 23, 0.22);
     }
 
-    /* LAYER 5: Front upper half */
+    /* LAYER 5: Front upper half + Outward-Rounded Bottom-Left Corner */
     #uni-top-shell {
       position: relative;
       z-index: 5;
@@ -488,10 +486,25 @@
       border-bottom: none;
       border-top-left-radius: 2px;
       border-top-right-radius: 2px;
-      border-bottom-left-radius: var(--fold-radius-bl-x) var(--fold-radius-bl-y);
+      border-bottom-left-radius: 0; /* never curves inward — outward flare below handles the fold */
       border-bottom-right-radius: var(--fold-radius-br-x) var(--fold-radius-br-y);
       box-shadow: none;
       overflow: hidden;
+    }
+
+    /* Outward-rounded bottom-left folded corner (flares left into the fold, retracts smoothly on unfold) */
+    #uni-bl-outward-corner {
+      position: absolute;
+      left: -24px;
+      bottom: 0;
+      width: 40px;
+      height: 96px;
+      z-index: 6;
+      pointer-events: none;
+      opacity: var(--fold-shade);
+      transform-origin: 24px 100%;
+      transform: scaleX(var(--fold-shade));
+      will-change: transform, opacity;
     }
 
     #uni-top-fold-curve {
@@ -511,7 +524,7 @@
         rgba(24, 21, 18, 0.34) 100%
       );
       border-bottom: 1px solid rgba(31, 27, 23, 0.30);
-      border-bottom-left-radius: inherit;
+      border-bottom-left-radius: 0;
       border-bottom-right-radius: inherit;
     }
 
@@ -651,7 +664,7 @@
       #uni-entrance-wrap { position: relative; padding: 0 14px; }
       #uni-paper-stack { transform: none !important; }
       #uni-top-half { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
-      #uni-top-fold-curve, #uni-left-wrap-curl, #uni-folded-cast-shadow { display: none !important; }
+      #uni-top-fold-curve, #uni-left-wrap-curl, #uni-folded-cast-shadow, #uni-bl-outward-corner { display: none !important; }
       #uni-bottom-stage, #uni-back-bottom-stage { clip-path: none; perspective: none; }
       #uni-bottom-hinge, .uni-back-bottom-hinge { transform: none !important; opacity: 1 !important; }
       #uni-bottom-hinge { pointer-events: auto !important; }
@@ -810,8 +823,56 @@
             </div>
           </div>
 
-          <!-- LAYER 5: UPPER HALF — ONE SINGLE ROUNDED FOLDED BOTTOM EDGE -->
+          <!-- LAYER 5: UPPER HALF + OUTWARD-ROUNDED BOTTOM-LEFT FOLD CORNER -->
           <div id="uni-top-shell">
+            <!-- Seamless SVG Outward-Flaring Bottom-Left Folded Corner -->
+            <svg id="uni-bl-outward-corner" viewBox="0 0 40 96" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="bl-paper-grad" x1="0" y1="0" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ebe2cf" />
+                  <stop offset="28%" stop-color="#f2ecdf" />
+                  <stop offset="60%" stop-color="#eae1cf" />
+                  <stop offset="100%" stop-color="#f1eadb" />
+                </linearGradient>
+                <linearGradient id="bl-fold-grad" x1="0" y1="52" x2="0" y2="96" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#181512" stop-opacity="0" />
+                  <stop offset="32%" stop-color="#fffef9" stop-opacity="0.48" />
+                  <stop offset="68%" stop-color="#9b8c72" stop-opacity="0.14" />
+                  <stop offset="90%" stop-color="#382f22" stop-opacity="0.24" />
+                  <stop offset="100%" stop-color="#181512" stop-opacity="0.34" />
+                </linearGradient>
+                <linearGradient id="bl-stroke-grad" x1="0" y1="0" x2="0" y2="96" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#c9bca2" />
+                  <stop offset="72%" stop-color="#b5a78c" />
+                  <stop offset="100%" stop-color="#1f1b17" stop-opacity="0.32" />
+                </linearGradient>
+                <linearGradient id="bl-feather-grad" x1="25" y1="0" x2="39" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#000000" />
+                </linearGradient>
+                <mask id="bl-feather-mask">
+                  <rect x="0" y="0" width="26" height="96" fill="#ffffff" />
+                  <rect x="25" y="0" width="15" height="96" fill="url(#bl-feather-grad)" />
+                </mask>
+                <filter id="bl-paper-grain" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="n" />
+                  <feColorMatrix type="matrix" values="0.35 0 0 0 0.22  0.30 0 0 0 0.17  0.22 0 0 0 0.11  0 0 0 0.13 0" />
+                </filter>
+                <clipPath id="bl-flare-clip">
+                  <path d="M 24.5 0 C 24.5 38, 16 62, 4 78 C -0.5 84, 1.5 95.5, 16 95.5 L 40 95.5 L 40 0 Z" />
+                </clipPath>
+              </defs>
+              <g mask="url(#bl-feather-mask)">
+                <g clip-path="url(#bl-flare-clip)">
+                  <rect x="0" y="0" width="40" height="96" fill="url(#bl-paper-grad)" />
+                  <rect x="0" y="0" width="40" height="96" filter="url(#bl-paper-grain)" />
+                  <rect x="0" y="52" width="40" height="44" fill="url(#bl-fold-grad)" />
+                </g>
+                <path d="M 24.5 0 C 24.5 38, 16 62, 4 78 C -0.5 84, 1.5 95.5, 16 95.5 L 39 95.5"
+                      fill="none" stroke="url(#bl-stroke-grad)" stroke-width="1" />
+              </g>
+            </svg>
+
             <article id="uni-top-half" class="uni-newsprint-surface px-5 sm:px-8 pt-5 pb-5">
               <!-- Masthead -->
               <div class="uni-rule-b pb-2 text-center">
@@ -1854,14 +1915,12 @@
 
         const foldCurveFactor = 1 - clamp01(p2 * 2.2);
         const rootStyle = document.documentElement.style;
-        rootStyle.setProperty('--fold-radius-bl-x', `${(26 * foldCurveFactor).toFixed(1)}px`);
-        rootStyle.setProperty('--fold-radius-bl-y', `${(16 * foldCurveFactor).toFixed(1)}px`);
         rootStyle.setProperty('--fold-radius-br-x', `${(24 * foldCurveFactor).toFixed(1)}px`);
         rootStyle.setProperty('--fold-radius-br-y', `${(14 * foldCurveFactor).toFixed(1)}px`);
         rootStyle.setProperty('--fold-shade', foldCurveFactor.toFixed(3));
 
         if (backTopStack) {
-          const foldedTuck = 2 * foldCurveFactor;
+          const foldedTuck = 4 * foldCurveFactor;
           backTopStack.style.height = `${(m.topH - foldedTuck).toFixed(1)}px`;
         }
 
@@ -1954,9 +2013,7 @@
         else losses.push(entry);
       });
 
-      // Top wins: best opponent rank first, then largest win margin
       wins.sort((a, b) => a.oppRk - b.oppRk || b.margin - a.margin);
-      // Worst losses: worst opponent rank first, then steepest loss margin
       losses.sort((a, b) => b.oppRk - a.oppRk || a.margin - b.margin);
 
       return {
@@ -1997,7 +2054,6 @@
       const byBest = [...secondaryPool].sort((a, b) => a.rk - b.rk);
       const byWorst = [...secondaryPool].sort((a, b) => b.rk - a.rk);
 
-      // Select 4 most telling secondary drivers (2 strongest + 2 biggest drags, deduplicated)
       const picked = [];
       const addUnique = (item) => {
         if (item && !picked.some(x => x.label === item.label)) picked.push(item);
@@ -2017,7 +2073,6 @@
 
       const keyStats = [coreOff, coreDef, ...picked].filter(Boolean).slice(0, 6);
 
-      // Build concise newspaper editorial explanation
       const allRanked = [coreOff, coreDef, ...secondaryPool].filter(Boolean);
       const bestDrivers = [...allRanked].sort((a, b) => a.rk - b.rk);
       const worstDrivers = [...allRanked].sort((a, b) => b.rk - a.rk);
