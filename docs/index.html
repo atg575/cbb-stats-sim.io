@@ -268,8 +268,8 @@
     #uni-left-wrap-curl {
       position: absolute;
       top: -4px;
-      left: -62px;
-      width: 74px;
+      left: -52px;
+      width: 62px;
       height: 616px;
       z-index: 1;
       pointer-events: none;
@@ -374,14 +374,12 @@
     .uni-back-top-2 {
       z-index: 2;
       top: -12px; left: -14px; right: 14px;
-      bottom: calc(3px * var(--fold-shade));
       background-color: var(--paper-layer-2);
       box-shadow: -9px 0 22px -8px rgba(10, 9, 8, 0.36);
     }
     .uni-back-top-3 {
       z-index: 1;
       top: -18px; left: -21px; right: 21px;
-      bottom: calc(6px * var(--fold-shade));
       background-color: var(--paper-layer-3);
       box-shadow: -14px 4px 36px -10px rgba(10, 9, 8, 0.48);
     }
@@ -1928,7 +1926,8 @@
       const bottomH = bottomHalf.offsetHeight || 520;
 
       if (leftCurl) {
-        leftCurl.style.height = `${Math.max(100, topH + 2)}px`;
+        // top is -4px, so topH + 4 lands the wrapped spine flush on the bottom fold edge
+        leftCurl.style.height = `${Math.max(100, topH + 4)}px`;
       }
       if (backBottomStage) {
         backBottomStage.style.top = `${topH - 1}px`;
@@ -1942,8 +1941,7 @@
 
       const viewport = document.getElementById('uni-sticky-viewport');
       const paperStack = document.getElementById('uni-paper-stack');
-      const focusZone = document.getElementById('uni-focus-zone');
-      if (!viewport || !paperStack || !focusZone) return;
+      if (!viewport || !paperStack) return;
 
       const vw = viewport.clientWidth;
       const vh = viewport.clientHeight;
@@ -1952,24 +1950,30 @@
 
       paperStack.style.transformOrigin = `50% ${originY.toFixed(1)}px`;
 
+      const topPad = 14;
+      const botPad = 60; // keeps paper cleanly above the bottom stage pill
+      const availH = Math.max(320, vh - topPad - botPad);
+      const availCenterY = topPad + availH / 2;
+
       const rad = 17 * Math.PI / 180;
-      const stackW = pw + 56;
+      const stackW = pw + 74;
       const stackH = topH + 36;
       const rotW = stackW * Math.cos(rad) + stackH * Math.sin(rad);
       const rotH = stackW * Math.sin(rad) + stackH * Math.cos(rad);
-      const startScale = Math.max(0.52, Math.min(0.82, (vw * 0.86) / rotW, (vh * 0.86) / rotH));
+      const startScale = Math.max(0.50, Math.min(0.82, (vw * 0.86) / rotW, (availH * 0.96) / rotH));
 
-      const fzH = focusZone.offsetHeight || 410;
-      const fzCenterY = focusZone.offsetTop + fzH / 2;
-      const zoomScale = Math.max(0.90, Math.min(1.08, (vw * 0.92) / pw, (vh * 0.88) / fzH));
+      // Stage 2: Fit the entire front page (including the 18px top-left back pages) below the header
+      const fullFrontH = topH + 20;
+      const zoomScale = Math.max(0.70, Math.min(1.06, (vw - 56) / (pw + 54), availH / fullFrontH));
+      const frontCenterY = (topH - 18) / 2;
 
-      const unfoldScale = Math.max(0.76, Math.min(1.00, (vw * 0.92) / pw, (vh * 0.88) / bottomH));
+      // Stage 3: Frame the unfolded lower half cleanly above the bottom pill
+      const unfoldScale = Math.max(0.74, Math.min(1.00, (vw - 56) / (pw + 44), availH / (bottomH + 16)));
       const bottomCenterY = topH + bottomH / 2;
 
-      const centerLine = (vh - 28) / 2;
-      const ty0 = centerLine - originY + 8;
-      const ty1 = centerLine - originY - (fzCenterY - originY) * zoomScale;
-      const ty2 = centerLine - originY - (bottomCenterY - originY) * unfoldScale;
+      const ty0 = availCenterY - originY + 6;
+      const ty1 = availCenterY - originY - (frontCenterY - originY) * zoomScale;
+      const ty2 = availCenterY - originY - (bottomCenterY - originY) * unfoldScale;
 
       ZOOM_CTRL.m = { topH, bottomH, originY, startScale, zoomScale, unfoldScale, ty0, ty1, ty2 };
     }
@@ -2050,8 +2054,7 @@
         rootStyle.setProperty('--fold-shade', foldCurveFactor.toFixed(3));
 
         if (backTopStack) {
-          const foldedTuck = 4 * foldCurveFactor;
-          backTopStack.style.height = `${(m.topH - foldedTuck).toFixed(1)}px`;
+          backTopStack.style.height = `${m.topH.toFixed(1)}px`;
         }
 
         const frontAngle = -114 * (1 - p2);
@@ -2461,10 +2464,14 @@
       renderHomeBubblePulse(bubble);
       renderHomeDirectory(modelStats, bubble);
 
-      requestAnimationFrame(() => {
+      const remeasure = () => {
         measurePaperMetrics();
         updateScrollTarget();
-      });
+      };
+      requestAnimationFrame(remeasure);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(remeasure);
+      }
     });
   </script>
 </body>
