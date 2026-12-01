@@ -3,7 +3,7 @@ name: Morning CBB Pull, Sim & Site Build
 on:
   schedule:
     # Daily at 8:05 AM Eastern (handles EST/EDT automatically)
-    - cron: '5 8 * * *'
+    - cron: '5 7 * * *'
       timezone: 'America/New_York'
   workflow_dispatch:
 
