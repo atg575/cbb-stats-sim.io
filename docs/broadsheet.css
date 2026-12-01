@@ -1,0 +1,438 @@
+/* docs/broadsheet.css — Shared "The Consensus" Newsprint-on-Stone Theme */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=UnifrakturMaguntia&display=swap');
+
+:root {
+  --paper-bg: #f3ede0;
+  --paper-layer-1: #eae1ce;
+  --paper-layer-2: #e0d5be;
+  --paper-layer-3: #d4c7ac;
+  --ink-main: #181512;
+  --ink-sub: #4a443b;
+  --ink-muted: #6f675b;
+  --ink-rule: #1f1b17;
+  --paper-fiber-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.35 0 0 0 0.22  0.30 0 0 0 0.17  0.22 0 0 0 0.11  0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --paper-pulp-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.032' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.45 0 0 0 0.30  0.38 0 0 0 0.24  0.26 0 0 0 0.15  0 0 0 0.085 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --concrete-grain-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 280 280' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.14'/%3E%3C/svg%3E");
+  --concrete-mottle-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 420 420' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)' opacity='0.18'/%3E%3C/svg%3E");
+}
+
+/* ========================================================================= */
+/* 1. STONE / CONCRETE BACKDROP & HEADER PARITY WITH INDEX.HTML              */
+/* ========================================================================= */
+html[lang].dark body {
+  background-color: #2f2e2b !important;
+  background-image:
+    var(--concrete-grain-svg),
+    var(--concrete-mottle-svg),
+    radial-gradient(ellipse 90% 72% at 50% 36%, #45433f 0%, #32312d 52%, #21201e 100%) !important;
+  background-size: 280px 280px, 420px 420px, 100% 100%;
+  background-attachment: fixed;
+  overflow-x: clip;
+}
+
+html[lang]:not(.dark) body {
+  background-color: #cbc7bf !important;
+  background-image:
+    var(--concrete-grain-svg),
+    var(--concrete-mottle-svg),
+    radial-gradient(ellipse 95% 74% at 50% 34%, #e2dfd8 0%, #cbc7bf 54%, #b2ada3 100%) !important;
+  background-size: 280px 280px, 420px 420px, 100% 100%;
+  background-attachment: fixed;
+  overflow-x: clip;
+}
+
+html[lang]:not(.dark) header {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-bottom-color: #d6d3cd !important;
+}
+html[lang]:not(.dark) header .bg-slate-800\/90 { background-color: #e7e5e0 !important; }
+html[lang]:not(.dark) header .border-slate-700\/80 { border-color: #cbc7bf !important; }
+
+html[lang].dark ::-webkit-scrollbar-track { background: #1c1b19 !important; }
+html[lang].dark ::-webkit-scrollbar-thumb { background: #4a4844 !important; }
+html[lang]:not(.dark) ::-webkit-scrollbar-track { background: #d6d3cd !important; }
+html[lang]:not(.dark) ::-webkit-scrollbar-thumb { background: #a8a39a !important; }
+
+/* ========================================================================= */
+/* 2. MAIN BROADSHEET PAPER SHEET WITH TOP-LEFT STACKED BACK PAGES           */
+/* ========================================================================= */
+html[lang]:is(.dark, :not(.dark)) body > main {
+  position: relative;
+  max-width: 1240px !important;
+  width: calc(100% - 48px) !important;
+  margin: 34px auto 48px !important;
+  padding: 26px 32px 36px !important;
+  background-color: var(--paper-bg) !important;
+  background-image:
+    var(--paper-fiber-svg),
+    var(--paper-pulp-svg),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(78, 64, 46, 0.022) 0px,
+      rgba(78, 64, 46, 0.022) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(
+      to right,
+      rgba(128, 108, 80, 0.11) 0%,
+      rgba(255, 252, 244, 0.18) 8%,
+      rgba(255, 253, 248, 0.06) 50%,
+      rgba(255, 252, 244, 0.16) 92%,
+      rgba(128, 108, 80, 0.11) 100%
+    ) !important;
+  background-size: 240px 240px, 320px 320px, 100% 4px, 100% 100%;
+  color: var(--ink-main) !important;
+  border: 1px solid #c9bca2 !important;
+  border-radius: 2px !important;
+  box-shadow:
+    -6px -5px 0 0 var(--paper-layer-1),
+    -6px -5px 0 1px rgba(31, 27, 23, 0.24),
+    -13px -10px 0 0 var(--paper-layer-2),
+    -13px -10px 0 1px rgba(31, 27, 23, 0.24),
+    -20px -15px 0 0 var(--paper-layer-3),
+    -20px -15px 0 1px rgba(31, 27, 23, 0.24),
+    0 28px 65px -12px rgba(10, 9, 8, 0.62) !important;
+}
+
+@media (max-width: 768px) {
+  html[lang]:is(.dark, :not(.dark)) body > main {
+    width: calc(100% - 20px) !important;
+    margin: 18px auto 32px !important;
+    padding: 18px 16px 26px !important;
+    box-shadow:
+      -5px -4px 0 0 var(--paper-layer-1),
+      -5px -4px 0 1px rgba(31, 27, 23, 0.24),
+      0 18px 40px -10px rgba(10, 9, 8, 0.50) !important;
+  }
+}
+
+/* ========================================================================= */
+/* 3. INJECTED INTERIOR SECTION MASTHEAD ("THE CONSENSUS")                   */
+/* ========================================================================= */
+.bs-masthead {
+  border-bottom: 1px solid var(--ink-rule);
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+}
+.bs-masthead-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ink-rule);
+}
+.bs-masthead-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+}
+.bs-masthead-brand {
+  font-family: 'UnifrakturMaguntia', Georgia, serif;
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  line-height: 1;
+  color: var(--ink-main);
+  text-decoration: none;
+}
+.bs-masthead-brand:hover { color: #9a3412; }
+.bs-masthead-section {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  color: var(--ink-main);
+  letter-spacing: -0.01em;
+}
+.bs-masthead-sub {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-sub);
+  margin-top: 2px;
+}
+
+/* ========================================================================= */
+/* 4. TYPOGRAPHY & SINGULAR INK RULES INSIDE <MAIN>                          */
+/* ========================================================================= */
+html[lang]:is(.dark, :not(.dark)) main h2,
+html[lang]:is(.dark, :not(.dark)) main h3,
+html[lang]:is(.dark, :not(.dark)) main h4 {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  color: var(--ink-main) !important;
+  letter-spacing: -0.01em;
+}
+
+html[lang]:is(.dark, :not(.dark)) main p {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+/* Crisp broadsheet corners instead of bubbly SaaS pills */
+html[lang]:is(.dark, :not(.dark)) main .rounded-2xl,
+html[lang]:is(.dark, :not(.dark)) main .rounded-xl,
+html[lang]:is(.dark, :not(.dark)) main .rounded-lg,
+html[lang]:is(.dark, :not(.dark)) main .rounded-md {
+  border-radius: 2px !important;
+}
+
+/* Remove floating drop shadows inside the paper sheet */
+html[lang]:is(.dark, :not(.dark)) main .shadow-xl,
+html[lang]:is(.dark, :not(.dark)) main .shadow-lg,
+html[lang]:is(.dark, :not(.dark)) main .shadow-md,
+html[lang]:is(.dark, :not(.dark)) main .shadow {
+  box-shadow: none !important;
+}
+
+/* ========================================================================= */
+/* 5. SURFACES, CONTAINERS & TABLES ON NEWSPRINT                             */
+/* ========================================================================= */
+html[lang]:is(.dark, :not(.dark)) main .bg-slate-900,
+html[lang]:is(.dark, :not(.dark)) main .bg-slate-900\/95,
+html[lang]:is(.dark, :not(.dark)) main .bg-slate-900\/90,
+html[lang]:is(.dark, :not(.dark)) main .bg-slate-850,
+html[lang]:is(.dark, :not(.dark)) main .from-slate-900,
+html[lang]:is(.dark, :not(.dark)) main .via-slate-850,
+html[lang]:is(.dark, :not(.dark)) main .to-slate-900 {
+  background-color: rgba(24, 21, 18, 0.025) !important;
+  background-image: none !important;
+}
+
+html[lang]:is(.dark, :not(.dark)) main .bg-slate-950,
+html[lang]:is(.dark, :not(.dark)) main .bg-slate-950\/95,
+html[lang]:is(.dark, :not(.dark)) main .bg-slate-950\/90,
+html[lang]:is(.dark, :not(.dark)) main .bg-slate-950\/80,
+html[lang]:is(.dark, :not(.dark)) main .bg-slate-950\/70,
+html[lang]:is(.dark, :not(.dark)) main .bg-slate-950\/60,
+html[lang]:is(.dark, :not(.dark)) main .bg-slate-950\/50 {
+  background-color: rgba(24, 21, 18, 0.045) !important;
+}
+
+html[lang]:is(.dark, :not(.dark)) main .bg-slate-800,
+html[lang]:is(.dark, :not(.dark)) main .bg-slate-800\/90,
+html[lang]:is(.dark, :not(.dark)) main .bg-slate-800\/80 {
+  background-color: var(--paper-layer-1) !important;
+}
+
+/* Opaque sticky table headers so scrolled rows never bleed through */
+html[lang]:is(.dark, :not(.dark)) main thead,
+html[lang]:is(.dark, :not(.dark)) main thead.bg-slate-950,
+html[lang]:is(.dark, :not(.dark)) main thead.bg-slate-950\/95 {
+  background-color: #e7decb !important;
+  border-bottom: 1px solid var(--ink-rule) !important;
+}
+html[lang]:is(.dark, :not(.dark)) main thead th {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--ink-sub) !important;
+}
+
+/* Opaque floating hover card on ratings.html scatter chart */
+html[lang]:is(.dark, :not(.dark)) main #scatter-hover-logo {
+  background-color: #f3ede0 !important;
+  border: 1px solid var(--ink-rule) !important;
+  box-shadow: 0 10px 24px -6px rgba(10, 9, 8, 0.35) !important;
+}
+
+/* Borders & Dividers -> Crisp 1px Newsprint Ink Rules */
+html[lang]:is(.dark, :not(.dark)) main .border-slate-800,
+html[lang]:is(.dark, :not(.dark)) main .border-slate-800\/90,
+html[lang]:is(.dark, :not(.dark)) main .border-slate-800\/80,
+html[lang]:is(.dark, :not(.dark)) main .border-slate-700,
+html[lang]:is(.dark, :not(.dark)) main .border-slate-700\/80 {
+  border-color: rgba(31, 27, 23, 0.32) !important;
+}
+
+html[lang]:is(.dark, :not(.dark)) main .border-b.border-slate-800 {
+  border-bottom-color: var(--ink-rule) !important;
+}
+
+html[lang]:is(.dark, :not(.dark)) main .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]),
+html[lang]:is(.dark, :not(.dark)) main .divide-slate-800\/70 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(31, 27, 23, 0.20) !important;
+}
+
+/* Hover States on Rows & Clickable Cards */
+html[lang]:is(.dark, :not(.dark)) main .hover\:bg-slate-850:hover,
+html[lang]:is(.dark, :not(.dark)) main .hover\:bg-slate-800:hover,
+html[lang]:is(.dark, :not(.dark)) main .hover\:bg-slate-800\/90:hover,
+html[lang]:is(.dark, :not(.dark)) main .hover\:bg-slate-800\/80:hover,
+html[lang]:is(.dark, :not(.dark)) main .hover\:bg-slate-800\/70:hover,
+html[lang]:is(.dark, :not(.dark)) main .hover\:bg-slate-800\/60:hover,
+html[lang]:is(.dark, :not(.dark)) main .hover\:bg-slate-700:hover {
+  background-color: rgba(24, 21, 18, 0.065) !important;
+}
+
+/* Transparent team logos on off-white newsprint */
+html[lang]:is(.dark, :not(.dark)) main .bg-white\/95 {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ========================================================================= */
+/* 6. INK TEXT COLORS & TINTED NEWSPRINT STAMPS                              */
+/* ========================================================================= */
+html[lang]:is(.dark, :not(.dark)) main .text-white { color: var(--ink-main) !important; }
+html[lang]:is(.dark, :not(.dark)) main .text-slate-100,
+html[lang]:is(.dark, :not(.dark)) main .text-slate-200 { color: #221e19 !important; }
+html[lang]:is(.dark, :not(.dark)) main .text-slate-300 { color: var(--ink-sub) !important; }
+html[lang]:is(.dark, :not(.dark)) main .text-slate-400 { color: #5c5449 !important; }
+html[lang]:is(.dark, :not(.dark)) main .text-slate-500 { color: var(--ink-muted) !important; }
+html[lang]:is(.dark, :not(.dark)) main .hover\:text-white:hover { color: var(--ink-main) !important; }
+
+html[lang]:is(.dark, :not(.dark)) main .text-orange-300,
+html[lang]:is(.dark, :not(.dark)) main .text-orange-400 { color: #9a3412 !important; }
+html[lang]:is(.dark, :not(.dark)) main .text-emerald-300,
+html[lang]:is(.dark, :not(.dark)) main .text-emerald-400 { color: #065f46 !important; }
+html[lang]:is(.dark, :not(.dark)) main .text-sky-300,
+html[lang]:is(.dark, :not(.dark)) main .text-sky-400 { color: #075985 !important; }
+html[lang]:is(.dark, :not(.dark)) main .text-teal-300 { color: #115e59 !important; }
+html[lang]:is(.dark, :not(.dark)) main .text-amber-200,
+html[lang]:is(.dark, :not(.dark)) main .text-amber-300,
+html[lang]:is(.dark, :not(.dark)) main .text-amber-400 { color: #92400e !important; }
+html[lang]:is(.dark, :not(.dark)) main .text-rose-300,
+html[lang]:is(.dark, :not(.dark)) main .text-rose-400 { color: #9f1239 !important; }
+html[lang]:is(.dark, :not(.dark)) main .text-purple-300,
+html[lang]:is(.dark, :not(.dark)) main .text-purple-400 { color: #6b21a8 !important; }
+
+/* Solid Ink Action Buttons & Active Tabs (must keep cream text!) */
+html[lang]:is(.dark, :not(.dark)) main .bg-orange-500,
+html[lang]:is(.dark, :not(.dark)) main .bg-gradient-to-r.from-orange-500 {
+  background-color: #9a3412 !important;
+  background-image: none !important;
+  border-color: #7c2d12 !important;
+  color: #faf6ec !important;
+}
+html[lang]:is(.dark, :not(.dark)) main .bg-orange-500:hover,
+html[lang]:is(.dark, :not(.dark)) main .bg-gradient-to-r.from-orange-500:hover {
+  background-color: #7c2d12 !important;
+}
+html[lang]:is(.dark, :not(.dark)) main .bg-emerald-500 {
+  background-color: #065f46 !important;
+  border-color: #064e3b !important;
+  color: #faf6ec !important;
+}
+html[lang]:is(.dark, :not(.dark)) main .bg-sky-500 {
+  background-color: #075985 !important;
+  border-color: #0c4a6e !important;
+  color: #faf6ec !important;
+}
+html[lang]:is(.dark, :not(.dark)) main .bg-purple-500 {
+  background-color: #6b21a8 !important;
+  border-color: #581c87 !important;
+  color: #faf6ec !important;
+}
+
+html[lang]:is(.dark, :not(.dark)) main .bg-orange-500 *,
+html[lang]:is(.dark, :not(.dark)) main .bg-emerald-500 *,
+html[lang]:is(.dark, :not(.dark)) main .bg-sky-500 *,
+html[lang]:is(.dark, :not(.dark)) main .bg-purple-500 *,
+html[lang]:is(.dark, :not(.dark)) main .bg-gradient-to-r.from-orange-500 * {
+  color: #faf6ec !important;
+}
+
+/* Tinted Newspaper Stamps (matching index.html front-page stamps) */
+html[lang]:is(.dark, :not(.dark)) main .bg-orange-500\/15,
+html[lang]:is(.dark, :not(.dark)) main .bg-orange-500\/20 {
+  background-color: #ffedd5 !important;
+  border-color: #c2410c !important;
+}
+html[lang]:is(.dark, :not(.dark)) main .bg-emerald-500\/15,
+html[lang]:is(.dark, :not(.dark)) main .bg-emerald-500\/20 {
+  background-color: #d1fae5 !important;
+  border-color: #059669 !important;
+}
+html[lang]:is(.dark, :not(.dark)) main .bg-sky-500\/15,
+html[lang]:is(.dark, :not(.dark)) main .bg-sky-500\/20 {
+  background-color: #e0f2fe !important;
+  border-color: #0284c7 !important;
+}
+html[lang]:is(.dark, :not(.dark)) main .bg-teal-500\/20 {
+  background-color: #ccfbf1 !important;
+  border-color: #0d9488 !important;
+}
+html[lang]:is(.dark, :not(.dark)) main .bg-amber-500\/10,
+html[lang]:is(.dark, :not(.dark)) main .bg-amber-500\/15 {
+  background-color: #fef3c7 !important;
+  border-color: #d97706 !important;
+}
+html[lang]:is(.dark, :not(.dark)) main .bg-rose-500\/15,
+html[lang]:is(.dark, :not(.dark)) main .bg-rose-500\/20 {
+  background-color: #ffe4e6 !important;
+  border-color: #e11d48 !important;
+}
+html[lang]:is(.dark, :not(.dark)) main .bg-purple-500\/15,
+html[lang]:is(.dark, :not(.dark)) main .bg-purple-500\/20 {
+  background-color: #f3e8ff !important;
+  border-color: #9333ea !important;
+}
+
+/* Highlighted Card Rings & Borders */
+html[lang]:is(.dark, :not(.dark)) main .border-orange-500\/80,
+html[lang]:is(.dark, :not(.dark)) main .border-orange-500\/40,
+html[lang]:is(.dark, :not(.dark)) main .border-orange-500\/30 { border-color: #c2410c !important; }
+html[lang]:is(.dark, :not(.dark)) main .border-emerald-500\/50,
+html[lang]:is(.dark, :not(.dark)) main .border-emerald-500\/30 { border-color: #059669 !important; }
+html[lang]:is(.dark, :not(.dark)) main .border-sky-500\/40 { border-color: #0284c7 !important; }
+html[lang]:is(.dark, :not(.dark)) main .border-rose-500\/40,
+html[lang]:is(.dark, :not(.dark)) main .border-rose-500\/30 { border-color: #be123c !important; }
+html[lang]:is(.dark, :not(.dark)) main .border-purple-500\/40 { border-color: #7e22ce !important; }
+html[lang]:is(.dark, :not(.dark)) main .ring-orange-500\/30 { --tw-ring-color: rgba(154, 52, 18, 0.35) !important; }
+
+/* ========================================================================= */
+/* 7. INPUTS, SELECTS, RANGE SLIDER & BRACKET SLOTS                          */
+/* ========================================================================= */
+html[lang]:is(.dark, :not(.dark)) main input[type="text"],
+html[lang]:is(.dark, :not(.dark)) main input[type="number"],
+html[lang]:is(.dark, :not(.dark)) main select {
+  background-color: #faf6ec !important;
+  color: var(--ink-main) !important;
+  border: 1px solid rgba(31, 27, 23, 0.42) !important;
+  font-family: 'JetBrains Mono', monospace;
+}
+html[lang]:is(.dark, :not(.dark)) main input::placeholder {
+  color: var(--ink-muted) !important;
+}
+html[lang]:is(.dark, :not(.dark)) main input[type="checkbox"] {
+  accent-color: #9a3412;
+}
+
+/* Models Page Confidence Category Slider */
+html[lang]:is(.dark, :not(.dark)) main input[type="range"].cat-slider {
+  background: linear-gradient(90deg, #dfd4bd 0%, #c8b99a 100%) !important;
+  border: 1px solid var(--ink-rule) !important;
+  border-radius: 2px !important;
+  height: 8px;
+}
+html[lang]:is(.dark, :not(.dark)) main input[type="range"].cat-slider::-webkit-slider-thumb {
+  background: #9a3412 !important;
+  border: 2px solid #faf6ec !important;
+  box-shadow: 0 2px 6px rgba(24, 21, 18, 0.45) !important;
+}
+html[lang]:is(.dark, :not(.dark)) main input[type="range"].cat-slider::-moz-range-thumb {
+  background: #9a3412 !important;
+  border: 2px solid #faf6ec !important;
+  box-shadow: 0 2px 6px rgba(24, 21, 18, 0.45) !important;
+}
+
+/* Bracket Page Interactive Tree Slots */
+html[lang]:is(.dark, :not(.dark)) main .bracket-team-slot {
+  color: var(--ink-main) !important;
+}
+html[lang]:is(.dark, :not(.dark)) main .bracket-team-slot:hover {
+  background-color: rgba(154, 52, 18, 0.12) !important;
+}
+html[lang]:is(.dark, :not(.dark)) main .bracket-team-slot.picked {
+  background-color: #d1fae5 !important;
+  color: #065f46 !important;
+  font-weight: 700 !important;
+}
+html[lang]:is(.dark, :not(.dark)) main .bracket-team-slot.picked span {
+  color: #065f46 !important;
+}
