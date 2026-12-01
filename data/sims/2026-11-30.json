@@ -508,44 +508,56 @@
     {
       "t1": "montana",
       "t2": "arizona state",
-      "s1": null,
-      "s2": null,
+      "s1": 57,
+      "s2": 72,
       "models": {
         "Live Morey Z": {
           "wp1": 0.2548,
           "wp2": 0.7452,
           "ps1": 71,
-          "ps2": 80
+          "ps2": 80,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.2281,
           "wp2": 0.7718,
           "ps1": 67,
-          "ps2": 77
+          "ps2": 77,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.2959,
           "wp2": 0.7039,
           "ps1": 68,
-          "ps2": 76
+          "ps2": 76,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.2338,
           "wp2": 0.7662,
           "ps1": 67,
-          "ps2": 77
+          "ps2": 77,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.198,
           "wp2": 0.8018,
           "ps1": 67,
-          "ps2": 79
+          "ps2": 79,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.3068,
           "wp2": 0.6931,
           "ps1": 78,
-          "ps2": 85
+          "ps2": 85,
+          "acc": "TEAM",
+          "cert": "60%+"
         }
       }
     }
