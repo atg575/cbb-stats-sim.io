@@ -264,12 +264,12 @@
       background-size: 240px 240px, 320px 320px, 100% 4px;
     }
 
-    /* LAYER 1: Folded-under wrap curl — strictly UNDER back pages */
+    /* LAYER 1: Folded-under wrap curl — aligned tangentially with outermost back page (-45px) */
     #uni-left-wrap-curl {
       position: absolute;
       top: -4px;
-      left: -52px;
-      width: 62px;
+      left: -45px;
+      width: 55px;
       height: 616px;
       z-index: 1;
       pointer-events: none;
@@ -281,10 +281,10 @@
     .curl-outer-sheet {
       position: absolute;
       inset: 0;
-      border-radius: 10px 0 0 32px / 18% 0 0 50px;
+      border-radius: 10px 0 0 16px / 14% 0 0 14px;
       border-left: 1px solid rgba(31, 27, 23, 0.34);
       border-top: 1px solid rgba(31, 27, 23, 0.24);
-      border-bottom: 1px solid rgba(31, 27, 23, 0.36);
+      border-bottom: 1px solid rgba(31, 27, 23, 0.34);
       background:
         var(--paper-fiber-svg),
         repeating-linear-gradient(
@@ -311,12 +311,11 @@
     .curl-inner-ridge-1 {
       position: absolute;
       top: 12px;
-      bottom: 4px;
-      left: 9px;
+      bottom: 18px;
+      left: 7px;
       right: 4px;
-      border-radius: 6px 0 0 24px / 18% 0 0 40px;
+      border-radius: 6px 0 0 0 / 16% 0 0 0;
       border-left: 1px solid rgba(31, 27, 23, 0.24);
-      border-bottom: 1px solid rgba(31, 27, 23, 0.24);
       background: linear-gradient(
         to right,
         rgba(243, 237, 224, 0.86) 0%,
@@ -328,12 +327,11 @@
     .curl-inner-ridge-2 {
       position: absolute;
       top: 24px;
-      bottom: 8px;
-      left: 18px;
+      bottom: 32px;
+      left: 14px;
       right: 2px;
-      border-radius: 4px 0 0 18px / 16% 0 0 30px;
+      border-radius: 4px 0 0 0 / 14% 0 0 0;
       border-left: 1px solid rgba(31, 27, 23, 0.26);
-      border-bottom: 1px solid rgba(31, 27, 23, 0.26);
       background: linear-gradient(
         to right,
         rgba(230, 220, 199, 0.88) 0%,
@@ -389,12 +387,13 @@
       position: absolute;
       left: -25px;
       bottom: 0;
-      width: 40px;
+      width: 30px;
       height: 96px;
       pointer-events: none;
       opacity: var(--fold-shade);
       transform-origin: 25px 100%;
       transform: scaleX(var(--fold-shade));
+      filter: drop-shadow(-3px 0 4px rgba(10, 9, 8, 0.14));
       will-change: transform, opacity;
     }
 
@@ -506,18 +505,19 @@
       overflow: hidden;
     }
 
-    /* Outward-rounded bottom-left folded corner (flares left into the fold, retracts smoothly on unfold) */
+    /* Outward-rounded bottom-left folded corner for the front sheet */
     #uni-bl-outward-corner {
       position: absolute;
       left: -24px;
       bottom: 0;
-      width: 40px;
+      width: 30px;
       height: 96px;
       z-index: 6;
       pointer-events: none;
       opacity: var(--fold-shade);
       transform-origin: 24px 100%;
       transform: scaleX(var(--fold-shade));
+      filter: drop-shadow(-3px 0 4px rgba(10, 9, 8, 0.12));
       will-change: transform, opacity;
     }
 
@@ -812,14 +812,8 @@
             <div id="uni-folded-cast-shadow"></div>
 
             <div class="uni-back-top-page uni-back-top-3 uni-back-paper-tex">
-              <svg class="uni-back-bl-corner" viewBox="0 0 40 96" preserveAspectRatio="none">
+              <svg class="uni-back-bl-corner" viewBox="0 0 30 96" preserveAspectRatio="none">
                 <defs>
-                  <linearGradient id="bl3-paper" x1="0" y1="0" x2="40" y2="0" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#cbbda0" />
-                    <stop offset="28%" stop-color="#d4c7ac" />
-                    <stop offset="60%" stop-color="#cec0a3" />
-                    <stop offset="100%" stop-color="#d4c7ac" />
-                  </linearGradient>
                   <linearGradient id="bl3-fold" x1="0" y1="52" x2="0" y2="96" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#181512" stop-opacity="0" />
                     <stop offset="32%" stop-color="#fffef9" stop-opacity="0.34" />
@@ -827,38 +821,32 @@
                     <stop offset="90%" stop-color="#382f22" stop-opacity="0.28" />
                     <stop offset="100%" stop-color="#181512" stop-opacity="0.38" />
                   </linearGradient>
-                  <linearGradient id="bl3-feather" x1="25" y1="0" x2="39" y2="0" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="bl3-feather" x1="25" y1="0" x2="30" y2="0" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#ffffff" />
                     <stop offset="100%" stop-color="#000000" />
                   </linearGradient>
                   <mask id="bl3-mask">
-                    <rect x="0" y="0" width="26" height="96" fill="#ffffff" />
-                    <rect x="25" y="0" width="15" height="96" fill="url(#bl3-feather)" />
+                    <rect x="0" y="0" width="25.5" height="96" fill="#ffffff" />
+                    <rect x="25" y="0" width="5" height="96" fill="url(#bl3-feather)" />
                   </mask>
                   <clipPath id="bl3-clip">
-                    <path d="M 24.5 0 C 24.5 38, 16 62, 4 78 C -0.5 84, 1.5 95.5, 16 95.5 L 40 95.5 L 40 0 Z" />
+                    <path d="M 24.5 0 C 24.5 34, 0.5 58, 0.5 82 A 15.5 13.5 0 0 0 16 95.5 L 30 95.5 L 30 0 Z" />
                   </clipPath>
                 </defs>
                 <g mask="url(#bl3-mask)">
                   <g clip-path="url(#bl3-clip)">
-                    <rect x="0" y="0" width="40" height="96" fill="url(#bl3-paper)" />
-                    <rect x="0" y="52" width="40" height="44" fill="url(#bl3-fold)" />
+                    <rect x="0" y="0" width="30" height="96" fill="#d4c7ac" />
+                    <rect x="0" y="52" width="30" height="44" fill="url(#bl3-fold)" />
                   </g>
-                  <path d="M 24.5 0 C 24.5 38, 16 62, 4 78 C -0.5 84, 1.5 95.5, 16 95.5 L 39 95.5"
-                        fill="none" stroke="rgba(31, 27, 23, 0.28)" stroke-width="1" />
+                  <path d="M 24.5 0 C 24.5 34, 0.5 58, 0.5 82 A 15.5 13.5 0 0 0 16 95.5 L 29 95.5"
+                        fill="none" stroke="rgba(31, 27, 23, 0.30)" stroke-width="1" />
                 </g>
               </svg>
             </div>
 
             <div class="uni-back-top-page uni-back-top-2 uni-back-paper-tex">
-              <svg class="uni-back-bl-corner" viewBox="0 0 40 96" preserveAspectRatio="none">
+              <svg class="uni-back-bl-corner" viewBox="0 0 30 96" preserveAspectRatio="none">
                 <defs>
-                  <linearGradient id="bl2-paper" x1="0" y1="0" x2="40" y2="0" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#d7cbb2" />
-                    <stop offset="28%" stop-color="#e0d5be" />
-                    <stop offset="60%" stop-color="#dad0b8" />
-                    <stop offset="100%" stop-color="#e0d5be" />
-                  </linearGradient>
                   <linearGradient id="bl2-fold" x1="0" y1="52" x2="0" y2="96" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#181512" stop-opacity="0" />
                     <stop offset="32%" stop-color="#fffef9" stop-opacity="0.38" />
@@ -866,38 +854,32 @@
                     <stop offset="90%" stop-color="#382f22" stop-opacity="0.26" />
                     <stop offset="100%" stop-color="#181512" stop-opacity="0.36" />
                   </linearGradient>
-                  <linearGradient id="bl2-feather" x1="25" y1="0" x2="39" y2="0" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="bl2-feather" x1="25" y1="0" x2="30" y2="0" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#ffffff" />
                     <stop offset="100%" stop-color="#000000" />
                   </linearGradient>
                   <mask id="bl2-mask">
-                    <rect x="0" y="0" width="26" height="96" fill="#ffffff" />
-                    <rect x="25" y="0" width="15" height="96" fill="url(#bl2-feather)" />
+                    <rect x="0" y="0" width="25.5" height="96" fill="#ffffff" />
+                    <rect x="25" y="0" width="5" height="96" fill="url(#bl2-feather)" />
                   </mask>
                   <clipPath id="bl2-clip">
-                    <path d="M 24.5 0 C 24.5 38, 16 62, 4 78 C -0.5 84, 1.5 95.5, 16 95.5 L 40 95.5 L 40 0 Z" />
+                    <path d="M 24.5 0 C 24.5 34, 0.5 58, 0.5 82 A 15.5 13.5 0 0 0 16 95.5 L 30 95.5 L 30 0 Z" />
                   </clipPath>
                 </defs>
                 <g mask="url(#bl2-mask)">
                   <g clip-path="url(#bl2-clip)">
-                    <rect x="0" y="0" width="40" height="96" fill="url(#bl2-paper)" />
-                    <rect x="0" y="52" width="40" height="44" fill="url(#bl2-fold)" />
+                    <rect x="0" y="0" width="30" height="96" fill="#e0d5be" />
+                    <rect x="0" y="52" width="30" height="44" fill="url(#bl2-fold)" />
                   </g>
-                  <path d="M 24.5 0 C 24.5 38, 16 62, 4 78 C -0.5 84, 1.5 95.5, 16 95.5 L 39 95.5"
-                        fill="none" stroke="rgba(31, 27, 23, 0.27)" stroke-width="1" />
+                  <path d="M 24.5 0 C 24.5 34, 0.5 58, 0.5 82 A 15.5 13.5 0 0 0 16 95.5 L 29 95.5"
+                        fill="none" stroke="rgba(31, 27, 23, 0.28)" stroke-width="1" />
                 </g>
               </svg>
             </div>
 
             <div class="uni-back-top-page uni-back-top-1 uni-back-paper-tex">
-              <svg class="uni-back-bl-corner" viewBox="0 0 40 96" preserveAspectRatio="none">
+              <svg class="uni-back-bl-corner" viewBox="0 0 30 96" preserveAspectRatio="none">
                 <defs>
-                  <linearGradient id="bl1-paper" x1="0" y1="0" x2="40" y2="0" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#e1d7c1" />
-                    <stop offset="28%" stop-color="#eae1ce" />
-                    <stop offset="60%" stop-color="#e5dcc8" />
-                    <stop offset="100%" stop-color="#eae1ce" />
-                  </linearGradient>
                   <linearGradient id="bl1-fold" x1="0" y1="52" x2="0" y2="96" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#181512" stop-opacity="0" />
                     <stop offset="32%" stop-color="#fffef9" stop-opacity="0.42" />
@@ -905,25 +887,25 @@
                     <stop offset="90%" stop-color="#382f22" stop-opacity="0.25" />
                     <stop offset="100%" stop-color="#181512" stop-opacity="0.35" />
                   </linearGradient>
-                  <linearGradient id="bl1-feather" x1="25" y1="0" x2="39" y2="0" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="bl1-feather" x1="25" y1="0" x2="30" y2="0" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#ffffff" />
                     <stop offset="100%" stop-color="#000000" />
                   </linearGradient>
                   <mask id="bl1-mask">
-                    <rect x="0" y="0" width="26" height="96" fill="#ffffff" />
-                    <rect x="25" y="0" width="15" height="96" fill="url(#bl1-feather)" />
+                    <rect x="0" y="0" width="25.5" height="96" fill="#ffffff" />
+                    <rect x="25" y="0" width="5" height="96" fill="url(#bl1-feather)" />
                   </mask>
                   <clipPath id="bl1-clip">
-                    <path d="M 24.5 0 C 24.5 38, 16 62, 4 78 C -0.5 84, 1.5 95.5, 16 95.5 L 40 95.5 L 40 0 Z" />
+                    <path d="M 24.5 0 C 24.5 34, 0.5 58, 0.5 82 A 15.5 13.5 0 0 0 16 95.5 L 30 95.5 L 30 0 Z" />
                   </clipPath>
                 </defs>
                 <g mask="url(#bl1-mask)">
                   <g clip-path="url(#bl1-clip)">
-                    <rect x="0" y="0" width="40" height="96" fill="url(#bl1-paper)" />
-                    <rect x="0" y="52" width="40" height="44" fill="url(#bl1-fold)" />
+                    <rect x="0" y="0" width="30" height="96" fill="#eae1ce" />
+                    <rect x="0" y="52" width="30" height="44" fill="url(#bl1-fold)" />
                   </g>
-                  <path d="M 24.5 0 C 24.5 38, 16 62, 4 78 C -0.5 84, 1.5 95.5, 16 95.5 L 39 95.5"
-                        fill="none" stroke="rgba(31, 27, 23, 0.26)" stroke-width="1" />
+                  <path d="M 24.5 0 C 24.5 34, 0.5 58, 0.5 82 A 15.5 13.5 0 0 0 16 95.5 L 29 95.5"
+                        fill="none" stroke="rgba(31, 27, 23, 0.27)" stroke-width="1" />
                 </g>
               </svg>
             </div>
@@ -954,13 +936,13 @@
           <!-- LAYER 5: UPPER HALF + OUTWARD-ROUNDED BOTTOM-LEFT FOLD CORNER -->
           <div id="uni-top-shell">
             <!-- Seamless SVG Outward-Flaring Bottom-Left Folded Corner -->
-            <svg id="uni-bl-outward-corner" viewBox="0 0 40 96" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Seamless SVG Outward-Flaring Bottom-Left Folded Corner -->
+            <svg id="uni-bl-outward-corner" viewBox="0 0 30 96" preserveAspectRatio="none" aria-hidden="true">
               <defs>
-                <linearGradient id="bl-paper-grad" x1="0" y1="0" x2="40" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#ebe2cf" />
-                  <stop offset="28%" stop-color="#f2ecdf" />
-                  <stop offset="60%" stop-color="#eae1cf" />
-                  <stop offset="100%" stop-color="#f1eadb" />
+                <linearGradient id="bl-paper-grad" x1="0" y1="0" x2="30" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#e6dfd0" />
+                  <stop offset="50%" stop-color="#ece5d6" />
+                  <stop offset="100%" stop-color="#e8e0d1" />
                 </linearGradient>
                 <linearGradient id="bl-fold-grad" x1="0" y1="52" x2="0" y2="96" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#181512" stop-opacity="0" />
@@ -974,29 +956,29 @@
                   <stop offset="72%" stop-color="#b5a78c" />
                   <stop offset="100%" stop-color="#1f1b17" stop-opacity="0.32" />
                 </linearGradient>
-                <linearGradient id="bl-feather-grad" x1="25" y1="0" x2="39" y2="0" gradientUnits="userSpaceOnUse">
+                <linearGradient id="bl-feather-grad" x1="25" y1="0" x2="30" y2="0" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#ffffff" />
                   <stop offset="100%" stop-color="#000000" />
                 </linearGradient>
                 <mask id="bl-feather-mask">
-                  <rect x="0" y="0" width="26" height="96" fill="#ffffff" />
-                  <rect x="25" y="0" width="15" height="96" fill="url(#bl-feather-grad)" />
+                  <rect x="0" y="0" width="25.5" height="96" fill="#ffffff" />
+                  <rect x="25" y="0" width="5" height="96" fill="url(#bl-feather-grad)" />
                 </mask>
                 <filter id="bl-paper-grain" x="0" y="0" width="100%" height="100%">
                   <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="n" />
                   <feColorMatrix type="matrix" values="0.35 0 0 0 0.22  0.30 0 0 0 0.17  0.22 0 0 0 0.11  0 0 0 0.13 0" />
                 </filter>
                 <clipPath id="bl-flare-clip">
-                  <path d="M 24.5 0 C 24.5 38, 16 62, 4 78 C -0.5 84, 1.5 95.5, 16 95.5 L 40 95.5 L 40 0 Z" />
+                  <path d="M 24.5 0 C 24.5 34, 0.5 58, 0.5 82 A 15.5 13.5 0 0 0 16 95.5 L 30 95.5 L 30 0 Z" />
                 </clipPath>
               </defs>
               <g mask="url(#bl-feather-mask)">
                 <g clip-path="url(#bl-flare-clip)">
-                  <rect x="0" y="0" width="40" height="96" fill="url(#bl-paper-grad)" />
-                  <rect x="0" y="0" width="40" height="96" filter="url(#bl-paper-grain)" />
-                  <rect x="0" y="52" width="40" height="44" fill="url(#bl-fold-grad)" />
+                  <rect x="0" y="0" width="30" height="96" fill="url(#bl-paper-grad)" />
+                  <rect x="0" y="0" width="30" height="96" filter="url(#bl-paper-grain)" />
+                  <rect x="0" y="52" width="30" height="44" fill="url(#bl-fold-grad)" />
                 </g>
-                <path d="M 24.5 0 C 24.5 38, 16 62, 4 78 C -0.5 84, 1.5 95.5, 16 95.5 L 39 95.5"
+                <path d="M 24.5 0 C 24.5 34, 0.5 58, 0.5 82 A 15.5 13.5 0 0 0 16 95.5 L 29 95.5"
                       fill="none" stroke="url(#bl-stroke-grad)" stroke-width="1" />
               </g>
             </svg>
