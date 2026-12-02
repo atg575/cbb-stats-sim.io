@@ -84,7 +84,7 @@
           "wp2": 0.51,
           "ps1": 86,
           "ps2": 86,
-          "acc": "WRONG",
+          "acc": "TEAM",
           "cert": "50%+"
         },
         "Consensus Log5": {
@@ -2716,7 +2716,7 @@
           "wp2": 0.5131,
           "ps1": 64,
           "ps2": 64,
-          "acc": "WRONG",
+          "acc": "TEAM AND DIFF",
           "cert": "50%+"
         },
         "Consensus Log5": {
@@ -2732,7 +2732,7 @@
           "wp2": 0.5091,
           "ps1": 68,
           "ps2": 68,
-          "acc": "WRONG",
+          "acc": "TEAM AND DIFF",
           "cert": "50%+"
         },
         "Base": {

@@ -668,7 +668,7 @@
           "wp2": 0.5011,
           "ps1": 77,
           "ps2": 77,
-          "acc": "WRONG",
+          "acc": "TEAM AND DIFF",
           "cert": "50%+"
         }
       }
@@ -1028,7 +1028,7 @@
           "wp2": 0.5122,
           "ps1": 79,
           "ps2": 79,
-          "acc": "TOTAL",
+          "acc": "TEAM",
           "cert": "50%+"
         },
         "Live Log5": {

@@ -812,7 +812,7 @@
           "wp2": 0.4951,
           "ps1": 90,
           "ps2": 90,
-          "acc": "WRONG",
+          "acc": "TEAM",
           "cert": "50%+"
         },
         "Consensus Log5": {
@@ -1172,7 +1172,7 @@
           "wp2": 0.4932,
           "ps1": 74,
           "ps2": 74,
-          "acc": "TOTAL",
+          "acc": "TEAM",
           "cert": "50%+"
         }
       }
@@ -2644,7 +2644,7 @@
           "wp2": 0.5008,
           "ps1": 67,
           "ps2": 67,
-          "acc": "WRONG",
+          "acc": "TEAM AND DIFF",
           "cert": "50%+"
         },
         "Consensus Morey Z": {

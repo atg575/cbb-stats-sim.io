@@ -812,7 +812,7 @@
           "wp2": 0.4871,
           "ps1": 72,
           "ps2": 72,
-          "acc": "WRONG",
+          "acc": "TEAM AND DIFF",
           "cert": "50%+"
         },
         "Consensus Log5": {
@@ -1428,7 +1428,7 @@
           "wp2": 0.5002,
           "ps1": 86,
           "ps2": 86,
-          "acc": "WRONG",
+          "acc": "TEAM AND DIFF",
           "cert": "50%+"
         },
         "Consensus Log5": {
@@ -1452,7 +1452,7 @@
           "wp2": 0.5056,
           "ps1": 88,
           "ps2": 88,
-          "acc": "WRONG",
+          "acc": "TEAM AND DIFF",
           "cert": "50%+"
         }
       }
@@ -1956,7 +1956,7 @@
           "wp2": 0.5094,
           "ps1": 101,
           "ps2": 101,
-          "acc": "WRONG",
+          "acc": "TEAM AND DIFF",
           "cert": "50%+"
         }
       }

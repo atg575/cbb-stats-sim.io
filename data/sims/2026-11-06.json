@@ -356,7 +356,7 @@
           "wp2": 0.5061,
           "ps1": 82,
           "ps2": 82,
-          "acc": "TOTAL",
+          "acc": "TEAM",
           "cert": "50%+"
         },
         "Live Log5": {
@@ -372,7 +372,7 @@
           "wp2": 0.5084,
           "ps1": 82,
           "ps2": 82,
-          "acc": "TOTAL",
+          "acc": "TEAM",
           "cert": "50%+"
         },
         "Adj. Eff.": {
@@ -2868,7 +2868,7 @@
           "wp2": 0.509,
           "ps1": 79,
           "ps2": 79,
-          "acc": "WRONG",
+          "acc": "TEAM",
           "cert": "50%+"
         },
         "Consensus Morey Z": {
