@@ -199,21 +199,36 @@
   const TURN_KEY = 'cbb_newspaper_page_turn';
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function syncHeaderHeightVar() {
+    const hdr = document.querySelector('header');
+    if (hdr) {
+      document.documentElement.style.setProperty('--bs-hdr-h', `${hdr.offsetHeight}px`);
+    }
+  }
+
   function ensureTurnOverlay() {
+    syncHeaderHeightVar();
     let ov = document.getElementById('bs-page-turn-overlay');
     if (ov) return ov;
     ov = document.createElement('div');
     ov.id = 'bs-page-turn-overlay';
     ov.setAttribute('aria-hidden', 'true');
-    ov.innerHTML = `<div id="bs-turn-backdrop"></div><div id="bs-turn-sheet"></div>`;
+    ov.innerHTML = `
+      <div id="bs-turn-stage">
+        <div id="bs-turn-shadow"></div>
+        <div id="bs-turn-leaf">
+          <div class="bs-leaf-face bs-leaf-front"></div>
+          <div class="bs-leaf-face bs-leaf-back"></div>
+        </div>
+      </div>
+    `;
     document.body.appendChild(ov);
     return ov;
   }
 
   function clearTurnOverlay() {
     const ov = document.getElementById('bs-page-turn-overlay');
-    if (!ov) return;
-    ov.className = '';
+    if (ov) ov.className = '';
   }
 
   function playArrivalPageTurn() {
@@ -230,17 +245,27 @@
     }
     if (!payload || (Date.now() - payload.ts) > 4500) return;
 
-    // If arriving back at index.html via a page turn, skip the initial cloud veil so the turn lands directly on the broadsheet
+    // When turning back to index.html, bypass the cloud opening veil so the page turn lands cleanly
     const cloudVeil = document.getElementById('cloud-opening-veil');
     const entranceWrap = document.getElementById('uni-entrance-wrap');
     if (cloudVeil) cloudVeil.style.display = 'none';
     if (entranceWrap) entranceWrap.style.animation = 'none';
 
     const ov = ensureTurnOverlay();
-    const cls = payload.dir === 'backward' ? 'active turn-enter-backward' : 'active turn-enter-forward';
-    ov.className = cls;
+    // Force layout flush so the CSS animation always restarts cleanly
+    ov.className = '';
+    void ov.offsetWidth;
+    ov.className = payload.dir === 'backward' ? 'active turn-enter-backward' : 'active turn-enter-forward';
 
-    setTimeout(clearTurnOverlay, 470);
+    const leaf = document.getElementById('bs-turn-leaf');
+    let cleared = false;
+    const done = () => {
+      if (cleared) return;
+      cleared = true;
+      clearTurnOverlay();
+    };
+    if (leaf) leaf.addEventListener('animationend', done, { once: true });
+    setTimeout(done, 460);
   }
 
   let navigating = false;
@@ -279,18 +304,21 @@
     } catch {}
 
     const ov = ensureTurnOverlay();
+    ov.className = '';
+    void ov.offsetWidth;
     ov.className = dir === 'backward' ? 'active turn-exit-backward' : 'active turn-exit-forward';
 
     setTimeout(() => {
       window.location.href = destUrl.href;
-    }, 310);
+    }, 315);
   });
 
-  // Reset overlay cleanly if returning via browser back/forward cache
+window.addEventListener('resize', syncHeaderHeightVar);
   window.addEventListener('pageshow', (e) => {
     navigating = false;
     if (e.persisted) clearTurnOverlay();
   });
 
+  syncHeaderHeightVar();
   playArrivalPageTurn();
 })();

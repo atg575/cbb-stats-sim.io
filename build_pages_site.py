@@ -632,14 +632,25 @@ BRACKET_ALIASES = {
     "mississippi val.": "Mississippi Valley St.",
     "fla": "Florida", "tex": "Texas", "ari": "Arizona",
     "mia-fl": "Miami FL", "txtch": "Texas Tech", "stjn": "St. John's",
-    "santa barbara": "UC Santa Barbara"
+    "santa barbara": "UC Santa Barbara",
+    "uta": "UT Arlington",
+    "ut arlington": "UT Arlington",
+    "texas arlington": "UT Arlington",
+    "st marys": "Saint Mary's",
+    "st. mary's": "Saint Mary's",
+    "st mary's": "Saint Mary's",
+    "saint marys": "Saint Mary's",
+    "saint mary's college": "Saint Mary's",
+    "saint marys college": "Saint Mary's",
+    "st marys ca": "Saint Mary's",
 }
 
 NON_TEAM_LABELS = {
     "midwest", "east", "south", "west", "first four", "opening round", "final four",
     "minneapolis", "fort worth", "indianapolis", "greenville", "tampa",
     "oklahoma city", "lexington", "birmingham", "raleigh",
-    "sec", "big ten", "big 12", "acc", "big east", "pac-12"
+    "sec", "big ten", "big 12", "acc", "big east", "pac-12",
+    "saint francis", "st. francis", "saint francis pa", "saint francis (pa)",
 }
 
 DIRECTIONAL_PREFIXES = [
@@ -775,7 +786,14 @@ def build_team_matcher(teams):
         return None
 
     def match_team(raw):
-        s = re.sub(r"\([^)]*\)", "", raw)
+        s = (
+            str(raw or "")
+            .replace("\u2019", "'")
+            .replace("\u2018", "'")
+            .replace("—", "-")
+            .replace("–", "-")
+        )
+        s = re.sub(r"\([^)]*\)", "", s)
         s = re.sub(r"\b(AQ|At-Large|automatic qualifier|play-in|first four|opening round)\b", "", s, flags=re.I)
         s = re.sub(r"\s+", " ", s).strip(" -*•†‡#\u00a0")
         if not s or len(s) < 2:
@@ -787,6 +805,13 @@ def build_team_matcher(teams):
         hit = _try_direct(low)
         if hit:
             return hit
+
+        # Strip trailing "college"/"university" only after direct lookup fails (protects "Boston College")
+        no_suffix = re.sub(r"\s+(?:college|university)$", "", low).strip()
+        if no_suffix and no_suffix != low:
+            hit = _try_direct(no_suffix)
+            if hit:
+                return hit
 
         for pat, replacements in DIRECTIONAL_PREFIXES:
             if re.match(pat, low):
