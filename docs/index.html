@@ -265,11 +265,12 @@
     }
 
     /* LAYER 1: Folded-under wrap curl — aligned tangentially with outermost back page (-45px) */
+    /* LAYER 1: Folded-under wrap curl — concentrically aligned around the bottom-left fold */
     #uni-left-wrap-curl {
       position: absolute;
       top: -4px;
-      left: -45px;
-      width: 55px;
+      left: -32px;
+      width: 44px;
       height: 616px;
       z-index: 1;
       pointer-events: none;
@@ -281,66 +282,48 @@
     .curl-outer-sheet {
       position: absolute;
       inset: 0;
-      border-radius: 10px 0 0 16px / 14% 0 0 14px;
+      border-radius: 6px 0 0 44px / 10% 0 0 28px;
       border-left: 1px solid rgba(31, 27, 23, 0.34);
       border-top: 1px solid rgba(31, 27, 23, 0.24);
       border-bottom: 1px solid rgba(31, 27, 23, 0.34);
       background:
         var(--paper-fiber-svg),
-        repeating-linear-gradient(
-          to bottom,
-          transparent 0px,
-          transparent 9px,
-          rgba(24, 21, 18, 0.12) 9px,
-          rgba(24, 21, 18, 0.12) 11px
-        ),
         linear-gradient(
           to right,
           #e6dcc6 0%,
-          #f2ebdc 24%,
-          #d5c9b0 58%,
-          #9c8f77 86%,
+          #f2ebdc 26%,
+          #d5c9b0 62%,
+          #9c8f77 88%,
           #625746 100%
         );
       box-shadow:
-        -12px 14px 28px -8px rgba(10, 9, 8, 0.48),
-        inset 3px 0 8px rgba(255, 255, 255, 0.42);
+        -10px 12px 26px -8px rgba(10, 9, 8, 0.45),
+        inset 2px 0 6px rgba(255, 255, 255, 0.42);
       overflow: hidden;
     }
 
     .curl-inner-ridge-1 {
       position: absolute;
-      top: 12px;
-      bottom: 18px;
-      left: 7px;
-      right: 4px;
-      border-radius: 6px 0 0 0 / 16% 0 0 0;
+      top: 6px;
+      bottom: 0;
+      left: 5px;
+      right: 0;
+      border-radius: 4px 0 0 39px / 8% 0 0 26px;
       border-left: 1px solid rgba(31, 27, 23, 0.24);
+      border-bottom: 1px solid rgba(31, 27, 23, 0.26);
       background: linear-gradient(
         to right,
-        rgba(243, 237, 224, 0.86) 0%,
-        rgba(202, 189, 165, 0.52) 48%,
-        rgba(68, 60, 48, 0.48) 100%
+        rgba(243, 237, 224, 0.84) 0%,
+        rgba(202, 189, 165, 0.50) 52%,
+        rgba(68, 60, 48, 0.44) 100%
       );
     }
 
     .curl-inner-ridge-2 {
-      position: absolute;
-      top: 24px;
-      bottom: 32px;
-      left: 14px;
-      right: 2px;
-      border-radius: 4px 0 0 0 / 14% 0 0 0;
-      border-left: 1px solid rgba(31, 27, 23, 0.26);
-      background: linear-gradient(
-        to right,
-        rgba(230, 220, 199, 0.88) 0%,
-        rgba(172, 159, 134, 0.55) 48%,
-        rgba(46, 40, 32, 0.56) 100%
-      );
+      display: none;
     }
 
-    /* LAYER 3: Upper stacked back pages (top-left offset) */
+    /* LAYER 3: Upper stacked back pages (concentric rounded fold alignment) */
     #uni-back-top-stack {
       position: absolute;
       top: 0;
@@ -356,50 +339,62 @@
       bottom: 0;
       border-top-left-radius: 2px;
       border-top-right-radius: 2px;
-      border-bottom-left-radius: 0;
       border-bottom-right-radius: var(--fold-radius-br-x) var(--fold-radius-br-y);
       border-top: 1px solid rgba(31, 27, 23, 0.25);
       border-left: 1px solid rgba(31, 27, 23, 0.25);
       border-right: 1px solid rgba(31, 27, 23, 0.22);
       border-bottom: none;
+      overflow: hidden;
     }
+
+    /* Matching cylindrical fold shading across each stacked back sheet */
+    .uni-back-top-page::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 44px;
+      pointer-events: none;
+      opacity: var(--fold-shade);
+      background: linear-gradient(
+        to bottom,
+        rgba(24, 21, 18, 0) 0%,
+        rgba(255, 254, 249, 0.36) 32%,
+        rgba(140, 124, 98, 0.14) 68%,
+        rgba(56, 47, 34, 0.26) 90%,
+        rgba(24, 21, 18, 0.36) 100%
+      );
+      border-bottom: 1px solid rgba(31, 27, 23, 0.28);
+      border-bottom-left-radius: inherit;
+      border-bottom-right-radius: inherit;
+    }
+
     .uni-back-top-1 {
       z-index: 3;
       top: -6px; left: -7px; right: 7px;
+      border-bottom-left-radius: calc(19px * var(--fold-shade)) calc(16px * var(--fold-shade));
       background-color: var(--paper-layer-1);
       box-shadow: -5px 0 14px -6px rgba(10, 9, 8, 0.30);
     }
     .uni-back-top-2 {
       z-index: 2;
       top: -12px; left: -14px; right: 14px;
+      border-bottom-left-radius: calc(26px * var(--fold-shade)) calc(20px * var(--fold-shade));
       background-color: var(--paper-layer-2);
       box-shadow: -9px 0 22px -8px rgba(10, 9, 8, 0.36);
     }
     .uni-back-top-3 {
       z-index: 1;
       top: -18px; left: -21px; right: 21px;
+      border-bottom-left-radius: calc(33px * var(--fold-shade)) calc(24px * var(--fold-shade));
       background-color: var(--paper-layer-3);
       box-shadow: -14px 4px 36px -10px rgba(10, 9, 8, 0.48);
     }
 
-    /* Outward-rounded folded bottom-left corners for the 3 stacked back pages */
-    .uni-back-bl-corner {
-      position: absolute;
-      left: -25px;
-      bottom: 0;
-      width: 30px;
-      height: 96px;
-      pointer-events: none;
-      opacity: var(--fold-shade);
-      transform-origin: 25px 100%;
-      transform: scaleX(var(--fold-shade));
-      filter: drop-shadow(-3px 0 4px rgba(10, 9, 8, 0.14));
-      will-change: transform, opacity;
-    }
-
     #uni-folded-cast-shadow {
       position: absolute;
-      left: -14px;
+      left: -8px;
       right: 6px;
       bottom: -4px;
       height: 36px;
@@ -499,26 +494,10 @@
       border-bottom: none;
       border-top-left-radius: 2px;
       border-top-right-radius: 2px;
-      border-bottom-left-radius: 0; /* never curves inward — outward flare below handles the fold */
+      border-bottom-left-radius: calc(12px * var(--fold-shade)) calc(12px * var(--fold-shade));
       border-bottom-right-radius: var(--fold-radius-br-x) var(--fold-radius-br-y);
       box-shadow: none;
       overflow: hidden;
-    }
-
-    /* Outward-rounded bottom-left folded corner for the front sheet */
-    #uni-bl-outward-corner {
-      position: absolute;
-      left: -24px;
-      bottom: 0;
-      width: 30px;
-      height: 96px;
-      z-index: 6;
-      pointer-events: none;
-      opacity: var(--fold-shade);
-      transform-origin: 24px 100%;
-      transform: scaleX(var(--fold-shade));
-      filter: drop-shadow(-3px 0 4px rgba(10, 9, 8, 0.12));
-      will-change: transform, opacity;
     }
 
     #uni-top-fold-curve {
@@ -538,7 +517,7 @@
         rgba(24, 21, 18, 0.34) 100%
       );
       border-bottom: 1px solid rgba(31, 27, 23, 0.30);
-      border-bottom-left-radius: 0;
+      border-bottom-left-radius: inherit;
       border-bottom-right-radius: inherit;
     }
 
@@ -739,7 +718,10 @@
       <!-- Page Links -->
       <nav id="main-nav" class="flex flex-wrap items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 gap-1" aria-label="Main Navigation">
         <a href="index.html" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
-          Home
+            Home
+        </a>
+        <a href="schedule.html" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
+            Schedule
         </a>
         <a href="ratings.html" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
           Power Ratings
@@ -814,8 +796,12 @@
           </div>
 
           <!-- LAYER 3: 3 Extra Stacked Back Pages — Upper Half (top-left offset) -->
-          <div id="uni-back-top-stack" aria-hidden="true">
-            <div id="uni-folded-cast-shadow"></div>
+            <div id="uni-back-top-stack" aria-hidden="true">
+                <div id="uni-folded-cast-shadow"></div>
+                <div class="uni-back-top-page uni-back-top-3 uni-back-paper-tex"></div>
+                <div class="uni-back-top-page uni-back-top-2 uni-back-paper-tex"></div>
+                <div class="uni-back-top-page uni-back-top-1 uni-back-paper-tex"></div>
+            </div>
 
             <div class="uni-back-top-page uni-back-top-3 uni-back-paper-tex">
               <svg class="uni-back-bl-corner" viewBox="0 0 30 96" preserveAspectRatio="none">
@@ -941,54 +927,7 @@
 
           <!-- LAYER 5: UPPER HALF + OUTWARD-ROUNDED BOTTOM-LEFT FOLD CORNER -->
           <div id="uni-top-shell">
-            <!-- Seamless SVG Outward-Flaring Bottom-Left Folded Corner -->
-            <!-- Seamless SVG Outward-Flaring Bottom-Left Folded Corner -->
-            <svg id="uni-bl-outward-corner" viewBox="0 0 30 96" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="bl-paper-grad" x1="0" y1="0" x2="30" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#e6dfd0" />
-                  <stop offset="50%" stop-color="#ece5d6" />
-                  <stop offset="100%" stop-color="#e8e0d1" />
-                </linearGradient>
-                <linearGradient id="bl-fold-grad" x1="0" y1="52" x2="0" y2="96" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#181512" stop-opacity="0" />
-                  <stop offset="32%" stop-color="#fffef9" stop-opacity="0.48" />
-                  <stop offset="68%" stop-color="#9b8c72" stop-opacity="0.14" />
-                  <stop offset="90%" stop-color="#382f22" stop-opacity="0.24" />
-                  <stop offset="100%" stop-color="#181512" stop-opacity="0.34" />
-                </linearGradient>
-                <linearGradient id="bl-stroke-grad" x1="0" y1="0" x2="0" y2="96" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#c9bca2" />
-                  <stop offset="72%" stop-color="#b5a78c" />
-                  <stop offset="100%" stop-color="#1f1b17" stop-opacity="0.32" />
-                </linearGradient>
-                <linearGradient id="bl-feather-grad" x1="25" y1="0" x2="30" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#ffffff" />
-                  <stop offset="100%" stop-color="#000000" />
-                </linearGradient>
-                <mask id="bl-feather-mask">
-                  <rect x="0" y="0" width="25.5" height="96" fill="#ffffff" />
-                  <rect x="25" y="0" width="5" height="96" fill="url(#bl-feather-grad)" />
-                </mask>
-                <filter id="bl-paper-grain" x="0" y="0" width="100%" height="100%">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="n" />
-                  <feColorMatrix type="matrix" values="0.35 0 0 0 0.22  0.30 0 0 0 0.17  0.22 0 0 0 0.11  0 0 0 0.13 0" />
-                </filter>
-                <clipPath id="bl-flare-clip">
-                  <path d="M 24.5 0 C 24.5 34, 0.5 58, 0.5 82 A 15.5 13.5 0 0 0 16 95.5 L 30 95.5 L 30 0 Z" />
-                </clipPath>
-              </defs>
-              <g mask="url(#bl-feather-mask)">
-                <g clip-path="url(#bl-flare-clip)">
-                  <rect x="0" y="0" width="30" height="96" fill="url(#bl-paper-grad)" />
-                  <rect x="0" y="0" width="30" height="96" filter="url(#bl-paper-grain)" />
-                  <rect x="0" y="52" width="30" height="44" fill="url(#bl-fold-grad)" />
-                </g>
-                <path d="M 24.5 0 C 24.5 34, 0.5 58, 0.5 82 A 15.5 13.5 0 0 0 16 95.5 L 29 95.5"
-                      fill="none" stroke="url(#bl-stroke-grad)" stroke-width="1" />
-              </g>
-            </svg>
-
+            
             <article id="uni-top-half" class="uni-newsprint-surface px-5 sm:px-8 pt-5 pb-5">
               <!-- Masthead -->
               <div class="uni-rule-b pb-2 text-center">
