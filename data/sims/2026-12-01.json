@@ -2860,44 +2860,56 @@
     {
       "t1": "oregon",
       "t2": "ucla",
-      "s1": null,
-      "s2": null,
+      "s1": 73,
+      "s2": 88,
       "models": {
         "Live Morey Z": {
           "wp1": 0.2972,
           "wp2": 0.7028,
           "ps1": 83,
-          "ps2": 90
+          "ps2": 90,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.2608,
           "wp2": 0.7391,
           "ps1": 80,
-          "ps2": 89
+          "ps2": 89,
+          "acc": "ALL",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.2706,
           "wp2": 0.7293,
           "ps1": 81,
-          "ps2": 90
+          "ps2": 90,
+          "acc": "ALL",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.2631,
           "wp2": 0.7368,
           "ps1": 80,
-          "ps2": 89
+          "ps2": 89,
+          "acc": "ALL",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.3141,
           "wp2": 0.6857,
           "ps1": 78,
-          "ps2": 85
+          "ps2": 85,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.4863,
           "wp2": 0.5136,
           "ps1": 92,
-          "ps2": 92
+          "ps2": 92,
+          "acc": "TEAM",
+          "cert": "50%+"
         }
       }
     },
