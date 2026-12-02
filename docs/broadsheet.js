@@ -1,24 +1,51 @@
-// docs/broadsheet.js — Shared Masthead, Nav Highlight Fix & Chart.js Newsprint Ink Plugin
+// docs/broadsheet.js — Shared Masthead, Nav Sync, Editorial Ink Palette & 3D Back-and-Forth Page Turn
 (() => {
   'use strict';
 
+  const PAGE_ORDER = [
+    'index.html',
+    'schedule.html',
+    'ratings.html',
+    'models.html',
+    'climate.html',
+    'bracket.html'
+  ];
+
+  const NAV_ITEMS = [
+    { href: 'index.html', label: 'Home' },
+    { href: 'schedule.html', label: 'Schedule' },
+    { href: 'ratings.html', label: 'Power Ratings' },
+    { href: 'models.html', label: 'Model Performance' },
+    { href: 'climate.html', label: 'Climate & Lab' },
+    { href: 'bracket.html', label: 'Bracketology' }
+  ];
+
   const curPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
 
-  // 1. Fix active navigation pill across all pages (even if <nav> is missing id="main-nav")
-  document.querySelectorAll('header nav a').forEach((a) => {
-    const href = (a.getAttribute('href') || '').toLowerCase();
-    const isMatch = href === curPage || (curPage === '' && href === 'index.html');
-    if (isMatch) {
-      a.classList.remove('text-slate-300', 'hover:text-white');
-      a.classList.add('bg-orange-500', 'text-white', 'shadow');
-    } else {
-      a.classList.remove('bg-orange-500', 'text-white', 'shadow');
-      a.classList.add('text-slate-300', 'hover:text-white');
-    }
-  });
+  // -------------------------------------------------------------------------
+  // 1. SYNC 6-PAGE NAVIGATION & ACTIVE HIGHLIGHT ACROSS EVERY PAGE
+  // -------------------------------------------------------------------------
+  const headerNav = document.querySelector('header nav');
+  if (headerNav) {
+    headerNav.id = 'main-nav';
+    headerNav.innerHTML = NAV_ITEMS.map((item) => {
+      const isMatch = item.href === curPage || (curPage === '' && item.href === 'index.html');
+      const cls = isMatch
+        ? 'px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-orange-500 text-white shadow'
+        : 'px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white';
+      return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
+    }).join('');
+  }
 
-  // 2. Inject interior "The Consensus" broadsheet section masthead at top of <main>
+  // -------------------------------------------------------------------------
+  // 2. INJECT INTERIOR BROADSHEET SECTION MASTHEAD
+  // -------------------------------------------------------------------------
   const SECTION_META = {
+    'schedule.html': {
+      code: 'Daily Schedule & Results',
+      title: 'Today’s Slate, Tipoff Times & Model Dots',
+      sub: 'Scheduled games sorted chronologically by tipoff, completed finals sorted latest to earliest, with 6-model accuracy dots.'
+    },
     'ratings.html': {
       code: 'Section A • Power Ratings',
       title: 'Power Ratings & National Comparisons',
@@ -26,8 +53,8 @@
     },
     'models.html': {
       code: 'Section B • Model Performance',
-      title: 'Simulation Models & Daily Slate Ledger',
-      sub: '6 simulation engines audited across 10 confidence tiers, cross-model agreement cohorts & daily game grades.'
+      title: 'Simulation Models & Accuracy Matrix',
+      sub: '6 simulation engines audited across 10 confidence tiers, cross-model agreement cohorts & historical game logs.'
     },
     'climate.html': {
       code: 'Section C • Climate & Matchup Lab',
@@ -74,23 +101,37 @@
     }
   }
 
-  // 3. Restyle all Chart.js charts (ratings, models, climate) to crisp print ink on newsprint
+  // -------------------------------------------------------------------------
+  // 3. EDITORIAL PRINT-INK PALETTE FOR CHARTS & INLINE MODEL DOTS / BARS
+  // -------------------------------------------------------------------------
+  const EDITORIAL_PALETTE = {
+    'Live Morey Z': '#9a3412',      // Burnt Sienna
+    'Consensus Morey Z': '#1e4e68', // Prussian Press Blue
+    'Live Log5': '#6b2d5c',         // Oxblood Plum
+    'Consensus Log5': '#1b5e58',    // Verdigris Teal
+    'Adj. Eff.': '#3f6212',         // Editorial Olive
+    'Base': '#a16207'               // Antique Ochre
+  };
+  window.CONSENSUS_MODEL_COLORS = EDITORIAL_PALETTE;
+
+  // Remap legacy neon hex/rgb values to the vintage newsprint ink palette
   const INK_REMAP = {
-    '#f97316': '#c2410c', // orange -> burnt sienna
-    '#38bdf8': '#0369a1', // sky -> print blue
-    '#10b981': '#047857', // emerald -> forest ink
-    '#a855f7': '#7e22ce', // purple -> deep plum
-    '#2dd4bf': '#0f766e', // teal -> deep teal
-    '#facc15': '#b45309', // yellow -> readable ochre
-    '#64748b': '#6f675b'  // slate -> warm newsprint muted
+    '#f97316': '#9a3412', 'rgb(249, 115, 22)': '#9a3412',
+    '#38bdf8': '#1e4e68', 'rgb(56, 189, 248)': '#1e4e68',
+    '#a855f7': '#6b2d5c', 'rgb(168, 85, 247)': '#6b2d5c',
+    '#2dd4bf': '#1b5e58', 'rgb(45, 212, 191)': '#1b5e58',
+    '#10b981': '#3f6212', 'rgb(16, 185, 129)': '#3f6212',
+    '#facc15': '#a16207', 'rgb(250, 204, 21)': '#a16207',
+    '#64748b': '#786f62', 'rgb(100, 116, 139)': '#786f62'
   };
 
   const mapInkColor = (val) => {
-    if (typeof val === 'string') return INK_REMAP[val.toLowerCase()] || val;
-    if (Array.isArray(val)) return val.map((c) => INK_REMAP[String(c).toLowerCase()] || c);
+    if (typeof val === 'string') return INK_REMAP[val.toLowerCase().trim()] || val;
+    if (Array.isArray(val)) return val.map((c) => INK_REMAP[String(c).toLowerCase().trim()] || c);
     return val;
   };
 
+  // Patch Chart.js charts automatically
   if (typeof window.Chart !== 'undefined') {
     window.Chart.register({
       id: 'consensusNewsprintInk',
@@ -99,14 +140,10 @@
         Object.values(scales).forEach((axis) => {
           if (!axis) return;
           if (axis.grid && axis.grid.display !== false) {
-            axis.grid.color = 'rgba(31, 27, 23, 0.14)';
+            axis.grid.color = 'rgba(31, 27, 23, 0.13)';
           }
-          if (axis.ticks) {
-            axis.ticks.color = '#4a443b';
-          }
-          if (axis.title) {
-            axis.title.color = '#4a443b';
-          }
+          if (axis.ticks) axis.ticks.color = '#4a443b';
+          if (axis.title) axis.title.color = '#4a443b';
           axis.border = { ...(axis.border || {}), color: 'rgba(31, 27, 23, 0.35)' };
         });
 
@@ -134,4 +171,126 @@
       }
     });
   }
+
+  // Also remap inline model dots & progress bars rendered dynamically on models.html / climate.html
+  function remapInlineModelColors(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('[style*="background-color"]').forEach((el) => {
+      const cur = (el.style.backgroundColor || '').toLowerCase().trim();
+      if (INK_REMAP[cur]) el.style.backgroundColor = INK_REMAP[cur];
+    });
+  }
+
+  if (mainEl && !document.getElementById('uni-scroll-stage')) {
+    remapInlineModelColors(mainEl);
+    const mo = new MutationObserver((mutations) => {
+      mutations.forEach((m) => {
+        m.addedNodes.forEach((node) => {
+          if (node.nodeType === 1) remapInlineModelColors(node);
+        });
+      });
+    });
+    mo.observe(mainEl, { childList: true, subtree: true });
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. 3D BACK-AND-FORTH NEWSPAPER PAGE-TURN TRANSITION
+  // -------------------------------------------------------------------------
+  const TURN_KEY = 'cbb_newspaper_page_turn';
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function ensureTurnOverlay() {
+    let ov = document.getElementById('bs-page-turn-overlay');
+    if (ov) return ov;
+    ov = document.createElement('div');
+    ov.id = 'bs-page-turn-overlay';
+    ov.setAttribute('aria-hidden', 'true');
+    ov.innerHTML = `<div id="bs-turn-backdrop"></div><div id="bs-turn-sheet"></div>`;
+    document.body.appendChild(ov);
+    return ov;
+  }
+
+  function clearTurnOverlay() {
+    const ov = document.getElementById('bs-page-turn-overlay');
+    if (!ov) return;
+    ov.className = '';
+  }
+
+  function playArrivalPageTurn() {
+    if (prefersReduced) return;
+    let payload = null;
+    try {
+      const raw = sessionStorage.getItem(TURN_KEY);
+      if (raw) {
+        payload = JSON.parse(raw);
+        sessionStorage.removeItem(TURN_KEY);
+      }
+    } catch {
+      return;
+    }
+    if (!payload || (Date.now() - payload.ts) > 4500) return;
+
+    // If arriving back at index.html via a page turn, skip the initial cloud veil so the turn lands directly on the broadsheet
+    const cloudVeil = document.getElementById('cloud-opening-veil');
+    const entranceWrap = document.getElementById('uni-entrance-wrap');
+    if (cloudVeil) cloudVeil.style.display = 'none';
+    if (entranceWrap) entranceWrap.style.animation = 'none';
+
+    const ov = ensureTurnOverlay();
+    const cls = payload.dir === 'backward' ? 'active turn-enter-backward' : 'active turn-enter-forward';
+    ov.className = cls;
+
+    setTimeout(clearTurnOverlay, 470);
+  }
+
+  let navigating = false;
+  document.addEventListener('click', (e) => {
+    if (prefersReduced || navigating) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    if (link.target === '_blank' || link.hasAttribute('download')) return;
+
+    const rawHref = link.getAttribute('href') || '';
+    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('javascript:')) return;
+
+    let destUrl;
+    try {
+      destUrl = new URL(link.href, window.location.href);
+    } catch {
+      return;
+    }
+    if (destUrl.origin !== window.location.origin) return;
+
+    const destPage = (destUrl.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (!destPage.endsWith('.html')) return;
+    if (destPage === curPage && destUrl.search === window.location.search) return;
+
+    e.preventDefault();
+    navigating = true;
+
+    const curIdx = PAGE_ORDER.indexOf(curPage);
+    const destIdx = PAGE_ORDER.indexOf(destPage);
+    const dir = (curIdx !== -1 && destIdx !== -1 && destIdx < curIdx) ? 'backward' : 'forward';
+
+    try {
+      sessionStorage.setItem(TURN_KEY, JSON.stringify({ dir, from: curPage, to: destPage, ts: Date.now() }));
+    } catch {}
+
+    const ov = ensureTurnOverlay();
+    ov.className = dir === 'backward' ? 'active turn-exit-backward' : 'active turn-exit-forward';
+
+    setTimeout(() => {
+      window.location.href = destUrl.href;
+    }, 310);
+  });
+
+  // Reset overlay cleanly if returning via browser back/forward cache
+  window.addEventListener('pageshow', (e) => {
+    navigating = false;
+    if (e.persisted) clearTurnOverlay();
+  });
+
+  playArrivalPageTurn();
 })();
