@@ -30,14 +30,17 @@ def normalize_name(name):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def get_accuracy(pred_away, pred_home, act_away, act_home):
+def get_accuracy(pred_away, pred_home, act_away, act_home, prob_away=None, prob_home=None):
     pred_margin = pred_away - pred_home
     act_margin = act_away - act_home
     
     pred_total = pred_away + pred_home
     act_total = act_away + act_home
     
-    pred_winner = "Away" if pred_away > pred_home else "Home" if pred_home > pred_away else "Tie"
+    if prob_away is not None and prob_home is not None and prob_away != prob_home:
+        pred_winner = "Away" if prob_away > prob_home else "Home"
+    else:
+        pred_winner = "Away" if pred_away > pred_home else "Home" if pred_home > pred_away else "Tie"
     act_winner = "Away" if act_away > act_home else "Home" if act_home > act_away else "Tie"
     
     margin_diff = abs(pred_margin - act_margin)
@@ -228,7 +231,10 @@ def grade_games(url_date):
                 if pred_home_win > 1.0:
                     pred_home_win /= 100.0
 
-                m_data["acc"] = get_accuracy(pred_away_score, pred_home_score, act_away, act_home)
+                m_data["acc"] = get_accuracy(
+                    pred_away_score, pred_home_score, act_away, act_home,
+                    pred_away_win, pred_home_win
+                )
                 m_data["cert"] = get_certainty(pred_away_win, pred_home_win)
             except (KeyError, ValueError, TypeError):
                 continue
