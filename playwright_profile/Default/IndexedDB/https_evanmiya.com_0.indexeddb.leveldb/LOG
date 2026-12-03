@@ -1,5 +1,14 @@
-2026/12/02-07:13:14.547 9c6784 Reusing MANIFEST /Users/alexvazquez/Coding/cbb_stats/playwright_profile/Default/IndexedDB/https_evanmiya.com_0.indexeddb.leveldb/MANIFEST-000001
-2026/12/02-07:13:14.547 9c6784 Recovering log #154
-2026/12/02-07:13:14.548 9c6784 Reusing old log /Users/alexvazquez/Coding/cbb_stats/playwright_profile/Default/IndexedDB/https_evanmiya.com_0.indexeddb.leveldb/000154.log 
-2026/12/02-07:13:14.548 9c6784 Delete type=2 #152
-2026/12/02-07:13:14.562 9c6788 Manual compaction at level-0 from '\x00+\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00,\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/12/03-06:24:32.506 a88c7a Reusing MANIFEST /Users/alexvazquez/Coding/cbb_stats/playwright_profile/Default/IndexedDB/https_evanmiya.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/12/03-06:24:32.506 a88c7a Recovering log #158
+2026/12/03-06:24:32.507 a88c7a Reusing old log /Users/alexvazquez/Coding/cbb_stats/playwright_profile/Default/IndexedDB/https_evanmiya.com_0.indexeddb.leveldb/000158.log 
+2026/12/03-06:24:32.507 a88c7a Delete type=2 #156
+2026/12/03-06:24:32.531 a88c7a Level-0 table #163: started
+2026/12/03-06:24:32.532 a88c7a Level-0 table #163: 7797 bytes OK
+2026/12/03-06:24:32.533 a88c7a Delete type=0 #158
+2026/12/03-06:24:32.534 a88c7a Manual compaction at level-0 from '\x00-\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00.\x00\x00\x00' @ 0 : 0; will stop at '\x00-\x00\x00\x05' @ 3259 : 1
+2026/12/03-06:24:32.534 a88c7a Compacting 1@0 + 1@1 files
+2026/12/03-06:24:32.535 a88c7a Generated table #164@0: 80 keys, 1594 bytes
+2026/12/03-06:24:32.535 a88c7a Compacted 1@0 + 1@1 files => 1594 bytes
+2026/12/03-06:24:32.536 a88c7a compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/12/03-06:24:32.536 a88c7a Delete type=2 #163
+2026/12/03-06:24:32.536 a88c7a Manual compaction at level-0 from '\x00-\x00\x00\x05' @ 3259 : 1 .. '\x00.\x00\x00\x00' @ 0 : 0; will stop at (end)
