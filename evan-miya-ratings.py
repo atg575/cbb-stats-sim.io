@@ -59,6 +59,39 @@ def force_numeric_columns(df):
 
     return df
 
+REG_CORE_COLS = [
+    "Rank", "Team", "Conf", "O-Rate", "D-Rate", "Net Rating",
+    "Opponent Tilt", "Pace Tilt", "Off Rank", "Def Rank", "True Tempo",
+    "Tempo Rank", "Injury Rank", "Home Rank",
+]
+
+INJ_CORE_COLS = [
+    "Rank", "Rank With Injuries", "Team", "Conf", "O-Rate", "D-Rate", "Net Rating",
+    "Opponent Tilt", "Pace Tilt", "Off Rank", "Def Rank", "True Tempo",
+    "Tempo Rank", "Home Rank",
+]
+
+def enforce_column_schema(df, core_cols, label):
+    """Locks core EvanMiya columns into stable positions and pushes extra/new columns to the end."""
+    if df.empty:
+        return df
+
+    missing = [c for c in core_cols if c not in df.columns]
+    if missing:
+        raise ValueError(
+            f"[{label}] EvanMiya columns changed! Missing {missing}. Found: {list(df.columns)}"
+        )
+
+    extras = [c for c in df.columns if c not in core_cols]
+    df = df[core_cols + extras]
+
+    t_min, t_max = df["True Tempo"].min(), df["True Tempo"].max()
+    if not (55 <= t_min <= 85 and 55 <= t_max <= 85):
+        raise ValueError(
+            f"[{label}] Unexpected True Tempo range ({t_min}..{t_max}) — check column mapping!"
+        )
+    return df
+
 def extract_grid_data(page):
     script = """
     () => {
@@ -113,6 +146,7 @@ def get_evanmiya_data_persistent():
         regular_df = extract_grid_data(page)
         regular_df = clean_dataframe(regular_df)
         regular_df = force_numeric_columns(regular_df)
+        regular_df = enforce_column_schema(regular_df, REG_CORE_COLS, "regular")
 
         print("Switching to Injured Ratings...")
         try:
@@ -127,6 +161,7 @@ def get_evanmiya_data_persistent():
             injured_df = extract_grid_data(page)
             injured_df = clean_dataframe(injured_df)
             injured_df = force_numeric_columns(injured_df)
+            injured_df = enforce_column_schema(injured_df, INJ_CORE_COLS, "injured")
         except Exception as e:
             print(f"Could not switch to injured ratings: {e}")
             injured_df = pd.DataFrame()
