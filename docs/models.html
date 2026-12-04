@@ -275,8 +275,8 @@
             Simulation Model Performance &amp; Confidence Category Explorer
           </h2>
           <p class="text-xs sm:text-sm text-slate-300 max-w-3xl">
-            Drag the slider, use left/right arrow keys, or click any pill below to flip through all 10 confidence &amp; outcome categories (<span class="text-orange-300 font-mono">90%+, 75%+, 60%+, 50%+, SUPER ALLS, ALL, TEAM AND DIFF, TEAM, CORRECT, TOTAL</span>).
-          </p>
+         Drag the slider, use left/right arrow keys, or click any pill below to flip through all 10 outcome &amp; confidence categories (<span class="text-orange-300 font-mono">CORRECT, SUPER ALLS, ALL, TEAM AND DIFF, TEAM, TOTAL, 90%+, 75%+, 60%+, 50%+</span>).
+       </p>
         </div>
 
         <!-- Date Window & Accounting Source Controls -->
@@ -321,16 +321,16 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <span id="slider-active-badge" class="px-3 py-1 rounded-lg bg-orange-500 text-white font-extrabold text-sm sm:text-base mono-num shadow">
-              1 / 10: 90%+
-            </span>
-            <div>
-              <h3 id="slider-active-title" class="text-sm sm:text-base font-bold text-white">
-                90%+ Confidence Bucket Win Accuracy
-              </h3>
-              <p id="slider-active-desc" class="text-xs text-slate-400">
-                Win prediction accuracy when projected win probability is 90.0% or higher.
-              </p>
-            </div>
+           1 / 10: CORRECT
+         </span>
+         <div>
+           <h3 id="slider-active-title" class="text-sm sm:text-base font-bold text-white">
+             CORRECT Winner Rate (Combined Straight-Up Accuracy)
+           </h3>
+           <p id="slider-active-desc" class="text-xs text-slate-400">
+             Overall straight-up winner accuracy across all graded games (TEAM + TEAM AND DIFF + ALL + SUPER ALL).
+           </p>
+         </div>
           </div>
 
           <div class="flex items-center gap-2">
@@ -351,8 +351,8 @@
       </div>
     </div>
 
-    <!-- 6 Model Performance Cards -->
-    <div id="model-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5"></div>
+    <!-- 6 Model Performance Cards + All 6 Agree Card (Ordered by Active Category Score) -->
+ <div id="model-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3"></div>
 
     <!-- Model Agreement Performance Cards (4 Cohorts) -->
     <section class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-xl space-y-4">
@@ -395,7 +395,7 @@
             <p class="text-xs text-slate-400">Day-by-day progression across all graded slates for the active slider category</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button id="trend-btn-all" type="button" onclick="toggleAllTrendLines(true)" class="px-2 py-1 rounded text-[11px] bg-orange-500 text-white font-semibold">All 6</button>
+            <button id="trend-btn-all" type="button" onclick="toggleAllTrendLines(true)" class="px-2 py-1 rounded text-[11px] bg-orange-500 text-white font-semibold">All</button>
             <button id="trend-btn-top3" type="button" onclick="toggleAllTrendLines(false)" class="px-2 py-1 rounded text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">Top 3</button>
           </div>
         </div>
@@ -409,7 +409,7 @@
     <div class="bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-800 shadow-xl space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 class="text-base font-bold text-white">Complete 6-Model × 10-Category Performance Matrix</h3>
+          <h3 class="text-base font-bold text-white">Complete 6-Model + Unanimous Consensus × 10-Category Matrix</h3>
           <p class="text-xs text-slate-400">Click any column header or cell to snap the slider directly to that category.</p>
         </div>
         <div id="matrix-summary-note" class="text-xs text-slate-400 mono-num">
@@ -425,64 +425,6 @@
       </div>
     </div>
 
-    <!-- MOVED TO DAILY SCHEDULE PAGE -->
-<section class="bg-slate-900 rounded-2xl p-5 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
-  <div>
-    <span class="text-xs font-bold uppercase tracking-wider text-orange-400">Daily Slate &amp; Live Schedule</span>
-    <h3 class="text-base sm:text-lg font-extrabold text-white">Today’s Scheduled Games &amp; Graded Results Moved to Schedule</h3>
-    <p class="text-xs text-slate-400">Browse day-by-day tipoff times, latest-to-earliest finals, and interactive 6-model prediction dots.</p>
-  </div>
-  <a href="schedule.html" class="px-4 py-2 rounded-lg bg-orange-500 text-white text-xs font-mono font-bold transition">
-    Open Daily Schedule →
-  </a>
-</section>
-
-    <!-- Graded Simulation Game Log Explorer -->
-    <div class="bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-800 shadow-xl space-y-4">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div>
-          <h3 class="text-base font-bold text-white">Graded Simulation Game Log Explorer</h3>
-          <p class="text-xs text-slate-400">Inspect individual games matching your selected category, model, or team search.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="game-log-model-select" onchange="renderGameLogTable(); renderTodayPredictions();" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-orange-500">
-            <option value="Live Morey Z">Model: Live Morey Z</option>
-            <option value="Consensus Morey Z">Model: Consensus Morey Z</option>
-            <option value="Live Log5">Model: Live Log5</option>
-            <option value="Consensus Log5">Model: Consensus Log5</option>
-            <option value="Adj. Eff.">Model: Adj. Eff.</option>
-            <option value="Base">Model: Base</option>
-          </select>
-          <select id="game-log-sync-cat" onchange="renderGameLogTable()" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-orange-500">
-            <option value="SYNC">Match Active Slider Category</option>
-            <option value="ALL_GAMES">Show All Graded Games in Window</option>
-          </select>
-          <input id="game-log-search" type="text" oninput="renderGameLogTable()" placeholder="Search matchup team..." class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-orange-500" />
-        </div>
-      </div>
-
-      <div class="text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
-        <span id="game-log-count-label" class="mono-num font-semibold text-slate-200">Showing games...</span>
-        <span>Key: <strong class="text-purple-400">SUPER ALL</strong> (Exact) • <strong class="text-emerald-400">ALL</strong> (Win+Diff+Tot) • <strong class="text-sky-400">TEAM AND DIFF</strong> (Win+Diff) • <strong class="text-teal-300">TEAM</strong> (Win) • <strong class="text-amber-400">TOTAL</strong> (Tot Only)</span>
-      </div>
-
-      <div class="overflow-x-auto max-h-[460px]">
-        <table class="w-full text-left border-collapse">
-          <thead class="bg-slate-950 sticky top-0 z-10 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800">
-            <tr>
-              <th class="py-2.5 px-3 whitespace-nowrap">Date</th>
-              <th class="py-2.5 px-3 whitespace-nowrap">Matchup &amp; Actual Score</th>
-              <th class="py-2.5 px-3 whitespace-nowrap">Selected Model Pick &amp; Win %</th>
-              <th class="py-2.5 px-3 whitespace-nowrap">Proj Score</th>
-              <th class="py-2.5 px-3 whitespace-nowrap">Certainty</th>
-              <th class="py-2.5 px-3 whitespace-nowrap">Outcome Grade</th>
-              <th class="py-2.5 px-3 whitespace-nowrap">All 6 Models Consensus</th>
-            </tr>
-          </thead>
-          <tbody id="game-log-tbody" class="divide-y divide-slate-800/60 text-xs"></tbody>
-        </table>
-      </div>
-    </div>
   </main>
 
   <script>
@@ -513,26 +455,29 @@
     }
 
     const CATEGORIES = [
-      { key: '90%+', label: '90%+', short: '90%+', type: 'confidence', target: 90.0, title: '90%+ Confidence Bucket Win Accuracy', desc: 'Win prediction accuracy when projected win probability is 90.0% or higher (Target: 90.0%).' },
-      { key: '75%+', label: '75%+', short: '75%+', type: 'confidence', target: 75.0, title: '75%+ Confidence Bucket Win Accuracy', desc: 'Win prediction accuracy in the 75.0%–89.9% win probability tier (Target: 75.0%).' },
-      { key: '60%+', label: '60%+', short: '60%+', type: 'confidence', target: 60.0, title: '60%+ Confidence Bucket Win Accuracy', desc: 'Win prediction accuracy in the 60.0%–74.9% win probability tier (Target: 60.0%).' },
-      { key: '50%+', label: '50%+', short: '50%+', type: 'confidence', target: 50.0, title: '50%+ Toss-Up Bucket Win Accuracy', desc: 'Win prediction accuracy in the 50.0%–59.9% toss-up tier (Target: 50.0%).' },
-      { key: 'SUPER ALLS', label: 'SUPER ALLS', short: 'SUPER ALLS', type: 'count', target: null, title: 'SUPER ALLS (Exact Score / Spread & Total Hits)', desc: 'Total count of SUPER ALL predictions achieved by each model across the selected window.' },
-      { key: 'ALL', label: 'ALL', short: 'ALL', type: 'outcome', target: null, title: 'ALL Outcome Rate (Winner + Point Differential + Total)', desc: 'Share of graded games where the model nailed winner, spread tolerance, and total tolerance simultaneously.' },
-      { key: 'TEAM AND DIFF', label: 'TEAM AND DIFF', short: 'TEAM+DIFF', type: 'outcome', target: null, title: 'TEAM AND DIFF Outcome Rate (Winner + Point Spread)', desc: 'Share of graded games where the model got winner and point differential within threshold.' },
-      { key: 'TEAM', label: 'TEAM', short: 'TEAM', type: 'outcome', target: null, title: 'TEAM Only Outcome Rate (Winner Correct Only)', desc: 'Share of graded games where the model predicted the winning team without hitting spread/total.' },
-      { key: 'CORRECT', label: 'CORRECT', short: 'CORRECT', type: 'outcome', target: null, title: 'CORRECT Winner Rate (Combined Straight-Up Accuracy)', desc: 'Overall straight-up winner accuracy across all graded games (TEAM + TEAM AND DIFF + ALL + SUPER ALL).' },
-      { key: 'TOTAL', label: 'TOTAL', short: 'TOTAL', type: 'outcome', target: null, title: 'TOTAL Only Outcome Rate (Missed Winner, Hit Total)', desc: 'Share of graded games where the model missed the winner but accurately projected the combined total.' }
+      { key: 'CORRECT',       label: 'CORRECT',       short: 'CORRECT',    type: 'outcome',    target: null, title: 'CORRECT Winner Rate (Combined Straight-Up Accuracy)', desc: 'Overall straight-up winner accuracy across all graded games (TEAM + TEAM AND DIFF + ALL + SUPER ALL).' },
+      { key: 'SUPER ALLS',    label: 'SUPER ALLS',    short: 'SUPER ALLS', type: 'count',      target: null, title: 'SUPER ALLS (Exact Score / Spread & Total Hits)', desc: 'Total count of SUPER ALL predictions achieved across the selected window.' },
+      { key: 'ALL',           label: 'ALL',           short: 'ALL',        type: 'outcome',    target: null, title: 'ALL Outcome Rate (Winner + Point Differential + Total)', desc: 'Share of graded games nailing winner, spread tolerance, and total tolerance simultaneously.' },
+      { key: 'TEAM AND DIFF', label: 'TEAM AND DIFF', short: 'TEAM+DIFF',  type: 'outcome',    target: null, title: 'TEAM AND DIFF Outcome Rate (Winner + Point Spread)', desc: 'Share of graded games getting winner and point differential within threshold.' },
+      { key: 'TEAM',          label: 'TEAM',          short: 'TEAM',       type: 'outcome',    target: null, title: 'TEAM Only Outcome Rate (Winner Correct Only)', desc: 'Share of graded games predicting the winning team without hitting spread/total.' },
+      { key: 'TOTAL',         label: 'TOTAL',         short: 'TOTAL',      type: 'outcome',    target: null, title: 'TOTAL Only Outcome Rate (Missed Winner, Hit Total)', desc: 'Share of graded games missing the winner while accurately projecting the combined total.' },
+      { key: '90%+',          label: '90%+',          short: '90%+',       type: 'confidence', target: 90.0, title: '90%+ Confidence Bucket Win Accuracy', desc: 'Win prediction accuracy when projected win probability is 90.0% or higher (Target: 90.0%).' },
+      { key: '75%+',          label: '75%+',          short: '75%+',       type: 'confidence', target: 75.0, title: '75%+ Confidence Bucket Win Accuracy', desc: 'Win prediction accuracy in the 75.0%–89.9% win probability tier (Target: 75.0%).' },
+      { key: '60%+',          label: '60%+',          short: '60%+',       type: 'confidence', target: 60.0, title: '60%+ Confidence Bucket Win Accuracy', desc: 'Win prediction accuracy in the 60.0%–74.9% win probability tier (Target: 60.0%).' },
+      { key: '50%+',          label: '50%+',          short: '50%+',       type: 'confidence', target: 50.0, title: '50%+ Toss-Up Bucket Win Accuracy', desc: 'Win prediction accuracy in the 50.0%–59.9% toss-up tier (Target: 50.0%).' }
     ];
 
     const MODEL_NAMES = ['Live Morey Z', 'Consensus Morey Z', 'Live Log5', 'Consensus Log5', 'Adj. Eff.', 'Base'];
+    const ALL6_NAME = 'All 6 Agree';
+    const DISPLAY_MODELS = [...MODEL_NAMES, ALL6_NAME];
     const MODEL_COLORS = {
       'Live Morey Z': '#f97316',
       'Consensus Morey Z': '#38bdf8',
       'Live Log5': '#a855f7',
       'Consensus Log5': '#2dd4bf',
       'Adj. Eff.': '#10b981',
-      'Base': '#facc15'
+      'Base': '#facc15',
+      'All 6 Agree': '#181512'
     };
 
     const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -839,7 +784,9 @@
       document.getElementById('trend-btn-top3').className = !showAll
         ? 'px-2 py-1 rounded text-[11px] bg-orange-500 text-white font-semibold'
         : 'px-2 py-1 rounded text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold';
-      renderModelDailyTrendChart(CATEGORIES[STATE.categoryIndex]);
+      const cat = CATEGORIES[STATE.categoryIndex];
+      const rankedModels = getRankedDisplayModels(computeAllModelsPerformance(), cat.key);
+      renderModelDailyTrendChart(cat, rankedModels);
     }
 
     function buildCategoryMapFromCounts(s, singleRow = null) {
@@ -861,9 +808,47 @@
       };
     }
 
+    function gradeUnanimousGame(g) {
+      if (!g.m || !MODEL_NAMES.every(mn => g.m[mn])) return null;
+      const picks = MODEL_NAMES.map(mn => (g.m[mn][0] >= g.m[mn][1] ? 1 : 2));
+      if (!picks.every(p => p === picks[0])) return null;
+
+      const pickT1 = picks[0] === 1;
+      const ps1 = Math.round(MODEL_NAMES.reduce((s, mn) => s + g.m[mn][2], 0) / MODEL_NAMES.length);
+      const ps2 = Math.round(MODEL_NAMES.reduce((s, mn) => s + g.m[mn][3], 0) / MODEL_NAMES.length);
+      const avgFavWp = MODEL_NAMES.reduce((s, mn) => s + Math.max(g.m[mn][0], g.m[mn][1]), 0) / MODEL_NAMES.length;
+      const cert = avgFavWp >= 90 ? '90%+' : (avgFavWp >= 75 ? '75%+' : (avgFavWp >= 60 ? '60%+' : '50%+'));
+
+      const predMargin = ps1 - ps2;
+      const actMargin = g.s1 - g.s2;
+      const predTotal = ps1 + ps2;
+      const actTotal = g.s1 + g.s2;
+      const actT1 = g.s1 > g.s2;
+
+      const winnerAcc = (g.s1 !== g.s2) && (pickT1 === actT1);
+      const marginDiff = Math.abs(predMargin - actMargin);
+      const maxMargin = Math.max(Math.abs(predMargin), Math.abs(actMargin));
+      const marginPct = maxMargin !== 0 ? (marginDiff / maxMargin) : 0;
+
+      const marginExact = marginDiff === 0;
+      const totalExact = predTotal === actTotal;
+      const marginAcc = (marginDiff <= 5) || (marginPct <= 0.4);
+      const totalAcc = Math.abs(predTotal - actTotal) <= 10;
+
+      let acc = 'WRONG';
+      if (marginExact && totalExact && winnerAcc) acc = 'SUPER ALL';
+      else if (marginAcc && totalAcc && winnerAcc) acc = 'ALL';
+      else if (marginAcc && winnerAcc) acc = 'TEAM AND DIFF';
+      else if (winnerAcc) acc = 'TEAM';
+      else if (totalAcc) acc = 'TOTAL';
+
+      return { acc, cert, isRight: winnerAcc };
+    }
+
     function computeAllModelsPerformance() {
       const result = {};
       const isExact = STATE.simCalcMode === 'exact';
+      const windowGames = RAW_DATA.games.filter(g => filterDatesByWindow(g.d));
 
       MODEL_NAMES.forEach(mName => {
         const stats = {
@@ -873,9 +858,8 @@
         };
 
         if (isExact) {
-          const games = RAW_DATA.games.filter(g => filterDatesByWindow(g.d));
-          stats.games = games.length;
-          games.forEach(g => {
+          stats.games = windowGames.length;
+          windowGames.forEach(g => {
             const m = g.m && g.m[mName];
             if (!m) return;
             const acc = m[4], cert = m[5];
@@ -908,7 +892,40 @@
           result[mName] = buildCategoryMapFromCounts(stats, rows.length === 1 ? rows[0] : null);
         }
       });
+
+      // Compute "All 6 Agree" unanimous consensus performance across all 10 categories
+      const all6Stats = {
+        games: 0, '90_r': 0, '90_t': 0, '75_r': 0, '75_t': 0,
+        '60_r': 0, '60_t': 0, '50_r': 0, '50_t': 0,
+        super_c: 0, all_c: 0, td_c: 0, tm_c: 0, corr_c: 0, tot_c: 0, wrong_c: 0
+      };
+      windowGames.forEach(g => {
+        const res = gradeUnanimousGame(g);
+        if (!res) return;
+        all6Stats.games++;
+        if (res.cert === '90%+') { all6Stats['90_t']++; if (res.isRight) all6Stats['90_r']++; }
+        else if (res.cert === '75%+') { all6Stats['75_t']++; if (res.isRight) all6Stats['75_r']++; }
+        else if (res.cert === '60%+') { all6Stats['60_t']++; if (res.isRight) all6Stats['60_r']++; }
+        else { all6Stats['50_t']++; if (res.isRight) all6Stats['50_r']++; }
+
+        if (res.acc === 'SUPER ALL') { all6Stats.super_c++; all6Stats.corr_c++; }
+        else if (res.acc === 'ALL') { all6Stats.all_c++; all6Stats.corr_c++; }
+        else if (res.acc === 'TEAM AND DIFF') { all6Stats.td_c++; all6Stats.corr_c++; }
+        else if (res.acc === 'TEAM') { all6Stats.tm_c++; all6Stats.corr_c++; }
+        else if (res.acc === 'TOTAL') { all6Stats.tot_c++; }
+        else { all6Stats.wrong_c++; }
+      });
+      result[ALL6_NAME] = buildCategoryMapFromCounts(all6Stats);
+
       return result;
+    }
+
+    function getRankedDisplayModels(perf, catKey) {
+      return [...DISPLAY_MODELS].sort((a, b) => {
+        const da = perf[a][catKey];
+        const db = perf[b][catKey];
+        return (db.val - da.val) || (db.num - da.num) || (DISPLAY_MODELS.indexOf(a) - DISPLAY_MODELS.indexOf(b));
+      });
     }
 
     function renderModelsPage() {
@@ -935,31 +952,40 @@
         `;
       }).join('');
 
-      const rankedModels = [...MODEL_NAMES].sort((a, b) => perf[b][cat.key].val - perf[a][cat.key].val);
+      // Order all 7 cards (6 singular models + All 6 Agree) highest -> lowest for the active category
+      const rankedModels = getRankedDisplayModels(perf, cat.key);
 
-      document.getElementById('model-cards-grid').innerHTML = MODEL_NAMES.map(mName => {
+      document.getElementById('model-cards-grid').innerHTML = rankedModels.map((mName, idx) => {
         const d = perf[mName][cat.key];
-        const rk = rankedModels.indexOf(mName) + 1;
+        const rk = idx + 1;
         const color = MODEL_COLORS[mName];
+        const isAll6 = mName === ALL6_NAME;
         const isTop = rk === 1 && d.val > 0;
         const valFmt = d.unit === 'count' ? `${d.val}` : `${d.val.toFixed(2)}%`;
+        const gameWord = isAll6 ? 'agreed' : 'games';
         const subFmt = d.unit === 'count'
-          ? `${d.num} of ${d.den} games (${d.den > 0 ? ((d.num / d.den) * 100).toFixed(2) : '0.00'}%)`
-          : `${d.num} / ${d.den} games`;
+          ? `${d.num} of ${d.den} ${gameWord} (${d.den > 0 ? ((d.num / d.den) * 100).toFixed(2) : '0.00'}%)`
+          : `${d.num} / ${d.den} ${gameWord}`;
         const targetNote = cat.target !== null
-          ? `<div class="text-[11px] mono-num mt-1 ${(d.val - cat.target) >= 0 ? 'text-emerald-400' : 'text-amber-300'}">vs ${cat.target}% Target: ${(d.val - cat.target) >= 0 ? '+' : ''}${(d.val - cat.target).toFixed(1)}%</div>`
+          ? `<div class="text-[11px] mono-num mt-1 ${(d.val - cat.target) >= 0 ? 'text-emerald-400' : 'text-amber-300'}">vs ${cat.target}%: ${(d.val - cat.target) >= 0 ? '+' : ''}${(d.val - cat.target).toFixed(1)}%</div>`
           : '';
+        const borderCls = isTop
+          ? 'border-orange-500/80 ring-1 ring-orange-500/30'
+          : (isAll6 ? 'border-slate-700 border-dashed' : 'border-slate-800');
 
         return `
-          <div class="bg-slate-900 rounded-2xl p-4 border ${isTop ? 'border-orange-500/80 ring-1 ring-orange-500/30' : 'border-slate-800'} shadow-lg flex flex-col justify-between">
+          <div class="bg-slate-900 rounded-2xl p-3.5 border ${borderCls} shadow-lg flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1 mb-2">
-                <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${color}"></span>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${color}"></span>
+                  ${isAll6 ? `<span class="text-[9px] font-mono uppercase tracking-wider font-bold text-slate-400">6/6</span>` : ''}
+                </div>
                 <span class="text-[10px] font-mono px-2 py-0.5 rounded ${isTop ? 'bg-orange-500 text-white font-bold' : 'bg-slate-800 text-slate-400'}">Rank #${rk}</span>
               </div>
               <div class="text-xs font-bold text-slate-300 truncate" title="${mName}">${mName}</div>
               <div class="text-2xl font-extrabold text-white mono-num mt-1">${valFmt}</div>
-              <div class="text-xs text-slate-400 mono-num mt-0.5">${subFmt}</div>
+              <div class="text-[11px] text-slate-400 mono-num mt-0.5">${subFmt}</div>
               ${targetNote}
             </div>
             <div class="mt-3 pt-2 border-t border-slate-800/80">
@@ -972,12 +998,203 @@
       }).join('');
 
       renderModelAgreementCards();
-      renderModelCategoryBarChart(cat, perf, rankedModels[0]);
-      renderModelDailyTrendChart(cat);
-      renderPerformanceMatrix(perf);
-      renderGameLogTable();
-      renderTodayCompletedGames();
-      renderTodayPredictions();
+      renderModelCategoryBarChart(cat, perf, rankedModels);
+      renderModelDailyTrendChart(cat, rankedModels);
+      renderPerformanceMatrix(perf, rankedModels);
+    }
+
+    function renderModelCategoryBarChart(cat, perf, rankedModels) {
+      if (typeof Chart === 'undefined') return;
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridColor = isDark ? '#1e293b' : '#e2e8f0';
+      const tickColor = isDark ? '#94a3b8' : '#475569';
+      const labelColor = isDark ? '#cbd5e1' : '#334155';
+      const leaderName = rankedModels[0];
+
+      document.getElementById('model-bar-title').textContent = `Model Comparison: ${cat.label} (${cat.type === 'count' ? 'Count' : 'Win/Hit %'})`;
+      document.getElementById('model-bar-subtitle').textContent = cat.desc;
+      document.getElementById('model-bar-leader').textContent = `Leader: ${leaderName} (${cat.type === 'count' ? perf[leaderName][cat.key].val : perf[leaderName][cat.key].val.toFixed(2) + '%'})`;
+
+      const ctx = document.getElementById('modelCategoryBarChart').getContext('2d');
+      if (modelBarChartInstance) modelBarChartInstance.destroy();
+
+      modelBarChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: rankedModels,
+          datasets: [{
+            label: cat.label,
+            data: rankedModels.map(m => Number(perf[m][cat.key].val.toFixed(2))),
+            backgroundColor: rankedModels.map(m => MODEL_COLORS[m]),
+            borderRadius: 8,
+            maxBarThickness: 46
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              callbacks: {
+                label: (c) => {
+                  const mName = rankedModels[c.dataIndex];
+                  const item = perf[mName][cat.key];
+                  return item.unit === 'count'
+                    ? `${mName}: ${item.val} SUPER ALLS (${item.num}/${item.den} games)`
+                    : `${mName}: ${item.val.toFixed(2)}% (${item.num}/${item.den} games)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: labelColor, font: { size: 10.5, weight: '600' } } },
+            y: {
+              beginAtZero: true,
+              max: cat.type === 'confidence' ? 100 : undefined,
+              grid: { color: gridColor },
+              ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 10 }, callback: (v) => cat.type === 'count' ? v : v + '%' }
+            }
+          }
+        }
+      });
+    }
+
+    function renderModelDailyTrendChart(cat, rankedModels) {
+      if (typeof Chart === 'undefined') return;
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridColor = isDark ? '#1e293b' : '#e2e8f0';
+      const tickColor = isDark ? '#94a3b8' : '#475569';
+      const legendColor = isDark ? '#cbd5e1' : '#334155';
+
+      const ordered = rankedModels || DISPLAY_MODELS;
+      document.getElementById('model-trend-title').textContent = `Daily Trajectory: ${cat.label}`;
+      const modelsToPlot = STATE.trendShowAll ? ordered : ordered.slice(0, 3);
+
+      const datasets = modelsToPlot.map(mName => {
+        const isAll6 = mName === ALL6_NAME;
+        const series = SORTED_DATES.map(dStr => {
+          if (isAll6) {
+            const agreed = RAW_DATA.games
+              .filter(g => g.d === dStr)
+              .map(gradeUnanimousGame)
+              .filter(Boolean);
+            const totG = agreed.length;
+            if (cat.type === 'confidence') {
+              const sub = agreed.filter(r => r.cert === cat.key);
+              const num = sub.filter(r => r.isRight).length;
+              return sub.length > 0 ? Number(((num / sub.length) * 100).toFixed(2)) : null;
+            }
+            if (cat.key === 'SUPER ALLS') return agreed.filter(r => r.acc === 'SUPER ALL').length;
+            if (cat.key === 'CORRECT') {
+              const num = agreed.filter(r => r.isRight).length;
+              return totG > 0 ? Number(((num / totG) * 100).toFixed(2)) : null;
+            }
+            const num = agreed.filter(r => r.acc === cat.key).length;
+            return totG > 0 ? Number(((num / totG) * 100).toFixed(2)) : null;
+          }
+
+          const dayGames = RAW_DATA.games.filter(g => g.d === dStr && g.m && g.m[mName]);
+          const totG = dayGames.length;
+          if (cat.type === 'confidence') {
+            const sub = dayGames.filter(g => g.m[mName][5] === cat.key);
+            const num = sub.filter(g => ['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL'].includes(g.m[mName][4])).length;
+            return sub.length > 0 ? Number(((num / sub.length) * 100).toFixed(2)) : null;
+          }
+          if (cat.key === 'SUPER ALLS') return dayGames.filter(g => g.m[mName][4] === 'SUPER ALL').length;
+          if (cat.key === 'CORRECT') {
+            const num = dayGames.filter(g => ['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL'].includes(g.m[mName][4])).length;
+            return totG > 0 ? Number(((num / totG) * 100).toFixed(2)) : 0;
+          }
+          const num = dayGames.filter(g => g.m[mName][4] === cat.key).length;
+          return totG > 0 ? Number(((num / totG) * 100).toFixed(2)) : 0;
+        });
+
+        return {
+          label: mName,
+          data: series,
+          borderColor: MODEL_COLORS[mName],
+          backgroundColor: MODEL_COLORS[mName],
+          borderWidth: isAll6 ? 2.5 : 2,
+          borderDash: isAll6 ? [5, 4] : [],
+          pointRadius: 3,
+          tension: 0.25,
+          spanGaps: true
+        };
+      });
+
+      const ctx = document.getElementById('modelDailyTrendChart').getContext('2d');
+      if (modelTrendChartInstance) modelTrendChartInstance.destroy();
+
+      modelTrendChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: { labels: SORTED_DATES.map(d => d.slice(5)), datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: legendColor, font: { size: 10 }, boxWidth: 12 } },
+            tooltip: { backgroundColor: '#0f172a', mode: 'index', intersect: false }
+          },
+          scales: {
+            x: { grid: { color: gridColor }, ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 10 } } },
+            y: {
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 10 }, callback: (v) => cat.type === 'count' ? v : v + '%' }
+            }
+          }
+        }
+      });
+    }
+
+    function renderPerformanceMatrix(perf, rankedModels) {
+      document.getElementById('matrix-summary-note').textContent = STATE.simCalcMode === 'exact'
+        ? `Source: Reconciled Daily Game Logs (${RAW_DATA.games.length} total games)`
+        : 'Source: Raw Summary Sheet Cells';
+
+      document.getElementById('matrix-table-head').innerHTML = `
+        <tr>
+          <th class="py-3 px-3">Simulation Model</th>
+          ${CATEGORIES.map((c, idx) => `
+            <th onclick="setCategoryIndex(${idx})" class="py-3 px-2.5 cursor-pointer transition text-center whitespace-nowrap ${
+              idx === STATE.categoryIndex ? 'bg-orange-500/20 text-orange-300 border-b-2 border-orange-500' : 'hover:text-white'
+            }">${c.short}</th>
+          `).join('')}
+          <th class="py-3 px-2.5 text-center text-rose-400">WRONG</th>
+        </tr>
+      `;
+
+      document.getElementById('matrix-table-body').innerHTML = rankedModels.map((mName, rkIdx) => {
+        const mPerf = perf[mName];
+        const isAll6 = mName === ALL6_NAME;
+        return `
+          <tr class="hover:bg-slate-800/60 transition ${isAll6 ? 'bg-slate-950/60' : ''}">
+            <td class="py-3 px-3 font-bold text-white whitespace-nowrap flex items-center gap-2">
+              <span class="text-[10px] font-mono text-slate-400 w-4">#${rkIdx + 1}</span>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${MODEL_COLORS[mName]}"></span>
+              <span>${mName}</span>
+            </td>
+            ${CATEGORIES.map((c, idx) => {
+              const cell = mPerf[c.key];
+              const isAct = idx === STATE.categoryIndex;
+              return `
+                <td onclick="setCategoryIndex(${idx})" class="py-2.5 px-2 text-center mono-num cursor-pointer ${
+                  isAct ? 'bg-orange-500/15 font-extrabold text-orange-300' : 'text-slate-200'
+                }">
+                  <div>${cell.unit === 'count' ? cell.val : cell.val.toFixed(1) + '%'}</div>
+                  <div class="text-[10px] text-slate-500">${cell.unit === 'count' ? 'of ' + cell.den : cell.num + '/' + cell.den}</div>
+                </td>
+              `;
+            }).join('')}
+            <td class="py-2.5 px-2 text-center mono-num text-rose-400">
+              <div>${mPerf['WRONG'].val.toFixed(1)}%</div>
+              <div class="text-[10px] text-slate-500">${mPerf['WRONG'].num}/${mPerf['WRONG'].den}</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     const AGREEMENT_GROUPS = [
@@ -1119,426 +1336,6 @@
               </div>
             </div>
           </div>
-        `;
-      }).join('');
-    }
-
-    function renderModelCategoryBarChart(cat, perf, leaderName) {
-      if (typeof Chart === 'undefined') return;
-      const isDark = document.documentElement.classList.contains('dark');
-      const gridColor = isDark ? '#1e293b' : '#e2e8f0';
-      const tickColor = isDark ? '#94a3b8' : '#475569';
-      const labelColor = isDark ? '#cbd5e1' : '#334155';
-
-      document.getElementById('model-bar-title').textContent = `Model Comparison: ${cat.label} (${cat.type === 'count' ? 'Count' : 'Win/Hit %'})`;
-      document.getElementById('model-bar-subtitle').textContent = cat.desc;
-      document.getElementById('model-bar-leader').textContent = `Leader: ${leaderName} (${cat.type === 'count' ? perf[leaderName][cat.key].val : perf[leaderName][cat.key].val.toFixed(2) + '%'})`;
-
-      const ctx = document.getElementById('modelCategoryBarChart').getContext('2d');
-      if (modelBarChartInstance) modelBarChartInstance.destroy();
-
-      modelBarChartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: MODEL_NAMES,
-          datasets: [{
-            label: cat.label,
-            data: MODEL_NAMES.map(m => Number(perf[m][cat.key].val.toFixed(2))),
-            backgroundColor: MODEL_NAMES.map(m => MODEL_COLORS[m]),
-            borderRadius: 8,
-            maxBarThickness: 48
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#0f172a',
-              callbacks: {
-                label: (c) => {
-                  const mName = MODEL_NAMES[c.dataIndex];
-                  const item = perf[mName][cat.key];
-                  return item.unit === 'count'
-                    ? `${mName}: ${item.val} SUPER ALLS (${item.num}/${item.den} games)`
-                    : `${mName}: ${item.val.toFixed(2)}% (${item.num}/${item.den} games)`;
-                }
-              }
-            }
-          },
-          scales: {
-            x: { grid: { display: false }, ticks: { color: labelColor, font: { size: 11, weight: '600' } } },
-            y: {
-              beginAtZero: true,
-              max: cat.type === 'confidence' ? 100 : undefined,
-              grid: { color: gridColor },
-              ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 10 }, callback: (v) => cat.type === 'count' ? v : v + '%' }
-            }
-          }
-        }
-      });
-    }
-
-    function renderTodayCompletedGames() {
-      const thead = document.getElementById('today-completed-thead');
-      const tbody = document.getElementById('today-completed-tbody');
-      const badge = document.getElementById('today-completed-badge');
-      const dateSel = document.getElementById('today-completed-date-select');
-      if (!thead || !tbody || !badge || !dateSel) return;
-
-      const todayKey = RAW_DATA.build_date || new Date().toLocaleDateString('en-CA');
-
-      // Populate date selector once (defaults to todayKey if graded games exist, else most recent graded date)
-      if (!dateSel.dataset.initialized) {
-        const datesDesc = [...SORTED_DATES].reverse();
-        const hasToday = datesDesc.some(d => d.startsWith(todayKey));
-        let opts = hasToday ? '' : `<option value="${esc(todayKey)}">${esc(todayKey)} (Today • 0 Graded)</option>`;
-        opts += datesDesc.map(d => `<option value="${esc(d)}">${esc(d)}${d.startsWith(todayKey) ? ' (Today)' : ''}</option>`).join('');
-        dateSel.innerHTML = opts;
-        dateSel.value = hasToday ? datesDesc.find(d => d.startsWith(todayKey)) : (datesDesc[0] || todayKey);
-        dateSel.dataset.initialized = '1';
-      }
-
-      const activeDate = dateSel.value || todayKey;
-      const dayGames = RAW_DATA.games.filter(g => String(g.d || '').startsWith(activeDate));
-      const teamMap = new Map((RAW_DATA.teams || []).map(t => [t.team.toLowerCase(), t]));
-
-      badge.textContent = `${dayGames.length} Completed Game${dayGames.length === 1 ? '' : 's'} • ${activeDate}`;
-
-      thead.innerHTML = `
-        <tr>
-          <th class="py-2.5 px-3 min-w-[210px]">Game &amp; Final Score</th>
-          ${MODEL_NAMES.map(mName => `
-            <th class="py-2.5 px-2.5 min-w-[145px]">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${MODEL_COLORS[mName]}"></span>
-                <span class="text-slate-200">${esc(mName)}</span>
-              </div>
-              <div class="text-[9px] font-normal text-slate-500 mt-0.5">Pick • Conf % • Grade</div>
-            </th>
-          `).join('')}
-        </tr>
-      `;
-
-      if (dayGames.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="${MODEL_NAMES.length + 1}" class="p-5 text-center text-xs text-slate-400 mono-num">
-              No completed games have been graded yet for ${esc(activeDate)}. Use the date dropdown above to inspect the most recent graded slate.
-            </td>
-          </tr>`;
-        return;
-      }
-
-      const logoTag = (name) => {
-        const tm = teamMap.get(String(name || '').toLowerCase());
-        if (!tm || !tm.logo) return '';
-        return `<img src="${esc(tm.logo)}" alt="" class="w-4 h-4 rounded bg-white/95 p-0.5 object-contain shrink-0" />`;
-      };
-
-      const gradeCls = (acc) => {
-        if (acc === 'SUPER ALL') return 'bg-purple-500/20 text-purple-300 border-purple-500/40';
-        if (acc === 'ALL') return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
-        if (acc === 'TEAM AND DIFF') return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
-        if (acc === 'TEAM') return 'bg-teal-500/20 text-teal-300 border-teal-500/40';
-        if (acc === 'TOTAL') return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
-        return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
-      };
-
-      tbody.innerHTML = dayGames.map(g => {
-        const t1Won = g.s1 > g.s2;
-        const cells = MODEL_NAMES.map(mName => {
-          const m = g.m && g.m[mName];
-          if (!m) return `<td class="py-2.5 px-2.5 text-slate-500 mono-num">—</td>`;
-          const [wp1, wp2, ps1, ps2, acc, cert] = m;
-          const pickTeam = wp1 >= wp2 ? g.t1 : g.t2;
-          const pickWp = Math.max(wp1, wp2);
-          return `
-            <td class="py-2.5 px-2.5 align-top mono-num">
-              <div class="font-bold text-white truncate max-w-[140px]" title="${esc(pickTeam)} (${ps1}-${ps2})">${esc(pickTeam)}</div>
-              <div class="text-[11px] text-slate-400">${ps1}-${ps2} • <span class="text-orange-300 font-semibold">${pickWp.toFixed(1)}%</span> <span class="text-slate-500">(${esc(cert)})</span></div>
-              <div class="mt-1">
-                <span class="inline-block whitespace-nowrap px-1.5 py-0.5 rounded border text-[10px] font-bold ${gradeCls(acc)}">${esc(acc)}</span>
-              </div>
-            </td>
-          `;
-        }).join('');
-
-        return `
-          <tr class="hover:bg-slate-800/60 transition">
-            <td class="py-2.5 px-3 align-top">
-              <div class="space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5 min-w-0">
-                    ${logoTag(g.t1)}
-                    <span class="${t1Won ? 'font-extrabold text-white' : 'text-slate-300'} truncate">${esc(g.t1)}</span>
-                  </div>
-                  <span class="mono-num ${t1Won ? 'font-extrabold text-emerald-400' : 'text-slate-400'}">${g.s1}</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5 min-w-0">
-                    ${logoTag(g.t2)}
-                    <span class="${!t1Won ? 'font-extrabold text-white' : 'text-slate-300'} truncate">${esc(g.t2)}</span>
-                  </div>
-                  <span class="mono-num ${!t1Won ? 'font-extrabold text-emerald-400' : 'text-slate-400'}">${g.s2}</span>
-                </div>
-                <div class="text-[10px] text-slate-500 mono-num pt-0.5">
-                  Margin: ${Math.abs(g.s1 - g.s2)} • Tot: ${g.s1 + g.s2}
-                </div>
-              </div>
-            </td>
-            ${cells}
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function renderTodayPredictions() {
-      const grid = document.getElementById('today-preds-grid');
-      const badge = document.getElementById('today-preds-badge');
-      if (!grid || !badge) return;
-
-      const upcoming = Array.isArray(RAW_DATA.upcoming_games) ? RAW_DATA.upcoming_games : [];
-      const todayKey = RAW_DATA.build_date || new Date().toLocaleDateString('en-CA');
-      const todayGames = upcoming.filter(g => String(g.d || '').startsWith(todayKey));
-      const displayGames = todayGames.length > 0 ? todayGames : upcoming;
-
-      const teamMap = new Map((RAW_DATA.teams || []).map(t => [t.team.toLowerCase(), t]));
-      const activeModel = (document.getElementById('game-log-model-select')?.value) || 'Live Morey Z';
-
-      badge.textContent = `${displayGames.length} Unfinished Game${displayGames.length === 1 ? '' : 's'} • ${todayKey}`;
-
-      if (displayGames.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full rounded-xl bg-slate-950/70 border border-slate-800 p-4 text-center text-xs text-slate-400 mono-num">
-            All scheduled games for ${todayKey} have finished and moved into the graded table below.
-          </div>`;
-        return;
-      }
-
-      const logoTag = (name) => {
-        const tm = teamMap.get(String(name || '').toLowerCase());
-        if (!tm || !tm.logo) return '';
-        return `<img src="${tm.logo}" alt="${name}" class="w-6 h-6 rounded bg-white/95 p-0.5 object-contain shrink-0" />`;
-      };
-
-      grid.innerHTML = displayGames.map(g => {
-        const m = (g.m && (g.m[activeModel] || Object.values(g.m)[0])) || null;
-        const p1 = m ? m[2] : '—';
-        const p2 = m ? m[3] : '—';
-        const pick = m ? m[4] : '—';
-        const cert = m ? m[5] : '';
-        const tot = (typeof p1 === 'number' && typeof p2 === 'number') ? (p1 + p2).toFixed(1) : '—';
-        const spread = (typeof p1 === 'number' && typeof p2 === 'number')
-          ? (p1 >= p2 ? `${g.t1} -${(p1 - p2).toFixed(1)}` : `${g.t2} -${(p2 - p1).toFixed(1)}`)
-          : '—';
-
-        return `
-          <div class="rounded-xl bg-slate-950/80 border border-slate-800 hover:border-orange-500/40 transition p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>${g.d}</span>
-              <span class="px-2 py-0.5 rounded bg-orange-500/15 text-orange-300 font-bold">${activeModel}</span>
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  ${logoTag(g.t1)}
-                  <span class="text-sm font-bold text-white truncate">${g.t1}</span>
-                </div>
-                <span class="mono-num text-sm font-extrabold text-emerald-400">${p1}</span>
-              </div>
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  ${logoTag(g.t2)}
-                  <span class="text-sm font-bold text-white truncate">${g.t2}</span>
-                </div>
-                <span class="mono-num text-sm font-extrabold text-sky-400">${p2}</span>
-              </div>
-            </div>
-            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono">
-              <span class="text-slate-300">Line: <strong class="text-white">${spread}</strong> • O/U ${tot}</span>
-              ${cert ? `<span class="text-amber-300 font-semibold">${cert}</span>` : `<span class="text-orange-300">${pick}</span>`}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderModelDailyTrendChart(cat) {
-      if (typeof Chart === 'undefined') return;
-      const isDark = document.documentElement.classList.contains('dark');
-      const gridColor = isDark ? '#1e293b' : '#e2e8f0';
-      const tickColor = isDark ? '#94a3b8' : '#475569';
-      const legendColor = isDark ? '#cbd5e1' : '#334155';
-    
-    
-
-      document.getElementById('model-trend-title').textContent = `Daily Trajectory: ${cat.label}`;
-      const modelsToPlot = STATE.trendShowAll ? MODEL_NAMES : ['Live Morey Z', 'Adj. Eff.', 'Base'];
-
-      const datasets = modelsToPlot.map(mName => {
-        const series = SORTED_DATES.map(dStr => {
-          const dayGames = RAW_DATA.games.filter(g => g.d === dStr && g.m && g.m[mName]);
-          const totG = dayGames.length;
-          if (cat.type === 'confidence') {
-            const sub = dayGames.filter(g => g.m[mName][5] === cat.key);
-            const num = sub.filter(g => ['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL'].includes(g.m[mName][4])).length;
-            return sub.length > 0 ? Number(((num / sub.length) * 100).toFixed(2)) : null;
-          }
-          if (cat.key === 'SUPER ALLS') return dayGames.filter(g => g.m[mName][4] === 'SUPER ALL').length;
-          if (cat.key === 'CORRECT') {
-            const num = dayGames.filter(g => ['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL'].includes(g.m[mName][4])).length;
-            return totG > 0 ? Number(((num / totG) * 100).toFixed(2)) : 0;
-          }
-          const num = dayGames.filter(g => g.m[mName][4] === cat.key).length;
-          return totG > 0 ? Number(((num / totG) * 100).toFixed(2)) : 0;
-        });
-
-        return {
-          label: mName,
-          data: series,
-          borderColor: MODEL_COLORS[mName],
-          backgroundColor: MODEL_COLORS[mName],
-          borderWidth: 2,
-          pointRadius: 3,
-          tension: 0.25,
-          spanGaps: true
-        };
-    
-      });
-
-      const ctx = document.getElementById('modelDailyTrendChart').getContext('2d');
-      if (modelTrendChartInstance) modelTrendChartInstance.destroy();
-
-      modelTrendChartInstance = new Chart(ctx, {
-        type: 'line',
-        data: { labels: SORTED_DATES.map(d => d.slice(5)), datasets },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { labels: { color: legendColor, font: { size: 10 }, boxWidth: 12 } },
-            tooltip: { backgroundColor: '#0f172a', mode: 'index', intersect: false }
-          },
-          scales: {
-            x: { grid: { color: gridColor }, ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 10 } } },
-            y: {
-              beginAtZero: true,
-              grid: { color: gridColor },
-              ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 10 }, callback: (v) => cat.type === 'count' ? v : v + '%' }
-            }
-          }
-        }
-      });
-    }
-
-    function renderPerformanceMatrix(perf) {
-      document.getElementById('matrix-summary-note').textContent = STATE.simCalcMode === 'exact'
-        ? `Source: Reconciled Daily Game Logs (${RAW_DATA.games.length} total games)`
-        : 'Source: Raw Summary Sheet Cells';
-
-      document.getElementById('matrix-table-head').innerHTML = `
-        <tr>
-          <th class="py-3 px-3">Simulation Model</th>
-          ${CATEGORIES.map((c, idx) => `
-            <th onclick="setCategoryIndex(${idx})" class="py-3 px-2.5 cursor-pointer transition text-center ${
-              idx === STATE.categoryIndex ? 'bg-orange-500/20 text-orange-300 border-b-2 border-orange-500' : 'hover:text-white'
-            }">${c.short}</th>
-          `).join('')}
-          <th class="py-3 px-2.5 text-center text-rose-400">WRONG</th>
-        </tr>
-      `;
-
-      document.getElementById('matrix-table-body').innerHTML = MODEL_NAMES.map(mName => {
-        const mPerf = perf[mName];
-        return `
-          <tr class="hover:bg-slate-800/60 transition">
-            <td class="py-3 px-3 font-bold text-white whitespace-nowrap flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${MODEL_COLORS[mName]}"></span>
-              <span>${mName}</span>
-            </td>
-            ${CATEGORIES.map((c, idx) => {
-              const cell = mPerf[c.key];
-              const isAct = idx === STATE.categoryIndex;
-              return `
-                <td onclick="setCategoryIndex(${idx})" class="py-2.5 px-2 text-center mono-num cursor-pointer ${
-                  isAct ? 'bg-orange-500/15 font-extrabold text-orange-300' : 'text-slate-200'
-                }">
-                  <div>${cell.unit === 'count' ? cell.val : cell.val.toFixed(1) + '%'}</div>
-                  <div class="text-[10px] text-slate-500">${cell.unit === 'count' ? 'of ' + cell.den : cell.num + '/' + cell.den}</div>
-                </td>
-              `;
-            }).join('')}
-            <td class="py-2.5 px-2 text-center mono-num text-rose-400">
-              <div>${mPerf['WRONG'].val.toFixed(1)}%</div>
-              <div class="text-[10px] text-slate-500">${mPerf['WRONG'].num}/${mPerf['WRONG'].den}</div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function renderGameLogTable() {
-      const mName = document.getElementById('game-log-model-select').value;
-      const syncMode = document.getElementById('game-log-sync-cat').value;
-      const q = document.getElementById('game-log-search').value.trim().toLowerCase();
-      const cat = CATEGORIES[STATE.categoryIndex];
-
-      let games = RAW_DATA.games.filter(g => filterDatesByWindow(g.d));
-      if (q) games = games.filter(g => g.t1.toLowerCase().includes(q) || g.t2.toLowerCase().includes(q));
-
-      if (syncMode === 'SYNC') {
-        games = games.filter(g => {
-          const m = g.m && g.m[mName];
-          if (!m) return false;
-          if (cat.type === 'confidence') return m[5] === cat.key;
-          if (cat.key === 'SUPER ALLS') return m[4] === 'SUPER ALL';
-          if (cat.key === 'CORRECT') return ['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL'].includes(m[4]);
-          return m[4] === cat.key;
-        });
-      }
-
-      games.sort((a, b) => parseGameDate(b.d) - parseGameDate(a.d));
-
-      document.getElementById('game-log-count-label').textContent = `Showing ${Math.min(games.length, 150)} of ${games.length} matching games (${mName}${syncMode === 'SYNC' ? ' • ' + cat.label : ''})`;
-
-      const badgeCls = (acc) => {
-        if (acc === 'SUPER ALL') return 'bg-purple-500/20 text-purple-300 border-purple-500/40';
-        if (acc === 'ALL') return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
-        if (acc === 'TEAM AND DIFF') return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
-        if (acc === 'TEAM') return 'bg-teal-500/20 text-teal-300 border-teal-500/40';
-        if (acc === 'TOTAL') return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
-        return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
-      };
-
-      document.getElementById('game-log-tbody').innerHTML = games.slice(0, 150).map(g => {
-        const m = g.m && g.m[mName];
-        if (!m) return '';
-        const [wp1, wp2, ps1, ps2, acc, cert] = m;
-        const pickTeam = wp1 >= wp2 ? g.t1 : g.t2;
-        const pickWp = Math.max(wp1, wp2);
-        const actualWinner = g.s1 > g.s2 ? g.t1 : g.t2;
-        const modelsRight = MODEL_NAMES.filter(mn => g.m[mn] && ['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL'].includes(g.m[mn][4])).length;
-
-        return `
-          <tr class="hover:bg-slate-800/60 transition">
-            <td class="py-2.5 px-3 mono-num text-slate-400 whitespace-nowrap">${esc(g.d)}</td>
-            <td class="py-2.5 px-3">
-              <div class="font-semibold text-white capitalize">${esc(g.t1)} <span class="mono-num text-orange-300">${g.s1}</span> vs ${esc(g.t2)} <span class="mono-num text-orange-300">${g.s2}</span></div>
-              <div class="text-[11px] text-slate-400">Winner: <span class="capitalize text-slate-200 font-medium">${esc(actualWinner)}</span> (Margin: ${Math.abs(g.s1 - g.s2)}, Total: ${g.s1 + g.s2})</div>
-            </td>
-            <td class="py-2.5 px-3 mono-num whitespace-nowrap">
-              <span class="capitalize font-bold text-white">${esc(pickTeam)}</span>
-              <span class="text-orange-400 font-bold ml-1">(${pickWp.toFixed(1)}%)</span>
-            </td>
-            <td class="py-2.5 px-3 mono-num text-slate-300 whitespace-nowrap">${ps1} - ${ps2} <span class="text-[10px] text-slate-500">(Tot ${ps1 + ps2})</span></td>
-            <td class="py-2.5 px-3 mono-num font-bold text-slate-200 whitespace-nowrap">${esc(cert)}</td>
-            <td class="py-2.5 px-3 whitespace-nowrap">
-              <span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded border text-[11px] font-mono font-bold leading-none ${badgeCls(acc)}">${esc(acc)}</span>
-            </td>
-            <td class="py-2.5 px-3 mono-num text-slate-300 whitespace-nowrap">${modelsRight} / 6 Models Right</td>
-          </tr>
         `;
       }).join('');
     }
