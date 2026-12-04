@@ -7,6 +7,7 @@ import re
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import sys
+import subprocess
 
 # Allows non-interactive cloud runs while keeping local prompt support
 if len(sys.argv) > 1:
@@ -245,6 +246,12 @@ def grade_games(url_date):
     os.replace(tmp_path, sim_path)
 
     print(f"\nSuccessfully graded {graded_count}/{len(games)} final games for '{url_date}' -> {sim_path}!")
+
+    if os.environ.get("SKIP_SITE_BUILD") != "1":
+        build_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_pages_site.py")
+        env = os.environ.copy()
+        env.setdefault("SKIP_BRACKETOLOGY_SYNC", "1")
+        subprocess.run([sys.executable, build_script], env=env, check=True)
 
 if __name__ == "__main__":
     grade_games(url_date)

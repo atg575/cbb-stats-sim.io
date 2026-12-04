@@ -12,6 +12,7 @@ import pandas as pd
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import sys
+import subprocess
 
 file_path = os.path.join("data", "stats_master.json")
 dataset, nat_avgs = load_dataset(file_path)
@@ -399,3 +400,9 @@ with open(tmp_path, "w", encoding="utf-8") as f:
     json.dump({"date": url_date, "games": slate_games}, f, indent=2, ensure_ascii=False)
 os.replace(tmp_path, sim_json_path)
 print(f"\nSaved {len(slate_games)} simulated matchups to {sim_json_path}.")
+
+if os.environ.get("SKIP_SITE_BUILD") != "1":
+    build_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_pages_site.py")
+    env = os.environ.copy()
+    env.setdefault("SKIP_BRACKETOLOGY_SYNC", "1")
+    subprocess.run([sys.executable, build_script], env=env, check=True)

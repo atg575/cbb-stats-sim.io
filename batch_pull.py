@@ -10,7 +10,8 @@ def run_master_scraper():
         "espn_bpi_puller.py",
         "elo_ratings.py",
         "cbbref_stat_puller.py",
-        "compute_stats.py"
+        "compute_stats.py",
+        "build_pages_site.py",
     ]
 
     print("Starting Master CBB Scraper...\n")
