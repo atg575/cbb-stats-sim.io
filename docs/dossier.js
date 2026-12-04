@@ -499,7 +499,9 @@
             ${g.oppConf ? `<span class="text-[10px] d-mono d-muted shrink-0">(${esc(g.oppConf)})</span>` : ''}
           </div>
           <div class="flex items-center gap-2 shrink-0 d-mono">
-            <span class="font-extrabold ${isWin ? 'd-green' : 'd-red'}">${isWin ? 'W' : 'L'} ${g.myScore}-${g.oppScore}</span>
+            <span onclick="event.stopPropagation(); if (window.openGameDossier) window.openGameDossier({ d: '${escJs(g.date)}', t1: '${escJs(t.team)}', t2: '${escJs(g.oppName)}', completed: true });"
+                  title="Open Game Dossier &amp; Box Score"
+                  class="font-extrabold underline decoration-dotted underline-offset-2 ${isWin ? 'd-green' : 'd-red'}">${isWin ? 'W' : 'L'} ${g.myScore}-${g.oppScore}</span>
             ${shortDate ? `<span class="text-[10px] d-muted">${esc(shortDate)}</span>` : ''}
           </div>
         </div>

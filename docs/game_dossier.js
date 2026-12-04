@@ -1,0 +1,1431 @@
+// docs/game_dossier.js — Shared Newsprint Game Dossier, "Paper Poppers" & Box Score for The Consensus CBB
+(() => {
+  'use strict';
+
+  const STATE = {
+    raw: null,
+    teamMap: new Map(),
+    statDist: new Map(),
+    statRanks: new Map(),
+    loadingDataPromise: null,
+    scoreboardCache: new Map(), // 'YYYY-MM-DD' -> Map(pairKey -> { eventId, ts, timeLabel, statusDetail, isLive, isFinal })
+    summaryCache: new Map(),    // eventId -> summary JSON
+    activeContext: null,        // current modal payload for Basic/Advanced & Team tab toggles
+    statMode: 'basic',          // 'basic' | 'advanced' (defaults to basic)
+    activeBoxSide: 0            // 0 = team1 (away), 1 = team2 (home)
+  };
+
+  const MODEL_NAMES = ['Live Morey Z', 'Consensus Morey Z', 'Live Log5', 'Consensus Log5', 'Adj. Eff.', 'Base'];
+  const MODEL_COLORS = {
+    'Live Morey Z': '#9a3412',
+    'Consensus Morey Z': '#1e4e68',
+    'Live Log5': '#6b2d5c',
+    'Consensus Log5': '#1b5e58',
+    'Adj. Eff.': '#3f6212',
+    'Base': '#a16207'
+  };
+
+  // Unadjusted box-score / Four-Factor metrics that map 1-to-1 between single-game box scores and data.json season averages
+  const POPPER_SPECS = [
+    { key: 'efg_pct',     label: 'Shooting (eFG%)',        dir: 'desc', unit: '%',  weight: 1.35, gameKey: 'efgPct' },
+    { key: 'three_pct',   label: '3-Point Shooting',       dir: 'desc', unit: '%',  weight: 1.15, gameKey: 'threePct', minAttKey: 'tpa', minAtt: 8 },
+    { key: 'two_pct',     label: '2-Point Efficiency',     dir: 'desc', unit: '%',  weight: 1.10, gameKey: 'twoPct',   minAttKey: 'twoPa', minAtt: 10 },
+    { key: 'ft_pct',      label: 'Free Throw %',           dir: 'desc', unit: '%',  weight: 0.85, gameKey: 'ftPct',    minAttKey: 'fta', minAtt: 8 },
+    { key: 'tov_pct',     label: 'Ball Security (TOV%)',   dir: 'asc',  unit: '%',  weight: 1.25, gameKey: 'tovPct' },
+    { key: 'orb_pct',     label: 'Off. Rebounding %',      dir: 'desc', unit: '%',  weight: 1.15, gameKey: 'orbPct' },
+    { key: 'ftr',         label: 'Free Throw Rate (FTr)',  dir: 'desc', unit: '%',  weight: 0.95, gameKey: 'ftr' },
+    { key: 'opp_efg_pct', label: 'Shot Defense (Opp eFG%)',dir: 'asc',  unit: '%',  weight: 1.30, gameKey: 'oppEfgPct' },
+    { key: 'opp_tov_pct', label: 'Forced TOV%',            dir: 'desc', unit: '%',  weight: 1.15, gameKey: 'oppTovPct' },
+    { key: 'ast',         label: 'Ball Movement (AST)',    dir: 'desc', unit: '',   weight: 0.85, gameKey: 'ast' },
+    { key: 'trb',         label: 'Glass Control (REB)',    dir: 'desc', unit: '',   weight: 0.90, gameKey: 'trb' },
+    { key: 'ppg',         label: 'Scoring Output (PTS)',   dir: 'desc', unit: '',   weight: 0.80, gameKey: 'pts' }
+  ];
+
+  const esc = (s) => String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const escJs = (s) => String(s ?? '')
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'");
+
+  const num = (v, fb = 0) => (typeof v === 'number' && !isNaN(v) ? v : fb);
+
+  function normKey(name) {
+    return String(name || '')
+      .toLowerCase()
+      .replace(/\bst\.\b/g, 'state')
+      .replace(/\bsaint\b/g, 'st')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
+  function ordinal(n) {
+    const v = Math.round(n);
+    const mod100 = v % 100;
+    if (mod100 >= 11 && mod100 <= 13) return `${v}th`;
+    const last = v % 10;
+    if (last === 1) return `${v}st`;
+    if (last === 2) return `${v}nd`;
+    if (last === 3) return `${v}rd`;
+    return `${v}th`;
+  }
+
+  function shiftIsoDate(isoStr, deltaDays) {
+    const m = String(isoStr || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return isoStr;
+    const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + deltaDays));
+    return d.toISOString().slice(0, 10);
+  }
+
+  function formatPrettyDate(isoStr) {
+    const m = String(isoStr || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return isoStr || '';
+    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  // -------------------------------------------------------------------------
+  // 1. INJECT SCOPED NEWSPRINT STYLES & MODAL SHELL
+  // -------------------------------------------------------------------------
+  function ensureFonts() {
+    if (document.getElementById('cbb-dossier-fonts')) return;
+    const link = document.createElement('link');
+    link.id = 'cbb-dossier-fonts';
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap';
+    document.head.appendChild(link);
+  }
+
+  function ensureStyles() {
+    if (document.getElementById('cbb-game-dossier-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'cbb-game-dossier-styles';
+    style.textContent = `
+      #cbb-game-modal {
+        --gd-paper: #f3ede0;
+        --gd-layer-1: #eae1ce;
+        --gd-layer-2: #e0d5be;
+        --gd-ink: #181512;
+        --gd-sub: #4a443b;
+        --gd-muted: #6f675b;
+        --gd-rule: #1f1b17;
+        --gd-sienna: #9a3412;
+        --gd-green: #065f46;
+        --gd-red: #9f1239;
+        --gd-blue: #1e4e68;
+        --gd-fiber: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.35 0 0 0 0.22  0.30 0 0 0 0.17  0.22 0 0 0 0.11  0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+        --gd-pulp: url("data:image/svg+xml,%3Csvg viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.032' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.45 0 0 0 0.30  0.38 0 0 0 0.24  0.26 0 0 0 0.15  0 0 0 0.085 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+        position: fixed;
+        inset: 0;
+        z-index: 62;
+        background-color: rgba(24, 21, 18, 0.78) !important;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        padding: 14px;
+        align-items: center;
+        justify-content: center;
+      }
+      #cbb-game-modal.hidden { display: none !important; }
+      #cbb-game-modal.flex { display: flex !important; }
+
+      #cbb-game-card {
+        width: 100%;
+        max-width: 64rem;
+        max-height: 92vh;
+        overflow-y: auto;
+        padding: 20px 26px 24px;
+        background-color: var(--gd-paper) !important;
+        background-image:
+          var(--gd-fiber),
+          var(--gd-pulp),
+          repeating-linear-gradient(to bottom, rgba(78, 64, 46, 0.022) 0px, rgba(78, 64, 46, 0.022) 1px, transparent 1px, transparent 4px),
+          linear-gradient(to right, rgba(128, 108, 80, 0.11) 0%, rgba(255, 252, 244, 0.18) 8%, rgba(255, 253, 248, 0.06) 50%, rgba(255, 252, 244, 0.16) 92%, rgba(128, 108, 80, 0.11) 100%) !important;
+        background-size: 240px 240px, 320px 320px, 100% 4px, 100% 100%;
+        color: var(--gd-ink) !important;
+        border: 1px solid #c9bca2 !important;
+        border-radius: 2px;
+        box-shadow:
+          -6px -5px 0 0 var(--gd-layer-1),
+          -12px -10px 0 0 var(--gd-layer-2),
+          0 28px 65px -10px rgba(10, 9, 8, 0.74) !important;
+      }
+
+      #cbb-game-card .gd-headline { font-family: 'Playfair Display', Georgia, serif; color: var(--gd-ink) !important; }
+      #cbb-game-card .gd-editorial { font-family: 'Newsreader', Georgia, serif; }
+      #cbb-game-card .gd-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+      #cbb-game-card .gd-ink { color: var(--gd-ink) !important; }
+      #cbb-game-card .gd-sub { color: var(--gd-sub) !important; }
+      #cbb-game-card .gd-muted { color: var(--gd-muted) !important; }
+      #cbb-game-card .gd-sienna { color: var(--gd-sienna) !important; }
+      #cbb-game-card .gd-green { color: var(--gd-green) !important; }
+      #cbb-game-card .gd-red { color: var(--gd-red) !important; }
+      #cbb-game-card .gd-blue { color: var(--gd-blue) !important; }
+
+      #cbb-game-card .gd-rule-b { border-bottom: 1px solid var(--gd-rule) !important; }
+      #cbb-game-card .gd-rule-t { border-top: 1px solid var(--gd-rule) !important; }
+      #cbb-game-card .gd-rule-soft { border-color: rgba(31, 27, 23, 0.22) !important; }
+      #cbb-game-card .gd-divide > :not([hidden]) ~ :not([hidden]) { border-top: 1px solid rgba(31, 27, 23, 0.18) !important; }
+      @media (min-width: 768px) {
+        #cbb-game-card .gd-md-rule-r { border-right: 1px solid var(--gd-rule) !important; }
+      }
+
+      #cbb-game-card .gd-box {
+        background-color: rgba(24, 21, 18, 0.032) !important;
+        border: 1px solid rgba(31, 27, 23, 0.24) !important;
+        border-radius: 2px;
+      }
+      #cbb-game-card .gd-popper-card {
+        background-color: rgba(250, 246, 236, 0.72) !important;
+        border: 1px solid rgba(31, 27, 23, 0.28) !important;
+        border-radius: 2px;
+      }
+      #cbb-game-card .gd-popper-win { border-left: 3px solid var(--gd-green) !important; }
+      #cbb-game-card .gd-popper-loss { border-left: 3px solid var(--gd-red) !important; }
+      #cbb-game-card .gd-popper-watch { border-left: 3px solid var(--gd-sienna) !important; }
+
+      #cbb-game-card .gd-pct-track {
+        width: 100%; height: 5px; background: rgba(31, 27, 23, 0.14); border-radius: 1px; overflow: hidden;
+      }
+      #cbb-game-card .gd-pct-fill { height: 100%; border-radius: 1px; }
+
+      #cbb-game-card .gd-stamp {
+        display: inline-flex; align-items: center; white-space: nowrap;
+        padding: 1.5px 6px; border-radius: 2px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 9.5px; font-weight: 700; text-transform: uppercase; line-height: 1.3;
+      }
+      #cbb-game-card .gd-stamp-green { background: #d1fae5 !important; color: #065f46 !important; border: 1px solid #059669 !important; }
+      #cbb-game-card .gd-stamp-red { background: #ffe4e6 !important; color: #9f1239 !important; border: 1px solid #e11d48 !important; }
+      #cbb-game-card .gd-stamp-sienna { background: #ffedd5 !important; color: #9a3412 !important; border: 1px solid #c2410c !important; }
+      #cbb-game-card .gd-stamp-blue { background: #e0f2fe !important; color: #075985 !important; border: 1px solid #0284c7 !important; }
+      #cbb-game-card .gd-stamp-purple { background: #f3e8ff !important; color: #6b21a8 !important; border: 1px solid #9333ea !important; }
+      #cbb-game-card .gd-stamp-amber { background: #fef3c7 !important; color: #92400e !important; border: 1px solid #d97706 !important; }
+      #cbb-game-card .gd-stamp-muted { background: #e8e0ce !important; color: #4a443b !important; border: 1px solid #9c917d !important; }
+
+      #cbb-game-card .gd-seg {
+        display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+        border: 1px solid rgba(31, 27, 23, 0.42); border-radius: 2px;
+        background: rgba(24, 21, 18, 0.04);
+      }
+      #cbb-game-card .gd-seg-btn {
+        padding: 4px 10px; border-radius: 1px; cursor: pointer;
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700;
+        text-transform: uppercase; border: none; transition: background-color 0.14s ease, color 0.14s ease;
+      }
+      #cbb-game-card .gd-seg-active { background: #181512 !important; color: #f3ede0 !important; }
+      #cbb-game-card .gd-seg-inactive { background: transparent !important; color: #4a443b !important; }
+      #cbb-game-card .gd-seg-inactive:hover { background: rgba(24, 21, 18, 0.08) !important; color: #181512 !important; }
+
+      #cbb-game-card .gd-btn-secondary {
+        background-color: var(--gd-layer-1) !important; color: var(--gd-ink) !important;
+        border: 1px solid rgba(31, 27, 23, 0.55) !important; border-radius: 2px; text-decoration: none;
+      }
+      #cbb-game-card .gd-btn-secondary:hover { background-color: var(--gd-layer-2) !important; }
+      #cbb-game-card .gd-btn-primary {
+        background-color: #9a3412 !important; color: #faf6ec !important;
+        border: 1px solid #7c2d12 !important; border-radius: 2px; text-decoration: none;
+      }
+      #cbb-game-card .gd-btn-primary:hover { background-color: #7c2d12 !important; }
+
+      #cbb-game-card table.gd-table { width: 100%; border-collapse: collapse; }
+      #cbb-game-card table.gd-table thead th {
+        background: #e7decb !important; color: #4a443b !important;
+        border-bottom: 1px solid #1f1b17 !important;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+        padding: 6px 8px; white-space: nowrap;
+      }
+      #cbb-game-card table.gd-table tbody td {
+        padding: 5.5px 8px; border-bottom: 1px solid rgba(31, 27, 23, 0.14);
+        font-size: 11.5px; color: #181512 !important;
+      }
+      #cbb-game-card table.gd-table tbody tr:hover { background: rgba(24, 21, 18, 0.05) !important; }
+      #cbb-game-card table.gd-table tbody tr.gd-totals-row td {
+        background: #eae1ce !important; border-top: 1.5px solid #1f1b17 !important; font-weight: 800;
+      }
+      #cbb-game-card table.gd-table tbody tr.gd-subhead-row td {
+        background: rgba(24, 21, 18, 0.06) !important; font-family: 'JetBrains Mono', monospace;
+        font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #6f675b !important;
+        padding: 4px 8px;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function ensureModalDOM() {
+    let modal = document.getElementById('cbb-game-modal');
+    if (modal) return modal;
+
+    modal = document.createElement('div');
+    modal.id = 'cbb-game-modal';
+    modal.className = 'hidden';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML = `
+      <div id="cbb-game-card" class="space-y-4">
+        <div class="gd-rule-b pb-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] gd-mono uppercase tracking-[0.14em] gd-muted">
+          <span class="font-bold gd-sienna">● The Consensus • Game Scouting Dossier</span>
+          <span id="gd-meta-right">Loading game file...</span>
+        </div>
+
+        <div class="flex items-start justify-between gap-3 gd-rule-b pb-3.5">
+          <div id="gd-header-body" class="flex-1 min-w-0"></div>
+          <button type="button" id="gd-close-btn" class="gd-btn-secondary px-3 py-1.5 text-xs gd-mono font-bold shrink-0 cursor-pointer">
+            ✕ Close
+          </button>
+        </div>
+
+        <div id="gd-content" class="space-y-5"></div>
+      </div>
+    `;
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeGameDossier();
+    });
+    document.body.appendChild(modal);
+
+    document.getElementById('gd-close-btn')?.addEventListener('click', closeGameDossier);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeGameDossier();
+    });
+
+    return modal;
+  }
+
+  // -------------------------------------------------------------------------
+  // 2. DATA INDEXING, NATIONAL DISTRIBUTIONS & PERCENTILE ENGINE
+  // -------------------------------------------------------------------------
+  function indexData(payload) {
+    if (!payload || !Array.isArray(payload.teams) || payload.teams.length === 0) return;
+
+    const teams = payload.teams;
+    teams.forEach((t) => {
+      if (typeof t.net_score !== 'number' || isNaN(t.net_score)) {
+        t.net_score = Number(((num(t.con_net) + num(t.live_net)) / 2).toFixed(2));
+      }
+    });
+    [...teams].sort((a, b) => b.net_score - a.net_score).forEach((t, i) => {
+      if (typeof t.av_rk !== 'number' || isNaN(t.av_rk)) t.av_rk = i + 1;
+    });
+
+    STATE.raw = {
+      teams,
+      games: Array.isArray(payload.games) ? payload.games : [],
+      upcoming_games: Array.isArray(payload.upcoming_games) ? payload.upcoming_games : []
+    };
+
+    STATE.teamMap = new Map();
+    STATE.statRanks = new Map();
+    STATE.statDist = new Map();
+
+    teams.forEach((t) => {
+      const k = String(t.team || '').toLowerCase();
+      STATE.teamMap.set(k, t);
+      if (t.espn_name) STATE.teamMap.set(String(t.espn_name).toLowerCase(), t);
+      STATE.statRanks.set(k, {});
+    });
+
+    POPPER_SPECS.forEach(({ key, dir }) => {
+      const valid = teams.filter((t) => typeof t[key] === 'number' && !isNaN(t[key]) && t[key] > 0);
+      valid.sort((a, b) => (dir === 'desc' ? b[key] - a[key] : a[key] - b[key]));
+      const vals = valid.map((t) => t[key]);
+      const mean = vals.length ? vals.reduce((s, x) => s + x, 0) / vals.length : 0;
+      const variance = vals.length ? vals.reduce((s, x) => s + Math.pow(x - mean, 2), 0) / vals.length : 1;
+      const std = Math.max(0.5, Math.sqrt(variance));
+
+      STATE.statDist.set(key, { vals, mean, std, n: vals.length, dir });
+      valid.forEach((t, idx) => {
+        const rec = STATE.statRanks.get(String(t.team || '').toLowerCase());
+        if (rec) rec[key] = idx + 1;
+      });
+    });
+  }
+
+  async function ensureDataLoaded() {
+    if (STATE.raw && STATE.raw.teams.length > 0) return true;
+    if (window.RAW_DATA && Array.isArray(window.RAW_DATA.teams) && window.RAW_DATA.teams.length > 0) {
+      indexData(window.RAW_DATA);
+      return true;
+    }
+    if (!STATE.loadingDataPromise) {
+      STATE.loadingDataPromise = fetch(`data.json?v=${Date.now()}`, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((payload) => {
+          if (payload && Array.isArray(payload.teams)) indexData(payload);
+          return Boolean(STATE.raw);
+        })
+        .catch(() => false);
+    }
+    return STATE.loadingDataPromise;
+  }
+
+  function computeNationalPercentile(value, specKey) {
+    const dist = STATE.statDist.get(specKey);
+    if (!dist || !dist.vals.length || typeof value !== 'number' || isNaN(value)) return 50;
+    const { vals, dir } = dist;
+    let worse = 0;
+    let ties = 0;
+    for (let i = 0; i < vals.length; i++) {
+      if (vals[i] === value) ties++;
+      else if (dir === 'desc' ? vals[i] < value : vals[i] > value) worse++;
+    }
+    const raw = Math.round(((worse + 0.5 * ties) / vals.length) * 100);
+    return Math.max(1, Math.min(99, raw));
+  }
+
+  function findTeamObj(name) {
+    if (!name) return null;
+    const low = String(name).trim().toLowerCase();
+    return STATE.teamMap.get(low) || null;
+  }
+
+  function findGameInRaw(query) {
+    if (!STATE.raw) return null;
+    const dStr = String(query.d || '').slice(0, 10);
+    const k1 = normKey(query.t1);
+    const k2 = normKey(query.t2);
+    const matchIn = (arr, isCompleted) => {
+      for (const g of arr) {
+        if (dStr && String(g.d || '').slice(0, 10) !== dStr) continue;
+        const gk1 = normKey(g.t1);
+        const gk2 = normKey(g.t2);
+        if ((gk1 === k1 && gk2 === k2) || (gk1 === k2 && gk2 === k1)) {
+          return { ...g, completed: isCompleted };
+        }
+      }
+      return null;
+    };
+    return matchIn(STATE.raw.games, true) || matchIn(STATE.raw.upcoming_games, false) || null;
+  }
+
+  // -------------------------------------------------------------------------
+  // 3. ESPN SCOREBOARD & BOX SCORE FETCHING + PARSING
+  // -------------------------------------------------------------------------
+  async function fetchEspnScoreboardMap(isoDate) {
+    if (!isoDate) return new Map();
+    if (STATE.scoreboardCache.has(isoDate)) return STATE.scoreboardCache.get(isoDate);
+
+    const yyyymmdd = isoDate.replace(/-/g, '');
+    const map = new Map();
+    try {
+      const url = `https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=${yyyymmdd}&groups=50&limit=400`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error();
+      const data = await resp.json();
+
+      (data.events || []).forEach((ev) => {
+        const comp = ev.competitions && ev.competitions[0];
+        if (!comp || !comp.competitors || comp.competitors.length < 2) return;
+        const ts = Date.parse(ev.date || comp.date || '');
+        const timeLabel = !isNaN(ts)
+          ? new Date(ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+          : '';
+        const st = comp.status?.type || {};
+        const info = {
+          eventId: String(ev.id || comp.id || ''),
+          ts: isNaN(ts) ? null : ts,
+          timeLabel,
+          statusDetail: st.shortDetail || st.description || '',
+          isLive: st.state === 'in',
+          isFinal: st.state === 'post'
+        };
+        const c0 = comp.competitors[0];
+        const c1 = comp.competitors[1];
+        const names0 = [c0.team?.location, c0.team?.shortDisplayName, c0.team?.displayName, c0.team?.abbreviation].filter(Boolean).map(normKey);
+        const names1 = [c1.team?.location, c1.team?.shortDisplayName, c1.team?.displayName, c1.team?.abbreviation].filter(Boolean).map(normKey);
+        names0.forEach((a) => {
+          names1.forEach((b) => {
+            map.set([a, b].sort().join('|'), info);
+          });
+        });
+      });
+    } catch {
+      // ignore network failure
+    }
+    STATE.scoreboardCache.set(isoDate, map);
+    return map;
+  }
+
+  function matchPairInScoreboard(map, t1, t2) {
+    if (!map || map.size === 0) return null;
+    const o1 = findTeamObj(t1);
+    const o2 = findTeamObj(t2);
+    const k1s = [t1, o1?.espn_name].filter(Boolean).map(normKey);
+    const k2s = [t2, o2?.espn_name].filter(Boolean).map(normKey);
+    for (const a of k1s) {
+      for (const b of k2s) {
+        const hit = map.get([a, b].sort().join('|'));
+        if (hit) return hit;
+      }
+    }
+    return null;
+  }
+
+  async function resolveEspnEvent(game) {
+    if (game.espnEventId) return { eventId: String(game.espnEventId), timeLabel: game.timeLabel || '' };
+    const dateStr = String(game.d || '').slice(0, 10);
+    if (!dateStr) return null;
+
+    const map0 = await fetchEspnScoreboardMap(dateStr);
+    const hit0 = matchPairInScoreboard(map0, game.t1, game.t2);
+    if (hit0 && hit0.eventId) return hit0;
+
+    // Fallback: late West Coast games occasionally roll into next UTC date on ESPN
+    const map1 = await fetchEspnScoreboardMap(shiftIsoDate(dateStr, 1));
+    const hit1 = matchPairInScoreboard(map1, game.t1, game.t2);
+    if (hit1 && hit1.eventId) return hit1;
+
+    return null;
+  }
+
+  async function fetchEspnSummary(eventId) {
+    if (!eventId) return null;
+    if (STATE.summaryCache.has(eventId)) return STATE.summaryCache.get(eventId);
+    try {
+      const url = `https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=${encodeURIComponent(eventId)}`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error();
+      const json = await resp.json();
+      STATE.summaryCache.set(eventId, json);
+      return json;
+    } catch {
+      return null;
+    }
+  }
+
+  function parseMadeAtt(str) {
+    const m = String(str || '').match(/(\d+)\s*[-–/]\s*(\d+)/);
+    return m ? [parseInt(m[1], 10), parseInt(m[2], 10)] : [0, 0];
+  }
+
+  function parseNumVal(str) {
+    const v = parseFloat(String(str ?? '').replace(/[^0-9.-]/g, ''));
+    return isNaN(v) ? 0 : v;
+  }
+
+  function espnTeamMatchesCanonical(espnTeam, canonName) {
+    if (!espnTeam || !canonName) return false;
+    const obj = findTeamObj(canonName);
+    const targets = new Set([canonName, obj?.espn_name].filter(Boolean).map(normKey));
+    const cands = [espnTeam.location, espnTeam.shortDisplayName, espnTeam.displayName, espnTeam.abbreviation, espnTeam.name]
+      .filter(Boolean)
+      .map(normKey);
+    return cands.some((c) => targets.has(c));
+  }
+
+  function extractTeamStatsFromEspn(teamEntry, scoreVal, oppRaw) {
+    const statMap = {};
+    (teamEntry?.statistics || []).forEach((st) => {
+      if (st && st.name) statMap[st.name] = st.displayValue;
+    });
+
+    const [fgm, fga] = parseMadeAtt(statMap['fieldGoalsMade-fieldGoalsAttempted']);
+    const [tpm, tpa] = parseMadeAtt(statMap['threePointFieldGoalsMade-threePointFieldGoalsAttempted']);
+    const [ftm, fta] = parseMadeAtt(statMap['freeThrowsMade-freeThrowsAttempted']);
+    const twoPm = Math.max(0, fgm - tpm);
+    const twoPa = Math.max(0, fga - tpa);
+
+    const orb = parseNumVal(statMap['offensiveRebounds']);
+    const drb = parseNumVal(statMap['defensiveRebounds']);
+    const trb = parseNumVal(statMap['totalRebounds']) || (orb + drb);
+    const ast = parseNumVal(statMap['assists']);
+    const stl = parseNumVal(statMap['steals']);
+    const blk = parseNumVal(statMap['blocks']);
+    const tov = parseNumVal(statMap['turnovers'] ?? statMap['totalTurnovers']);
+    const pf = parseNumVal(statMap['fouls']);
+    const pts = typeof scoreVal === 'number' && !isNaN(scoreVal) ? scoreVal : (2 * twoPm + 3 * tpm + ftm);
+
+    const fgPct = fga > 0 ? (fgm / fga) * 100 : parseNumVal(statMap['fieldGoalPct']);
+    const twoPct = twoPa > 0 ? (twoPm / twoPa) * 100 : 0;
+    const threePct = tpa > 0 ? (tpm / tpa) * 100 : parseNumVal(statMap['threePointFieldGoalPct']);
+    const ftPct = fta > 0 ? (ftm / fta) * 100 : parseNumVal(statMap['freeThrowPct']);
+
+    const efgPct = fga > 0 ? ((fgm + 0.5 * tpm) / fga) * 100 : 0;
+    const tsDen = 2 * (fga + 0.44 * fta);
+    const tsPct = tsDen > 0 ? (pts / tsDen) * 100 : 0;
+    const tovDen = fga + 0.44 * fta + tov;
+    const tovPct = tovDen > 0 ? (tov / tovDen) * 100 : 0;
+    const ftr = fga > 0 ? (fta / fga) * 100 : 0;
+    const astPct = fgm > 0 ? (ast / fgm) * 100 : 0;
+    const threePAr = fga > 0 ? (tpa / fga) * 100 : 0;
+    const rawPoss = Math.max(1, fga - orb + tov + 0.475 * fta);
+
+    return {
+      pts, fgm, fga, fgPct, twoPm, twoPa, twoPct, tpm, tpa, threePct, ftm, fta, ftPct,
+      orb, drb, trb, ast, stl, blk, tov, pf,
+      paintPts: statMap['pointsInPaint'] ?? null,
+      fastBreakPts: statMap['fastBreakPoints'] ?? null,
+      tovPts: statMap['turnoverPoints'] ?? null,
+      largestLead: statMap['largestLead'] ?? null,
+      efgPct, tsPct, tovPct, ftr, astPct, threePAr, rawPoss,
+      orbPct: 0, oppEfgPct: 0, oppTovPct: 0, ortg: 0, drtg: 0, pace: rawPoss
+    };
+  }
+
+  function finalizePairedTeamStats(sA, sB) {
+    const pace = (sA.rawPoss + sB.rawPoss) / 2;
+    const orbDenA = sA.orb + sB.drb;
+    const orbDenB = sB.orb + sA.drb;
+
+    sA.pace = pace;
+    sB.pace = pace;
+    sA.orbPct = orbDenA > 0 ? (sA.orb / orbDenA) * 100 : 0;
+    sB.orbPct = orbDenB > 0 ? (sB.orb / orbDenB) * 100 : 0;
+    sA.oppEfgPct = sB.efgPct;
+    sB.oppEfgPct = sA.efgPct;
+    sA.oppTovPct = sB.tovPct;
+    sB.oppTovPct = sA.tovPct;
+    sA.ortg = pace > 0 ? (sA.pts / pace) * 100 : 0;
+    sA.drtg = pace > 0 ? (sB.pts / pace) * 100 : 0;
+    sB.ortg = pace > 0 ? (sB.pts / pace) * 100 : 0;
+    sB.drtg = pace > 0 ? (sA.pts / pace) * 100 : 0;
+  }
+
+  function parsePlayerBoxScore(playerBlock, teamStats) {
+    const group = playerBlock?.statistics && playerBlock.statistics[0];
+    if (!group || !Array.isArray(group.athletes)) return [];
+
+    const labels = (group.labels || group.names || []).map((l) => String(l).toUpperCase());
+    const idxOf = (...keys) => {
+      for (const k of keys) {
+        const i = labels.indexOf(k);
+        if (i !== -1) return i;
+      }
+      return -1;
+    };
+
+    const iMin = idxOf('MIN');
+    const iFg  = idxOf('FG');
+    const i3pt = idxOf('3PT', '3PM-A');
+    const iFt  = idxOf('FT');
+    const iOrb = idxOf('OREB', 'OR');
+    const iDrb = idxOf('DREB', 'DR');
+    const iReb = idxOf('REB');
+    const iAst = idxOf('AST');
+    const iStl = idxOf('STL');
+    const iBlk = idxOf('BLK');
+    const iTov = idxOf('TO', 'TOV');
+    const iPf  = idxOf('PF');
+    const iPts = idxOf('PTS');
+
+    const rows = [];
+    let totalMin = 0;
+
+    group.athletes.forEach((a) => {
+      if (a.didNotPlay || !Array.isArray(a.stats) || a.stats.length === 0) return;
+      const st = a.stats;
+      const min = iMin >= 0 ? parseNumVal(st[iMin]) : 0;
+      const fgStr = iFg >= 0 ? st[iFg] : '0-0';
+      const tpStr = i3pt >= 0 ? st[i3pt] : '0-0';
+      const ftStr = iFt >= 0 ? st[iFt] : '0-0';
+      const [fgm, fga] = parseMadeAtt(fgStr);
+      const [tpm, tpa] = parseMadeAtt(tpStr);
+      const [ftm, fta] = parseMadeAtt(ftStr);
+      const oreb = iOrb >= 0 ? parseNumVal(st[iOrb]) : 0;
+      const dreb = iDrb >= 0 ? parseNumVal(st[iDrb]) : 0;
+      const reb  = iReb >= 0 ? parseNumVal(st[iReb]) : (oreb + dreb);
+      const ast  = iAst >= 0 ? parseNumVal(st[iAst]) : 0;
+      const stl  = iStl >= 0 ? parseNumVal(st[iStl]) : 0;
+      const blk  = iBlk >= 0 ? parseNumVal(st[iBlk]) : 0;
+      const tov  = iTov >= 0 ? parseNumVal(st[iTov]) : 0;
+      const pf   = iPf  >= 0 ? parseNumVal(st[iPf])  : 0;
+      const pts  = iPts >= 0 ? parseNumVal(st[iPts]) : (2 * (fgm - tpm) + 3 * tpm + ftm);
+
+      totalMin += min;
+      const efgPct = fga > 0 ? ((fgm + 0.5 * tpm) / fga) * 100 : null;
+      const tsDen = 2 * (fga + 0.44 * fta);
+      const tsPct = tsDen > 0 ? (pts / tsDen) * 100 : null;
+      const tovDen = fga + 0.44 * fta + tov;
+      const tovPct = tovDen > 0 ? (tov / tovDen) * 100 : null;
+      const ftr = fga > 0 ? (fta / fga) * 100 : null;
+      const threePAr = fga > 0 ? (tpa / fga) * 100 : null;
+      const gmSc = pts + 0.4 * fgm - 0.7 * fga - 0.4 * (fta - ftm) + 0.7 * oreb + 0.3 * dreb + stl + 0.7 * ast + 0.7 * blk - 0.4 * pf - tov;
+
+      rows.push({
+        name: a.athlete?.shortName || a.athlete?.displayName || 'Player',
+        jersey: a.athlete?.jersey || '',
+        pos: a.athlete?.position?.abbreviation || '',
+        starter: Boolean(a.starter),
+        min, pts, fgStr, tpStr, ftStr, fgm, fga, tpm, tpa, ftm, fta,
+        oreb, dreb, reb, ast, stl, blk, tov, pf,
+        efgPct, tsPct, tovPct, ftr, threePAr, gmSc, usgPct: null
+      });
+    });
+
+    const teamMin = totalMin > 0 ? totalMin : 200;
+    const teamPossUsed = (teamStats?.fga || 0) + 0.44 * (teamStats?.fta || 0) + (teamStats?.tov || 0);
+    rows.forEach((r) => {
+      if (r.min > 0 && teamPossUsed > 0) {
+        r.usgPct = 100 * ((r.fga + 0.44 * r.fta + r.tov) * (teamMin / 5)) / (r.min * teamPossUsed);
+      }
+    });
+
+    rows.sort((a, b) => (b.starter - a.starter) || (b.min - a.min) || (b.pts - a.pts));
+    return rows;
+  }
+
+  function parseSummaryPayload(summary, game) {
+    if (!summary) return null;
+    const comp = summary.header?.competitions && summary.header.competitions[0];
+    const competitors = comp?.competitors || [];
+    const boxTeams = summary.boxscore?.teams || [];
+    const boxPlayers = summary.boxscore?.players || [];
+
+    const alignTwo = (arr, getter) => {
+      if (arr.length < 2) return [arr[0] || null, arr[1] || null];
+      if (espnTeamMatchesCanonical(getter(arr[0]), game.t1) || espnTeamMatchesCanonical(getter(arr[1]), game.t2)) {
+        return [arr[0], arr[1]];
+      }
+      if (espnTeamMatchesCanonical(getter(arr[1]), game.t1) || espnTeamMatchesCanonical(getter(arr[0]), game.t2)) {
+        return [arr[1], arr[0]];
+      }
+      // Fallback: match away -> t1, home -> t2
+      const awayIdx = arr.findIndex((x) => x.homeAway === 'away');
+      if (awayIdx === 1) return [arr[1], arr[0]];
+      return [arr[0], arr[1]];
+    };
+
+    const [c1, c2] = alignTwo(competitors, (c) => c?.team);
+    const [bt1, bt2] = alignTwo(boxTeams, (b) => b?.team);
+    const [bp1, bp2] = alignTwo(boxPlayers, (b) => b?.team);
+
+    const s1 = game.s1 ?? (c1?.score != null ? parseInt(c1.score, 10) : null);
+    const s2 = game.s2 ?? (c2?.score != null ? parseInt(c2.score, 10) : null);
+    const stType = comp?.status?.type || {};
+    const isFinal = Boolean(game.completed || stType.state === 'post');
+    const isLive = stType.state === 'in';
+    const hasBoxStats = Boolean(bt1?.statistics?.length && bt2?.statistics?.length);
+
+    let teamStats = null;
+    let players = [[], []];
+    if (hasBoxStats) {
+      const ts1 = extractTeamStatsFromEspn(bt1, s1);
+      const ts2 = extractTeamStatsFromEspn(bt2, s2);
+      finalizePairedTeamStats(ts1, ts2);
+      teamStats = [ts1, ts2];
+      players = [parsePlayerBoxScore(bp1, ts1), parsePlayerBoxScore(bp2, ts2)];
+    }
+
+    const venue = summary.gameInfo?.venue?.fullName || '';
+    const city = summary.gameInfo?.venue?.address?.city || '';
+    const state = summary.gameInfo?.venue?.address?.state || '';
+    const attendance = summary.gameInfo?.attendance || null;
+    const linescores = [
+      (c1?.linescores || []).map((l) => l.displayValue ?? l.value ?? '-'),
+      (c2?.linescores || []).map((l) => l.displayValue ?? l.value ?? '-')
+    ];
+
+    return {
+      s1, s2, isFinal, isLive,
+      statusDetail: stType.shortDetail || stType.description || '',
+      venue: [venue, [city, state].filter(Boolean).join(', ')].filter(Boolean).join(' • '),
+      attendance,
+      linescores,
+      teamStats,
+      players
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. "PAPER POPPERS" ENGINE (WINNING / LOSING DRIVERS VS SEASON & COUNTRY)
+  // -------------------------------------------------------------------------
+  function buildPaperPoppersForSide(sideStats, oppStats, teamObj, isWinner) {
+    if (!sideStats || !oppStats) return [];
+    const teamKey = String(teamObj?.team || '').toLowerCase();
+    const ranks = STATE.statRanks.get(teamKey) || {};
+    const totalN = STATE.raw?.teams?.length || 365;
+
+    const candidates = [];
+    POPPER_SPECS.forEach((spec) => {
+      if (spec.minAttKey && (sideStats[spec.minAttKey] || 0) < spec.minAtt) return;
+      const gameVal = sideStats[spec.gameKey];
+      const oppGameVal = oppStats[spec.gameKey];
+      if (typeof gameVal !== 'number' || isNaN(gameVal)) return;
+
+      const dist = STATE.statDist.get(spec.key);
+      if (!dist) return;
+      const seasonAvg = (teamObj && typeof teamObj[spec.key] === 'number' && teamObj[spec.key] > 0)
+        ? teamObj[spec.key]
+        : dist.mean;
+      const seasonRk = ranks[spec.key] || null;
+      const gamePctile = computeNationalPercentile(gameVal, spec.key);
+
+      const sign = spec.dir === 'desc' ? 1 : -1;
+      const rawDelta = gameVal - seasonAvg;
+      const favorableDelta = rawDelta * sign;         // > 0 means played BETTER than own avg
+      const zVsSelf = favorableDelta / dist.std;
+      const zVsOpp = (typeof oppGameVal === 'number' ? (gameVal - oppGameVal) * sign : 0) / dist.std;
+      const zVsNat = ((gameVal - dist.mean) * sign) / dist.std;
+
+      // Impact score oriented to explain why the winner won OR why the loser lost
+      const orientation = isWinner ? 1 : -1;
+      const impact = orientation * (0.48 * zVsOpp + 0.32 * zVsSelf + 0.20 * zVsNat) * spec.weight;
+
+      candidates.push({
+        spec,
+        gameVal,
+        seasonAvg,
+        rawDelta,
+        favorableDelta,
+        seasonRk,
+        totalN,
+        gamePctile,
+        impact
+      });
+    });
+
+    // Avoid showing duplicate shooting stats if eFG% + 2P% + 3P% all crowd the top 3; keep best diverse drivers
+    candidates.sort((a, b) => b.impact - a.impact);
+    const picked = [];
+    for (const c of candidates) {
+      if (picked.length >= 3) break;
+      if (c.impact <= 0.15 && picked.length >= 2) continue;
+      picked.push(c);
+    }
+    if (picked.length < 3) {
+      for (const c of candidates) {
+        if (picked.length >= 3) break;
+        if (!picked.includes(c)) picked.push(c);
+      }
+    }
+    return picked;
+  }
+
+  function buildPreGamePoppers(tObj, oppObj) {
+    if (!tObj) return [];
+    const ranks = STATE.statRanks.get(String(tObj.team || '').toLowerCase()) || {};
+    const totalN = STATE.raw?.teams?.length || 365;
+    const rows = POPPER_SPECS
+      .filter((spec) => typeof tObj[spec.key] === 'number' && tObj[spec.key] > 0 && ranks[spec.key])
+      .map((spec) => {
+        const val = tObj[spec.key];
+        const pctile = computeNationalPercentile(val, spec.key);
+        return { spec, val, rk: ranks[spec.key], totalN, pctile };
+      })
+      .sort((a, b) => a.rk - b.rk);
+    return rows.slice(0, 3);
+  }
+
+  function fmtStat(val, unit) {
+    if (typeof val !== 'number' || isNaN(val)) return '—';
+    return unit === '%' ? `${val.toFixed(1)}%` : (Number.isInteger(val) ? `${val}` : val.toFixed(1));
+  }
+
+  function renderPopperCard(item, isWinnerSide) {
+    const { spec, gameVal, seasonAvg, rawDelta, favorableDelta, seasonRk, totalN, gamePctile } = item;
+    const isAbove = rawDelta >= 0;
+    const isGood = favorableDelta >= 0;
+    const deltaSign = rawDelta >= 0 ? '+' : '';
+    const deltaStr = `${deltaSign}${rawDelta.toFixed(1)}${spec.unit}`;
+    const dirWord = Math.abs(rawDelta) < 0.05 ? 'ON AVG' : (isAbove ? 'ABOVE AVG' : 'BELOW AVG');
+    const badgeCls = isGood ? 'gd-stamp-green' : 'gd-stamp-red';
+    const barCol = gamePctile >= 75 ? '#065f46' : (gamePctile <= 25 ? '#9f1239' : '#9a3412');
+
+    return `
+      <div class="gd-popper-card ${isWinnerSide ? 'gd-popper-win' : 'gd-popper-loss'} p-2.5 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10.5px] gd-mono font-extrabold uppercase gd-ink truncate">${esc(spec.label)}</span>
+          <span class="gd-stamp ${badgeCls}">${isAbove ? '▲' : '▼'} ${deltaStr} ${dirWord}</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-2 gd-mono">
+          <div class="flex items-baseline gap-2">
+            <span class="text-xl font-extrabold ${isGood ? 'gd-green' : 'gd-red'}">${fmtStat(gameVal, spec.unit)}</span>
+            <span class="text-[10.5px] gd-sub">vs <strong>${fmtStat(seasonAvg, spec.unit)}</strong> avg</span>
+          </div>
+          <span class="text-[10.5px] font-bold gd-ink shrink-0">
+            Nat'l Avg: ${seasonRk ? '#' + seasonRk : '—'}<span class="gd-muted font-normal">/${totalN}</span>
+          </span>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[10px] gd-mono">
+            <span class="gd-muted">Game Performance Percentile (vs D1)</span>
+            <span class="font-extrabold" style="color:${barCol};">${ordinal(gamePctile)} Percentile</span>
+          </div>
+          <div class="gd-pct-track">
+            <div class="gd-pct-fill" style="width:${gamePctile}%; background-color:${barCol};"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // -------------------------------------------------------------------------
+  // 5. TEAM STAT SHEET & PLAYER BOX SCORE (BASIC / ADVANCED TOGGLE)
+  // -------------------------------------------------------------------------
+  function renderTeamStatSheetHtml(ctx) {
+    const { game, parsed, t1Obj, t2Obj } = ctx;
+    const isAdv = STATE.statMode === 'advanced';
+    const hasLiveBox = Boolean(parsed && parsed.teamStats);
+
+    // Pre-game fallback: compare season averages from data.json
+    if (!hasLiveBox) {
+      if (!t1Obj || !t2Obj) {
+        return `<div class="gd-box p-4 text-center text-xs gd-mono gd-muted">Box score stats will populate automatically once tipoff begins.</div>`;
+      }
+      const rows = isAdv
+        ? [
+            ['Consensus ORtg', t1Obj.con_ortg?.toFixed(1), t2Obj.con_ortg?.toFixed(1), 'desc'],
+            ['Consensus DRtg', t1Obj.con_drtg?.toFixed(1), t2Obj.con_drtg?.toFixed(1), 'asc'],
+            ['Live Net Rtg', `${num(t1Obj.live_net) >= 0 ? '+' : ''}${num(t1Obj.live_net).toFixed(1)}`, `${num(t2Obj.live_net) >= 0 ? '+' : ''}${num(t2Obj.live_net).toFixed(1)}`, 'desc'],
+            ['Consensus Tempo', num(t1Obj.con_tempo).toFixed(1), num(t2Obj.con_tempo).toFixed(1), null],
+            ['Effective FG% (eFG%)', `${num(t1Obj.efg_pct).toFixed(1)}%`, `${num(t2Obj.efg_pct).toFixed(1)}%`, 'desc'],
+            ['Opp. eFG%', `${num(t1Obj.opp_efg_pct).toFixed(1)}%`, `${num(t2Obj.opp_efg_pct).toFixed(1)}%`, 'asc'],
+            ['Turnover Rate (TOV%)', `${num(t1Obj.tov_pct).toFixed(1)}%`, `${num(t2Obj.tov_pct).toFixed(1)}%`, 'asc'],
+            ['Forced TOV%', `${num(t1Obj.opp_tov_pct).toFixed(1)}%`, `${num(t2Obj.opp_tov_pct).toFixed(1)}%`, 'desc'],
+            ['Off. Rebound % (ORB%)', `${num(t1Obj.orb_pct).toFixed(1)}%`, `${num(t2Obj.orb_pct).toFixed(1)}%`, 'desc'],
+            ['Free Throw Rate (FTr)', `${num(t1Obj.ftr).toFixed(1)}%`, `${num(t2Obj.ftr).toFixed(1)}%`, 'desc']
+          ]
+        : [
+            ['Points Per Game', num(t1Obj.ppg).toFixed(1), num(t2Obj.ppg).toFixed(1), 'desc'],
+            ['Opp. PPG', num(t1Obj.opp_ppg).toFixed(1), num(t2Obj.opp_ppg).toFixed(1), 'asc'],
+            ['Field Goal %', `${num(t1Obj.fg_pct).toFixed(1)}%`, `${num(t2Obj.fg_pct).toFixed(1)}%`, 'desc'],
+            ['2-Point %', `${num(t1Obj.two_pct).toFixed(1)}%`, `${num(t2Obj.two_pct).toFixed(1)}%`, 'desc'],
+            ['3-Point %', `${num(t1Obj.three_pct).toFixed(1)}%`, `${num(t2Obj.three_pct).toFixed(1)}%`, 'desc'],
+            ['Free Throw %', `${num(t1Obj.ft_pct).toFixed(1)}%`, `${num(t2Obj.ft_pct).toFixed(1)}%`, 'desc'],
+            ['Total Rebounds', num(t1Obj.trb).toFixed(1), num(t2Obj.trb).toFixed(1), 'desc'],
+            ['Offensive Rebounds', num(t1Obj.orb_pg).toFixed(1), num(t2Obj.orb_pg).toFixed(1), 'desc'],
+            ['Assists', num(t1Obj.ast).toFixed(1), num(t2Obj.ast).toFixed(1), 'desc'],
+            ['Steals / Blocks', `${num(t1Obj.stl).toFixed(1)} / ${num(t1Obj.blk).toFixed(1)}`, `${num(t2Obj.stl).toFixed(1)} / ${num(t2Obj.blk).toFixed(1)}`, null],
+            ['Turnovers', num(t1Obj.tov).toFixed(1), num(t2Obj.tov).toFixed(1), 'asc']
+          ];
+
+      return buildComparisonTableHtml(game.t1, game.t2, rows, 'Season Averages Comparison');
+    }
+
+    const [a, b] = parsed.teamStats;
+    const avgNote = (tObj, key, unit = '') => {
+      if (!tObj || typeof tObj[key] !== 'number' || tObj[key] <= 0) return '';
+      return ` <span class="text-[9.5px] gd-muted font-normal">(avg ${tObj[key].toFixed(1)}${unit})</span>`;
+    };
+
+    const rows = isAdv
+      ? [
+          ['Game Off. Rating (ORtg)', a.ortg.toFixed(1), b.ortg.toFixed(1), 'desc'],
+          ['Game Def. Rating (DRtg)', a.drtg.toFixed(1), b.drtg.toFixed(1), 'asc'],
+          ['Est. Possessions (Pace)', a.pace.toFixed(1), b.pace.toFixed(1), null],
+          ['Effective FG% (eFG%)', `${a.efgPct.toFixed(1)}%${avgNote(t1Obj, 'efg_pct', '%')}`, `${b.efgPct.toFixed(1)}%${avgNote(t2Obj, 'efg_pct', '%')}`, 'desc', a.efgPct, b.efgPct],
+          ['True Shooting % (TS%)', `${a.tsPct.toFixed(1)}%`, `${b.tsPct.toFixed(1)}%`, 'desc', a.tsPct, b.tsPct],
+          ['Turnover Rate (TOV%)', `${a.tovPct.toFixed(1)}%${avgNote(t1Obj, 'tov_pct', '%')}`, `${b.tovPct.toFixed(1)}%${avgNote(t2Obj, 'tov_pct', '%')}`, 'asc', a.tovPct, b.tovPct],
+          ['Off. Rebound % (ORB%)', `${a.orbPct.toFixed(1)}%${avgNote(t1Obj, 'orb_pct', '%')}`, `${b.orbPct.toFixed(1)}%${avgNote(t2Obj, 'orb_pct', '%')}`, 'desc', a.orbPct, b.orbPct],
+          ['Free Throw Rate (FTr)', `${a.ftr.toFixed(1)}%${avgNote(t1Obj, 'ftr', '%')}`, `${b.ftr.toFixed(1)}%${avgNote(t2Obj, 'ftr', '%')}`, 'desc', a.ftr, b.ftr],
+          ['Assist Rate (AST%)', `${a.astPct.toFixed(1)}%`, `${b.astPct.toFixed(1)}%`, 'desc', a.astPct, b.astPct],
+          ['3-Point Attempt Rate (3PAr)', `${a.threePAr.toFixed(1)}%`, `${b.threePAr.toFixed(1)}%`, null]
+        ]
+      : [
+          ['Points', `${a.pts}`, `${b.pts}`, 'desc', a.pts, b.pts],
+          ['Field Goals', `${a.fgm}-${a.fga} (${a.fgPct.toFixed(1)}%)`, `${b.fgm}-${b.fga} (${b.fgPct.toFixed(1)}%)`, 'desc', a.fgPct, b.fgPct],
+          ['2-Point FGs', `${a.twoPm}-${a.twoPa} (${a.twoPct.toFixed(1)}%)`, `${b.twoPm}-${b.twoPa} (${b.twoPct.toFixed(1)}%)`, 'desc', a.twoPct, b.twoPct],
+          ['3-Point FGs', `${a.tpm}-${a.tpa} (${a.threePct.toFixed(1)}%)`, `${b.tpm}-${b.tpa} (${b.threePct.toFixed(1)}%)`, 'desc', a.threePct, b.threePct],
+          ['Free Throws', `${a.ftm}-${a.fta} (${a.ftPct.toFixed(1)}%)`, `${b.ftm}-${b.fta} (${b.ftPct.toFixed(1)}%)`, 'desc', a.ftPct, b.ftPct],
+          ['Rebounds (ORB / DRB)', `${a.trb} (${a.orb} / ${a.drb})`, `${b.trb} (${b.orb} / ${b.drb})`, 'desc', a.trb, b.trb],
+          ['Assists', `${a.ast}`, `${b.ast}`, 'desc', a.ast, b.ast],
+          ['Steals', `${a.stl}`, `${b.stl}`, 'desc', a.stl, b.stl],
+          ['Blocks', `${a.blk}`, `${b.blk}`, 'desc', a.blk, b.blk],
+          ['Turnovers', `${a.tov}`, `${b.tov}`, 'asc', a.tov, b.tov],
+          ['Personal Fouls', `${a.pf}`, `${b.pf}`, 'asc', a.pf, b.pf],
+          ...(a.paintPts != null ? [['Points in Paint', `${a.paintPts}`, `${b.paintPts ?? '—'}`, 'desc', parseNumVal(a.paintPts), parseNumVal(b.paintPts)]] : []),
+          ...(a.fastBreakPts != null ? [['Fast Break Points', `${a.fastBreakPts}`, `${b.fastBreakPts ?? '—'}`, 'desc', parseNumVal(a.fastBreakPts), parseNumVal(b.fastBreakPts)]] : []),
+          ...(a.tovPts != null ? [['Points off Turnovers', `${a.tovPts}`, `${b.tovPts ?? '—'}`, 'desc', parseNumVal(a.tovPts), parseNumVal(b.tovPts)]] : [])
+        ];
+
+    return buildComparisonTableHtml(game.t1, game.t2, rows, isAdv ? 'Team Advanced Stat Sheet' : 'Team Basic Stat Sheet');
+  }
+
+  function buildComparisonTableHtml(t1Name, t2Name, rows, caption) {
+    return `
+      <div class="gd-box overflow-x-auto">
+        <table class="gd-table">
+          <thead>
+            <tr>
+              <th class="text-left">${esc(caption)}</th>
+              <th class="text-right">${esc(t1Name)}</th>
+              <th class="text-right">${esc(t2Name)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r) => {
+              const [label, v1Html, v2Html, dir, n1, n2] = r;
+              const valA = n1 !== undefined ? n1 : parseFloat(String(v1Html).replace(/[^0-9.-]/g, ''));
+              const valB = n2 !== undefined ? n2 : parseFloat(String(v2Html).replace(/[^0-9.-]/g, ''));
+              let c1 = '', c2 = '';
+              if (dir && !isNaN(valA) && !isNaN(valB) && valA !== valB) {
+                const aWins = dir === 'desc' ? valA > valB : valA < valB;
+                c1 = aWins ? 'font-extrabold gd-green' : 'gd-sub';
+                c2 = !aWins ? 'font-extrabold gd-green' : 'gd-sub';
+              }
+              return `
+                <tr>
+                  <td class="font-semibold gd-sub">${esc(label)}</td>
+                  <td class="text-right gd-mono ${c1}">${v1Html}</td>
+                  <td class="text-right gd-mono ${c2}">${v2Html}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderPlayerBoxScoreHtml(ctx) {
+    const { game, parsed } = ctx;
+    if (!parsed || !parsed.players || (!parsed.players[0].length && !parsed.players[1].length)) {
+      return '';
+    }
+
+    const side = STATE.activeBoxSide;
+    const rows = parsed.players[side] || [];
+    const teamSt = parsed.teamStats ? parsed.teamStats[side] : null;
+    const isAdv = STATE.statMode === 'advanced';
+    const starters = rows.filter((r) => r.starter);
+    const bench = rows.filter((r) => !r.starter);
+
+    const fmtPct = (v) => (v === null || isNaN(v) ? '—' : `${v.toFixed(1)}%`);
+
+    const renderPlayerRow = (p) => {
+      const nameCell = `
+        <td class="whitespace-nowrap">
+          <span class="font-bold gd-ink">${esc(p.name)}</span>
+          ${p.pos ? `<span class="text-[9.5px] gd-mono gd-muted ml-1">${esc(p.pos)}</span>` : ''}
+        </td>`;
+      if (isAdv) {
+        return `
+          <tr>
+            ${nameCell}
+            <td class="text-right gd-mono">${p.min}</td>
+            <td class="text-right gd-mono font-bold">${p.pts}</td>
+            <td class="text-right gd-mono">${fmtPct(p.efgPct)}</td>
+            <td class="text-right gd-mono">${fmtPct(p.tsPct)}</td>
+            <td class="text-right gd-mono">${fmtPct(p.usgPct)}</td>
+            <td class="text-right gd-mono">${fmtPct(p.tovPct)}</td>
+            <td class="text-right gd-mono">${fmtPct(p.ftr)}</td>
+            <td class="text-right gd-mono">${fmtPct(p.threePAr)}</td>
+            <td class="text-right gd-mono font-bold ${p.gmSc >= 15 ? 'gd-green' : (p.gmSc < 0 ? 'gd-red' : '')}">${p.gmSc.toFixed(1)}</td>
+          </tr>`;
+      }
+      return `
+        <tr>
+          ${nameCell}
+          <td class="text-right gd-mono">${p.min}</td>
+          <td class="text-right gd-mono font-extrabold">${p.pts}</td>
+          <td class="text-right gd-mono whitespace-nowrap">${esc(p.fgStr)}</td>
+          <td class="text-right gd-mono whitespace-nowrap">${esc(p.tpStr)}</td>
+          <td class="text-right gd-mono whitespace-nowrap">${esc(p.ftStr)}</td>
+          <td class="text-right gd-mono">${p.reb}</td>
+          <td class="text-right gd-mono">${p.oreb}</td>
+          <td class="text-right gd-mono">${p.ast}</td>
+          <td class="text-right gd-mono">${p.stl}</td>
+          <td class="text-right gd-mono">${p.blk}</td>
+          <td class="text-right gd-mono">${p.tov}</td>
+          <td class="text-right gd-mono">${p.pf}</td>
+        </tr>`;
+    };
+
+    const headCols = isAdv
+      ? ['Player', 'MIN', 'PTS', 'eFG%', 'TS%', 'USG%', 'TOV%', 'FTr', '3PAr', 'GmSc']
+      : ['Player', 'MIN', 'PTS', 'FG', '3PT', 'FT', 'REB', 'ORB', 'AST', 'STL', 'BLK', 'TO', 'PF'];
+
+    const totalsRow = teamSt
+      ? (isAdv
+        ? `<tr class="gd-totals-row">
+            <td>TEAM TOTALS</td>
+            <td class="text-right gd-mono">—</td>
+            <td class="text-right gd-mono">${teamSt.pts}</td>
+            <td class="text-right gd-mono">${teamSt.efgPct.toFixed(1)}%</td>
+            <td class="text-right gd-mono">${teamSt.tsPct.toFixed(1)}%</td>
+            <td class="text-right gd-mono">100%</td>
+            <td class="text-right gd-mono">${teamSt.tovPct.toFixed(1)}%</td>
+            <td class="text-right gd-mono">${teamSt.ftr.toFixed(1)}%</td>
+            <td class="text-right gd-mono">${teamSt.threePAr.toFixed(1)}%</td>
+            <td class="text-right gd-mono">ORtg ${teamSt.ortg.toFixed(1)}</td>
+          </tr>`
+        : `<tr class="gd-totals-row">
+            <td>TEAM TOTALS</td>
+            <td class="text-right gd-mono">—</td>
+            <td class="text-right gd-mono">${teamSt.pts}</td>
+            <td class="text-right gd-mono">${teamSt.fgm}-${teamSt.fga}</td>
+            <td class="text-right gd-mono">${teamSt.tpm}-${teamSt.tpa}</td>
+            <td class="text-right gd-mono">${teamSt.ftm}-${teamSt.fta}</td>
+            <td class="text-right gd-mono">${teamSt.trb}</td>
+            <td class="text-right gd-mono">${teamSt.orb}</td>
+            <td class="text-right gd-mono">${teamSt.ast}</td>
+            <td class="text-right gd-mono">${teamSt.stl}</td>
+            <td class="text-right gd-mono">${teamSt.blk}</td>
+            <td class="text-right gd-mono">${teamSt.tov}</td>
+            <td class="text-right gd-mono">${teamSt.pf}</td>
+          </tr>`)
+      : '';
+
+    return `
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-[10px] gd-mono font-extrabold uppercase tracking-[0.14em] gd-sienna">
+            Player Box Score (${isAdv ? 'Advanced' : 'Basic'})
+          </div>
+          <div class="gd-seg">
+            <button type="button" onclick="window.CbbGameDossier.setBoxSide(0)" class="gd-seg-btn ${side === 0 ? 'gd-seg-active' : 'gd-seg-inactive'}">${esc(game.t1)}</button>
+            <button type="button" onclick="window.CbbGameDossier.setBoxSide(1)" class="gd-seg-btn ${side === 1 ? 'gd-seg-active' : 'gd-seg-inactive'}">${esc(game.t2)}</button>
+          </div>
+        </div>
+
+        <div class="gd-box overflow-x-auto">
+          <table class="gd-table">
+            <thead>
+              <tr>
+                ${headCols.map((c, i) => `<th class="${i === 0 ? 'text-left' : 'text-right'}">${c}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${starters.length ? `<tr class="gd-subhead-row"><td colspan="${headCols.length}">Starters</td></tr>${starters.map(renderPlayerRow).join('')}` : ''}
+              ${bench.length ? `<tr class="gd-subhead-row"><td colspan="${headCols.length}">Bench</td></tr>${bench.map(renderPlayerRow).join('')}` : ''}
+              ${totalsRow}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // -------------------------------------------------------------------------
+  // 6. FULL MODAL RENDERER
+  // -------------------------------------------------------------------------
+  function gradeStampCls(acc) {
+    const a = String(acc || '').toUpperCase();
+    if (a === 'SUPER ALL') return 'gd-stamp-purple';
+    if (a === 'ALL') return 'gd-stamp-green';
+    if (a === 'TEAM AND DIFF') return 'gd-stamp-blue';
+    if (a === 'TEAM') return 'gd-stamp-green';
+    if (a === 'TOTAL') return 'gd-stamp-amber';
+    if (a === 'WRONG') return 'gd-stamp-red';
+    return 'gd-stamp-muted';
+  }
+
+  function renderModalContent() {
+    const ctx = STATE.activeContext;
+    if (!ctx) return;
+    const { game, parsed, t1Obj, t2Obj, loadingEspn } = ctx;
+
+    const s1 = parsed?.s1 ?? game.s1;
+    const s2 = parsed?.s2 ?? game.s2;
+    const hasScores = typeof s1 === 'number' && typeof s2 === 'number' && !(s1 === 0 && s2 === 0);
+    const isFinal = Boolean(parsed?.isFinal || game.completed);
+    const isLive = Boolean(parsed?.isLive);
+    const t1Won = hasScores && s1 > s2;
+    const t2Won = hasScores && s2 > s1;
+
+    const metaEl = document.getElementById('gd-meta-right');
+    if (metaEl) {
+      const statusTxt = isFinal ? 'FINAL' : (isLive ? `● LIVE ${parsed?.statusDetail || ''}` : (game.timeLabel || parsed?.statusDetail || 'SCHEDULED'));
+      metaEl.textContent = `${formatPrettyDate(game.d)} • ${statusTxt}`;
+    }
+
+    const logoTag = (obj) => obj && obj.logo
+      ? `<span class="w-10 h-10 p-1 border border-[#1f1b17]/25 bg-[#faf6ec] inline-flex items-center justify-center shrink-0"><img src="${esc(obj.logo)}" alt="" class="w-full h-full object-contain" /></span>`
+      : '';
+
+    const openTeam = (name) => `window.CbbGameDossier.close(); if (window.openTeamModalByName) window.openTeamModalByName('${escJs(name)}');`;
+
+    // Header scoreboard + period line score
+    const ls1 = parsed?.linescores?.[0] || [];
+    const ls2 = parsed?.linescores?.[1] || [];
+    const periodCount = Math.max(ls1.length, ls2.length);
+    const periodLabels = Array.from({ length: periodCount }, (_, i) => (i === 0 ? '1H' : (i === 1 ? '2H' : `OT${i - 1}`)));
+
+    document.getElementById('gd-header-body').innerHTML = `
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-5 flex items-center justify-between gap-2.5">
+          <div onclick="${openTeam(game.t1)}" class="flex items-center gap-2.5 min-w-0 cursor-pointer hover:underline">
+            ${logoTag(t1Obj)}
+            <div class="min-w-0">
+              <div class="text-[10px] gd-mono gd-muted">${t1Obj ? `AV #${t1Obj.av_rk} • ${esc(t1Obj.conf_short)} (${t1Obj.w}-${t1Obj.l})` : 'Away'}</div>
+              <div class="gd-headline font-black text-lg sm:text-xl leading-tight truncate ${t1Won ? 'gd-ink' : (t2Won ? 'gd-sub' : 'gd-ink')}">${esc(game.t1)}</div>
+            </div>
+          </div>
+          <div class="gd-mono text-2xl sm:text-3xl font-extrabold ${t1Won ? 'gd-green' : 'gd-sub'} shrink-0">
+            ${hasScores ? s1 : '—'}
+          </div>
+        </div>
+
+        <div class="md:col-span-2 text-center gd-mono">
+          <span class="gd-stamp ${isFinal ? 'gd-stamp-green' : (isLive ? 'gd-stamp-red' : 'gd-stamp-sienna')}">
+            ${isFinal ? 'FINAL' : (isLive ? '● LIVE' : 'UPCOMING')}
+          </span>
+          ${hasScores ? `<div class="text-[10px] gd-muted mt-1">Margin ${Math.abs(s1 - s2)} • Tot ${s1 + s2}</div>` : ''}
+        </div>
+
+        <div class="md:col-span-5 flex items-center justify-between gap-2.5 md:flex-row-reverse">
+          <div onclick="${openTeam(game.t2)}" class="flex items-center gap-2.5 min-w-0 cursor-pointer hover:underline md:flex-row-reverse md:text-right">
+            ${logoTag(t2Obj)}
+            <div class="min-w-0">
+              <div class="text-[10px] gd-mono gd-muted">${t2Obj ? `AV #${t2Obj.av_rk} • ${esc(t2Obj.conf_short)} (${t2Obj.w}-${t2Obj.l})` : 'Home'}</div>
+              <div class="gd-headline font-black text-lg sm:text-xl leading-tight truncate ${t2Won ? 'gd-ink' : (t1Won ? 'gd-sub' : 'gd-ink')}">${esc(game.t2)}</div>
+            </div>
+          </div>
+          <div class="gd-mono text-2xl sm:text-3xl font-extrabold ${t2Won ? 'gd-green' : 'gd-sub'} shrink-0">
+            ${hasScores ? s2 : '—'}
+          </div>
+        </div>
+      </div>
+
+      ${(periodCount > 0 || parsed?.venue) ? `
+        <div class="mt-3 pt-2.5 border-t border-[#1f1b17]/20 flex flex-wrap items-center justify-between gap-2 text-[10.5px] gd-mono">
+          <span class="gd-muted">${esc(parsed?.venue || '')}${parsed?.attendance ? ` • Att: ${Number(parsed.attendance).toLocaleString()}` : ''}</span>
+          ${periodCount > 0 ? `
+            <div class="inline-flex items-center gap-2.5 bg-[#eae1ce] px-2.5 py-1 border border-[#1f1b17]/25">
+              <span class="gd-muted font-bold">${periodLabels.join(' / ')} / T:</span>
+              <span><strong>${esc(game.t1)}</strong> ${ls1.join('-')} (${s1})</span>
+              <span class="gd-muted">|</span>
+              <span><strong>${esc(game.t2)}</strong> ${ls2.join('-')} (${s2})</span>
+            </div>` : ''}
+        </div>
+      ` : ''}
+    `;
+
+    // 6-Model Predictions Strip (if present in data.json)
+    const modelsStrip = game.m && Object.keys(game.m).length > 0 ? `
+      <section class="space-y-2 gd-rule-b pb-4">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] gd-mono font-extrabold uppercase tracking-[0.14em] gd-sienna">The Consensus • 6-Model Projection Ledger</span>
+          <span class="text-[10px] gd-mono gd-muted">Pre-Tip Win Probabilities &amp; Grades</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          ${MODEL_NAMES.map((mName) => {
+            const md = game.m[mName];
+            if (!md) return '';
+            const [wp1, wp2, ps1, ps2, accOrPick, cert] = md;
+            const pickTeam = wp1 >= wp2 ? game.t1 : game.t2;
+            const pickWp = Math.max(wp1, wp2);
+            const col = MODEL_COLORS[mName];
+            return `
+              <div class="gd-box p-2 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="inline-flex items-center gap-1 text-[9.5px] gd-mono font-bold gd-ink truncate">
+                    <span class="w-2 h-2 rounded-full shrink-0" style="background:${col};"></span>${esc(mName)}
+                  </span>
+                </div>
+                <div class="text-xs font-extrabold gd-ink truncate" title="${esc(pickTeam)}">${esc(pickTeam)}</div>
+                <div class="text-[10px] gd-mono gd-sub">${ps1}-${ps2} • <strong>${pickWp.toFixed(1)}%</strong></div>
+                <div>
+                  <span class="gd-stamp ${isFinal ? gradeStampCls(accOrPick) : 'gd-stamp-muted'}">
+                    ${isFinal ? esc(accOrPick) : esc(cert || 'PROJ')}
+                  </span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </section>
+    ` : '';
+
+    // Paper Poppers Section
+    let poppersHtml = '';
+    if (loadingEspn) {
+      poppersHtml = `
+        <section class="gd-rule-b pb-4">
+          <div class="gd-box p-6 text-center gd-mono text-xs gd-muted">
+            Fetching live ESPN box score &amp; computing national Paper Poppers percentiles...
+          </div>
+        </section>
+      `;
+    } else if (parsed && parsed.teamStats && hasScores) {
+      const winIdx = s1 >= s2 ? 0 : 1;
+      const loseIdx = 1 - winIdx;
+      const winName = winIdx === 0 ? game.t1 : game.t2;
+      const loseName = loseIdx === 0 ? game.t1 : game.t2;
+      const winObj = winIdx === 0 ? t1Obj : t2Obj;
+      const loseObj = loseIdx === 0 ? t1Obj : t2Obj;
+
+      const winPoppers = buildPaperPoppersForSide(parsed.teamStats[winIdx], parsed.teamStats[loseIdx], winObj, true);
+      const losePoppers = buildPaperPoppersForSide(parsed.teamStats[loseIdx], parsed.teamStats[winIdx], loseObj, false);
+
+      poppersHtml = `
+        <section class="space-y-3 gd-rule-b pb-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <span class="text-[10px] gd-mono font-extrabold uppercase tracking-[0.14em] gd-sienna">Decisive Game Drivers vs. Season Average &amp; D1 Field</span>
+              <h3 class="gd-headline font-black text-xl sm:text-2xl leading-tight">Paper Poppers</h3>
+            </div>
+            <span class="text-[10px] gd-mono gd-muted">Season Ranks &amp; Single-Game Percentiles vs. ${STATE.raw?.teams?.length || 365} D1 Teams</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <div class="text-[10.5px] gd-mono font-extrabold uppercase tracking-[0.12em] gd-green pb-1 gd-rule-b flex items-center justify-between">
+                <span>▲ Keys to Victory • ${esc(winName)}</span>
+                <span class="gd-muted font-normal">Won ${winIdx === 0 ? s1 + '-' + s2 : s2 + '-' + s1}</span>
+              </div>
+              <div class="space-y-2">
+                ${winPoppers.map((p) => renderPopperCard(p, true)).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-[10.5px] gd-mono font-extrabold uppercase tracking-[0.12em] gd-red pb-1 gd-rule-b flex items-center justify-between">
+                <span>▼ What Cost Them • ${esc(loseName)}</span>
+                <span class="gd-muted font-normal">Lost ${loseIdx === 0 ? s1 + '-' + s2 : s2 + '-' + s1}</span>
+              </div>
+              <div class="space-y-2">
+                ${losePoppers.map((p) => renderPopperCard(p, false)).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    } else {
+      // Pre-game or box score unavailable
+      const pre1 = buildPreGamePoppers(t1Obj, t2Obj);
+      const pre2 = buildPreGamePoppers(t2Obj, t1Obj);
+      const preCard = (p) => `
+        <div class="gd-popper-card gd-popper-watch p-2.5 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10.5px] gd-mono font-extrabold uppercase gd-ink">${esc(p.spec.label)}</span>
+            <span class="gd-stamp gd-stamp-sienna">#${p.rk} in D1</span>
+          </div>
+          <div class="flex items-baseline justify-between gd-mono">
+            <span class="text-lg font-extrabold gd-ink">${fmtStat(p.val, p.spec.unit)}</span>
+            <span class="text-[10px] gd-green font-bold">${ordinal(p.pctile)} Percentile</span>
+          </div>
+          <div class="gd-pct-track"><div class="gd-pct-fill" style="width:${p.pctile}%; background:#9a3412;"></div></div>
+        </div>
+      `;
+      poppersHtml = `
+        <section class="space-y-3 gd-rule-b pb-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <span class="text-[10px] gd-mono font-extrabold uppercase tracking-[0.14em] gd-sienna">Pre-Tip Scouting Keys</span>
+              <h3 class="gd-headline font-black text-xl sm:text-2xl leading-tight">Paper Poppers • Matchup Watch</h3>
+            </div>
+            <span class="text-[10px] gd-mono gd-muted">${isFinal ? 'ESPN box score unavailable for this game' : 'Single-game poppers unlock once live/final'}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <div class="text-[10px] gd-mono font-extrabold uppercase gd-ink pb-1 gd-rule-b">${esc(game.t1)} Top National Strengths</div>
+              ${pre1.map(preCard).join('') || '<div class="text-xs gd-muted gd-editorial italic">No season profile found.</div>'}
+            </div>
+            <div class="space-y-2">
+              <div class="text-[10px] gd-mono font-extrabold uppercase gd-ink pb-1 gd-rule-b">${esc(game.t2)} Top National Strengths</div>
+              ${pre2.map(preCard).join('') || '<div class="text-xs gd-muted gd-editorial italic">No season profile found.</div>'}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // Box Score & Team Stat Sheet with Basic / Advanced Toggle (default: Basic)
+    const statsSectionHtml = loadingEspn ? '' : `
+      <section class="space-y-3.5 gd-rule-b pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] gd-mono font-extrabold uppercase tracking-[0.14em] gd-sienna">Official Stat Sheet &amp; Box Score</span>
+            <h3 class="gd-headline font-black text-xl leading-tight">
+              ${STATE.statMode === 'basic' ? 'Basic Team &amp; Player Stats' : 'Advanced Efficiency &amp; Four-Factor Stats'}
+            </h3>
+          </div>
+          <div class="gd-seg" role="group" aria-label="Toggle Basic or Advanced Stats">
+            <button type="button" onclick="window.CbbGameDossier.setStatMode('basic')" class="gd-seg-btn ${STATE.statMode === 'basic' ? 'gd-seg-active' : 'gd-seg-inactive'}">Basic Stats</button>
+            <button type="button" onclick="window.CbbGameDossier.setStatMode('advanced')" class="gd-seg-btn ${STATE.statMode === 'advanced' ? 'gd-seg-active' : 'gd-seg-inactive'}">Advanced Stats</button>
+          </div>
+        </div>
+
+        ${renderTeamStatSheetHtml(ctx)}
+        ${renderPlayerBoxScoreHtml(ctx)}
+      </section>
+    `;
+
+    // Footer Actions
+    const footerHtml = `
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+        <span class="text-[10.5px] gd-mono gd-muted">Click either team name above to open its Team Scouting Dossier</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="schedule.html?date=${encodeURIComponent(String(game.d || '').slice(0, 10))}" class="gd-btn-secondary px-3 py-1.5 text-xs gd-mono font-bold">
+            Full Day's Slate →
+          </a>
+          <a href="climate.html?a=${encodeURIComponent(game.t1)}&b=${encodeURIComponent(game.t2)}#matchup-simulator-card" class="gd-btn-primary px-3.5 py-1.5 text-xs gd-mono font-bold">
+            Sim Matchup →
+          </a>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('gd-content').innerHTML = `${modelsStrip}${poppersHtml}${statsSectionHtml}${footerHtml}`;
+  }
+
+  // -------------------------------------------------------------------------
+  // 7. PUBLIC OPEN / CLOSE / TOGGLE API
+  // -------------------------------------------------------------------------
+  async function openGameDossier(gameInput) {
+    if (!gameInput || !gameInput.t1 || !gameInput.t2) return;
+
+    ensureFonts();
+    ensureStyles();
+    const modal = ensureModalDOM();
+
+    // Close Team Dossier if open so modals never stack
+    if (window.closeTeamModal) window.closeTeamModal();
+
+    await ensureDataLoaded();
+
+    // Enrich with full game record (predictions & scores) from data.json if caller passed minimal {d, t1, t2}
+    const matched = findGameInRaw(gameInput);
+    const game = matched ? { ...matched, ...gameInput, m: gameInput.m || matched.m } : { ...gameInput };
+    const t1Obj = findTeamObj(game.t1);
+    const t2Obj = findTeamObj(game.t2);
+
+    // Reset to Basic Stats by default every time a new game opens
+    STATE.statMode = 'basic';
+    STATE.activeBoxSide = (typeof game.s1 === 'number' && typeof game.s2 === 'number' && game.s2 > game.s1) ? 1 : 0;
+
+    STATE.activeContext = { game, parsed: null, t1Obj, t2Obj, loadingEspn: true };
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    renderModalContent();
+
+    const espnInfo = await resolveEspnEvent(game);
+    const summary = espnInfo?.eventId ? await fetchEspnSummary(espnInfo.eventId) : null;
+    const parsed = parseSummaryPayload(summary, game);
+
+    // Guard against user closing or opening a different game while fetching
+    if (STATE.activeContext && STATE.activeContext.game === game) {
+      STATE.activeContext.parsed = parsed;
+      STATE.activeContext.loadingEspn = false;
+      if (parsed && typeof parsed.s1 === 'number' && typeof parsed.s2 === 'number') {
+        STATE.activeBoxSide = parsed.s2 > parsed.s1 ? 1 : 0;
+      }
+      renderModalContent();
+    }
+  }
+
+  function closeGameDossier() {
+    const modal = document.getElementById('cbb-game-modal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  function setStatMode(mode) {
+    STATE.statMode = mode === 'advanced' ? 'advanced' : 'basic';
+    renderModalContent();
+  }
+
+  function setBoxSide(sideIdx) {
+    STATE.activeBoxSide = sideIdx === 1 ? 1 : 0;
+    renderModalContent();
+  }
+
+  window.CbbGameDossier = {
+    init: indexData,
+    open: openGameDossier,
+    close: closeGameDossier,
+    setStatMode,
+    setBoxSide
+  };
+  window.openGameDossier = openGameDossier;
+  window.closeGameDossier = closeGameDossier;
+})();

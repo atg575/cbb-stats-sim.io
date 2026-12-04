@@ -1493,14 +1493,14 @@
             const grade = gradeStampMeta(m ? m[4] : '');
             const modelsRight = MODEL_NAMES.filter(mn => g.m && g.m[mn] && ['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL'].includes(g.m[mn][4])).length;
             return `
-              <div class="py-1.5 px-1 uni-row-hover transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+              <div onclick="window.openGameDossier({ d: '${escJs(g.d)}', t1: '${escJs(g.t1)}', t2: '${escJs(g.t2)}', s1: ${g.s1}, s2: ${g.s2}, completed: true })" class="py-1.5 px-1 uni-row-hover cursor-pointer transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
                 <div class="min-w-0 space-y-0.5">
                   <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px]">
-                    <span onclick="openTeamModalByName('${escJs(g.t1)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline ${t1Won ? 'font-extrabold uni-ink' : 'font-medium uni-sub'}">
+                    <span onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t1)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline ${t1Won ? 'font-extrabold uni-ink' : 'font-medium uni-sub'}">
                       ${logoHtml(g.t1, 'w-4 h-4', true)}${r1Tag}${esc(g.t1)} <span class="mono-num font-bold">${g.s1}</span>
                     </span>
                     <span class="text-[10px] font-mono uni-muted">vs.</span>
-                    <span onclick="openTeamModalByName('${escJs(g.t2)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline ${!t1Won ? 'font-extrabold uni-ink' : 'font-medium uni-sub'}">
+                    <span onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t2)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline ${!t1Won ? 'font-extrabold uni-ink' : 'font-medium uni-sub'}">
                       ${logoHtml(g.t2, 'w-4 h-4', true)}${r2Tag}${esc(g.t2)} <span class="mono-num font-bold">${g.s2}</span>
                     </span>
                   </div>
@@ -1523,14 +1523,14 @@
             const favTeam = wp1 >= wp2 ? g.t1 : g.t2;
             const agreeCount = picks.filter(p => p === favTeam).length;
             return `
-              <div class="py-1.5 px-1 uni-row-hover transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+              <div onclick="window.openGameDossier({ d: '${escJs(g.d)}', t1: '${escJs(g.t1)}', t2: '${escJs(g.t2)}', s1: null, s2: null, completed: false })" class="py-1.5 px-1 uni-row-hover cursor-pointer transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
                 <div class="min-w-0 space-y-0.5">
                   <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px]">
-                    <span onclick="openTeamModalByName('${escJs(g.t1)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline font-bold uni-ink">
+                    <span onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t1)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline font-bold uni-ink">
                       ${logoHtml(g.t1, 'w-4 h-4', true)}${r1Tag}${esc(g.t1)}
                     </span>
                     <span class="text-[10px] font-mono uni-muted">vs.</span>
-                    <span onclick="openTeamModalByName('${escJs(g.t2)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline font-bold uni-ink">
+                    <span onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t2)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline font-bold uni-ink">
                       ${logoHtml(g.t2, 'w-4 h-4', true)}${r2Tag}${esc(g.t2)}
                     </span>
                   </div>
@@ -1544,7 +1544,7 @@
                   <span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase tracking-wider stamp-upcoming">
                     TODAY
                   </span>
-                  <a href="climate.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}#matchup-simulator-card" class="text-[10.5px] font-mono font-bold text-[#9a3412] hover:underline">
+                  <a onclick="event.stopPropagation()" href="climate.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}#matchup-simulator-card" class="text-[10.5px] font-mono font-bold text-[#9a3412] hover:underline">
                     Sim →
                   </a>
                 </div>
@@ -2249,7 +2249,9 @@
               ${g.oppConf ? `<span class="text-[10px] font-mono uni-muted shrink-0">(${esc(g.oppConf)})</span>` : ''}
             </div>
             <div class="flex items-center gap-2 shrink-0 mono-num">
-              <span class="font-extrabold ${isWin ? 'text-[#065f46]' : 'text-[#9f1239]'}">${isWin ? 'W' : 'L'} ${g.myScore}-${g.oppScore}</span>
+              <span onclick="event.stopPropagation(); window.openGameDossier({ d: '${escJs(g.date)}', t1: '${escJs(t.team)}', t2: '${escJs(g.oppName)}', completed: true })"
+                title="Open Game Dossier &amp; Box Score"
+                class="font-extrabold underline decoration-dotted underline-offset-2 hover:opacity-75 ${isWin ? 'text-[#065f46]' : 'text-[#9f1239]'}">${isWin ? 'W' : 'L'} ${g.myScore}-${g.oppScore}</span>
               ${shortDate ? `<span class="text-[10px] uni-muted">${esc(shortDate)}</span>` : ''}
             </div>
           </div>
@@ -2446,6 +2448,6 @@
     });
   </script>
   <script src="broadsheet.js"></script>
+  <script src="game_dossier.js"></script>
 </body>
 </html>
-```

@@ -531,12 +531,13 @@
           const names1 = [c1.team?.location, c1.team?.shortDisplayName, c1.team?.displayName, c1.team?.abbreviation].filter(Boolean).map(normTeamKey);
 
           const info = {
-            ts: isNaN(ts) ? null : ts,
-            timeLabel,
-            statusDetail: detail,
-            isLive: state === 'in',
-            isFinal: state === 'post'
-          };
+         eventId: String(ev.id || comp.id || ''),
+         ts: isNaN(ts) ? null : ts,
+         timeLabel,
+         statusDetail: detail,
+         isLive: state === 'in',
+         isFinal: state === 'post'
+       };
 
           names0.forEach(a => {
             names1.forEach(b => {
@@ -619,6 +620,22 @@
       }).join('');
     }
 
+    function openScheduleGameDossier(cardKey) {
+   const g = GAME_RENDER_REGISTRY.get(cardKey);
+   if (!g || !window.openGameDossier) return;
+   window.openGameDossier({
+     d: g.d,
+     t1: g.t1,
+     t2: g.t2,
+     s1: g.s1,
+     s2: g.s2,
+     m: g.m,
+     completed: g.completed,
+     espnEventId: g.timeInfo?.eventId || '',
+     timeLabel: g.timeInfo?.timeLabel || ''
+   });
+ }
+
     function renderGameCard(g, cardKey) {
       const t1Obj = TEAM_MAP.get(String(g.t1 || '').toLowerCase());
       const t2Obj = TEAM_MAP.get(String(g.t2 || '').toLowerCase());
@@ -657,7 +674,7 @@
           onfocus="showDotHover(event, '${cardKey}', ${idx})"
           onmouseleave="hideDotHover()"
           onblur="hideDotHover()"
-          onclick="showDotHover(event, '${cardKey}', ${idx})"
+          onclick="event.stopPropagation(); showDotHover(event, '${cardKey}', ${idx})"
         ></button>`;
       }).join('');
 
@@ -675,10 +692,10 @@
 
       const statusRight = g.completed
         ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${rightCount >= 4 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${rightCount}/${totalModels} Right</span>`
-        : `<a href="climate.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}#matchup-simulator-card" class="text-[10.5px] font-mono font-bold text-orange-400 hover:underline">Sim →</a>`;
+        : `<a onclick="event.stopPropagation()" href="climate.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}#matchup-simulator-card" class="text-[10.5px] font-mono font-bold text-orange-400 hover:underline">Sim →</a>`;
 
       return `
-        <article class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex flex-col justify-between space-y-2.5">
+        <article onclick="openScheduleGameDossier('${cardKey}')" class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex flex-col justify-between space-y-2.5 cursor-pointer hover:border-orange-500/60 transition">
           <!-- Top Time & Status Strip -->
           <div class="flex items-center justify-between gap-2 text-[10.5px] font-mono pb-1.5 border-b border-slate-800">
             <div>${statusLeft}</div>
@@ -688,7 +705,7 @@
           <!-- Matchup Teams & Scores -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <div onclick="openTeamModalByName('${escJs(g.t1)}')" class="flex items-center gap-1.5 min-w-0 cursor-pointer hover:underline">
+              <div onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t1)}')" class="flex items-center gap-1.5 min-w-0 cursor-pointer hover:underline">
                 ${logoHtml(g.t1, 'w-5 h-5')}
                 ${r1 ? `<span class="text-[10px] font-mono text-slate-400 shrink-0">${r1}</span>` : ''}
                 <span class="text-sm ${g.completed ? (t1Won ? 'font-extrabold text-white' : 'font-medium text-slate-400') : 'font-bold text-white'} truncate">${esc(g.t1)}</span>
@@ -699,7 +716,7 @@
             </div>
 
             <div class="flex items-center justify-between gap-2">
-              <div onclick="openTeamModalByName('${escJs(g.t2)}')" class="flex items-center gap-1.5 min-w-0 cursor-pointer hover:underline">
+              <div onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t2)}')" class="flex items-center gap-1.5 min-w-0 cursor-pointer hover:underline">
                 ${logoHtml(g.t2, 'w-5 h-5')}
                 ${r2 ? `<span class="text-[10px] font-mono text-slate-400 shrink-0">${r2}</span>` : ''}
                 <span class="text-sm ${g.completed ? (t2Won ? 'font-extrabold text-white' : 'font-medium text-slate-400') : 'font-bold text-white'} truncate">${esc(g.t2)}</span>
@@ -921,5 +938,6 @@
 
   <script src="broadsheet.js"></script>
   <script src="dossier.js"></script>
+  <script src="game_dossier.js"></script>
 </body>
 </html>
