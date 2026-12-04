@@ -928,16 +928,22 @@
                         <div>
                           <span class="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#065f46]">Stock Watch</span>
                           <h4 class="font-headline font-extrabold text-lg uni-ink leading-tight">Trending Up &amp; Trending Down</h4>
-                          <p id="home-trend-sub" class="text-[11px] font-editorial italic uni-muted">Biggest movers across AV Poll, Consensus, and Live.</p>
+                          <p id="home-trend-sub" class="text-[11px] font-editorial italic uni-muted">Biggest Top-100 movers across AV Poll, Consensus, and Live.</p>
                         </div>
-                        <div class="flex items-center border border-[#1f1b17]/40 rounded-[2px] p-0.5 gap-0.5 shrink-0">
-                          <button id="home-trend-av_poll" type="button" onclick="setHomeTrendCat('av_poll')" class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase uni-tab-active transition">AV Poll</button>
-                          <button id="home-trend-consensus" type="button" onclick="setHomeTrendCat('consensus')" class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase uni-tab-inactive transition">Consensus</button>
-                          <button id="home-trend-live" type="button" onclick="setHomeTrendCat('live')" class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase uni-tab-inactive transition">Live</button>
+                        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                          <button id="home-trend-top100" type="button" onclick="toggleHomeTrendTop100()" class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase border border-[#1f1b17]/40 rounded-[2px] uni-tab-active transition" title="Filter Stock Watch &amp; Injury Impact to Top 100 teams or all 365">
+                            ✓ Top 100
+                          </button>
+                          <div class="flex items-center border border-[#1f1b17]/40 rounded-[2px] p-0.5 gap-0.5">
+                            <button id="home-trend-av_poll" type="button" onclick="setHomeTrendCat('av_poll')" class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase uni-tab-active transition">AV Poll</button>
+                            <button id="home-trend-consensus" type="button" onclick="setHomeTrendCat('consensus')" class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase uni-tab-inactive transition">Consensus</button>
+                            <button id="home-trend-live" type="button" onclick="setHomeTrendCat('live')" class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase uni-tab-inactive transition">Live</button>
+                          </div>
                         </div>
                       </div>
 
                       <div id="home-stock-watch-body" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                      <div id="home-injury-watch-wrap" class="pt-1"></div>
                     </div>
 
                     <div class="pt-1.5 border-t border-[#1f1b17]/20 flex items-center justify-between text-[10.5px] font-mono">
@@ -1036,6 +1042,7 @@
 
     const STATE = {
       trendCat: 'av_poll',
+      trendTop100: true,
       themeMode: localStorage.getItem('cbb_theme_mode') || 'auto',
       userCoords: null
     };
@@ -1253,8 +1260,12 @@
       const remaining = sorted.filter(t => !aqSet.has(t.id));
       const atLargeTotal = Math.max(0, 76 - aqList.length);
       const atLargeAll = remaining.slice(0, atLargeTotal);
+      const atLargeByes = atLargeAll.slice(0, Math.max(0, atLargeTotal - 12));
+
+      const lastFourByes = atLargeByes.slice(-4);
       const lastFourIn = atLargeAll.slice(-4);
       const firstFourOut = remaining.slice(atLargeTotal, atLargeTotal + 4);
+      const nextFourOut = remaining.slice(atLargeTotal + 4, atLargeTotal + 8);
 
       const all76 = [...aqList, ...atLargeAll];
       const confCounts = {};
@@ -1263,8 +1274,10 @@
 
       return {
         top1Seeds: sorted.slice(0, 4),
+        lastFourByes,
         lastFourIn,
         firstFourOut,
+        nextFourOut,
         topBidConfName: topBidConf[0],
         topBidConfCount: topBidConf[1]
       };
@@ -1569,6 +1582,16 @@
     // -----------------------------------------------------------------------
     // UNFOLDED LOWER HALF: STOCK WATCH, BUBBLE PULSE & 4-SECTION DIRECTORY
     // -----------------------------------------------------------------------
+    function formatRkDelta(d, compact = false) {
+      if (typeof d !== 'number' || isNaN(d)) return '';
+      if (d === 0) {
+        return `<span class="${compact ? 'text-[9.5px]' : 'text-[10px]'} font-mono uni-muted shrink-0">—</span>`;
+      }
+      return d > 0
+        ? `<span class="${compact ? 'text-[9.5px]' : 'text-[10.5px]'} font-mono font-bold text-[#065f46] shrink-0">▲+${d}</span>`
+        : `<span class="${compact ? 'text-[9.5px]' : 'text-[10.5px]'} font-mono font-bold text-[#9f1239] shrink-0">▼${d}</span>`;
+    }
+
     function setHomeTrendCat(cat) {
       STATE.trendCat = cat;
       ['av_poll', 'consensus', 'live'].forEach(k => {
@@ -1580,35 +1603,51 @@
       requestAnimationFrame(() => { measurePaperMetrics(); updateScrollTarget(); });
     }
 
+    function toggleHomeTrendTop100() {
+      STATE.trendTop100 = !STATE.trendTop100;
+      const btn = document.getElementById('home-trend-top100');
+      if (btn) {
+        btn.textContent = STATE.trendTop100 ? '✓ Top 100' : 'All 365';
+        btn.className = `px-2 py-0.5 text-[10px] font-mono font-bold uppercase border border-[#1f1b17]/40 rounded-[2px] transition ${STATE.trendTop100 ? 'uni-tab-active' : 'uni-tab-inactive'}`;
+      }
+      renderHomeStockWatch();
+      requestAnimationFrame(() => { measurePaperMetrics(); updateScrollTarget(); });
+    }
+
     function renderHomeStockWatch() {
       const box = document.getElementById('home-stock-watch-body');
       const sub = document.getElementById('home-trend-sub');
       const cat = STATE.trendCat;
+      const top100Only = STATE.trendTop100;
       const rkKey = cat === 'av_poll' ? 'av_rk' : (cat === 'consensus' ? 'con_rk' : 'live_rk');
       const deltaKey = cat === 'av_poll' ? 'av_rk_delta' : (cat === 'consensus' ? 'con_rk_delta' : 'live_rk_delta');
       const catLabel = cat === 'av_poll' ? 'AV Poll' : (cat === 'consensus' ? 'Consensus' : 'Live');
 
-      let withDelta = RAW_DATA.teams
+      const pool = top100Only
+        ? RAW_DATA.teams.filter(t => typeof t[rkKey] === 'number' && t[rkKey] <= 100)
+        : RAW_DATA.teams;
+
+      let withDelta = pool
         .filter(t => typeof t[deltaKey] === 'number' && t[deltaKey] !== 0)
         .map(t => ({ t, delta: t[deltaKey] }));
 
       let usingFallback = false;
       if (withDelta.length === 0) {
         usingFallback = true;
-        sub.textContent = 'Consensus vs. Live shifts (daily trend history populates after 2+ days).';
-        withDelta = RAW_DATA.teams
-          .filter(t => t.con_rk <= 75 || t.live_rk <= 75)
+        sub.textContent = `Consensus vs. Live shifts (${top100Only ? 'Top 100' : 'All 365'}; daily trend history populates after 2+ days).`;
+        withDelta = pool
+          .filter(t => top100Only || t.con_rk <= 75 || t.live_rk <= 75)
           .map(t => ({ t, delta: t.con_rk - t.live_rk }))
           .filter(x => x.delta !== 0);
       } else {
-        sub.textContent = `Biggest recent movers in ${catLabel} rankings.`;
+        sub.textContent = `Biggest ${top100Only ? 'Top-100 ' : ''}movers in ${catLabel} rankings (7-day).`;
       }
 
       const risers = withDelta.filter(x => x.delta > 0).sort((a, b) => b.delta - a.delta).slice(0, 4);
       const fallers = withDelta.filter(x => x.delta < 0).sort((a, b) => a.delta - b.delta).slice(0, 4);
 
       const row = ({ t, delta }, isUp) => `
-        <div onclick="openTeamModalByName('${escJs(t.team)}')" class="py-1.5 px-1 uni-row-hover cursor-pointer transition flex items-center justify-between gap-2">
+        <div onclick="openTeamModalByName('${escJs(t.team)}')" class="py-1 px-1 uni-row-hover cursor-pointer transition flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 min-w-0">
             ${logoHtml(t.team, 'w-4 h-4', true)}
             <span class="text-xs font-bold uni-ink truncate">${esc(t.team)}</span>
@@ -1629,13 +1668,110 @@
           <div class="divide-y divide-[#1f1b17]/20">${fallers.map(x => row(x, false)).join('') || '<div class="py-2 text-xs uni-muted">None</div>'}</div>
         </div>
       `;
+
+      renderHomeInjuryWatch();
+    }
+
+    function renderHomeInjuryWatch() {
+      const wrap = document.getElementById('home-injury-watch-wrap');
+      if (!wrap) return;
+
+      const top100Only = STATE.trendTop100;
+      const pool = top100Only
+        ? RAW_DATA.teams.filter(t => typeof t.av_rk === 'number' && t.av_rk <= 100)
+        : RAW_DATA.teams;
+
+      // 1. Prefer true 7-day week-over-week injury drops once rank_history.json logs 2+ days of injury data
+      let mode = 'wow_pct';
+      let items = pool
+        .filter(t => typeof t.inj_delta_wow === 'number' && t.inj_delta_wow < 0)
+        .map(t => ({ t, metric: t.inj_delta_wow, label: `▼${t.inj_delta_wow.toFixed(1)}% WoW` }))
+        .sort((a, b) => a.metric - b.metric);
+
+      if (items.length === 0) {
+        mode = 'wow_net';
+        items = pool
+          .filter(t => (typeof t.inj_net_wow === 'number' && t.inj_net_wow < 0) || (typeof t.inj_rk_wow === 'number' && t.inj_rk_wow < 0))
+          .map(t => {
+            const netW = typeof t.inj_net_wow === 'number' ? t.inj_net_wow : 0;
+            const rkW = typeof t.inj_rk_wow === 'number' ? t.inj_rk_wow : 0;
+            const lbl = netW < 0 ? `▼${netW.toFixed(1)} Net WoW` : `▼${rkW} Rk WoW`;
+            return { t, metric: netW < 0 ? netW : rkW * 0.1, label: lbl };
+          })
+          .sort((a, b) => a.metric - b.metric);
+      }
+
+      // 2. Fallback to current injury impact until WoW injury snapshots accumulate
+      let isFallback = false;
+      if (items.length === 0) {
+        isFallback = true;
+        items = pool
+          .filter(t => typeof t.inj_delta_pct === 'number' && t.inj_delta_pct < 0)
+          .map(t => ({ t, metric: t.inj_delta_pct, label: `▼${t.inj_delta_pct.toFixed(1)}%` }))
+          .sort((a, b) => a.metric - b.metric);
+      }
+      if (items.length === 0) {
+        isFallback = true;
+        items = pool
+          .map(t => {
+            const netDiff = Number(((t.em_inj_net || 0) - (t.em_net || 0)).toFixed(2));
+            const rkDrop = (t.em_rk && t.em_inj_rk) ? (t.em_inj_rk - t.em_rk) : 0;
+            return { t, netDiff, rkDrop };
+          })
+          .filter(x => x.netDiff < 0 || x.rkDrop > 0)
+          .sort((a, b) => a.netDiff - b.netDiff || b.rkDrop - a.rkDrop)
+          .map(x => ({
+            t: x.t,
+            metric: x.netDiff,
+            label: x.netDiff < 0 ? `▼${x.netDiff.toFixed(1)} Net` : `▼-${x.rkDrop} EM`
+          }));
+      }
+
+      const topHurt = items.slice(0, 4);
+      const scopeTag = top100Only ? 'TOP 100' : 'ALL 365';
+      const subtitle = isFallback
+        ? `Current Injury Hit (${scopeTag} • WoW tracks after 2+ days)`
+        : `Week-over-Week • ${scopeTag}`;
+
+      const injRow = ({ t, label }) => {
+        const emShift = (t.em_rk && t.em_inj_rk && t.em_rk !== t.em_inj_rk)
+          ? `<span class="text-[9.5px] font-mono uni-muted shrink-0">EM #${t.em_rk}→#${t.em_inj_rk}</span>`
+          : '';
+        return `
+          <div onclick="openTeamModalByName('${escJs(t.team)}')" class="py-1 px-1 uni-row-hover cursor-pointer transition flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              ${logoHtml(t.team, 'w-4 h-4', true)}
+              <span class="text-xs font-bold uni-ink truncate">${esc(t.team)}</span>
+              <span class="text-[10px] uni-muted mono-num shrink-0">#${t.av_rk}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 mono-num">
+              ${emShift}
+              <span class="text-[10.5px] font-mono font-bold text-[#9f1239] shrink-0">${esc(label)}</span>
+            </div>
+          </div>`;
+      };
+
+      wrap.innerHTML = `
+        <div class="border-t border-[#1f1b17]/30 pt-1.5">
+          <div class="flex items-center justify-between gap-2 pb-1 uni-rule-b">
+            <span class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#9f1239]">✚ Most Hurt by Injuries</span>
+            <span class="text-[9.5px] font-mono uni-muted">${esc(subtitle)}</span>
+          </div>
+          <div class="divide-y divide-[#1f1b17]/20">
+            ${topHurt.map(injRow).join('') || '<div class="py-2 text-xs uni-muted">No negative injury shifts in this group.</div>'}
+          </div>
+        </div>
+      `;
     }
 
     function renderHomeBubblePulse(bubble) {
       const regions = ['Midwest', 'East', 'South', 'West'];
       document.getElementById('home-top1-seeds').innerHTML = bubble.top1Seeds.map((t, i) => `
         <div onclick="openTeamModalByName('${escJs(t.team)}')" class="p-2 uni-row-hover cursor-pointer transition">
-          <div class="text-[9.5px] font-mono text-[#9a3412] font-bold uppercase">#1 ${regions[i]}</div>
+          <div class="flex items-center justify-between gap-1">
+            <div class="text-[9.5px] font-mono text-[#9a3412] font-bold uppercase">#1 ${regions[i]}</div>
+            ${formatRkDelta(t.av_rk_delta, true)}
+          </div>
           <div class="flex items-center gap-1 mt-0.5">
             ${logoHtml(t.team, 'w-3.5 h-3.5', true)}
             <span class="text-[11.5px] font-extrabold uni-ink truncate">${esc(t.team)}</span>
@@ -1644,16 +1780,23 @@
       `).join('');
 
       const bRow = (t, tag, cls) => `
-        <div onclick="openTeamModalByName('${escJs(t.team)}')" class="py-1.5 px-1 uni-row-hover cursor-pointer transition flex items-center justify-between gap-2">
+        <div onclick="openTeamModalByName('${escJs(t.team)}')" class="py-1 px-1 uni-row-hover cursor-pointer transition flex items-center justify-between gap-1.5">
           <div class="flex items-center gap-1.5 min-w-0">
-            <span class="text-[9.5px] font-mono font-bold ${cls} shrink-0">${tag}</span>
+            <span class="text-[9px] font-mono font-bold ${cls} shrink-0">${tag}</span>
             ${logoHtml(t.team, 'w-4 h-4', true)}
             <span class="text-xs font-bold uni-ink truncate">${esc(t.team)}</span>
           </div>
-          <span class="text-[10px] font-mono uni-muted shrink-0">#${t.av_rk}</span>
+          <div class="flex items-center gap-1.5 shrink-0 mono-num">
+            <span class="text-[10px] font-mono uni-muted">#${t.av_rk}</span>
+            ${formatRkDelta(t.av_rk_delta, true)}
+          </div>
         </div>`;
 
       document.getElementById('home-bubble-split').innerHTML = `
+        <div class="border-t border-[#1f1b17]/30 pt-1.5">
+          <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#065f46] pb-1 uni-rule-b">Last 4 Byes</div>
+          <div class="divide-y divide-[#1f1b17]/20">${bubble.lastFourByes.map(t => bRow(t, 'BYE', 'text-[#065f46]')).join('')}</div>
+        </div>
         <div class="border-t border-[#1f1b17]/30 pt-1.5">
           <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#9a3412] pb-1 uni-rule-b">Last 4 In</div>
           <div class="divide-y divide-[#1f1b17]/20">${bubble.lastFourIn.map(t => bRow(t, 'IN', 'text-[#9a3412]')).join('')}</div>
@@ -1661,6 +1804,10 @@
         <div class="border-t border-[#1f1b17]/30 pt-1.5">
           <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#9f1239] pb-1 uni-rule-b">First 4 Out</div>
           <div class="divide-y divide-[#1f1b17]/20">${bubble.firstFourOut.map(t => bRow(t, 'OUT', 'text-[#9f1239]')).join('')}</div>
+        </div>
+        <div class="border-t border-[#1f1b17]/30 pt-1.5">
+          <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#6f675b] pb-1 uni-rule-b">Next 4 Out</div>
+          <div class="divide-y divide-[#1f1b17]/20">${bubble.nextFourOut.map(t => bRow(t, 'N4O', 'text-[#6f675b]')).join('')}</div>
         </div>
       `;
 
@@ -1792,7 +1939,7 @@
       const frontCenterY = (topH - 18) / 2;
 
       // Stage 3: Frame the unfolded lower half cleanly above the bottom pill
-      const unfoldScale = Math.max(0.74, Math.min(1.00, (vw - 56) / (pw + 44), availH / (bottomH + 16)));
+      const unfoldScale = Math.max(0.62, Math.min(1.00, (vw - 56) / (pw + 44), availH / (bottomH + 16)));
       const bottomCenterY = topH + bottomH / 2;
 
       const ty0 = availCenterY - originY + 6;

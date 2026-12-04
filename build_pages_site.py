@@ -1577,12 +1577,13 @@ def extract_simulations_from_json_dir(sims_dir, match_team=None):
     return games, upcoming_games, {}, date_sheets
 
 def attach_rank_trends(teams, history_path="docs/rank_history.json", lookback_days=7):
-    from datetime import date
-    import json, os
-
     today_str = get_cbb_slate_date().isoformat()
     # Ensure AV Poll rank is computed identically to the frontend
-    sorted_av = sorted(teams, key=lambda t: t.get("net_score", (t.get("con_net", 0) + t.get("live_net", 0)) / 2), reverse=True)
+    sorted_av = sorted(
+        teams,
+        key=lambda t: t.get("net_score", (t.get("con_net", 0) + t.get("live_net", 0)) / 2),
+        reverse=True,
+    )
     for idx, t in enumerate(sorted_av, start=1):
         t["av_rk"] = idx
 
@@ -1601,12 +1602,33 @@ def attach_rank_trends(teams, history_path="docs/rank_history.json", lookback_da
     today_snap = {}
     for t in teams:
         name = t["team"]
-        today_snap[name] = {"av": t["av_rk"], "con": t["con_rk"], "live": t["live_rk"]}
+        cur_inj_pct = round(float(t.get("inj_delta_pct") or 0.0), 2)
+        cur_em_net_diff = round(float(t.get("em_inj_net") or 0.0) - float(t.get("em_net") or 0.0), 2)
+        em_rk = t.get("em_rk")
+        em_inj_rk = t.get("em_inj_rk")
+        cur_em_rk_drop = (em_inj_rk - em_rk) if (em_rk and em_inj_rk) else 0
+
+        today_snap[name] = {
+            "av": t["av_rk"],
+            "con": t["con_rk"],
+            "live": t["live_rk"],
+            "inj_pct": cur_inj_pct,
+            "em_net_diff": cur_em_net_diff,
+            "em_rk_drop": cur_em_rk_drop,
+        }
+
         prev = ref_snap.get(name)
         if prev:
             t["av_rk_delta"] = prev["av"] - t["av_rk"]
             t["con_rk_delta"] = prev["con"] - t["con_rk"]
             t["live_rk_delta"] = prev["live"] - t["live_rk"]
+            if "inj_pct" in prev:
+                t["inj_delta_wow"] = round(cur_inj_pct - float(prev["inj_pct"]), 2)
+            if "em_net_diff" in prev:
+                t["inj_net_wow"] = round(cur_em_net_diff - float(prev["em_net_diff"]), 2)
+            if "em_rk_drop" in prev:
+                # Negative = lost additional rank spots to injuries week-over-week
+                t["inj_rk_wow"] = int(prev["em_rk_drop"]) - int(cur_em_rk_drop)
 
     history[today_str] = today_snap
     # Keep last 30 days so the file stays tiny
