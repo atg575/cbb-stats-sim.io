@@ -340,44 +340,56 @@
     {
       "t1": "northern illinois",
       "t2": "green bay",
-      "s1": null,
-      "s2": null,
+      "s1": 74,
+      "s2": 71,
       "models": {
         "Live Morey Z": {
           "wp1": 0.6588,
           "wp2": 0.3411,
           "ps1": 82,
-          "ps2": 76
+          "ps2": 76,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.6665,
           "wp2": 0.3334,
           "ps1": 79,
-          "ps2": 73
+          "ps2": 73,
+          "acc": "ALL",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.7048,
           "wp2": 0.295,
           "ps1": 81,
-          "ps2": 73
+          "ps2": 73,
+          "acc": "ALL",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.6617,
           "wp2": 0.3382,
           "ps1": 79,
-          "ps2": 73
+          "ps2": 73,
+          "acc": "ALL",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.5917,
           "wp2": 0.4081,
           "ps1": 81,
-          "ps2": 78
+          "ps2": 78,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.6316,
           "wp2": 0.3683,
           "ps1": 78,
-          "ps2": 73
+          "ps2": 73,
+          "acc": "ALL",
+          "cert": "60%+"
         }
       }
     },
@@ -604,44 +616,56 @@
     {
       "t1": "wright state",
       "t2": "milwaukee",
-      "s1": null,
-      "s2": null,
+      "s1": 86,
+      "s2": 67,
       "models": {
         "Live Morey Z": {
           "wp1": 0.9945,
           "wp2": 0.0055,
           "ps1": 100,
-          "ps2": 65
+          "ps2": 65,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.9972,
           "wp2": 0.0028,
           "ps1": 99,
-          "ps2": 58
+          "ps2": 58,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.9977,
           "wp2": 0.0023,
           "ps1": 100,
-          "ps2": 59
+          "ps2": 59,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.9973,
           "wp2": 0.0027,
           "ps1": 99,
-          "ps2": 58
+          "ps2": 58,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.9823,
           "wp2": 0.0177,
           "ps1": 94,
-          "ps2": 64
+          "ps2": 64,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Base": {
           "wp1": 0.8524,
           "wp2": 0.1476,
           "ps1": 92,
-          "ps2": 77
+          "ps2": 77,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         }
       }
     },
