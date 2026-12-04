@@ -91,6 +91,97 @@
     html:not(.dark) ::-webkit-scrollbar-track { background: #f1f5f9; }
     html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; }
     html:not(.dark) .shadow-xl, html:not(.dark) .shadow-lg { box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important; }
+  
+    /* Broadsheet Date Window Picker Popover */
+    .dp-wrap { position: relative; }
+    .dp-trigger {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+      min-width: 190px; padding: 6px 10px;
+      background: #faf6ec; color: #181512;
+      border: 1px solid rgba(31, 27, 23, 0.42); border-radius: 2px;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .dp-trigger:hover { background: #f3ede0; border-color: #9a3412; }
+    .dp-popover {
+      position: absolute; top: calc(100% + 6px); right: 0; z-index: 60;
+      display: flex; flex-direction: row; width: 472px; max-width: calc(100vw - 32px);
+      background: #faf6ec; color: #181512;
+      border: 1px solid #1f1b17; border-radius: 2px;
+      box-shadow: -4px -3px 0 0 #eae1ce, 0 18px 40px -10px rgba(10, 9, 8, 0.55);
+      overflow: hidden;
+    }
+    .dp-popover.dp-hidden { display: none; }
+    .dp-presets {
+      width: 168px; flex-shrink: 0; padding: 10px;
+      background: #f0e8d6; border-right: 1px solid rgba(31, 27, 23, 0.25);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .dp-section-lbl {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: #6f675b;
+      padding: 2px 6px 4px;
+    }
+    .dp-preset-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      width: 100%; padding: 6px 8px; border: 1px solid transparent; border-radius: 2px;
+      background: transparent; color: #181512; text-align: left;
+      font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: background-color 0.12s ease;
+    }
+    .dp-preset-btn:hover { background: rgba(24, 21, 18, 0.08); }
+    .dp-preset-btn.dp-active {
+      background: #181512; color: #f3ede0; border-color: #181512;
+    }
+    .dp-preset-cnt {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: 0.72;
+    }
+    .dp-cal { flex: 1; padding: 10px 12px; min-width: 0; }
+    .dp-cal-head {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+    }
+    .dp-cal-title {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 14px; font-weight: 800; color: #181512;
+    }
+    .dp-nav-btn {
+      width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(31, 27, 23, 0.30); border-radius: 2px;
+      background: #f3ede0; color: #181512; font-family: 'JetBrains Mono', monospace; font-weight: 700;
+      cursor: pointer;
+    }
+    .dp-nav-btn:hover { background: #181512; color: #f3ede0; }
+    .dp-weekdays, .dp-days {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center;
+    }
+    .dp-weekdays span {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+      color: #6f675b; padding: 3px 0;
+    }
+    .dp-day {
+      position: relative; height: 32px; border: 1px solid transparent; border-radius: 2px;
+      background: transparent; color: #181512;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .dp-day:hover:not(:disabled) { background: rgba(154, 52, 18, 0.14); border-color: rgba(154, 52, 18, 0.45); }
+    .dp-day:disabled { color: rgba(111, 103, 91, 0.35); cursor: default; }
+    .dp-day.dp-in-range { background: rgba(154, 52, 18, 0.12); color: #7c2d12; }
+    .dp-day.dp-selected { background: #9a3412 !important; color: #faf6ec !important; border-color: #7c2d12; font-weight: 800; }
+    .dp-dot {
+      width: 4px; height: 4px; border-radius: 9999px; background: #9a3412; margin-top: 1px;
+    }
+    .dp-day.dp-selected .dp-dot { background: #faf6ec; }
+    .dp-cal-foot {
+      margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(31, 27, 23, 0.18);
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6f675b;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    @media (max-width: 640px) {
+      .dp-popover { flex-direction: column; width: 300px; left: 0; right: auto; }
+      .dp-presets { width: 100%; border-right: none; border-bottom: 1px solid rgba(31, 27, 23, 0.25); }
+    }
+
   </style>
 
 <link rel="stylesheet" href="broadsheet.css" />
@@ -190,11 +281,31 @@
 
         <!-- Date Window & Accounting Source Controls -->
         <div class="flex flex-wrap items-center gap-2.5 bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
-          <div>
-            <label for="sim-date-filter" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Date Window</label>
-            <select id="sim-date-filter" onchange="handleSimFilterChange()" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white font-medium focus:outline-none focus:border-orange-500">
-              <option value="LAST7" selected>Last 7 Graded Days</option>
-            </select>
+          <div id="date-picker-wrap" class="dp-wrap">
+            <label for="sim-date-trigger" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Date Window</label>
+            <button id="sim-date-trigger" type="button" onclick="toggleDatePicker()" class="dp-trigger" aria-haspopup="dialog" aria-expanded="false">
+              <span id="sim-date-trigger-label">Last Week</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+
+            <div id="sim-date-popover" class="dp-popover dp-hidden" role="dialog" aria-label="Choose Date Window or Custom Date">
+              <div id="dp-presets-list" class="dp-presets"></div>
+              <div class="dp-cal">
+                <div class="dp-cal-head">
+                  <button type="button" class="dp-nav-btn" onclick="shiftCalendarMonth(-1)" aria-label="Previous Month">‹</button>
+                  <span id="dp-cal-month-label" class="dp-cal-title">December 2026</span>
+                  <button type="button" class="dp-nav-btn" onclick="shiftCalendarMonth(1)" aria-label="Next Month">›</button>
+                </div>
+                <div class="dp-weekdays">
+                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                </div>
+                <div id="dp-cal-days" class="dp-days"></div>
+                <div class="dp-cal-foot">
+                  <span>● = graded games</span>
+                  <span id="dp-cal-selection-note">Click any date</span>
+                </div>
+              </div>
+            </div>
           </div>
           <div>
             <label for="sim-calc-mode" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Accounting Source</label>
@@ -359,13 +470,13 @@
         <table class="w-full text-left border-collapse">
           <thead class="bg-slate-950 sticky top-0 z-10 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800">
             <tr>
-              <th class="py-2.5 px-3">Date</th>
-              <th class="py-2.5 px-3">Matchup &amp; Actual Score</th>
-              <th class="py-2.5 px-3">Selected Model Pick &amp; Win %</th>
-              <th class="py-2.5 px-3">Proj Score</th>
-              <th class="py-2.5 px-3">Certainty</th>
-              <th class="py-2.5 px-3">Outcome Grade</th>
-              <th class="py-2.5 px-3">All 6 Models Consensus</th>
+              <th class="py-2.5 px-3 whitespace-nowrap">Date</th>
+              <th class="py-2.5 px-3 whitespace-nowrap">Matchup &amp; Actual Score</th>
+              <th class="py-2.5 px-3 whitespace-nowrap">Selected Model Pick &amp; Win %</th>
+              <th class="py-2.5 px-3 whitespace-nowrap">Proj Score</th>
+              <th class="py-2.5 px-3 whitespace-nowrap">Certainty</th>
+              <th class="py-2.5 px-3 whitespace-nowrap">Outcome Grade</th>
+              <th class="py-2.5 px-3 whitespace-nowrap">All 6 Models Consensus</th>
             </tr>
           </thead>
           <tbody id="game-log-tbody" class="divide-y divide-slate-800/60 text-xs"></tbody>
@@ -542,44 +653,165 @@
     // -----------------------------------------------------------------------
     // PAGE 2: MODEL PERFORMANCE & CONFIDENCE SLIDER LOGIC
     // -----------------------------------------------------------------------
-    function populateDateFilter() {
-      const counts = {};
-      RAW_DATA.games.forEach(g => { counts[g.d] = (counts[g.d] || 0) + 1; });
-      SORTED_DATES = Object.keys(counts).sort();
+    let DATE_COUNTS = {};
+    let CAL_VIEW_YEAR = 2026;
+    let CAL_VIEW_MONTH = 10; // 0-indexed
 
-      const sel = document.getElementById('sim-date-filter');
-      const totalG = RAW_DATA.games.length;
-      const last7Dates = SORTED_DATES.slice(-7);
-      const last7G = last7Dates.reduce((s, d) => s + counts[d], 0);
-      const w1G = SORTED_DATES.filter(d => d >= '2026-11-05' && d <= '2026-11-08').reduce((s, d) => s + counts[d], 0);
-      const w2G = SORTED_DATES.filter(d => d >= '2026-11-09' && d <= '2026-11-15').reduce((s, d) => s + counts[d], 0);
+    const DATE_PRESETS = [
+      { key: 'LAST7',  label: 'Last Week',     days: 7 },
+      { key: 'LAST14', label: 'Last 2 Weeks',  days: 14 },
+      { key: 'LAST30', label: 'Last Month',    days: 30 },
+      { key: 'LAST90', label: 'Last 3 Months', days: 90 },
+      { key: 'ALL',    label: 'All Time',      days: null }
+    ];
 
-      let html = `<option value="ALL">All ${SORTED_DATES.length} Days (${totalG} G)</option>`;
-      if (SORTED_DATES.length > 7) {
-        html += `<option value="LAST7">Last 7 Graded Days (${last7G} G)</option>`;
-      }
-      if (w1G > 0) html += `<option value="WEEK1">Week 1 (Nov 5–8 • ${w1G} G)</option>`;
-      if (w2G > 0) html += `<option value="WEEK2">Week 2 (Nov 9–15 • ${w2G} G)</option>`;
-      SORTED_DATES.slice().reverse().forEach(d => {
-        html += `<option value="${esc(d)}">${esc(d)} (${counts[d]} Games)</option>`;
-      });
-      sel.innerHTML = html;
-      if (SORTED_DATES.length > 7) {
-        sel.value = 'LAST7';
-        STATE.simDateFilter = 'LAST7';
-      } else {
-        sel.value = 'ALL';
-        STATE.simDateFilter = 'ALL';
-      }
+    function shiftIsoDate(isoStr, deltaDays) {
+      const [y, m, d] = isoStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function formatShortIso(isoStr) {
+      const m = String(isoStr || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return isoStr;
+      const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function getPresetBounds(presetKey) {
+      if (!SORTED_DATES.length) return { start: '', end: '' };
+      const end = SORTED_DATES[SORTED_DATES.length - 1];
+      if (presetKey === 'ALL') return { start: SORTED_DATES[0], end };
+      const p = DATE_PRESETS.find(x => x.key === presetKey);
+      if (p && p.days) return { start: shiftIsoDate(end, -(p.days - 1)), end };
+      return { start: presetKey, end: presetKey };
+    }
+
+    function getActiveWindowLabel() {
+      const f = STATE.simDateFilter;
+      const preset = DATE_PRESETS.find(p => p.key === f);
+      if (preset) return preset.label;
+      return formatShortIso(f);
     }
 
     function filterDatesByWindow(dateStr) {
       const f = STATE.simDateFilter;
-      if (f === 'ALL') return true;
-      if (f === 'LAST7') return SORTED_DATES.slice(-7).includes(dateStr);
-      if (f === 'WEEK1') return dateStr >= '2026-11-05' && dateStr <= '2026-11-08';
-      if (f === 'WEEK2') return dateStr >= '2026-11-09' && dateStr <= '2026-11-15';
+      if (!SORTED_DATES.length || f === 'ALL') return true;
+      const preset = DATE_PRESETS.find(p => p.key === f);
+      if (preset && preset.days) {
+        const { start, end } = getPresetBounds(f);
+        return dateStr >= start && dateStr <= end;
+      }
       return dateStr === f;
+    }
+
+    function populateDateFilter() {
+      DATE_COUNTS = {};
+      RAW_DATA.games.forEach(g => { DATE_COUNTS[g.d] = (DATE_COUNTS[g.d] || 0) + 1; });
+      SORTED_DATES = Object.keys(DATE_COUNTS).sort();
+
+      STATE.simDateFilter = SORTED_DATES.length > 7 ? 'LAST7' : 'ALL';
+      const anchor = SORTED_DATES[SORTED_DATES.length - 1] || new Date().toISOString().slice(0, 10);
+      const [ay, am] = anchor.split('-').map(Number);
+      CAL_VIEW_YEAR = ay;
+      CAL_VIEW_MONTH = am - 1;
+
+      updateDatePickerTrigger();
+      renderDatePickerPopover();
+    }
+
+    function updateDatePickerTrigger() {
+      const lbl = document.getElementById('sim-date-trigger-label');
+      if (!lbl) return;
+      const gCount = RAW_DATA.games.filter(g => filterDatesByWindow(g.d)).length;
+      lbl.textContent = `${getActiveWindowLabel()} (${gCount} G)`;
+    }
+
+    function renderDatePickerPopover() {
+      const presetsEl = document.getElementById('dp-presets-list');
+      const monthLbl = document.getElementById('dp-cal-month-label');
+      const daysEl = document.getElementById('dp-cal-days');
+      const noteEl = document.getElementById('dp-cal-selection-note');
+      if (!presetsEl || !daysEl) return;
+
+      presetsEl.innerHTML = `<div class="dp-section-lbl">Quick Ranges</div>` + DATE_PRESETS.map(p => {
+        const bounds = getPresetBounds(p.key);
+        const cnt = p.key === 'ALL'
+          ? RAW_DATA.games.length
+          : SORTED_DATES.filter(d => d >= bounds.start && d <= bounds.end).reduce((s, d) => s + (DATE_COUNTS[d] || 0), 0);
+        const active = STATE.simDateFilter === p.key;
+        return `
+          <button type="button" onclick="selectDateWindow('${p.key}')" class="dp-preset-btn ${active ? 'dp-active' : ''}">
+            <span>${p.label}</span>
+            <span class="dp-preset-cnt">${cnt}G</span>
+          </button>
+        `;
+      }).join('');
+
+      const firstOfMonth = new Date(CAL_VIEW_YEAR, CAL_VIEW_MONTH, 1);
+      monthLbl.textContent = firstOfMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      const startDow = firstOfMonth.getDay();
+      const daysInMonth = new Date(CAL_VIEW_YEAR, CAL_VIEW_MONTH + 1, 0).getDate();
+      const activeBounds = getPresetBounds(STATE.simDateFilter);
+      const isCustomSingle = !DATE_PRESETS.some(p => p.key === STATE.simDateFilter);
+
+      let cells = '';
+      for (let i = 0; i < startDow; i++) {
+        cells += `<div></div>`;
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${CAL_VIEW_YEAR}-${String(CAL_VIEW_MONTH + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const cnt = DATE_COUNTS[iso] || 0;
+        const isSelected = isCustomSingle && STATE.simDateFilter === iso;
+        const inRange = !isCustomSingle && cnt > 0 && iso >= activeBounds.start && iso <= activeBounds.end;
+        const cls = isSelected ? 'dp-selected' : (inRange ? 'dp-in-range' : '');
+        const tip = cnt > 0 ? `${iso} • ${cnt} graded game${cnt === 1 ? '' : 's'}` : `${iso} • No graded games`;
+        cells += `
+          <button type="button" class="dp-day ${cls}" ${cnt === 0 ? 'disabled' : `onclick="selectDateWindow('${iso}')"`} title="${tip}">
+            <span>${day}</span>
+            ${cnt > 0 ? '<span class="dp-dot"></span>' : ''}
+          </button>
+        `;
+      }
+      daysEl.innerHTML = cells;
+      if (noteEl) {
+        noteEl.textContent = isCustomSingle ? formatShortIso(STATE.simDateFilter) : 'Click any date';
+      }
+    }
+
+    function toggleDatePicker(forceOpen) {
+      const pop = document.getElementById('sim-date-popover');
+      const btn = document.getElementById('sim-date-trigger');
+      if (!pop || !btn) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : pop.classList.contains('dp-hidden');
+      pop.classList.toggle('dp-hidden', !shouldOpen);
+      btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      if (shouldOpen) {
+        const focusIso = !DATE_PRESETS.some(p => p.key === STATE.simDateFilter)
+          ? STATE.simDateFilter
+          : (SORTED_DATES[SORTED_DATES.length - 1] || '');
+        if (/^\d{4}-\d{2}-\d{2}$/.test(focusIso)) {
+          const [fy, fm] = focusIso.split('-').map(Number);
+          CAL_VIEW_YEAR = fy;
+          CAL_VIEW_MONTH = fm - 1;
+        }
+        renderDatePickerPopover();
+      }
+    }
+
+    function shiftCalendarMonth(delta) {
+      CAL_VIEW_MONTH += delta;
+      if (CAL_VIEW_MONTH < 0) { CAL_VIEW_MONTH = 11; CAL_VIEW_YEAR--; }
+      else if (CAL_VIEW_MONTH > 11) { CAL_VIEW_MONTH = 0; CAL_VIEW_YEAR++; }
+      renderDatePickerPopover();
+    }
+
+    function selectDateWindow(val) {
+      STATE.simDateFilter = val;
+      updateDatePickerTrigger();
+      toggleDatePicker(false);
+      renderModelsPage();
     }
 
     function setCategoryIndex(idx) {
@@ -595,7 +827,6 @@
     }
 
     function handleSimFilterChange() {
-      STATE.simDateFilter = document.getElementById('sim-date-filter').value;
       STATE.simCalcMode = document.getElementById('sim-calc-mode').value;
       renderModelsPage();
     }
@@ -685,7 +916,7 @@
       const perf = computeAllModelsPerformance();
 
       const sampleGames = perf['Live Morey Z'].games;
-      document.getElementById('sim-window-badge').textContent = `Window: ${STATE.simDateFilter === 'ALL' ? `All ${SORTED_DATES.length} Days` : STATE.simDateFilter} • ${sampleGames} Graded Games`;
+      document.getElementById('sim-window-badge').textContent = `Window: ${getActiveWindowLabel()} • ${sampleGames} Graded Games`;
       document.getElementById('slider-active-badge').textContent = `${STATE.categoryIndex + 1} / 10: ${cat.label}`;
       document.getElementById('slider-active-title').textContent = cat.title;
       document.getElementById('slider-active-desc').textContent = cat.desc;
@@ -790,9 +1021,7 @@
       if (!grid) return;
 
       const windowGames = RAW_DATA.games.filter(g => filterDatesByWindow(g.d));
-      const winLabel = STATE.simDateFilter === 'ALL'
-        ? `All ${SORTED_DATES.length} Days`
-        : (STATE.simDateFilter === 'LAST7' ? 'Last 7 Graded Days' : STATE.simDateFilter);
+      const winLabel = getActiveWindowLabel();
       if (badge) {
         badge.textContent = `${winLabel} • ${windowGames.length} Graded Games`;
       }
@@ -1030,7 +1259,7 @@
               <div class="font-bold text-white truncate max-w-[140px]" title="${esc(pickTeam)} (${ps1}-${ps2})">${esc(pickTeam)}</div>
               <div class="text-[11px] text-slate-400">${ps1}-${ps2} • <span class="text-orange-300 font-semibold">${pickWp.toFixed(1)}%</span> <span class="text-slate-500">(${esc(cert)})</span></div>
               <div class="mt-1">
-                <span class="inline-block px-1.5 py-0.5 rounded border text-[10px] font-bold ${gradeCls(acc)}">${esc(acc)}</span>
+                <span class="inline-block whitespace-nowrap px-1.5 py-0.5 rounded border text-[10px] font-bold ${gradeCls(acc)}">${esc(acc)}</span>
               </div>
             </td>
           `;
@@ -1299,14 +1528,16 @@
               <div class="font-semibold text-white capitalize">${esc(g.t1)} <span class="mono-num text-orange-300">${g.s1}</span> vs ${esc(g.t2)} <span class="mono-num text-orange-300">${g.s2}</span></div>
               <div class="text-[11px] text-slate-400">Winner: <span class="capitalize text-slate-200 font-medium">${esc(actualWinner)}</span> (Margin: ${Math.abs(g.s1 - g.s2)}, Total: ${g.s1 + g.s2})</div>
             </td>
-            <td class="py-2.5 px-3 mono-num">
+            <td class="py-2.5 px-3 mono-num whitespace-nowrap">
               <span class="capitalize font-bold text-white">${esc(pickTeam)}</span>
               <span class="text-orange-400 font-bold ml-1">(${pickWp.toFixed(1)}%)</span>
             </td>
-            <td class="py-2.5 px-3 mono-num text-slate-300">${ps1} - ${ps2} <span class="text-[10px] text-slate-500">(Tot ${ps1 + ps2})</span></td>
-            <td class="py-2.5 px-3 mono-num font-bold text-slate-200">${esc(cert)}</td>
-            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded border text-[11px] font-mono font-bold ${badgeCls(acc)}">${esc(acc)}</span></td>
-            <td class="py-2.5 px-3 mono-num text-slate-300">${modelsRight} / 6 Models Right</td>
+            <td class="py-2.5 px-3 mono-num text-slate-300 whitespace-nowrap">${ps1} - ${ps2} <span class="text-[10px] text-slate-500">(Tot ${ps1 + ps2})</span></td>
+            <td class="py-2.5 px-3 mono-num font-bold text-slate-200 whitespace-nowrap">${esc(cert)}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              <span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded border text-[11px] font-mono font-bold leading-none ${badgeCls(acc)}">${esc(acc)}</span>
+            </td>
+            <td class="py-2.5 px-3 mono-num text-slate-300 whitespace-nowrap">${modelsRight} / 6 Models Right</td>
           </tr>
         `;
       }).join('');
@@ -1324,6 +1555,14 @@
           if (e.key === 'ArrowRight') { e.preventDefault(); stepCategorySlider(1); }
           else if (e.key === 'ArrowLeft') { e.preventDefault(); stepCategorySlider(-1); }
         }
+      });
+
+      document.addEventListener('click', (e) => {
+     const wrap = document.getElementById('date-picker-wrap');
+        if (wrap && !wrap.contains(e.target)) toggleDatePicker(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') toggleDatePicker(false);
       });
 
       const ok = await loadDashboardData();
