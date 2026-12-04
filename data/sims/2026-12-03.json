@@ -956,44 +956,56 @@
     {
       "t1": "uc santa barbara",
       "t2": "cal state bakersfield",
-      "s1": null,
-      "s2": null,
+      "s1": 67,
+      "s2": 72,
       "models": {
         "Live Morey Z": {
           "wp1": 0.9736,
           "wp2": 0.0264,
           "ps1": 91,
-          "ps2": 64
+          "ps2": 64,
+          "acc": "WRONG",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.992,
           "wp2": 0.008,
           "ps1": 90,
-          "ps2": 57
+          "ps2": 57,
+          "acc": "TOTAL",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.992,
           "wp2": 0.008,
           "ps1": 91,
-          "ps2": 58
+          "ps2": 58,
+          "acc": "TOTAL",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.9907,
           "wp2": 0.0093,
           "ps1": 90,
-          "ps2": 57
+          "ps2": 57,
+          "acc": "TOTAL",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.9624,
           "wp2": 0.0375,
           "ps1": 89,
-          "ps2": 64
+          "ps2": 64,
+          "acc": "WRONG",
+          "cert": "90%+"
         },
         "Base": {
           "wp1": 0.8668,
           "wp2": 0.1329,
           "ps1": 101,
-          "ps2": 85
+          "ps2": 85,
+          "acc": "WRONG",
+          "cert": "75%+"
         }
       }
     },
