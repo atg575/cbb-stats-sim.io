@@ -123,9 +123,9 @@
       <!-- Top-Right Auto Sunrise/Sunset Light & Dark Toggle -->
       <div class="flex items-center gap-2 ml-auto">
         <div class="flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80" title="Auto switches to Light at sunrise and Dark at sunset">
-          <button id="theme-btn-auto" type="button" onclick="setThemeMode('auto'); requestGeoForSun();" class="px-2 py-1 rounded-md text-[11px] font-bold transition bg-orange-500 text-white">🌓 Auto</button>
-          <button id="theme-btn-light" type="button" onclick="setThemeMode('light')" class="px-2 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white">☀️ Light</button>
-          <button id="theme-btn-dark" type="button" onclick="setThemeMode('dark')" class="px-2 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white">🌙</button>
+          <button id="theme-btn-auto" type="button" onclick="setThemeMode('auto'); requestGeoForSun();" class="px-2 py-1 rounded-md text-[11px] font-bold transition bg-orange-500 text-white">Auto</button>
+          <button id="theme-btn-light" type="button" onclick="setThemeMode('light')" class="px-2 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white">Light</button>
+          <button id="theme-btn-dark" type="button" onclick="setThemeMode('dark')" class="px-2 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white">Dark</button>
         </div>
       </div>
     </div>
@@ -175,13 +175,13 @@
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 bg-slate-950/90 p-2.5 rounded-xl border border-slate-800 shrink-0">
         <div class="flex flex-wrap items-center bg-slate-900 rounded-lg p-1 border border-slate-800 gap-1">
           <button id="brk-mode-net" type="button" onclick="setBracketMode('net_score')" class="px-3 py-2 rounded-md text-xs font-bold transition-all bg-emerald-500 text-white shadow">
-            🏆 Net Score
+            AV Poll
           </button>
           <button id="brk-mode-con" type="button" onclick="setBracketMode('consensus')" class="px-3 py-2 rounded-md text-xs font-bold transition-all text-slate-400 hover:text-white">
-            📊 Consensus
+            Consensus
           </button>
           <button id="brk-mode-live" type="button" onclick="setBracketMode('live')" class="px-3 py-2 rounded-md text-xs font-bold transition-all text-slate-400 hover:text-white">
-            ⚡ Live (Injury-Adj)
+            Live
           </button>
         </div>
         <button type="button" onclick="exportBracketCSV()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition whitespace-nowrap">
