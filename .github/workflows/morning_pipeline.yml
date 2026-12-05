@@ -2,13 +2,22 @@ name: Morning CBB Pull, Sim & Site Build
 
 on:
   schedule:
-    # Daily at 8:05 AM Eastern (handles EST/EDT automatically)
+    # Daily at 7:05 AM Eastern (handles EST/EDT automatically — change 7 -> 8 for 8:05 AM ET)
     - cron: '5 7 * * *'
       timezone: 'America/New_York'
   workflow_dispatch:
+    inputs:
+      date:
+        description: 'Optional YYYY-MM-DD slate date override (blank = today ET)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
+
+concurrency:
+  group: cbb-pipeline
+  cancel-in-progress: false
 
 jobs:
   morning-update:
@@ -32,18 +41,26 @@ jobs:
           pip install -r requirements.txt
           playwright install --with-deps chromium
 
-      - name: 1. Run batch_pull.py
+      - name: 1. Run batch_pull.py (scrapers + stats_master.json)
         env:
           KENPOM_EMAIL: ${{ secrets.KENPOM_EMAIL }}
           KENPOM_PASSWORD: ${{ secrets.KENPOM_PASSWORD }}
           EVANMIYA_EMAIL: ${{ secrets.EVANMIYA_EMAIL }}
           EVANMIYA_PASSWORD: ${{ secrets.EVANMIYA_PASSWORD }}
+          SKIP_SITE_BUILD: '1'
         run: python3 batch_pull.py
 
       - name: 2. Run batch_sim.py for today's slate
-        run: python3 batch_sim.py
+        env:
+          SKIP_SITE_BUILD: '1'
+        run: |
+          if [ -n "${{ inputs.date }}" ]; then
+            python3 batch_sim.py "${{ inputs.date }}"
+          else
+            python3 batch_sim.py
+          fi
 
-      - name: 3. Build docs/data.json (full sync)
+      - name: 3. Build docs/data.json & rank_history.json (single full sync)
         run: python3 build_pages_site.py
 
       - name: 4. Commit & push updates to GitHub Pages
@@ -53,7 +70,7 @@ jobs:
           git add data/stats_master.json data/sims/ docs/data.json docs/rank_history.json
           if ! git diff --cached --quiet; then
             git commit -m "Morning CBB update ($(date '+%Y-%m-%d'))"
-            git pull --rebase origin main
+            git pull --rebase --autostash origin main
             git push origin main
           else
             echo "No changes to commit; skipping push."
