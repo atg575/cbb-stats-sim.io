@@ -6276,44 +6276,56 @@
     {
       "t1": "gonzaga",
       "t2": "ucla",
-      "s1": null,
-      "s2": null,
+      "s1": 81,
+      "s2": 89,
       "models": {
         "Live Morey Z": {
           "wp1": 0.5771,
           "wp2": 0.4227,
           "ps1": 83,
-          "ps2": 80
+          "ps2": 80,
+          "acc": "TOTAL",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.6412,
           "wp2": 0.3586,
           "ps1": 81,
-          "ps2": 76
+          "ps2": 76,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.5853,
           "wp2": 0.4146,
           "ps1": 81,
-          "ps2": 78
+          "ps2": 78,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.6384,
           "wp2": 0.3614,
           "ps1": 81,
-          "ps2": 76
+          "ps2": 76,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.63,
           "wp2": 0.3698,
           "ps1": 83,
-          "ps2": 79
+          "ps2": 79,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.403,
           "wp2": 0.5969,
           "ps1": 91,
-          "ps2": 95
+          "ps2": 95,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         }
       }
     }
