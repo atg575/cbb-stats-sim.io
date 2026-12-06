@@ -228,88 +228,112 @@
     {
       "t1": "longwood",
       "t2": "james madison",
-      "s1": null,
-      "s2": null,
+      "s1": 81,
+      "s2": 79,
       "models": {
         "Live Morey Z": {
           "wp1": 0.3306,
           "wp2": 0.6692,
           "ps1": 71,
-          "ps2": 77
+          "ps2": 77,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.2719,
           "wp2": 0.7278,
           "ps1": 65,
-          "ps2": 74
+          "ps2": 74,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.2883,
           "wp2": 0.7115,
           "ps1": 66,
-          "ps2": 74
+          "ps2": 74,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.2714,
           "wp2": 0.7284,
           "ps1": 65,
-          "ps2": 74
+          "ps2": 74,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.3359,
           "wp2": 0.664,
           "ps1": 71,
-          "ps2": 77
+          "ps2": 77,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.3584,
           "wp2": 0.6416,
           "ps1": 86,
-          "ps2": 92
+          "ps2": 92,
+          "acc": "WRONG",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "north dakota state",
       "t2": "washington state",
-      "s1": null,
-      "s2": null,
+      "s1": 95,
+      "s2": 86,
       "models": {
         "Live Morey Z": {
           "wp1": 0.0489,
           "wp2": 0.9511,
           "ps1": 84,
-          "ps2": 108
+          "ps2": 108,
+          "acc": "WRONG",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.0226,
           "wp2": 0.9774,
           "ps1": 78,
-          "ps2": 108
+          "ps2": 108,
+          "acc": "TOTAL",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.0311,
           "wp2": 0.9689,
           "ps1": 81,
-          "ps2": 109
+          "ps2": 109,
+          "acc": "TOTAL",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.0242,
           "wp2": 0.9758,
           "ps1": 78,
-          "ps2": 108
+          "ps2": 108,
+          "acc": "TOTAL",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.0594,
           "wp2": 0.9406,
           "ps1": 79,
-          "ps2": 101
+          "ps2": 101,
+          "acc": "TOTAL",
+          "cert": "90%+"
         },
         "Base": {
           "wp1": 0.3549,
           "wp2": 0.6451,
           "ps1": 75,
-          "ps2": 80
+          "ps2": 80,
+          "acc": "WRONG",
+          "cert": "60%+"
         }
       }
     },
@@ -360,88 +384,112 @@
     {
       "t1": "arkansas-pine bluff",
       "t2": "texas a&m",
-      "s1": null,
-      "s2": null,
+      "s1": 42,
+      "s2": 120,
       "models": {
         "Live Morey Z": {
           "wp1": 0.0,
           "wp2": 1.0,
           "ps1": 54,
-          "ps2": 135
+          "ps2": 135,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.0,
           "wp2": 1.0,
           "ps1": 45,
-          "ps2": 139
+          "ps2": 139,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.0,
           "wp2": 1.0,
           "ps1": 46,
-          "ps2": 139
+          "ps2": 139,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.0,
           "wp2": 1.0,
           "ps1": 45,
-          "ps2": 139
+          "ps2": 139,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.0,
           "wp2": 1.0,
           "ps1": 54,
-          "ps2": 131
+          "ps2": 131,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Base": {
           "wp1": 0.0001,
           "wp2": 0.9999,
           "ps1": 55,
-          "ps2": 111
+          "ps2": 111,
+          "acc": "ALL",
+          "cert": "90%+"
         }
       }
     },
     {
       "t1": "mississippi valley state",
       "t2": "north texas",
-      "s1": null,
-      "s2": null,
+      "s1": 60,
+      "s2": 67,
       "models": {
         "Live Morey Z": {
           "wp1": 0.0,
           "wp2": 1.0,
           "ps1": 56,
-          "ps2": 126
+          "ps2": 126,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.0,
           "wp2": 1.0,
           "ps1": 50,
-          "ps2": 126
+          "ps2": 126,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.0,
           "wp2": 1.0,
           "ps1": 50,
-          "ps2": 127
+          "ps2": 127,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.0,
           "wp2": 1.0,
           "ps1": 50,
-          "ps2": 126
+          "ps2": 126,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.0,
           "wp2": 1.0,
           "ps1": 56,
-          "ps2": 115
+          "ps2": 115,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Base": {
           "wp1": 0.1453,
           "wp2": 0.8546,
           "ps1": 64,
-          "ps2": 79
+          "ps2": 79,
+          "acc": "TEAM",
+          "cert": "75%+"
         }
       }
     },
