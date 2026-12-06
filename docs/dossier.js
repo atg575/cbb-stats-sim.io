@@ -255,18 +255,20 @@
     });
 
     const specs = [
-      { key: 'av_ortg', dir: 'desc', positiveOnly: true },
-      { key: 'av_drtg', dir: 'asc', positiveOnly: true },
-      { key: 'efg_pct', dir: 'desc', positiveOnly: true },
-      { key: 'opp_efg_pct', dir: 'asc', positiveOnly: true },
-      { key: 'tov_pct', dir: 'asc', positiveOnly: true },
+      { key: 'efg_pct',     dir: 'desc', positiveOnly: true },
+      { key: 'opp_efg_pct', dir: 'asc',  positiveOnly: true },
+      { key: 'three_pct',   dir: 'desc', positiveOnly: true },
+      { key: 'two_pct',     dir: 'desc', positiveOnly: true },
+      { key: 'ft_pct',      dir: 'desc', positiveOnly: true },
+      { key: 'tov_pct',     dir: 'asc',  positiveOnly: true },
       { key: 'opp_tov_pct', dir: 'desc', positiveOnly: true },
-      { key: 'orb_pct', dir: 'desc', positiveOnly: true },
-      { key: 'ftr', dir: 'desc', positiveOnly: true },
-      { key: 'three_pct', dir: 'desc', positiveOnly: true },
-      { key: 'sos', dir: 'desc', positiveOnly: false },
-      { key: 'sor', dir: 'desc', positiveOnly: false },
-      { key: 'pd', dir: 'desc', positiveOnly: false }
+      { key: 'orb_pct',     dir: 'desc', positiveOnly: true },
+      { key: 'opp_orb_pct', dir: 'asc',  positiveOnly: true },
+      { key: 'ftr',         dir: 'desc', positiveOnly: true },
+      { key: 'opp_ftr',     dir: 'asc',  positiveOnly: true },
+      { key: 'ast',         dir: 'desc', positiveOnly: true },
+      { key: 'sos',         dir: 'desc', positiveOnly: false },
+      { key: 'pd',          dir: 'desc', positiveOnly: false }
     ];
 
     specs.forEach(({ key, dir, positiveOnly }) => {
@@ -371,23 +373,25 @@
       return { label, valStr: fmt(val), rk, tone };
     };
 
-    const coreOff = makeItem('Off. Efficiency', t.av_ortg, (v) => v.toFixed(1), ranks.av_ortg);
-    const coreDef = makeItem('Def. Efficiency', t.av_drtg, (v) => v.toFixed(1), ranks.av_drtg);
-
-    const secondaryPool = [
-      makeItem('Shooting (eFG%)', t.efg_pct, (v) => `${v.toFixed(1)}%`, ranks.efg_pct),
-      makeItem('Opp. eFG%', t.opp_efg_pct, (v) => `${v.toFixed(1)}%`, ranks.opp_efg_pct),
-      makeItem('Ball Security', t.tov_pct, (v) => `${v.toFixed(1)}%`, ranks.tov_pct),
-      makeItem('Forced TOV%', t.opp_tov_pct, (v) => `${v.toFixed(1)}%`, ranks.opp_tov_pct),
-      makeItem('Off. Rebounding', t.orb_pct, (v) => `${v.toFixed(1)}%`, ranks.orb_pct),
-      makeItem('Free Throw Rate', t.ftr, (v) => `${v.toFixed(1)}%`, ranks.ftr),
-      makeItem('3-Point %', t.three_pct, (v) => `${v.toFixed(1)}%`, ranks.three_pct),
-      makeItem('Strength of Sched', t.sos, (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}`, ranks.sos),
-      makeItem('Scoring Margin', t.pd, (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}`, ranks.pd)
+    const statPool = [
+      makeItem('Shooting (eFG%)',   t.efg_pct,     (v) => `${v.toFixed(1)}%`, ranks.efg_pct),
+      makeItem('Shot Defense',      t.opp_efg_pct, (v) => `${v.toFixed(1)}%`, ranks.opp_efg_pct),
+      makeItem('3-Point %',         t.three_pct,   (v) => `${v.toFixed(1)}%`, ranks.three_pct),
+      makeItem('2-Point %',         t.two_pct,     (v) => `${v.toFixed(1)}%`, ranks.two_pct),
+      makeItem('Free Throw %',      t.ft_pct,      (v) => `${v.toFixed(1)}%`, ranks.ft_pct),
+      makeItem('Ball Security',     t.tov_pct,     (v) => `${v.toFixed(1)}%`, ranks.tov_pct),
+      makeItem('Forced TOV%',       t.opp_tov_pct, (v) => `${v.toFixed(1)}%`, ranks.opp_tov_pct),
+      makeItem('Off. Rebounding',   t.orb_pct,     (v) => `${v.toFixed(1)}%`, ranks.orb_pct),
+      makeItem('Def. Rebounding',   t.opp_orb_pct, (v) => `${v.toFixed(1)}%`, ranks.opp_orb_pct),
+      makeItem('Free Throw Rate',   t.ftr,         (v) => `${v.toFixed(1)}%`, ranks.ftr),
+      makeItem('Foul Discipline',   t.opp_ftr,     (v) => `${v.toFixed(1)}%`, ranks.opp_ftr),
+      makeItem('Assists / G',       t.ast,         (v) => v.toFixed(1),       ranks.ast),
+      makeItem('Strength of Sched', t.sos,         (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}`, ranks.sos),
+      makeItem('Scoring Margin',    t.pd,          (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}`, ranks.pd)
     ].filter(Boolean);
 
-    const byBest = [...secondaryPool].sort((a, b) => a.rk - b.rk);
-    const byWorst = [...secondaryPool].sort((a, b) => b.rk - a.rk);
+    const byBest = [...statPool].sort((a, b) => a.rk - b.rk);
+    const byWorst = [...statPool].sort((a, b) => b.rk - a.rk);
 
     const picked = [];
     const addUnique = (item) => {
@@ -396,38 +400,35 @@
 
     const isUpperHalf = t.av_rk <= Math.round(totalN / 2);
     if (isUpperHalf) {
-      byBest.slice(0, 2).forEach(addUnique);
+      byBest.slice(0, 4).forEach(addUnique);
       byWorst.slice(0, 2).forEach(addUnique);
     } else {
-      byWorst.slice(0, 2).forEach(addUnique);
+      byWorst.slice(0, 4).forEach(addUnique);
       byBest.slice(0, 2).forEach(addUnique);
     }
     for (const item of (isUpperHalf ? byBest : byWorst)) {
-      if (picked.length >= 4) break;
+      if (picked.length >= 6) break;
       addUnique(item);
     }
 
-    const keyStats = [coreOff, coreDef, ...picked].filter(Boolean).slice(0, 6);
-    const allRanked = [coreOff, coreDef, ...secondaryPool].filter(Boolean);
-    const bestDrivers = [...allRanked].sort((a, b) => a.rk - b.rk);
-    const worstDrivers = [...allRanked].sort((a, b) => b.rk - a.rk);
+    const keyStats = picked.slice(0, 6);
 
     let summary = `${t.team} holds a ${num(t.net_score) >= 0 ? '+' : ''}${num(t.net_score).toFixed(2)} AV Poll Net Score.`;
-    if (bestDrivers.length >= 2 && worstDrivers.length >= 2) {
+    if (byBest.length >= 2 && byWorst.length >= 2) {
       if (t.av_rk <= 50) {
-        const s1 = bestDrivers[0], s2 = bestDrivers[1], w1 = worstDrivers[0];
+        const s1 = byBest[0], s2 = byBest[1], w1 = byWorst[0];
         summary = `${t.team} sits at #${t.av_rk} behind elite ${s1.label} (#${s1.rk}) and ${s2.label} (#${s2.rk})${w1 && w1.rk > 120 ? `, with ${w1.label} (#${w1.rk}) the primary area to watch` : ''}.`;
       } else if (t.av_rk <= 180) {
-        const s1 = bestDrivers[0], w1 = worstDrivers[0];
-        summary = `${t.team}'s #${t.av_rk} profile is anchored by ${s1.label} (#${s1.rk}), while ${w1.label} (#${w1.rk}) keeps them from climbing higher in the AV Poll.`;
+        const s1 = byBest[0], s2 = byBest[1], w1 = byWorst[0];
+        summary = `${t.team}'s #${t.av_rk} profile is anchored by ${s1.label} (#${s1.rk}) and ${s2.label} (#${s2.rk}), while ${w1.label} (#${w1.rk}) keeps them from climbing higher.`;
       } else {
-        const w1 = worstDrivers[0], w2 = worstDrivers[1], s1 = bestDrivers[0];
+        const w1 = byWorst[0], w2 = byWorst[1], s1 = byBest[0];
         summary = `${t.team}'s #${t.av_rk} standing is weighed down primarily by ${w1.label} (#${w1.rk}) and ${w2.label} (#${w2.rk})${s1 && s1.rk <= 160 ? `, partially offset by ${s1.label} (#${s1.rk})` : ''}.`;
       }
     }
 
     if (num(t.inj_delta_pct) <= -1.0) {
-      summary += ` Roster injuries (${num(t.inj_delta_pct).toFixed(1)}% Live Δ) also factor into their current rating.`;
+      summary += ` Roster injuries (${num(t.inj_delta_pct).toFixed(1)}% Live Δ) also factor into their current standing.`;
     }
 
     return { keyStats, summary };
