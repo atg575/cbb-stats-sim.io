@@ -34,39 +34,8 @@
     ::-webkit-scrollbar-track { background: #0f172a; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #475569; }
-
-    /* Light Mode Overrides */
-    html:not(.dark) body { background-color: #f8fafc; color: #0f172a; }
-    html:not(.dark) header { background-color: rgba(255, 255, 255, 0.94) !important; border-bottom-color: #e2e8f0 !important; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06) !important; }
-    html:not(.dark) .bg-slate-900, html:not(.dark) .bg-slate-900\/95, html:not(.dark) .bg-slate-850,
-    html:not(.dark) .from-slate-900, html:not(.dark) .via-slate-850, html:not(.dark) .to-slate-900 { background-color: #ffffff !important; background-image: none !important; }
-    html:not(.dark) .bg-slate-950, html:not(.dark) .bg-slate-950\/90, html:not(.dark) .bg-slate-950\/80 { background-color: #f1f5f9 !important; }
-    html:not(.dark) .bg-slate-800, html:not(.dark) .bg-slate-800\/90, html:not(.dark) .bg-slate-800\/80 { background-color: #e2e8f0 !important; }
-    html:not(.dark) .hover\:bg-slate-800\/70:hover, html:not(.dark) .hover\:bg-slate-700:hover { background-color: #e2e8f0 !important; }
-    html:not(.dark) .border-slate-800, html:not(.dark) .border-slate-800\/80, html:not(.dark) .border-slate-700, html:not(.dark) .border-slate-700\/80 { border-color: #cbd5e1 !important; }
-    html:not(.dark) .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]) { border-color: #e2e8f0 !important; }
-    html:not(.dark) .text-white { color: #0f172a !important; }
-    html:not(.dark) .bg-orange-500, html:not(.dark) .bg-orange-500 *,
-    html:not(.dark) .bg-gradient-to-br.from-orange-500, html:not(.dark) .bg-gradient-to-r.from-orange-500 { color: #ffffff !important; }
-    html:not(.dark) .bg-gradient-to-r.from-orange-500 { background-image: linear-gradient(to right, #f97316, #d97706) !important; }
-    html:not(.dark) .text-slate-100, html:not(.dark) .text-slate-200 { color: #1e293b !important; }
-    html:not(.dark) .text-slate-300 { color: #334155 !important; }
-    html:not(.dark) .text-slate-400 { color: #475569 !important; }
-    html:not(.dark) .text-slate-500 { color: #64748b !important; }
-    html:not(.dark) .text-orange-300, html:not(.dark) .text-orange-400 { color: #c2410c !important; }
-    html:not(.dark) .text-emerald-300, html:not(.dark) .text-emerald-400 { color: #047857 !important; }
-    html:not(.dark) .text-sky-300, html:not(.dark) .text-sky-400 { color: #0369a1 !important; }
-    html:not(.dark) .text-amber-300, html:not(.dark) .text-amber-400 { color: #b45309 !important; }
-    html:not(.dark) .text-rose-300, html:not(.dark) .text-rose-400 { color: #be123c !important; }
-    html:not(.dark) input, html:not(.dark) select { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
-    html:not(.dark) ::-webkit-scrollbar-track { background: #f1f5f9; }
-    html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; }
-    html:not(.dark) #team-modal { background-color: rgba(15, 23, 42, 0.45) !important; }
-    html:not(.dark) .shadow-xl, html:not(.dark) .shadow-lg { box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important; }
   </style>
-
-<link rel="stylesheet" href="broadsheet.css" />
-
+  <link rel="stylesheet" href="broadsheet.css" />
 </head>
 <body class="min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
 
@@ -90,9 +59,12 @@
         </div>
       </div>
 
-      <nav class="flex flex-wrap items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 gap-1" aria-label="Main Navigation">
+      <nav id="main-nav" class="flex flex-wrap items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 gap-1" aria-label="Main Navigation">
         <a href="index.html" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
           Home
+        </a>
+        <a href="schedule.html" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
+          Schedule
         </a>
         <a href="ratings.html" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
           Power Ratings
@@ -108,7 +80,7 @@
         </a>
       </nav>
 
-      <!-- Top-Right Auto Sunrise/Sunset Light & Dark Toggle -->
+      <!-- Auto Sunrise/Sunset Light & Dark Backdrop Toggle -->
       <div class="flex items-center gap-2 ml-auto">
         <div class="flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80" title="Auto switches to Light at sunrise and Dark at sunset">
           <button id="theme-btn-auto" type="button" onclick="setThemeMode('auto'); requestGeoForSun();" class="px-2 py-1 rounded-md text-[11px] font-bold transition bg-orange-500 text-white">Auto</button>
@@ -132,104 +104,57 @@
     })();
   </script>
 
-  <!-- MAIN CONTENT: PAGE 3 CBB CLIMATE & MATCHUP LAB -->
+  <!-- MAIN CONTENT: CBB CLIMATE & MATCHUP LAB -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
     <div id="data-load-banner" class="hidden rounded-xl px-4 py-3 border border-amber-500/40 bg-amber-500/10 text-xs text-amber-200 mono-num">
       Loading 2026-27 CBB dataset (data.json)...
     </div>
 
-    <!-- Banner -->
-    <div class="bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-xl">
-      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-        2026-27 National Landscape &amp; Matchup Lab
-      </span>
-      <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-2">
-        Current Climate of College Basketball: Macro Insights &amp; Live Matchup Simulator
-      </h2>
-      <p class="text-xs sm:text-sm text-slate-300 max-w-3xl mt-1">
-        Live synthesis of national title contenders, power conference strength, roster injury deltas, and an interactive multi-model Monte Carlo matchup simulator across all 365 Division I teams.
-      </p>
-    </div>
-
-    <!-- 4 Dynamic Climate Insight Cards -->
-    <div id="climate-insights-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-    <!-- TRENDING UP & TRENDING DOWN BY RATING SYSTEM -->
-    <section class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-xl space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-800 pb-3">
+    <!-- HERO BANNER & QUICK JUMP STRIP -->
+    <section class="bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-800 space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Rank Momentum • Stock Watch</span>
-          <h3 class="text-base sm:text-lg font-extrabold text-white">Teams Trending Up &amp; Trending Down</h3>
-          <p id="trend-window-desc" class="text-xs text-slate-400">
-            Biggest movers in AV Poll, Consensus Ratings, and Injury-Adjusted Live Ratings.
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+            2026-27 National Landscape &amp; Matchup Lab
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-2">
+            College Basketball Climate, Momentum &amp; Live Matchup Simulator
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-3xl mt-1">
+            AV Poll title pulse, interactive 6-model Monte Carlo matchup lab, Top-100 stock &amp; injury trackers, and conference strength with 76-team bracket projections.
           </p>
         </div>
-        <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 gap-1 shrink-0">
-          <button id="trend-tab-av_poll" type="button" onclick="setTrendCategory('av_poll')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white shadow">AV Poll</button>
-          <button id="trend-tab-consensus" type="button" onclick="setTrendCategory('consensus')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white">Consensus</button>
-          <button id="trend-tab-live" type="button" onclick="setTrendCategory('live')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white">Live</button>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono shrink-0">
+          <a href="#matchup-simulator-card" class="px-2.5 py-1.5 rounded bg-orange-500 text-white font-bold">Matchup Lab ↓</a>
+          <a href="#stock-watch-section" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Stock Watch</a>
+          <a href="#injury-section" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Injuries</a>
+          <a href="#conference-section" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Conferences</a>
         </div>
       </div>
-
-      <div id="trending-teams-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- Conference Power Chart & Injury Watchlist -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-      <div class="bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-800 shadow-lg flex flex-col justify-between">
-        <div class="mb-3">
-          <h3 class="text-sm sm:text-base font-bold text-white">Conference Power Rankings (Top 12 Conferences)</h3>
-          <p class="text-xs text-slate-400">Average Consensus Net Rating vs. Average Live Net Rating across conference members</p>
-        </div>
-        <div class="relative h-72 w-full">
-          <canvas id="conferencePowerChart"></canvas>
-        </div>
-      </div>
+    <!-- SECTION 1: 4 MACRO CLIMATE PULSE CARDS -->
+    <section id="climate-insights-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
 
-      <div class="bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-800 shadow-lg flex flex-col justify-between">
-        <div>
-          <h3 class="text-sm sm:text-base font-bold text-white mb-1">Roster Availability &amp; Injury Impact Watchlist</h3>
-          <p class="text-xs text-slate-400 mb-3">Programs with the largest negative EvanMiya/KenPom injury adjustments (click any row for dossier):</p>
-          <div class="overflow-x-auto max-h-64">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-slate-950 sticky top-0 text-[10px] font-bold uppercase text-slate-400 border-b border-slate-800">
-                <tr>
-                  <th class="py-2 px-2.5">Team</th>
-                  <th class="py-2 px-2.5">Conf</th>
-                  <th class="py-2 px-2.5">Inj Delta</th>
-                  <th class="py-2 px-2.5">Con Rk → Live Rk</th>
-                  <th class="py-2 px-2.5">EM Reg → Inj Rk</th>
-                </tr>
-              </thead>
-              <tbody id="injury-watchlist-tbody" class="divide-y divide-slate-800/60"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- INTERACTIVE HEAD-TO-HEAD MATCHUP SIMULATOR LAB -->
-    <div id="matchup-simulator-card" class="bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-xl space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+    <!-- SECTION 2: INTERACTIVE HEAD-TO-HEAD MATCHUP SIMULATOR LAB -->
+    <section id="matchup-simulator-card" class="bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-800 space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-orange-400">Interactive Monte Carlo Simulation Engine</span>
           <h3 class="text-lg sm:text-xl font-extrabold text-white">Head-to-Head Matchup Simulator (All 365 Teams)</h3>
           <p class="text-xs text-slate-400">
-            Choose any two D1 teams, select which simulation models to run, and enter an iteration count (defaults to <strong>1,000 games</strong> if left blank).
+            Select any two Division I teams (sorted by AV Poll rank), pick your engines, and simulate custom matchups—or load one of today's marquee games.
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="setQuickMatchup('Florida', 'Duke')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">Florida vs Duke</button>
-          <button type="button" onclick="setQuickMatchup('Illinois', 'Michigan St.')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">Illinois vs Mich St.</button>
-          <button type="button" onclick="setQuickMatchup('Houston', 'Kansas')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">Houston vs Kansas</button>
-        </div>
+        <div id="sim-quick-matchups" class="flex flex-wrap items-center gap-1.5"></div>
       </div>
 
       <!-- Team Selectors -->
       <div class="grid grid-cols-1 md:grid-cols-7 gap-4 items-end">
         <div class="md:col-span-3">
           <label for="sim-team-a" class="block text-xs font-bold uppercase text-slate-400 mb-1">Team A (Away / Neutral)</label>
-          <select id="sim-team-a" onchange="updateSimTimeEstimate()" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white font-semibold focus:outline-none focus:border-orange-500"></select>
+          <select id="sim-team-a" onchange="handleSimTeamChange()" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white font-semibold focus:outline-none focus:border-orange-500"></select>
         </div>
         <div class="md:col-span-1 flex justify-center">
           <button type="button" onclick="swapMatchupTeams()" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-orange-400 font-bold text-sm border border-slate-700 transition">
@@ -238,7 +163,7 @@
         </div>
         <div class="md:col-span-3">
           <label for="sim-team-b" class="block text-xs font-bold uppercase text-slate-400 mb-1">Team B (Home / Neutral)</label>
-          <select id="sim-team-b" onchange="updateSimTimeEstimate()" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white font-semibold focus:outline-none focus:border-orange-500"></select>
+          <select id="sim-team-b" onchange="handleSimTeamChange()" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white font-semibold focus:outline-none focus:border-orange-500"></select>
         </div>
       </div>
 
@@ -298,7 +223,7 @@
             </div>
           </div>
 
-          <button id="btn-run-mc-sim" type="button" onclick="runMatchupSimulation()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-extrabold text-sm shadow-lg shadow-orange-500/20 transition">
+          <button id="btn-run-mc-sim" type="button" onclick="runMatchupSimulation()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-extrabold text-sm transition">
             ▶ Run Simulation
           </button>
         </div>
@@ -307,52 +232,159 @@
       <!-- Composite Summary & Per-Model Cards -->
       <div id="matchup-sim-summary" class="hidden bg-slate-950/90 rounded-xl p-4 border border-orange-500/40"></div>
       <div id="matchup-sim-output" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-1"></div>
-    </div>
-  </main>
+    </section>
 
-  <!-- TEAM DOSSIER MODAL -->
-  <div id="team-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4" onclick="if (event.target === this) closeTeamModal()">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-5 sm:p-6 space-y-5">
-      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+    <!-- SECTION 3: STOCK WATCH (TRENDING UP / DOWN) & ROSTER INJURY IMPACT -->
+    <section id="stock-watch-section" class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-slate-800 pb-3">
         <div>
-          <div id="modal-team-badges" class="flex flex-wrap items-center gap-2"></div>
-          <h2 id="modal-team-name" class="text-xl sm:text-2xl font-extrabold text-white mt-1">Team Name</h2>
-          <p id="modal-team-sub" class="text-xs text-slate-400 mono-num">Conference • Record</p>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Rank Momentum • 7-Day Stock Watch</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-white">Teams Trending Up &amp; Trending Down</h3>
+          <p id="trend-window-desc" class="text-xs text-slate-400">
+            Biggest Top-100 movers across AV Poll, Consensus, and Injury-Adjusted Live ratings.
+          </p>
         </div>
-        <button type="button" onclick="closeTeamModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700">
-          ✕ Close
-        </button>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="trend-top100-btn" type="button" onclick="toggleTrendTop100()" class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-orange-500 text-white border border-orange-400 transition">
+            ✓ Top 100
+          </button>
+          <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 gap-1">
+            <button id="trend-tab-av_poll" type="button" onclick="setTrendCategory('av_poll')" class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-white">AV Poll</button>
+            <button id="trend-tab-consensus" type="button" onclick="setTrendCategory('consensus')" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white">Consensus</button>
+            <button id="trend-tab-live" type="button" onclick="setTrendCategory('live')" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white">Live</button>
+          </div>
+        </div>
       </div>
-      <div id="modal-team-content" class="space-y-5"></div>
-    </div>
-  </div>
+
+      <div id="trending-teams-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ROSTER AVAILABILITY & INJURY IMPACT WATCHLIST -->
+    <section id="injury-section" class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Roster Availability • EvanMiya + KenPom Injury Impact</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-white">Teams Most Hurt by Injuries</h3>
+          <p id="injury-watchlist-sub" class="text-xs text-slate-400">
+            Tracking week-over-week injury drops and current EvanMiya/Live rating penalties (click any row for Team Dossier).
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="injury-top100-btn" type="button" onclick="toggleInjuryTop100()" class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-orange-500 text-white border border-orange-400 transition">
+            ✓ Top 100
+          </button>
+          <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 gap-1">
+            <button id="injury-mode-wow" type="button" onclick="setInjuryMode('wow')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-orange-500 text-white">Week-over-Week</button>
+            <button id="injury-mode-current" type="button" onclick="setInjuryMode('current')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white">Current Hit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto max-h-80">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="bg-slate-950 sticky top-0 text-[10px] font-bold uppercase text-slate-400 border-b border-slate-800">
+            <tr>
+              <th class="py-2 px-2.5 whitespace-nowrap">Team</th>
+              <th class="py-2 px-2.5 whitespace-nowrap">AV Rk</th>
+              <th class="py-2 px-2.5 whitespace-nowrap">Conf</th>
+              <th class="py-2 px-2.5 whitespace-nowrap">EM Net Hit</th>
+              <th class="py-2 px-2.5 whitespace-nowrap">WoW Shift</th>
+              <th class="py-2 px-2.5 whitespace-nowrap">EM Reg → Inj Rk</th>
+              <th class="py-2 px-2.5 whitespace-nowrap">Con → Live Rk</th>
+            </tr>
+          </thead>
+          <tbody id="injury-watchlist-tbody" class="divide-y divide-slate-800/60"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CONFERENCE POWER RANKINGS & 76-TEAM BID DISTRIBUTION -->
+    <section id="conference-section" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-7 bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-800 flex flex-col justify-between">
+        <div class="mb-3">
+          <span class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-sky-400">League Efficiency Comparison</span>
+          <h3 class="text-base font-bold text-white">Conference Power Rankings (Top 12 Conferences)</h3>
+          <p class="text-xs text-slate-400">Average AV Net Score vs. Consensus Net vs. Live Net across all conference members</p>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="conferencePowerChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-800 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div>
+              <span class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-orange-400">76-Team Field Projection</span>
+              <h3 class="text-base font-bold text-white">Top Leagues &amp; Projected Bids</h3>
+            </div>
+            <a href="bracket.html" class="text-[11px] font-mono font-bold text-orange-400 hover:underline">Bracket →</a>
+          </div>
+          <div class="overflow-x-auto max-h-72">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-950 sticky top-0 text-[10px] font-bold uppercase text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="py-2 px-2">#</th>
+                  <th class="py-2 px-2">Conference</th>
+                  <th class="py-2 px-2 text-right">Avg Net</th>
+                  <th class="py-2 px-2 text-right">Top 25</th>
+                  <th class="py-2 px-2 text-right">Bids</th>
+                </tr>
+              </thead>
+              <tbody id="conference-table-tbody" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <script>
     // -----------------------------------------------------------------------
     // STATE, CONSTANTS & DATA LOADER
     // -----------------------------------------------------------------------
-    let RAW_DATA = { teams: [], games: [] };
+    let RAW_DATA = { teams: [], games: [], upcoming_games: [], build_date: '', external_rankings: {} };
+    let TEAM_MAP = new Map();
     let confPowerChartInstance = null;
     let SIM_RATE_PER_MS = 280;
 
     const STATE = {
       themeMode: localStorage.getItem('cbb_theme_mode') || 'auto',
       userCoords: null,
-      trendCategory: 'av_poll'
+      trendCategory: 'av_poll',
+      trendTop100: true,
+      injuryTop100: true,
+      injuryMode: 'wow' // 'wow' | 'current'
     };
 
     const MODEL_NAMES = ['Live Morey Z', 'Consensus Morey Z', 'Live Log5', 'Consensus Log5', 'Adj. Eff.', 'Base'];
     const MODEL_COLORS = {
-      'Live Morey Z': '#f97316',
-      'Consensus Morey Z': '#38bdf8',
-      'Live Log5': '#a855f7',
-      'Consensus Log5': '#2dd4bf',
-      'Adj. Eff.': '#10b981',
-      'Base': '#facc15'
+      'Live Morey Z': '#9a3412',
+      'Consensus Morey Z': '#1e4e68',
+      'Live Log5': '#6b2d5c',
+      'Consensus Log5': '#1b5e58',
+      'Adj. Eff.': '#3f6212',
+      'Base': '#a16207'
     };
 
     const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const escJs = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+    function logoTag(t, size = 'w-4 h-4') {
+      if (!t || !t.logo) return '';
+      return `<span class="${size} inline-flex items-center justify-center shrink-0"><img src="${esc(t.logo)}" alt="" loading="lazy" class="w-full h-full object-contain" /></span>`;
+    }
+
+    function ensureAVPollRanks() {
+      RAW_DATA.teams.forEach(t => {
+        if (typeof t.net_score !== 'number' || isNaN(t.net_score)) {
+          t.net_score = Number((((t.con_net || 0) + (t.live_net || 0)) / 2).toFixed(2));
+        }
+      });
+      [...RAW_DATA.teams].sort((a, b) => b.net_score - a.net_score).forEach((t, i) => {
+        t.av_rk = i + 1;
+      });
+    }
 
     async function loadDashboardData() {
       const banner = document.getElementById('data-load-banner');
@@ -368,8 +400,16 @@
         }
         RAW_DATA = {
           teams: payload.teams,
-          games: Array.isArray(payload.games) ? payload.games : []
+          games: Array.isArray(payload.games) ? payload.games : [],
+          upcoming_games: Array.isArray(payload.upcoming_games) ? payload.upcoming_games : [],
+          build_date: payload.build_date || new Date().toLocaleDateString('en-CA'),
+          external_rankings: payload.external_rankings || {}
         };
+        ensureAVPollRanks();
+        TEAM_MAP = new Map(RAW_DATA.teams.map(t => [t.team.toLowerCase(), t]));
+        if (window.CbbDossier) window.CbbDossier.init(RAW_DATA);
+        if (window.CbbGameDossier) window.CbbGameDossier.init(RAW_DATA);
+
         banner.classList.add('hidden');
         const badge = document.getElementById('header-counts-badge');
         if (badge) badge.textContent = `${RAW_DATA.teams.length} D1 Teams • ${RAW_DATA.games.length} Graded Sims`;
@@ -399,7 +439,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // SUNRISE / SUNSET AUTOMATIC LIGHT & DARK THEME
+    // SUNRISE / SUNSET AUTOMATIC LIGHT & DARK STONE BACKDROP
     // -----------------------------------------------------------------------
     function computeSunTimes(date, lat, lng) {
       const rad = Math.PI / 180;
@@ -413,21 +453,11 @@
       return { sunrise: solarNoon - H, sunset: solarNoon + H };
     }
 
-    function fmtHour(h) {
-      const norm = ((h % 24) + 24) % 24;
-      const hr = Math.floor(norm);
-      const min = Math.floor((norm - hr) * 60);
-      return `${hr % 12 || 12}:${String(min).padStart(2, '0')}${hr >= 12 ? 'p' : 'a'}`;
-    }
-
     function applyTheme() {
       const now = new Date();
       const lat = STATE.userCoords ? STATE.userCoords.lat : 40.0;
       const lng = STATE.userCoords ? STATE.userCoords.lng : -(now.getTimezoneOffset() / 60) * 15;
       const { sunrise, sunset } = computeSunTimes(now, lat, lng);
-
-      const sunLabel = document.getElementById('theme-sun-label');
-      if (sunLabel) sunLabel.textContent = `☀ ${fmtHour(sunrise)} • 🌙 ${fmtHour(sunset)}`;
 
       let isDark = true;
       if (STATE.themeMode === 'light') isDark = false;
@@ -451,7 +481,7 @@
       STATE.themeMode = mode;
       localStorage.setItem('cbb_theme_mode', mode);
       applyTheme();
-      if (RAW_DATA.teams.length > 0) renderConferencePowerChart();
+      if (RAW_DATA.teams.length > 0) renderConferenceSection();
     }
 
     function requestGeoForSun() {
@@ -468,184 +498,242 @@
     }
 
     // -----------------------------------------------------------------------
-    // DYNAMIC CLIMATE INSIGHT CARDS, CONFERENCE CHART & INJURY WATCHLIST
+    // ANALYTICS HELPERS (CONFERENCES, 76-TEAM BIDS, INJURIES, 7-DAY MODELS)
+    // -----------------------------------------------------------------------
+    function computeConferenceSummary() {
+      const sorted = [...RAW_DATA.teams].sort((a, b) => a.av_rk - b.av_rk);
+      const confChamps = {};
+      sorted.forEach(t => { if (t.conf_short && !confChamps[t.conf_short]) confChamps[t.conf_short] = t; });
+      const aqList = Object.values(confChamps);
+      const aqSet = new Set(aqList.map(t => t.id));
+      const remaining = sorted.filter(t => !aqSet.has(t.id));
+      const atLargeAll = remaining.slice(0, Math.max(0, 76 - aqList.length));
+      const fieldSet = new Set([...aqList, ...atLargeAll].map(t => t.id));
+
+      const confMap = {};
+      RAW_DATA.teams.forEach(t => {
+        const key = t.conf || t.conf_short || 'Other';
+        if (!confMap[key]) confMap[key] = [];
+        confMap[key].push(t);
+      });
+
+      return Object.keys(confMap).map(conf => {
+        const arr = confMap[conf];
+        return {
+          conf,
+          count: arr.length,
+          avgAv: arr.reduce((s, x) => s + (x.net_score || 0), 0) / arr.length,
+          avgCon: arr.reduce((s, x) => s + (x.con_net || 0), 0) / arr.length,
+          avgLive: arr.reduce((s, x) => s + (x.live_net || 0), 0) / arr.length,
+          top25: arr.filter(x => x.av_rk <= 25).length,
+          bids: arr.filter(x => fieldSet.has(x.id)).length
+        };
+      }).sort((a, b) => b.avgAv - a.avgAv);
+    }
+
+    function getInjuryMetrics(t) {
+      const emNetHit = Number((((t.em_inj_net || 0) - (t.em_net || 0))).toFixed(2));
+      const emRkDrop = (t.em_rk && t.em_inj_rk) ? (t.em_inj_rk - t.em_rk) : 0;
+      const injPct = typeof t.inj_delta_pct === 'number' ? t.inj_delta_pct : 0;
+      const wowPct = typeof t.inj_delta_wow === 'number' ? t.inj_delta_wow : null;
+      const wowNet = typeof t.inj_net_wow === 'number' ? t.inj_net_wow : null;
+      const wowRk = typeof t.inj_rk_wow === 'number' ? t.inj_rk_wow : null;
+      return { emNetHit, emRkDrop, injPct, wowPct, wowNet, wowRk };
+    }
+
+    function computeRecentModelStats() {
+      const dates = Array.from(new Set(RAW_DATA.games.map(g => g.d))).sort();
+      const last7 = new Set(dates.slice(-7));
+      const windowGames = RAW_DATA.games.filter(g => last7.has(g.d));
+
+      let bestModel = 'Live Morey Z', bestPct = 0, bestRight = 0, bestTot = 0;
+      MODEL_NAMES.forEach(mName => {
+        const valid = windowGames.filter(g => g.m && g.m[mName]);
+        const right = valid.filter(g => ['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL'].includes(g.m[mName][4])).length;
+        const pct = valid.length ? (right / valid.length) * 100 : 0;
+        if (pct > bestPct) { bestPct = pct; bestModel = mName; bestRight = right; bestTot = valid.length; }
+      });
+
+      let agreeTot = 0, agreeWins = 0;
+      windowGames.forEach(g => {
+        if (!g.m || !MODEL_NAMES.every(mn => g.m[mn])) return;
+        const picks = MODEL_NAMES.map(mn => (g.m[mn][0] >= g.m[mn][1] ? 1 : 2));
+        if (!picks.every(p => p === picks[0])) return;
+        agreeTot++;
+        if ((picks[0] === 1 && g.s1 > g.s2) || (picks[0] === 2 && g.s2 > g.s1)) agreeWins++;
+      });
+
+      return {
+        windowDays: Math.min(7, dates.length),
+        windowGamesCount: windowGames.length,
+        bestModel, bestPct, bestRight, bestTot,
+        agreePct: agreeTot ? (agreeWins / agreeTot) * 100 : 0,
+        agreeWins, agreeTot
+      };
+    }
+
+    // -----------------------------------------------------------------------
+    // SECTION 1: 4 MACRO CLIMATE INSIGHT CARDS
     // -----------------------------------------------------------------------
     function renderClimateInsights() {
       const teams = RAW_DATA.teams;
-      const games = RAW_DATA.games;
+      const avSorted = [...teams].sort((a, b) => a.av_rk - b.av_rk);
+      const av1 = avSorted[0];
+      const av2 = avSorted[1] || av1;
       const con1 = [...teams].sort((a, b) => a.con_rk - b.con_rk)[0];
       const live1 = [...teams].sort((a, b) => a.live_rk - b.live_rk)[0];
-      const top2Con = [...teams].sort((a, b) => a.con_rk - b.con_rk)[1] || con1;
-      const rival = con1.team === live1.team ? top2Con : live1;
+      const rival = (con1.team !== live1.team) ? (av1.team === con1.team ? live1 : con1) : av2;
 
-      // Conference averages
-      const confMap = {};
-      teams.forEach(t => {
-        if (!confMap[t.conf]) confMap[t.conf] = [];
-        confMap[t.conf].push(t);
-      });
-      const confRanked = Object.keys(confMap).map(c => {
-        const arr = confMap[c];
-        return {
-          conf: c,
-          count: arr.length,
-          avgCon: arr.reduce((s, x) => s + x.con_net, 0) / arr.length,
-          top25: arr.filter(x => x.con_rk <= 25).length
-        };
-      }).sort((a, b) => b.avgCon - a.avgCon);
+      const confRanked = computeConferenceSummary();
       const c1 = confRanked[0], c2 = confRanked[1], c3 = confRanked[2];
 
-      // Top injured teams
-      const topInj = [...teams].filter(t => t.inj_delta_pct < 0).sort((a, b) => a.inj_delta_pct - b.inj_delta_pct).slice(0, 4);
+      const top100Hurt = teams
+        .filter(t => t.av_rk <= 100)
+        .map(t => ({ t, m: getInjuryMetrics(t) }))
+        .filter(x => x.m.emNetHit < 0 || x.m.injPct < 0 || x.m.emRkDrop > 0)
+        .sort((a, b) => (a.m.emNetHit - b.m.emNetHit) || (a.m.injPct - b.m.injPct) || (b.m.emRkDrop - a.m.emRkDrop))
+        .slice(0, 3);
 
-      // Best overall winner accuracy model
-      let bestModel = 'Adj. Eff.', bestPct = 0, bestRight = 0;
-      const totalG = games.length;
-      if (totalG > 0) {
-        MODEL_NAMES.forEach(mName => {
-          const right = games.filter(g => g.m && g.m[mName] && ['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL'].includes(g.m[mName][4])).length;
-          const pct = (right / totalG) * 100;
-          if (pct > bestPct) { bestPct = pct; bestModel = mName; bestRight = right; }
-        });
-      }
+      const ms = computeRecentModelStats();
 
       document.getElementById('climate-insights-grid').innerHTML = `
-        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-lg space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-orange-400">1. The #1 Battle: ${esc(con1.team)} vs. ${esc(rival.team)}</span>
-            <span class="text-xs font-mono bg-slate-800 px-2 py-0.5 rounded text-slate-300">Top Tier</span>
+        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-400">1. The Summit: #1 ${esc(av1.team)} vs. ${esc(rival.team)}</span>
+            <span class="text-xs font-mono bg-slate-800 px-2 py-0.5 rounded text-slate-300">AV Poll</span>
           </div>
           <p class="text-sm text-slate-200 leading-relaxed">
-            <strong>${esc(con1.team)} (${con1.w}-${con1.l}, ${esc(con1.conf_short)})</strong> holds the #1 Consensus Rank (<span class="mono-num text-emerald-400">+${con1.con_net.toFixed(2)} Net Rtg</span>), while <strong>${esc(live1.team)} (${live1.w}-${live1.l}, ${esc(live1.conf_short)})</strong> leads the injury-adjusted Live Ratings at <span class="mono-num text-orange-400">+${live1.live_net.toFixed(2)} Live Net</span>.
+            <strong>${esc(av1.team)} (${av1.w}-${av1.l}, ${esc(av1.conf_short)})</strong> holds #1 in the AV Poll (<span class="mono-num text-emerald-400">+${av1.net_score.toFixed(2)} Net</span>), with <strong>${esc(con1.team)}</strong> pacing Consensus (#1) and <strong>${esc(live1.team)}</strong> leading Injury-Adjusted Live (#1).
           </p>
-          <div class="pt-2 flex flex-wrap gap-2">
-            <button type="button" onclick="openTeamModalByName('${escJs(con1.team)}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-orange-300">Inspect ${esc(con1.team)} →</button>
+          <div class="pt-1 flex flex-wrap gap-2">
+            <button type="button" onclick="openTeamModalByName('${escJs(av1.team)}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-orange-300">Inspect ${esc(av1.team)} →</button>
             <button type="button" onclick="openTeamModalByName('${escJs(rival.team)}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-orange-300">Inspect ${esc(rival.team)} →</button>
-            <button type="button" onclick="setQuickMatchup('${escJs(con1.team)}', '${escJs(rival.team)}')" class="px-2.5 py-1 rounded bg-orange-500/20 hover:bg-orange-500/30 text-xs font-semibold text-orange-300 border border-orange-500/30">Sim Matchup ↓</button>
+            <button type="button" onclick="setQuickMatchup('${escJs(av1.team)}', '${escJs(rival.team)}')" class="px-2.5 py-1 rounded bg-orange-500/20 hover:bg-orange-500/30 text-xs font-semibold text-orange-300 border border-orange-500/30">Sim Matchup ↓</button>
           </div>
         </div>
 
-        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-lg space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">2. Power Conference Hierarchy</span>
-            <span class="text-xs font-mono bg-slate-800 px-2 py-0.5 rounded text-slate-300">${confRanked.length} Conferences</span>
+        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">2. Power Leagues &amp; 76-Team Bids</span>
+            <span class="text-xs font-mono bg-slate-800 px-2 py-0.5 rounded text-slate-300">${confRanked.length} Leagues</span>
           </div>
           <p class="text-sm text-slate-200 leading-relaxed">
-            The <strong>${esc(c1.conf)}</strong> leads all leagues in average Consensus Net Rating (<span class="mono-num text-emerald-400">${c1.avgCon >= 0 ? '+' : ''}${c1.avgCon.toFixed(2)}</span> across ${c1.count} teams, ${c1.top25} in Top 25), followed by the <strong>${esc(c2.conf)}</strong> (<span class="mono-num">${c2.avgCon >= 0 ? '+' : ''}${c2.avgCon.toFixed(2)}</span>) and <strong>${esc(c3.conf)}</strong> (<span class="mono-num">${c3.avgCon >= 0 ? '+' : ''}${c3.avgCon.toFixed(2)}</span>).
+            The <strong>${esc(c1.conf)}</strong> paces Division I (<span class="mono-num text-emerald-400">${c1.avgAv >= 0 ? '+' : ''}${c1.avgAv.toFixed(2)}</span> avg Net, <strong>${c1.bids}</strong> projected bids), ahead of <strong>${esc(c2.conf)}</strong> (${c2.avgAv >= 0 ? '+' : ''}${c2.avgAv.toFixed(2)}, ${c2.bids} bids) and <strong>${esc(c3.conf)}</strong> (${c3.avgAv >= 0 ? '+' : ''}${c3.avgAv.toFixed(2)}, ${c3.bids} bids).
           </p>
-          <div class="pt-2 flex flex-wrap gap-2">
+          <div class="pt-1 flex flex-wrap gap-2">
             <a href="ratings.html?conf=${encodeURIComponent(c1.conf)}" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300">View ${esc(c1.conf)} →</a>
             <a href="ratings.html?conf=${encodeURIComponent(c2.conf)}" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300">View ${esc(c2.conf)} →</a>
-            <a href="ratings.html?conf=${encodeURIComponent(c3.conf)}" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300">View ${esc(c3.conf)} →</a>
+            <a href="bracket.html" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-orange-300">76-Team Bracket →</a>
           </div>
         </div>
 
-        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-lg space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-rose-400">3. Critical Injury Deltas Reshaping Lines</span>
-            <span class="text-xs font-mono bg-slate-800 px-2 py-0.5 rounded text-slate-300">EvanMiya + KP Blend</span>
+        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-400">3. Top-100 Injury Impact Watch</span>
+            <span class="text-xs font-mono bg-slate-800 px-2 py-0.5 rounded text-slate-300">EvanMiya + Live</span>
           </div>
           <p class="text-sm text-slate-200 leading-relaxed">
-            Largest negative roster availability adjustments right now: ${topInj.map(t => `<strong>${esc(t.team)}</strong> (<span class="mono-num text-rose-400">${t.inj_delta_pct.toFixed(2)}%</span>, #${t.con_rk} → #${t.live_rk})`).join(', ')}.
+            Biggest Top-100 roster availability penalties right now: ${top100Hurt.length
+              ? top100Hurt.map(x => `<strong>${esc(x.t.team)}</strong> (<span class="mono-num text-rose-400">${x.m.emNetHit < 0 ? x.m.emNetHit.toFixed(1) + ' Net' : x.m.injPct.toFixed(1) + '%'}</span>, EM #${x.t.em_rk || '-'}→#${x.t.em_inj_rk || '-'})`).join(', ')
+              : 'No significant Top-100 injury penalties logged.'}.
           </p>
-          <div class="pt-2 flex flex-wrap gap-2">
-            ${topInj.slice(0, 2).map(t => `<button type="button" onclick="openTeamModalByName('${escJs(t.team)}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-rose-300">Inspect ${esc(t.team)} →</button>`).join('')}
+          <div class="pt-1 flex flex-wrap gap-2">
+            ${top100Hurt.slice(0, 2).map(x => `<button type="button" onclick="openTeamModalByName('${escJs(x.t.team)}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-rose-300">Inspect ${esc(x.t.team)} →</button>`).join('')}
+            <a href="#injury-section" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">Full Watchlist ↓</a>
           </div>
         </div>
 
-        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-lg space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">4. Simulation Engine Climate</span>
-            <span class="text-xs font-mono bg-slate-800 px-2 py-0.5 rounded text-slate-300">${totalG} Graded Games</span>
+        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">4. Simulation &amp; 6/6 Agreement Pulse</span>
+            <span class="text-xs font-mono bg-slate-800 px-2 py-0.5 rounded text-slate-300">Last ${ms.windowDays}d • ${ms.windowGamesCount} G</span>
           </div>
           <p class="text-sm text-slate-200 leading-relaxed">
-            Across ${totalG} graded simulations, <strong>${esc(bestModel)}</strong> currently leads all 6 engines in straight-up winner accuracy at <span class="mono-num text-emerald-400">${bestPct.toFixed(2)}% (${bestRight}/${totalG})</span>. Run any custom head-to-head matchup below across all 6 models.
+            Over the last ${ms.windowDays} graded days, <strong>${esc(ms.bestModel)}</strong> leads single engines at <span class="mono-num text-emerald-400">${ms.bestPct.toFixed(1)}% (${ms.bestRight}/${ms.bestTot})</span>, while <strong>All 6 Agree</strong> unanimous picks hit <span class="mono-num text-orange-400">${ms.agreePct.toFixed(1)}% (${ms.agreeWins}/${ms.agreeTot})</span>.
           </p>
-          <div class="pt-2 flex flex-wrap gap-2">
-            <a href="models.html" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-300">Explore Model Matrix →</a>
+          <div class="pt-1 flex flex-wrap gap-2">
+            <a href="models.html" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-300">Model Performance →</a>
+            <a href="schedule.html" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300">Daily Schedule →</a>
           </div>
         </div>
       `;
     }
 
-    function renderConferencePowerChart() {
-      if (typeof Chart === 'undefined' || !RAW_DATA.teams.length) return;
-      const isDark = document.documentElement.classList.contains('dark');
-      const gridColor = isDark ? '#1e293b' : '#e2e8f0';
-      const tickColor = isDark ? '#94a3b8' : '#475569';
-      const labelColor = isDark ? '#cbd5e1' : '#334155';
-
-      const confMap = {};
-      RAW_DATA.teams.forEach(t => {
-        if (!confMap[t.conf]) confMap[t.conf] = [];
-        confMap[t.conf].push(t);
-      });
-      const confStats = Object.keys(confMap).map(c => {
-        const arr = confMap[c];
-        return {
-          conf: c,
-          avgCon: arr.reduce((s, x) => s + x.con_net, 0) / arr.length,
-          avgLive: arr.reduce((s, x) => s + x.live_net, 0) / arr.length
+    // -----------------------------------------------------------------------
+    // SECTION 2: INTERACTIVE MULTI-MODEL MONTE CARLO MATCHUP SIMULATOR
+    // -----------------------------------------------------------------------
+    function getMarqueeQuickMatchups() {
+      const todayKey = RAW_DATA.build_date;
+      let slate = [
+        ...RAW_DATA.upcoming_games.filter(g => String(g.d || '').startsWith(todayKey)).map(g => ({ ...g, completed: false })),
+        ...RAW_DATA.games.filter(g => String(g.d || '').startsWith(todayKey)).map(g => ({ ...g, completed: true }))
+      ];
+      if (slate.length === 0 && RAW_DATA.upcoming_games.length > 0) {
+        slate = RAW_DATA.upcoming_games.map(g => ({ ...g, completed: false }));
+      }
+      if (slate.length > 0) {
+        const score = (g) => {
+          const a = TEAM_MAP.get(String(g.t1 || '').toLowerCase());
+          const b = TEAM_MAP.get(String(g.t2 || '').toLowerCase());
+          return (a ? a.av_rk : 260) + (b ? b.av_rk : 260);
         };
-      }).sort((a, b) => b.avgCon - a.avgCon).slice(0, 12);
+        slate.sort((a, b) => score(a) - score(b));
+        return slate.slice(0, 3).map(g => ({ t1: g.t1, t2: g.t2, tag: g.completed ? 'Final' : 'Today' }));
+      }
+      const top = [...RAW_DATA.teams].sort((a, b) => a.av_rk - b.av_rk);
+      return [
+        { t1: top[0]?.team || 'Illinois', t2: top[1]?.team || 'Houston', tag: '#1 vs #2' },
+        { t1: top[2]?.team || 'Duke',     t2: top[3]?.team || 'Arizona', tag: '#3 vs #4' }
+      ];
+    }
 
-      const ctx = document.getElementById('conferencePowerChart').getContext('2d');
-      if (confPowerChartInstance) confPowerChartInstance.destroy();
-
-      confPowerChartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: confStats.map(c => c.conf),
-          datasets: [
-            { label: 'Avg Consensus Net Rtg', data: confStats.map(c => Number(c.avgCon.toFixed(2))), backgroundColor: '#f97316', borderRadius: 5 },
-            { label: 'Avg Live Net Rtg', data: confStats.map(c => Number(c.avgLive.toFixed(2))), backgroundColor: '#38bdf8', borderRadius: 5 }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: labelColor, font: { size: 11 } } } },
-          scales: {
-            x: { grid: { display: false }, ticks: { color: labelColor, font: { size: 10 } } },
-            y: { grid: { color: gridColor }, ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 10 } } }
+    function findMatchingSlateGame(nameA, nameB) {
+      const a = String(nameA || '').toLowerCase();
+      const b = String(nameB || '').toLowerCase();
+      const search = (arr, completed) => {
+        for (let i = arr.length - 1; i >= 0; i--) {
+          const g = arr[i];
+          const g1 = String(g.t1 || '').toLowerCase();
+          const g2 = String(g.t2 || '').toLowerCase();
+          if ((g1 === a && g2 === b) || (g1 === b && g2 === a)) {
+            return { ...g, completed };
           }
         }
-      });
+        return null;
+      };
+      return search(RAW_DATA.upcoming_games, false) || search(RAW_DATA.games, true);
     }
 
-    function renderInjuryWatchlist() {
-      const injured = [...RAW_DATA.teams]
-        .filter(t => t.inj_delta_pct < 0)
-        .sort((a, b) => a.inj_delta_pct - b.inj_delta_pct)
-        .slice(0, 15);
-
-      document.getElementById('injury-watchlist-tbody').innerHTML = injured.map(t => `
-        <tr onclick="openTeamModalByName('${escJs(t.team)}')" class="hover:bg-slate-800/70 cursor-pointer transition">
-          <td class="py-2 px-2.5 font-bold text-white">${esc(t.team)}</td>
-          <td class="py-2 px-2.5 text-slate-400 mono-num">${esc(t.conf_short)}</td>
-          <td class="py-2 px-2.5 text-rose-400 font-bold mono-num">${t.inj_delta_pct.toFixed(2)}%</td>
-          <td class="py-2 px-2.5 text-slate-200 mono-num">#${t.con_rk} → #${t.live_rk}</td>
-          <td class="py-2 px-2.5 text-slate-300 mono-num">#${t.em_rk || '-'} → #${t.em_inj_rk || '-'}</td>
-        </tr>
-      `).join('');
-    }
-
-    // -----------------------------------------------------------------------
-    // INTERACTIVE MULTI-MODEL MONTE CARLO MATCHUP SIMULATOR
-    // -----------------------------------------------------------------------
     function populateMatchupDropdowns() {
-      const sorted = [...RAW_DATA.teams].sort((a, b) => a.con_rk - b.con_rk);
-      const optionsHtml = sorted.map(t => `<option value="${esc(t.team)}">#${t.con_rk} ${esc(t.team)} (${esc(t.conf_short)} • ${t.w}-${t.l})</option>`).join('');
+      const sorted = [...RAW_DATA.teams].sort((a, b) => a.av_rk - b.av_rk);
+      const optionsHtml = sorted.map(t => `<option value="${esc(t.team)}">#${t.av_rk} ${esc(t.team)} (${esc(t.conf_short)} • ${t.w}-${t.l})</option>`).join('');
       const selA = document.getElementById('sim-team-a');
       const selB = document.getElementById('sim-team-b');
       selA.innerHTML = optionsHtml;
       selB.innerHTML = optionsHtml;
 
+      const quick = getMarqueeQuickMatchups();
+      const quickEl = document.getElementById('sim-quick-matchups');
+      if (quickEl) {
+        quickEl.innerHTML = quick.map(q => `
+          <button type="button" onclick="setQuickMatchup('${escJs(q.t1)}', '${escJs(q.t2)}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700 font-mono">
+            ${esc(q.t1)} vs ${esc(q.t2)}
+          </button>
+        `).join('');
+      }
+
       const params = new URLSearchParams(window.location.search);
       const qA = params.get('a');
       const qB = params.get('b');
-      selA.value = (qA && sorted.some(t => t.team === qA)) ? qA : (sorted.some(t => t.team === 'Florida') ? 'Florida' : sorted[0].team);
-      selB.value = (qB && sorted.some(t => t.team === qB)) ? qB : (sorted.some(t => t.team === 'Duke') ? 'Duke' : (sorted[1]?.team || sorted[0].team));
+      const defA = quick[0]?.t1 || sorted[0].team;
+      const defB = quick[0]?.t2 || (sorted[1]?.team || sorted[0].team);
+      selA.value = (qA && sorted.some(t => t.team === qA)) ? qA : defA;
+      selB.value = (qB && sorted.some(t => t.team === qB)) ? qB : defB;
+    }
+
+    function handleSimTeamChange() {
+      updateSimTimeEstimate();
+      runMatchupSimulation();
     }
 
     function setQuickMatchup(teamA, teamB) {
@@ -791,8 +879,8 @@
 
       const nameA = document.getElementById('sim-team-a').value;
       const nameB = document.getElementById('sim-team-b').value;
-      const tA = RAW_DATA.teams.find(t => t.team === nameA) || RAW_DATA.teams[0];
-      const tB = RAW_DATA.teams.find(t => t.team === nameB) || RAW_DATA.teams[1];
+      const tA = TEAM_MAP.get(nameA.toLowerCase()) || RAW_DATA.teams[0];
+      const tB = TEAM_MAP.get(nameB.toLowerCase()) || RAW_DATA.teams[1];
 
       const t0 = performance.now();
       const results = models.map(m => simulateSingleModelMC(m, tA, tB, iterations));
@@ -808,32 +896,54 @@
       const meanDiff = meanScoreA - meanScoreB;
       const favTeam = meanDiff >= 0 ? tA.team : tB.team;
       const favWp = Math.max(meanWpA, 100 - meanWpA);
+
+      const votesA = results.filter(r => r.wpA >= r.wpB).length;
+      const votesB = results.length - votesA;
+      const majorityVotes = Math.max(votesA, votesB);
+      const majorityTeam = votesA >= votesB ? tA.team : tB.team;
+      const agreeTxt = majorityVotes === results.length
+        ? `${majorityVotes}/${results.length} Unanimous: ${majorityTeam}`
+        : `${majorityVotes}/${results.length} Split: ${majorityTeam}`;
+
+      const matchedGame = findMatchingSlateGame(tA.team, tB.team);
+      const dossierBtn = matchedGame
+        ? `<button type="button" onclick="window.openGameDossier && window.openGameDossier({ d: '${escJs(matchedGame.d)}', t1: '${escJs(matchedGame.t1)}', t2: '${escJs(matchedGame.t2)}', s1: ${matchedGame.completed ? matchedGame.s1 : 'null'}, s2: ${matchedGame.completed ? matchedGame.s2 : 'null'}, completed: ${matchedGame.completed ? 'true' : 'false'} })" class="px-2.5 py-1 rounded bg-orange-500 text-white text-xs font-mono font-bold">Game Dossier (${esc(matchedGame.d)}) →</button>`
+        : '';
+
       const elapsedStr = elapsedMs < 1000 ? `${Math.round(elapsedMs)} ms` : `${(elapsedMs / 1000).toFixed(2)}s`;
 
       summaryEl.classList.remove('hidden');
       summaryEl.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-orange-400">
-              Composite Blend Across ${models.length} Selected Model${models.length > 1 ? 's' : ''} (${iterations.toLocaleString()} Games Each)
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-orange-400">
+              <span>Composite Blend (${models.length} Models • ${iterations.toLocaleString()} Sims Each)</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-emerald-400 font-mono">${esc(agreeTxt)}</span>
             </div>
-            <div class="text-base sm:text-lg font-extrabold text-white mono-num mt-0.5">
-              ${esc(tA.team)} ${meanScoreA.toFixed(1)} (${meanWpA.toFixed(1)}%) <span class="text-slate-500">vs</span> ${esc(tB.team)} ${meanScoreB.toFixed(1)} (${(100 - meanWpA).toFixed(1)}%)
+            <div class="text-base sm:text-lg font-extrabold text-white mono-num flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openTeamModalByName('${escJs(tA.team)}')" class="inline-flex items-center gap-1.5 hover:underline">
+                ${logoTag(tA, 'w-5 h-5')}<span>#${tA.av_rk} ${esc(tA.team)} ${meanScoreA.toFixed(1)} (${meanWpA.toFixed(1)}%)</span>
+              </button>
+              <span class="text-slate-500 text-sm">vs</span>
+              <button type="button" onclick="openTeamModalByName('${escJs(tB.team)}')" class="inline-flex items-center gap-1.5 hover:underline">
+                ${logoTag(tB, 'w-5 h-5')}<span>#${tB.av_rk} ${esc(tB.team)} ${meanScoreB.toFixed(1)} (${(100 - meanWpA).toFixed(1)}%)</span>
+              </button>
             </div>
-            <div class="text-xs text-slate-400 mono-num mt-0.5">
-              Avg Spread: <strong class="text-slate-200">${esc(favTeam)} -${Math.abs(meanDiff).toFixed(1)}</strong> • Avg Total: <strong class="text-slate-200">${(meanScoreA + meanScoreB).toFixed(1)}</strong> • Favorite Win Prob: <strong class="text-emerald-400">${favWp.toFixed(1)}%</strong>
+            <div class="text-xs text-slate-400 mono-num">
+              Avg Spread: <strong class="text-slate-200">${esc(favTeam)} -${Math.abs(meanDiff).toFixed(1)}</strong> • Avg Total: <strong class="text-slate-200">${(meanScoreA + meanScoreB).toFixed(1)}</strong> • Fav Win Prob: <strong class="text-emerald-400">${favWp.toFixed(1)}%</strong>
             </div>
           </div>
-          <div class="text-right mono-num text-xs">
+          <div class="flex flex-wrap items-center gap-2 mono-num text-xs">
+            ${dossierBtn}
             <div class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
-              Completed ${totalSims.toLocaleString()} sims in ${elapsedStr}
+              ${totalSims.toLocaleString()} sims in ${elapsedStr}
             </div>
           </div>
         </div>
       `;
 
       out.innerHTML = results.map(r => {
-        const col = MODEL_COLORS[r.modelName] || '#f97316';
+        const col = MODEL_COLORS[r.modelName] || '#9a3412';
         const fav = r.spread >= 0 ? `${tA.team} -${Math.abs(r.spread).toFixed(1)}` : `${tB.team} -${Math.abs(r.spread).toFixed(1)}`;
         return `
           <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 space-y-2.5">
@@ -863,75 +973,28 @@
     }
 
     // -----------------------------------------------------------------------
-    // TEAM DOSSIER MODAL
+    // SECTION 3: STOCK WATCH (WITH TOP 100 DEFAULT-ON TOGGLE) & INJURY WATCHLIST
     // -----------------------------------------------------------------------
-    function openTeamModalByName(teamName) {
-      const t = RAW_DATA.teams.find(x => x.team.toLowerCase() === teamName.toLowerCase());
-      if (!t) return;
-
-      document.getElementById('modal-team-name').textContent = `${t.team}${t.espn_name ? ' (' + t.espn_name + ')' : ''}`;
-      document.getElementById('modal-team-sub').textContent = `${t.conf} • Record: ${t.w}-${t.l} (${(t.wl_pct * 100).toFixed(1)}%) • Proj Conf: ${t.proj_conf_wl || 'N/A'} (Win Conf: ${t.win_conf_pct || 'N/A'})`;
-      document.getElementById('modal-team-badges').innerHTML = `
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-500/20 text-orange-400 border border-orange-500/30 mono-num">Consensus #${t.con_rk}</span>
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 mono-num">Live #${t.live_rk}</span>
-        ${t.inj_delta_pct < 0 ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30 mono-num">Injury Δ ${t.inj_delta_pct.toFixed(2)}%</span>` : ''}
-      `;
-
-      document.getElementById('modal-team-content').innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 space-y-2">
-            <div class="text-xs font-bold uppercase text-orange-400">Consensus Profile (4-System Blend)</div>
-            <div class="grid grid-cols-3 gap-2 pt-1 mono-num">
-              <div><div class="text-[11px] text-slate-400">Net Rtg</div><div class="text-lg font-extrabold text-white">${t.con_net >= 0 ? '+' : ''}${t.con_net.toFixed(2)} (#${t.con_rk})</div></div>
-              <div><div class="text-[11px] text-slate-400">ORtg</div><div class="text-lg font-bold text-emerald-400">${t.con_ortg.toFixed(1)} (#${t.con_ortg_rk})</div></div>
-              <div><div class="text-[11px] text-slate-400">DRtg</div><div class="text-lg font-bold text-sky-400">${t.con_drtg.toFixed(1)} (#${t.con_drtg_rk})</div></div>
-            </div>
-            <div class="text-xs text-slate-400 mono-num pt-2 border-t border-slate-800">
-              KenPom <strong>#${t.kp_rk || '-'}</strong> • EvanMiya <strong>#${t.em_rk || '-'}</strong> • ESPN BPI <strong>#${t.bpi_rk || '-'}</strong> • ELO <strong>#${t.elo_rk || '-'}</strong>
-            </div>
-          </div>
-          <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 space-y-2">
-            <div class="text-xs font-bold uppercase text-sky-400">Live Profile (Injury-Adjusted)</div>
-            <div class="grid grid-cols-3 gap-2 pt-1 mono-num">
-              <div><div class="text-[11px] text-slate-400">Live Net</div><div class="text-lg font-extrabold text-white">${t.live_net >= 0 ? '+' : ''}${t.live_net.toFixed(2)} (#${t.live_rk})</div></div>
-              <div><div class="text-[11px] text-slate-400">Live ORtg</div><div class="text-lg font-bold text-emerald-400">${t.live_ortg.toFixed(1)} (#${t.live_ortg_rk})</div></div>
-              <div><div class="text-[11px] text-slate-400">Live DRtg</div><div class="text-lg font-bold text-sky-400">${t.live_drtg.toFixed(1)} (#${t.live_drtg_rk})</div></div>
-            </div>
-            <div class="text-xs text-slate-400 mono-num pt-2 border-t border-slate-800">
-              KP Inj Net: <strong>+${t.kp_inj_net.toFixed(1)}</strong> • EM Inj Net: <strong>+${t.em_inj_net.toFixed(1)}</strong> • Injury Δ: <strong>${t.inj_delta_pct.toFixed(2)}%</strong>
-            </div>
-          </div>
-        </div>
-      `;
-
-      const modal = document.getElementById('team-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeTeamModal() {
-      const modal = document.getElementById('team-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function ensureAVPollRanks() {
-      RAW_DATA.teams.forEach(t => {
-        if (typeof t.net_score !== 'number' || isNaN(t.net_score)) {
-          t.net_score = Number((((t.con_net || 0) + (t.live_net || 0)) / 2).toFixed(2));
-        }
-      });
-      [...RAW_DATA.teams].sort((a, b) => b.net_score - a.net_score).forEach((t, i) => { t.av_rk = i + 1; });
+    function toggleTrendTop100() {
+      STATE.trendTop100 = !STATE.trendTop100;
+      const btn = document.getElementById('trend-top100-btn');
+      if (btn) {
+        btn.textContent = STATE.trendTop100 ? '✓ Top 100' : 'All 365';
+        btn.className = STATE.trendTop100
+          ? 'px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-orange-500 text-white border border-orange-400 transition'
+          : 'px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700 transition';
+      }
+      renderTrendingTeams();
     }
 
     function setTrendCategory(cat) {
       STATE.trendCategory = cat;
       const styles = {
-        av_poll: 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white shadow',
-        consensus: 'px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white shadow',
-        live: 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-white shadow'
+        av_poll: 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-white',
+        consensus: 'px-3 py-1 rounded-lg text-xs font-bold bg-orange-500 text-white',
+        live: 'px-3 py-1 rounded-lg text-xs font-bold bg-sky-500 text-white'
       };
-      const inactive = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white';
+      const inactive = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white';
       ['av_poll', 'consensus', 'live'].forEach(k => {
         const btn = document.getElementById('trend-tab-' + k);
         if (btn) btn.className = k === cat ? styles[k] : inactive;
@@ -940,24 +1003,14 @@
     }
 
     function getTeamRankDelta(t, cat) {
-      // Positive delta = moved UP in rank (e.g., prev #25 -> now #18 = +7)
-      if (cat === 'av_poll') {
-        if (typeof t.av_rk_delta === 'number') return t.av_rk_delta;
-        if (typeof t.prev_av_rk === 'number') return t.prev_av_rk - t.av_rk;
-        return null;
-      }
-      if (cat === 'consensus') {
-        if (typeof t.con_rk_delta === 'number') return t.con_rk_delta;
-        if (typeof t.prev_con_rk === 'number') return t.prev_con_rk - t.con_rk;
-        return null;
-      }
-      if (typeof t.live_rk_delta === 'number') return t.live_rk_delta;
-      if (typeof t.prev_live_rk === 'number') return t.prev_live_rk - t.live_rk;
-      return null;
+      if (cat === 'av_poll') return typeof t.av_rk_delta === 'number' ? t.av_rk_delta : null;
+      if (cat === 'consensus') return typeof t.con_rk_delta === 'number' ? t.con_rk_delta : null;
+      return typeof t.live_rk_delta === 'number' ? t.live_rk_delta : null;
     }
 
     function renderTrendingTeams() {
       const grid = document.getElementById('trending-teams-grid');
+      const desc = document.getElementById('trend-window-desc');
       if (!grid || !RAW_DATA.teams.length) return;
 
       const cat = STATE.trendCategory || 'av_poll';
@@ -965,51 +1018,212 @@
       const netKey = cat === 'av_poll' ? 'net_score' : (cat === 'consensus' ? 'con_net' : 'live_net');
       const catLabel = cat === 'av_poll' ? 'AV Poll' : (cat === 'consensus' ? 'Consensus' : 'Live');
 
-      const withDelta = RAW_DATA.teams
+      const pool = STATE.trendTop100
+        ? RAW_DATA.teams.filter(t => typeof t[rkKey] === 'number' && t[rkKey] <= 100)
+        : RAW_DATA.teams;
+
+      let withDelta = pool
         .map(t => ({ t, delta: getTeamRankDelta(t, cat) }))
         .filter(x => x.delta !== null && x.delta !== 0);
 
+      let fallback = false;
       if (withDelta.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full rounded-xl bg-slate-950/70 border border-slate-800 p-4 text-xs text-slate-400 mono-num">
-            No rank-change history found in <code>data.json</code> for ${catLabel} yet. Add <code>av_rk_delta</code>, <code>con_rk_delta</code>, and <code>live_rk_delta</code> in <code>build_pages_site.py</code> to populate risers and fallers automatically.
-          </div>`;
-        return;
+        fallback = true;
+        withDelta = pool
+          .map(t => ({ t, delta: t.con_rk - t.live_rk }))
+          .filter(x => x.delta !== 0);
       }
 
-      const risers = withDelta.filter(x => x.delta > 0).sort((a, b) => b.delta - a.delta || a.t[rkKey] - b.t[rkKey]).slice(0, 10);
-      const fallers = withDelta.filter(x => x.delta < 0).sort((a, b) => a.delta - b.delta || a.t[rkKey] - b.t[rkKey]).slice(0, 10);
+      if (desc) {
+        desc.textContent = fallback
+          ? `Consensus vs. Live rank shifts (${STATE.trendTop100 ? 'Top 100' : 'All 365'}; 7-day history activates after 2+ daily builds).`
+          : `Biggest ${STATE.trendTop100 ? 'Top-100 ' : ''}7-day movers in ${catLabel} rankings.`;
+      }
+
+      const risers = withDelta.filter(x => x.delta > 0).sort((a, b) => b.delta - a.delta || a.t[rkKey] - b.t[rkKey]).slice(0, 8);
+      const fallers = withDelta.filter(x => x.delta < 0).sort((a, b) => a.delta - b.delta || a.t[rkKey] - b.t[rkKey]).slice(0, 8);
 
       const renderRow = ({ t, delta }, isUp) => `
         <div onclick="openTeamModalByName('${escJs(t.team)}')" class="p-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-800/70 border border-slate-800/80 cursor-pointer transition flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
-            ${t.logo ? `<span class="w-5 h-5 rounded bg-white/95 p-0.5 inline-flex items-center justify-center shrink-0"><img src="${esc(t.logo)}" alt="" class="w-full h-full object-contain" /></span>` : ''}
+            ${logoTag(t, 'w-5 h-5')}
             <div class="min-w-0">
               <div class="text-xs sm:text-sm font-bold text-white truncate">${esc(t.team)} <span class="text-[11px] font-normal text-slate-400">(${esc(t.conf_short)})</span></div>
               <div class="text-[11px] text-slate-400 mono-num">${catLabel} #${t[rkKey]} • Net ${t[netKey] >= 0 ? '+' : ''}${t[netKey].toFixed(2)}</div>
             </div>
           </div>
           <span class="px-2 py-0.5 rounded font-mono font-bold text-xs shrink-0 ${isUp ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">
-            ${isUp ? '▲ +' + delta : '▼ ' + delta}
+            ${isUp ? '▲+' + delta : '▼' + delta}
           </span>
         </div>`;
 
       grid.innerHTML = `
         <div class="bg-slate-950/50 rounded-xl p-4 border border-emerald-500/30 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">📈 Trending Up (${catLabel})</span>
-            <span class="text-[10px] font-mono text-slate-400">Top ${risers.length} Risers</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">▲ ${fallback ? 'Higher in Live' : 'Trending Up'} (${catLabel})</span>
+            <span class="text-[10px] font-mono text-slate-400">${STATE.trendTop100 ? 'Top 100' : 'All 365'}</span>
           </div>
-          <div class="space-y-1.5 max-h-80 overflow-y-auto pr-1">${risers.map(x => renderRow(x, true)).join('')}</div>
+          <div class="space-y-1.5 max-h-80 overflow-y-auto pr-1">${risers.map(x => renderRow(x, true)).join('') || '<div class="text-xs text-slate-400 py-3">No risers in this filter.</div>'}</div>
         </div>
         <div class="bg-slate-950/50 rounded-xl p-4 border border-rose-500/30 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-400">📉 Trending Down (${catLabel})</span>
-            <span class="text-[10px] font-mono text-slate-400">Top ${fallers.length} Fallers</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-400">▼ ${fallback ? 'Lower in Live' : 'Trending Down'} (${catLabel})</span>
+            <span class="text-[10px] font-mono text-slate-400">${STATE.trendTop100 ? 'Top 100' : 'All 365'}</span>
           </div>
-          <div class="space-y-1.5 max-h-80 overflow-y-auto pr-1">${fallers.map(x => renderRow(x, false)).join('')}</div>
+          <div class="space-y-1.5 max-h-80 overflow-y-auto pr-1">${fallers.map(x => renderRow(x, false)).join('') || '<div class="text-xs text-slate-400 py-3">No fallers in this filter.</div>'}</div>
         </div>
       `;
+    }
+
+    function toggleInjuryTop100() {
+      STATE.injuryTop100 = !STATE.injuryTop100;
+      const btn = document.getElementById('injury-top100-btn');
+      if (btn) {
+        btn.textContent = STATE.injuryTop100 ? '✓ Top 100' : 'All 365';
+        btn.className = STATE.injuryTop100
+          ? 'px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-orange-500 text-white border border-orange-400 transition'
+          : 'px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700 transition';
+      }
+      renderInjuryWatchlist();
+    }
+
+    function setInjuryMode(mode) {
+      STATE.injuryMode = mode;
+      document.getElementById('injury-mode-wow').className = mode === 'wow'
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-orange-500 text-white'
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white';
+      document.getElementById('injury-mode-current').className = mode === 'current'
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-orange-500 text-white'
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white';
+      renderInjuryWatchlist();
+    }
+
+    function renderInjuryWatchlist() {
+      const tbody = document.getElementById('injury-watchlist-tbody');
+      const sub = document.getElementById('injury-watchlist-sub');
+      if (!tbody) return;
+
+      const pool = STATE.injuryTop100
+        ? RAW_DATA.teams.filter(t => typeof t.av_rk === 'number' && t.av_rk <= 100)
+        : RAW_DATA.teams;
+
+      let rows = pool.map(t => ({ t, m: getInjuryMetrics(t) }));
+      let usingFallback = false;
+
+      if (STATE.injuryMode === 'wow') {
+        const wowRows = rows.filter(x =>
+          (x.m.wowPct !== null && x.m.wowPct < 0) ||
+          (x.m.wowNet !== null && x.m.wowNet < 0) ||
+          (x.m.wowRk !== null && x.m.wowRk < 0)
+        );
+        if (wowRows.length > 0) {
+          rows = wowRows.sort((a, b) =>
+            ((a.m.wowNet ?? 0) - (b.m.wowNet ?? 0)) ||
+            ((a.m.wowPct ?? 0) - (b.m.wowPct ?? 0)) ||
+            ((a.m.wowRk ?? 0) - (b.m.wowRk ?? 0))
+          );
+        } else {
+          usingFallback = true;
+          rows = rows
+            .filter(x => x.m.emNetHit < 0 || x.m.injPct < 0 || x.m.emRkDrop > 0)
+            .sort((a, b) => (a.m.emNetHit - b.m.emNetHit) || (a.m.injPct - b.m.injPct) || (b.m.emRkDrop - a.m.emRkDrop));
+        }
+      } else {
+        rows = rows
+          .filter(x => x.m.emNetHit < 0 || x.m.injPct < 0 || x.m.emRkDrop > 0)
+          .sort((a, b) => (a.m.emNetHit - b.m.emNetHit) || (a.m.injPct - b.m.injPct) || (b.m.emRkDrop - a.m.emRkDrop));
+      }
+
+      if (sub) {
+        const scope = STATE.injuryTop100 ? 'Top 100' : 'All 365';
+        sub.textContent = usingFallback
+          ? `Showing current EvanMiya/Live injury hits (${scope} • WoW deltas populate after 2+ daily builds).`
+          : (STATE.injuryMode === 'wow'
+            ? `Biggest 7-day week-over-week injury penalties (${scope} • click any row for dossier).`
+            : `Largest current EvanMiya/Live injury penalties (${scope} • click any row for dossier).`);
+      }
+
+      const display = rows.slice(0, 15);
+      if (display.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-5 text-center text-xs text-slate-400 mono-num">No negative injury adjustments found in this filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = display.map(({ t, m }) => {
+        const hitStr = m.emNetHit < 0
+          ? `${m.emNetHit.toFixed(1)} Net`
+          : (m.injPct < 0 ? `${m.injPct.toFixed(2)}%` : `-${m.emRkDrop} Rk`);
+        let wowStr = '—';
+        if (m.wowNet !== null && m.wowNet !== 0) wowStr = `${m.wowNet > 0 ? '+' : ''}${m.wowNet.toFixed(1)} Net`;
+        else if (m.wowPct !== null && m.wowPct !== 0) wowStr = `${m.wowPct > 0 ? '+' : ''}${m.wowPct.toFixed(1)}%`;
+        else if (m.wowRk !== null && m.wowRk !== 0) wowStr = `${m.wowRk > 0 ? '+' : ''}${m.wowRk} Rk`;
+
+        return `
+          <tr onclick="openTeamModalByName('${escJs(t.team)}')" class="hover:bg-slate-800/70 cursor-pointer transition">
+            <td class="py-2 px-2.5 font-bold text-white whitespace-nowrap">
+              <div class="flex items-center gap-1.5">${logoTag(t, 'w-4 h-4')}<span>${esc(t.team)}</span></div>
+            </td>
+            <td class="py-2 px-2.5 text-slate-300 mono-num">#${t.av_rk}</td>
+            <td class="py-2 px-2.5 text-slate-400 mono-num">${esc(t.conf_short)}</td>
+            <td class="py-2 px-2.5 text-rose-400 font-bold mono-num whitespace-nowrap">${hitStr}</td>
+            <td class="py-2 px-2.5 mono-num whitespace-nowrap ${wowStr.startsWith('-') ? 'text-rose-400 font-bold' : 'text-slate-400'}">${wowStr}</td>
+            <td class="py-2 px-2.5 text-slate-300 mono-num whitespace-nowrap">#${t.em_rk || '-'} → #${t.em_inj_rk || '-'}</td>
+            <td class="py-2 px-2.5 text-slate-200 mono-num whitespace-nowrap">#${t.con_rk} → #${t.live_rk}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // SECTION 4: CONFERENCE POWER CHART & 76-TEAM BID TABLE
+    // -----------------------------------------------------------------------
+    function renderConferenceSection() {
+      if (!RAW_DATA.teams.length) return;
+      const confStats = computeConferenceSummary();
+      const top12 = confStats.slice(0, 12);
+
+      const tbody = document.getElementById('conference-table-tbody');
+      if (tbody) {
+        tbody.innerHTML = top12.map((c, idx) => `
+          <tr onclick="window.location.href='ratings.html?conf=${encodeURIComponent(c.conf)}'" class="hover:bg-slate-800/70 cursor-pointer transition">
+            <td class="py-2 px-2 mono-num text-slate-400 font-bold">${idx + 1}</td>
+            <td class="py-2 px-2 font-bold text-white">${esc(c.conf)} <span class="text-[10px] font-normal text-slate-400">(${c.count})</span></td>
+            <td class="py-2 px-2 text-right mono-num font-bold ${c.avgAv >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${c.avgAv >= 0 ? '+' : ''}${c.avgAv.toFixed(2)}</td>
+            <td class="py-2 px-2 text-right mono-num text-slate-300">${c.top25}</td>
+            <td class="py-2 px-2 text-right mono-num font-extrabold text-orange-400">${c.bids}</td>
+          </tr>
+        `).join('');
+      }
+
+      if (typeof Chart === 'undefined') return;
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridColor = isDark ? '#1e293b' : '#e2e8f0';
+      const tickColor = isDark ? '#94a3b8' : '#475569';
+      const labelColor = isDark ? '#cbd5e1' : '#334155';
+
+      const ctx = document.getElementById('conferencePowerChart').getContext('2d');
+      if (confPowerChartInstance) confPowerChartInstance.destroy();
+
+      confPowerChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: top12.map(c => c.conf),
+          datasets: [
+            { label: 'Avg AV Net', data: top12.map(c => Number(c.avgAv.toFixed(2))), backgroundColor: '#9a3412', borderRadius: 4 },
+            { label: 'Avg Consensus Net', data: top12.map(c => Number(c.avgCon.toFixed(2))), backgroundColor: '#1e4e68', borderRadius: 4 },
+            { label: 'Avg Live Net', data: top12.map(c => Number(c.avgLive.toFixed(2))), backgroundColor: '#065f46', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: labelColor, font: { size: 10.5 } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: labelColor, font: { size: 10 } } },
+            y: { grid: { color: gridColor }, ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 10 } } }
+          }
+        }
+      });
     }
 
     // -----------------------------------------------------------------------
@@ -1021,20 +1235,18 @@
       const ok = await loadDashboardData();
       if (!ok) return;
 
-      ensureAVPollRanks();
-      renderTrendingTeams();
       renderClimateInsights();
-      renderConferencePowerChart();
-      renderInjuryWatchlist();
       populateMatchupDropdowns();
       updateSimTimeEstimate();
       runMatchupSimulation();
+      renderTrendingTeams();
+      renderInjuryWatchlist();
+      renderConferenceSection();
     });
   </script>
 
-  <script src="dossier.js"></script>
   <script src="broadsheet.js"></script>
+  <script src="dossier.js"></script>
   <script src="game_dossier.js"></script>
-
 </body>
 </html>

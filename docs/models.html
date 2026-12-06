@@ -211,9 +211,12 @@
       </div>
 
       <!-- Page Links -->
-      <nav class="flex flex-wrap items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 gap-1" aria-label="Main Navigation">
+      <nav id="main-nav" class="flex flex-wrap items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 gap-1" aria-label="Main Navigation">
         <a href="index.html" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
           Home
+        </a>
+        <a href="schedule.html" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
+          Schedule
         </a>
         <a href="ratings.html" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
           Power Ratings
@@ -481,6 +484,7 @@
     };
 
     const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const escJs = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
     async function loadDashboardData() {
       const banner = document.getElementById('data-load-banner');
@@ -498,6 +502,7 @@
           build_date: payload.build_date || '',
           sheet_model_daily: payload.sheet_model_daily || {}
         };
+        window.RAW_DATA = RAW_DATA;
         banner.classList.add('hidden');
         const badge = document.getElementById('header-counts-badge');
         if (badge) badge.textContent = `${RAW_DATA.teams.length} D1 Teams • ${RAW_DATA.games.length} Graded Sims`;
@@ -973,8 +978,12 @@
           ? 'border-orange-500/80 ring-1 ring-orange-500/30'
           : (isAll6 ? 'border-slate-700 border-dashed' : 'border-slate-800');
 
+        const superAllHoverAttrs = cat.key === 'SUPER ALLS'
+          ? `onmouseenter="window.showSuperAllHover && window.showSuperAllHover(event, '${escJs(mName)}')" onmouseleave="window.hideSuperAllHover && window.hideSuperAllHover()"`
+          : '';
+
         return `
-          <div class="bg-slate-900 rounded-2xl p-3.5 border ${borderCls} shadow-lg flex flex-col justify-between">
+          <div onclick="window.openModelDossier && window.openModelDossier('${escJs(mName)}')" ${superAllHoverAttrs} title="Click to open ${esc(mName)} Model Dossier" class="bg-slate-900 rounded-2xl p-3.5 border ${borderCls} shadow-lg flex flex-col justify-between cursor-pointer hover:border-orange-500/70 transition">
             <div>
               <div class="flex items-center justify-between gap-1 mb-2">
                 <div class="flex items-center gap-1.5">
@@ -1031,6 +1040,14 @@
           }]
         },
         options: {
+          onHover: (evt, els) => {
+          if (evt.native?.target) evt.native.target.style.cursor = els.length ? 'pointer' : 'default';
+        },
+          onClick: (evt, els) => {
+            if (els.length && window.openModelDossier) {
+              window.openModelDossier(rankedModels[els[0].index]);
+            }
+          },
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
@@ -1109,6 +1126,7 @@
           }
           const num = dayGames.filter(g => g.m[mName][4] === cat.key).length;
           return totG > 0 ? Number(((num / totG) * 100).toFixed(2)) : 0;
+
         });
 
         return {
@@ -1131,6 +1149,17 @@
         type: 'line',
         data: { labels: SORTED_DATES.map(d => d.slice(5)), datasets },
         options: {
+          onHover: (evt, els, chart) => {
+          const hits = els.length ? els : chart.getElementsAtEventForMode(evt, 'nearest', { intersect: false }, true);
+          if (evt.native?.target) evt.native.target.style.cursor = hits.length ? 'pointer' : 'default';
+        },
+        onClick: (evt, els, chart) => {
+          const hits = els.length ? els : chart.getElementsAtEventForMode(evt, 'nearest', { intersect: false }, true);
+          if (hits.length && window.openModelDossier) {
+            const ds = chart.data.datasets[hits[0].datasetIndex];
+            if (ds && ds.label) window.openModelDossier(ds.label);
+          }
+        },
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
@@ -1171,7 +1200,7 @@
         const isAll6 = mName === ALL6_NAME;
         return `
           <tr class="hover:bg-slate-800/60 transition ${isAll6 ? 'bg-slate-950/60' : ''}">
-            <td class="py-3 px-3 font-bold text-white whitespace-nowrap flex items-center gap-2">
+            <td onclick="window.openModelDossier && window.openModelDossier('${escJs(mName)}')" class="py-3 px-3 font-bold text-white whitespace-nowrap flex items-center gap-2 cursor-pointer hover:underline">
               <span class="text-[10px] font-mono text-slate-400 w-4">#${rkIdx + 1}</span>
               <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${MODEL_COLORS[mName]}"></span>
               <span>${mName}</span>
@@ -1179,10 +1208,13 @@
             ${CATEGORIES.map((c, idx) => {
               const cell = mPerf[c.key];
               const isAct = idx === STATE.categoryIndex;
+              const saHover = c.key === 'SUPER ALLS'
+              ? `onmouseenter="window.showSuperAllHover && window.showSuperAllHover(event, '${escJs(mName)}')" onmouseleave="window.hideSuperAllHover && window.hideSuperAllHover()"`
+              : '';
               return `
                 <td onclick="setCategoryIndex(${idx})" class="py-2.5 px-2 text-center mono-num cursor-pointer ${
                   isAct ? 'bg-orange-500/15 font-extrabold text-orange-300' : 'text-slate-200'
-                }">
+                }" ${saHover}>
                   <div>${cell.unit === 'count' ? cell.val : cell.val.toFixed(1) + '%'}</div>
                   <div class="text-[10px] text-slate-500">${cell.unit === 'count' ? 'of ' + cell.den : cell.num + '/' + cell.den}</div>
                 </td>
@@ -1370,8 +1402,9 @@
   </script>
 
   <script src="dossier.js"></script>
-  <script src="broadsheet.js"></script>
   <script src="game_dossier.js"></script>
+  <script src="model_dossier.js"></script>
+  <script src="broadsheet.js"></script>
 
 </body>
 </html>
