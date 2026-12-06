@@ -4,15 +4,15 @@
     {
       "t1": "notre dame",
       "t2": "villanova",
-      "s1": 31,
-      "s2": 35,
+      "s1": 74,
+      "s2": 72,
       "models": {
         "Live Morey Z": {
           "wp1": 0.2892,
           "wp2": 0.7106,
           "ps1": 75,
           "ps2": 83,
-          "acc": "TEAM AND DIFF",
+          "acc": "WRONG",
           "cert": "60%+"
         },
         "Consensus Morey Z": {
@@ -20,7 +20,7 @@
           "wp2": 0.7227,
           "ps1": 72,
           "ps2": 80,
-          "acc": "TEAM AND DIFF",
+          "acc": "TOTAL",
           "cert": "60%+"
         },
         "Live Log5": {
@@ -28,7 +28,7 @@
           "wp2": 0.7316,
           "ps1": 72,
           "ps2": 81,
-          "acc": "TEAM AND DIFF",
+          "acc": "TOTAL",
           "cert": "60%+"
         },
         "Consensus Log5": {
@@ -36,7 +36,7 @@
           "wp2": 0.7265,
           "ps1": 72,
           "ps2": 81,
-          "acc": "TEAM AND DIFF",
+          "acc": "TOTAL",
           "cert": "60%+"
         },
         "Adj. Eff.": {
@@ -44,7 +44,7 @@
           "wp2": 0.7011,
           "ps1": 78,
           "ps2": 85,
-          "acc": "TEAM AND DIFF",
+          "acc": "WRONG",
           "cert": "60%+"
         },
         "Base": {
@@ -52,7 +52,7 @@
           "wp2": 0.6686,
           "ps1": 74,
           "ps2": 80,
-          "acc": "TEAM AND DIFF",
+          "acc": "TOTAL",
           "cert": "60%+"
         }
       }
@@ -60,15 +60,15 @@
     {
       "t1": "liberty",
       "t2": "high point",
-      "s1": 34,
-      "s2": 37,
+      "s1": 57,
+      "s2": 72,
       "models": {
         "Live Morey Z": {
           "wp1": 0.4495,
           "wp2": 0.5502,
           "ps1": 87,
           "ps2": 89,
-          "acc": "TEAM AND DIFF",
+          "acc": "TEAM",
           "cert": "50%+"
         },
         "Consensus Morey Z": {
@@ -76,7 +76,7 @@
           "wp2": 0.5462,
           "ps1": 86,
           "ps2": 88,
-          "acc": "TEAM AND DIFF",
+          "acc": "TEAM",
           "cert": "50%+"
         },
         "Live Log5": {
@@ -84,7 +84,7 @@
           "wp2": 0.5303,
           "ps1": 86,
           "ps2": 87,
-          "acc": "TEAM AND DIFF",
+          "acc": "TEAM",
           "cert": "50%+"
         },
         "Consensus Log5": {
@@ -92,7 +92,7 @@
           "wp2": 0.5579,
           "ps1": 86,
           "ps2": 88,
-          "acc": "TEAM AND DIFF",
+          "acc": "TEAM",
           "cert": "50%+"
         },
         "Adj. Eff.": {
@@ -100,7 +100,7 @@
           "wp2": 0.5954,
           "ps1": 84,
           "ps2": 87,
-          "acc": "TEAM AND DIFF",
+          "acc": "TEAM",
           "cert": "50%+"
         },
         "Base": {
