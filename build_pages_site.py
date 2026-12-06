@@ -1676,6 +1676,19 @@ def main():
     existing_ext = prev_json.get("external_bracketology", {})
     existing_rankings = prev_json.get("external_rankings", {})
 
+    raw_dir = os.path.join(base_dir, "data", "raw")
+    compute_script = os.path.join(base_dir, "compute_stats.py")
+    if not args.stats and os.path.isdir(raw_dir) and os.path.isfile(compute_script):
+        raw_csvs = [
+            os.path.join(raw_dir, f)
+            for f in os.listdir(raw_dir)
+            if f.endswith(".csv")
+        ]
+        master_mtime = os.path.getmtime(master_json_path) if os.path.isfile(master_json_path) else 0
+        if raw_csvs and max(os.path.getmtime(p) for p in raw_csvs) > master_mtime:
+            print("[Build] Raw CSVs are newer than data/stats_master.json — running compute_stats.py...")
+            subprocess.run([sys.executable, compute_script], cwd=base_dir, check=True)
+
     if not args.stats and os.path.isfile(master_json_path):
         print("[Build] Reading stats: data/stats_master.json")
         teams = extract_teams_from_json(master_json_path)
