@@ -536,6 +536,11 @@ def extract_simulations(sim_path, match_team=None):
 
 
 BRACKET_ALIASES = {
+    "north carolina state": "N.C. State",
+    "umkc": "Kansas City",
+    "detroit": "Detroit Mercy",
+    "loyola-maryland": "Loyola MD",
+    "loyola (md)": "Loyola MD",
     "uconn": "Connecticut", "conn": "Connecticut",
     "ole miss": "Mississippi", "miss": "Mississippi",
     "nc state": "N.C. State", "ncst": "N.C. State", "n.c. state": "N.C. State",
@@ -736,20 +741,24 @@ def _fetch_html_playwright(url, wait_ms=2500, timeout_ms=25000):
 def build_team_matcher(teams):
     lookup = {}
 
-    # Pass 1: Lock in exact canonical KenPom names & safe punctuation/St./State variants
+    # Pass 1: Lock in canonical KenPom + crosswalk names & safe punctuation/St./State variants
     for t in teams:
         canon = t["team"]
-        for v in (
-            canon.lower(),
-            canon.lower().replace("st.", "state"),
-            canon.lower().replace("st.", "st"),
-            canon.lower().replace("saint ", "st. "),
-            canon.lower().replace("st. ", "saint "),
-            canon.lower().replace(".", ""),
-            re.sub(r"[^a-z0-9 ]+", "", canon.lower()).strip(),
-        ):
-            if v:
-                lookup[v] = canon
+        for base in (canon, t.get("warren_name"), t.get("cbbref_name"), t.get("em_name")):
+            if not base:
+                continue
+            low_b = base.strip().lower()
+            for v in (
+                low_b,
+                low_b.replace("st.", "state"),
+                low_b.replace("st.", "st"),
+                low_b.replace("saint ", "st. "),
+                low_b.replace("st. ", "saint "),
+                low_b.replace(".", ""),
+                re.sub(r"[^a-z0-9 ]+", "", low_b).strip(),
+            ):
+                if v:
+                    lookup.setdefault(v, canon)
         if t.get("espn_name"):
             lookup.setdefault(t["espn_name"].lower(), canon)
 
@@ -786,14 +795,27 @@ def build_team_matcher(teams):
         return None
 
     def match_team(raw):
-        s = (
+        raw_clean = (
             str(raw or "")
             .replace("\u2019", "'")
             .replace("\u2018", "'")
             .replace("—", "-")
             .replace("–", "-")
         )
-        s = re.sub(r"\([^)]*\)", "", s)
+        raw_clean = re.sub(r"\s+", " ", raw_clean).strip(" -*•†‡#\u00a0")
+        if not raw_clean or len(raw_clean) < 2:
+            return None
+
+        # 1. Exact check BEFORE stripping parentheses (protects "Miami (OH)", "Miami (FL)", "Loyola (MD)")
+        raw_low = raw_clean.lower()
+        if raw_low in NON_TEAM_LABELS:
+            return None
+        hit = _try_direct(raw_low)
+        if hit:
+            return hit
+
+        # 2. Strip parenthetical seeds/records and bracket tags
+        s = re.sub(r"\([^)]*\)", "", raw_clean)
         s = re.sub(r"\b(AQ|At-Large|automatic qualifier|play-in|first four|opening round)\b", "", s, flags=re.I)
         s = re.sub(r"\s+", " ", s).strip(" -*•†‡#\u00a0")
         if not s or len(s) < 2:
@@ -832,13 +854,16 @@ def build_team_matcher(teams):
 
         stripped = re.sub(r"[^a-z0-9 ]+", "", low).strip()
         if len(stripped) >= 5:
-            close = difflib.get_close_matches(stripped, all_keys, n=1, cutoff=0.90)
+            close = difflib.get_close_matches(stripped, all_keys, n=1, cutoff=0.94)
             if close:
-                return lookup[close[0]]
+                cand = close[0]
+                has_st_in = bool(re.search(r"\b(state|st)\b", stripped))
+                has_st_out = bool(re.search(r"\b(state|st)\b", cand))
+                if has_st_in == has_st_out:
+                    return lookup[cand]
         return None
 
     return match_team
-
 
 def _parse_seed_team_lines(text_lines, match_team):
     parsed = {}
@@ -1530,7 +1555,7 @@ def build_warren_exact_matcher(teams):
                 exact.setdefault(norm, canon)
     return exact
 
-def extract_simulations_from_json_dir(sims_dir, match_team=None,warren_map=build_warren_exact_matcher(teams)):
+def extract_simulations_from_json_dir(sims_dir, match_team=None, warren_map=None):
     date_files = sorted(
         f for f in os.listdir(sims_dir)
         if re.match(r"^\d{4}-\d{2}-\d{2}\.json$", f)
@@ -1540,19 +1565,26 @@ def extract_simulations_from_json_dir(sims_dir, match_team=None,warren_map=build
     upcoming_games = []
     today_str = get_cbb_slate_date().isoformat()
 
+    def _resolve_sim_team(raw_name, d_sheet):
+        norm = re.sub(r"\s+", " ", raw_name.strip().lower())
+        if warren_map and norm in warren_map:
+            return warren_map[norm]
+        hit = match_team(raw_name) if match_team else None
+        if not hit:
+            print(f"[WARN] Unmatched sim team on {d_sheet}: {raw_name!r}")
+            return raw_name.title()
+        return hit
+
     for fname in date_files:
         d_sheet = fname[:-5]
         with open(os.path.join(sims_dir, fname), "r", encoding="utf-8") as f:
             slate = json.load(f)
 
         for g in slate.get("games", []):
-            t1 = clean_str(g.get("t1"))
-            t2 = clean_str(g.get("t2"))
-            if not t1 or not t2:
+            raw_t1 = clean_str(g.get("t1"))
+            raw_t2 = clean_str(g.get("t2"))
+            if not raw_t1 or not raw_t2:
                 continue
-            if match_team:
-                t1 = match_team(t1) or t1.title()
-                t2 = match_team(t2) or t2.title()
 
             s1 = opt_int(g.get("s1"))
             s2 = opt_int(g.get("s2"))
@@ -1560,18 +1592,8 @@ def extract_simulations_from_json_dir(sims_dir, match_team=None,warren_map=build
             if not has_final_score and d_sheet < today_str:
                 continue
 
-            def _resolve_sim_team(raw_name):
-                norm = re.sub(r"\s+", " ", raw_name.strip().lower())
-                if warren_map and norm in warren_map:
-                    return warren_map[norm]
-                hit = match_team(raw_name) if match_team else None
-                if not hit:
-                    print(f"[WARN] Unmatched sim team on {d_sheet}: {raw_name!r}")
-                    return raw_name.title()
-                return hit
-
-            t1 = _resolve_sim_team(t1)
-            t2 = _resolve_sim_team(t2)
+            t1 = _resolve_sim_team(raw_t1, d_sheet)
+            t2 = _resolve_sim_team(raw_t2, d_sheet)
 
             m_dict = {}
             for m_name, md in (g.get("models") or {}).items():
@@ -1736,7 +1758,7 @@ def main():
     if not args.sims and os.path.isdir(sims_json_dir) and any(f.endswith(".json") for f in os.listdir(sims_json_dir)):
         print("[Build] Reading simulations: data/sims/*.json")
         games, upcoming_games, sheet_model_daily, date_sheets = extract_simulations_from_json_dir(
-            sims_json_dir, build_team_matcher(teams)
+            sims_json_dir, build_team_matcher(teams), warren_map=warren_map
         )
     elif sim_path:
         print(f"[Build] Reading simulations: {os.path.basename(sim_path)}")
