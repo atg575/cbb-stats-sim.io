@@ -1428,6 +1428,9 @@ def extract_teams_from_json(master_json_path):
         teams.append({
             "id": int(num(r.get("Rk"), 0)),
             "team": clean_str(r.get("Kenpom Name")),
+            "warren_name": clean_str(r.get("Warren Name")),
+            "cbbref_name": clean_str(r.get("CBBRef Name")),
+            "em_name": clean_str(r.get("EvanMiya Name")),
             "espn_name": clean_str(r.get("ESPN Name")),
             "conf": conf_full,
             "conf_short": conf_short,
@@ -1517,8 +1520,17 @@ def extract_teams_from_json(master_json_path):
     teams.sort(key=lambda x: x["con_rk"])
     return teams
 
+def build_warren_exact_matcher(teams):
+    exact = {}
+    for t in teams:
+        canon = t["team"]
+        for key in (t.get("warren_name"), t.get("team"), t.get("cbbref_name"), t.get("em_name")):
+            if key:
+                norm = re.sub(r"\s+", " ", key.strip().lower())
+                exact.setdefault(norm, canon)
+    return exact
 
-def extract_simulations_from_json_dir(sims_dir, match_team=None):
+def extract_simulations_from_json_dir(sims_dir, match_team=None,warren_map=build_warren_exact_matcher(teams)):
     date_files = sorted(
         f for f in os.listdir(sims_dir)
         if re.match(r"^\d{4}-\d{2}-\d{2}\.json$", f)
@@ -1547,6 +1559,19 @@ def extract_simulations_from_json_dir(sims_dir, match_team=None):
             has_final_score = (s1 is not None and s2 is not None and not (s1 == 0 and s2 == 0))
             if not has_final_score and d_sheet < today_str:
                 continue
+
+            def _resolve_sim_team(raw_name):
+                norm = re.sub(r"\s+", " ", raw_name.strip().lower())
+                if warren_map and norm in warren_map:
+                    return warren_map[norm]
+                hit = match_team(raw_name) if match_team else None
+                if not hit:
+                    print(f"[WARN] Unmatched sim team on {d_sheet}: {raw_name!r}")
+                    return raw_name.title()
+                return hit
+
+            t1 = _resolve_sim_team(t1)
+            t2 = _resolve_sim_team(t2)
 
             m_dict = {}
             for m_name, md in (g.get("models") or {}).items():
@@ -1698,6 +1723,15 @@ def main():
     attach_team_logos(teams, prev_json.get("teams"))
     attach_rank_trends(teams, history_path=os.path.join(base_dir, "docs", "rank_history.json"))
 
+    warren_map = build_warren_exact_matcher(teams)
+    bad = [
+        (t.get("warren_name"), t["team"], warren_map.get((t.get("warren_name") or "").lower()))
+        for t in teams
+        if t.get("warren_name") and warren_map.get(t["warren_name"].lower()) != t["team"]
+    ]
+    if bad:
+        raise ValueError(f"Warren Name mapping collisions detected: {bad}")
+    
     games, upcoming_games, sheet_model_daily, date_sheets = [], [], {}, []
     if not args.sims and os.path.isdir(sims_json_dir) and any(f.endswith(".json") for f in os.listdir(sims_json_dir)):
         print("[Build] Reading simulations: data/sims/*.json")

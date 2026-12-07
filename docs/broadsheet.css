@@ -496,6 +496,63 @@ html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main thead t
   color: var(--ink-sub) !important;
 }
 
+/* Global Broadsheet Table Typography, Spacing & No-Wrap Polish */
+html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main table th,
+html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main table td {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Standard tables (5–9 columns: NET, Polls, Climate, Bracketology) */
+html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main table thead th {
+  padding: 0.55rem 0.7rem !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.05em;
+  border-bottom: 1.5px solid var(--ink-rule) !important;
+  background-color: #e7decb !important;
+}
+
+html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main table tbody td {
+  padding: 0.52rem 0.7rem !important;
+  font-size: 0.8125rem !important; /* 13px */
+  line-height: 1.25;
+  border-bottom: 1px solid rgba(31, 27, 23, 0.16);
+}
+
+/* Dense wide tables (10+ columns: Power Ratings 14-col & Models 12-col Matrix) */
+html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main table:has(thead th:nth-child(10)) thead th {
+  padding: 0.5rem 0.45rem !important;
+  font-size: 10px !important;
+  letter-spacing: 0.03em;
+}
+
+html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main table:has(thead th:nth-child(10)) tbody td {
+  padding: 0.46rem 0.45rem !important;
+  font-size: 0.75rem !important; /* 12px */
+}
+
+/* Crisp outer edge gutters on first & last columns */
+html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main table th:first-child,
+html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main table td:first-child {
+  padding-left: 0.85rem !important;
+}
+
+html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main table th:last-child,
+html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main table td:last-child {
+  padding-right: 0.85rem !important;
+}
+
+/* Subtle ledger tint on alternating rows for wide-table readability */
+html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main table tbody tr:nth-child(even) {
+  background-color: rgba(24, 21, 18, 0.024);
+}
+
 html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main #scatter-hover-logo {
   background-color: #f3ede0 !important;
   border: 1px solid var(--ink-rule) !important;

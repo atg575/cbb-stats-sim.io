@@ -363,7 +363,7 @@
 
         <div class="overflow-x-auto max-h-[560px] rounded-xl border border-slate-800">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead class="bg-slate-950 sticky top-0 z-10 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800">
+            <thead class="bg-slate-950 sticky top-0 z-10 text-right text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800">
               <tr>
                 <th class="py-2.5 px-3">Team</th>
                 <th class="py-2.5 px-2.5">Conf</th>
@@ -1005,12 +1005,12 @@
     function renderRankingsTable() {
       const mode = STATE.rankingMode;
       const isCon = mode === 'consensus', isAv = mode === 'av_poll';
-      const rkLbl = isAv ? 'AV Rk' : (isCon ? 'Con Rk' : 'Live Rk');
+      const rkLbl = isAv ? 'AV' : (isCon ? 'Rk' : 'Live');
       const netLbl = isAv ? 'Net Score' : (isCon ? 'Con Net' : 'Live Net');
-      const oLbl = isAv ? 'AV ORtg' : (isCon ? 'Con ORtg' : 'Live ORtg');
-      const dLbl = isAv ? 'AV DRtg' : (isCon ? 'Con DRtg' : 'Live DRtg');
-      const altLbl = isCon ? 'Live Rk (Net)' : 'Con Rk (Net)';
-      const tempoLbl = isAv ? 'AV Tempo' : (isCon ? 'Con Tempo' : 'Live Tempo');
+      const oLbl = 'ORtg';
+      const dLbl = 'DRtg';
+      const altLbl = isCon ? 'Live (Net)' : 'Con (Net)';
+      const tempoLbl = 'Tempo';
       const list = getFilteredSortedTeams();
       const sIcon = (c) => STATE.rkSortCol === c ? (STATE.rkSortAsc ? ' ▲' : ' ▼') : '';
 
@@ -1021,104 +1021,104 @@
 
       if (STATE.rkColPreset === 'ratings') {
         head.innerHTML = `<tr>
-          <th onclick="sortRankingsBy('mode_rk')" class="py-3 px-3 cursor-pointer hover:text-white">${rkLbl}${sIcon('mode_rk')}</th>
-          <th onclick="sortRankingsBy('team')" class="py-3 px-3 cursor-pointer hover:text-white">Team${sIcon('team')}</th>
-          <th onclick="sortRankingsBy('conf_short')" class="py-3 px-2.5 cursor-pointer hover:text-white">Conf${sIcon('conf_short')}</th>
-          <th onclick="sortRankingsBy('wl_pct')" class="py-3 px-2.5 cursor-pointer hover:text-white">Rec${sIcon('wl_pct')}</th>
-          <th onclick="sortRankingsBy('mode_net')" class="py-3 px-3 cursor-pointer hover:text-white ${isAv ? 'text-emerald-400' : 'text-orange-400'}">${netLbl}${sIcon('mode_net')}</th>
-          <th onclick="sortRankingsBy('mode_ortg')" class="py-3 px-3 cursor-pointer hover:text-white">${oLbl}${sIcon('mode_ortg')}</th>
-          <th onclick="sortRankingsBy('mode_drtg')" class="py-3 px-3 cursor-pointer hover:text-white">${dLbl}${sIcon('mode_drtg')}</th>
-          <th onclick="sortRankingsBy('alt_rk')" class="py-3 px-3 cursor-pointer hover:text-white">${altLbl}${sIcon('alt_rk')}</th>
-          <th onclick="sortRankingsBy('kp_rk')" class="py-3 px-2.5 cursor-pointer hover:text-white">KP Rk${sIcon('kp_rk')}</th>
-          <th onclick="sortRankingsBy('em_rk')" class="py-3 px-2.5 cursor-pointer hover:text-white">${isCon ? 'EM Rk' : 'EM Inj Rk'}${sIcon('em_rk')}</th>
-          <th onclick="sortRankingsBy('bpi_rk')" class="py-3 px-2.5 cursor-pointer hover:text-white">BPI Rk${sIcon('bpi_rk')}</th>
-          <th onclick="sortRankingsBy('elo_rk')" class="py-3 px-2.5 cursor-pointer hover:text-white">ELO (Rk)${sIcon('elo_rk')}</th>
-          <th onclick="sortRankingsBy('inj_delta_pct')" class="py-3 px-2.5 cursor-pointer hover:text-white">Inj Δ%${sIcon('inj_delta_pct')}</th>          
-          <th onclick="sortRankingsBy('mode_tempo')" class="py-3 px-2.5 cursor-pointer hover:text-white">${tempoLbl}${sIcon('mode_tempo')}</th>
-          </tr>`;
+          <th onclick="sortRankingsBy('mode_rk')" class="cursor-pointer hover:text-white text-left">${rkLbl}${sIcon('mode_rk')}</th>
+          <th onclick="sortRankingsBy('team')" class="cursor-pointer hover:text-white text-left">Team${sIcon('team')}</th>
+          <th onclick="sortRankingsBy('conf_short')" class="cursor-pointer hover:text-white text-left">Conf${sIcon('conf_short')}</th>
+          <th onclick="sortRankingsBy('wl_pct')" class="cursor-pointer hover:text-white text-right">Rec${sIcon('wl_pct')}</th>
+          <th onclick="sortRankingsBy('mode_net')" class="cursor-pointer hover:text-white text-right ${isAv ? 'text-emerald-400' : 'text-orange-400'}">${netLbl}${sIcon('mode_net')}</th>
+          <th onclick="sortRankingsBy('mode_ortg')" class="cursor-pointer hover:text-white text-right">${oLbl}${sIcon('mode_ortg')}</th>
+          <th onclick="sortRankingsBy('mode_drtg')" class="cursor-pointer hover:text-white text-right">${dLbl}${sIcon('mode_drtg')}</th>
+          <th onclick="sortRankingsBy('alt_rk')" class="cursor-pointer hover:text-white text-right">${altLbl}${sIcon('alt_rk')}</th>
+          <th onclick="sortRankingsBy('kp_rk')" class="cursor-pointer hover:text-white text-right">KP${sIcon('kp_rk')}</th>
+          <th onclick="sortRankingsBy('em_rk')" class="cursor-pointer hover:text-white text-right">${isCon ? 'EM' : 'EM Inj'}${sIcon('em_rk')}</th>
+          <th onclick="sortRankingsBy('bpi_rk')" class="cursor-pointer hover:text-white text-right">BPI${sIcon('bpi_rk')}</th>
+          <th onclick="sortRankingsBy('elo_rk')" class="cursor-pointer hover:text-white text-right">ELO${sIcon('elo_rk')}</th>
+          <th onclick="sortRankingsBy('inj_delta_pct')" class="cursor-pointer hover:text-white text-right">Inj Δ${sIcon('inj_delta_pct')}</th>
+          <th onclick="sortRankingsBy('mode_tempo')" class="cursor-pointer hover:text-white text-right">${tempoLbl}${sIcon('mode_tempo')}</th>
+        </tr>`;
         body.innerHTML = list.map(t => {
           const netCls = t.mode_net >= 25 ? 'text-emerald-400 font-bold' : (t.mode_net >= 10 ? 'text-sky-300 font-semibold' : (t.mode_net < 0 ? 'text-rose-400' : 'text-slate-200'));
           const diff = isAv ? (t.con_rk - t.av_rk) : (isCon ? (t.con_rk - t.live_rk) : (t.live_rk - t.con_rk));
-          const diffStr = diff > 0 ? `<span class="text-emerald-400 text-[11px] ml-1">▲${diff}</span>` : (diff < 0 ? `<span class="text-rose-400 text-[11px] ml-1">▼${Math.abs(diff)}</span>` : '');
+          const diffStr = diff > 0 ? `<span class="text-emerald-400 text-[10px] ml-1">▲${diff}</span>` : (diff < 0 ? `<span class="text-rose-400 text-[10px] ml-1">▼${Math.abs(diff)}</span>` : '');
           const emRk = isCon ? (t.em_rk || '-') : (t.em_inj_rk || t.em_rk || '-');
           return `<tr onclick="openTeamModalByName('${escJs(t.team)}')" class="hover:bg-slate-800/70 cursor-pointer transition">
-            <td class="py-2.5 px-3 mono-num font-bold text-white">#${t.mode_rk}</td>
-            <td class="py-2.5 px-3">${teamCellHtml(t)}</td>
-            <td class="py-2.5 px-2.5 text-xs text-slate-400 mono-num">${esc(t.conf_short)}</td>
-            <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.w}-${t.l}</td>
-            <td class="py-2.5 px-3 mono-num ${netCls}">${t.mode_net >= 0 ? '+' : ''}${t.mode_net.toFixed(2)}</td>
-            <td class="py-2.5 px-3 mono-num text-slate-200">${t.mode_ortg.toFixed(1)} <span class="text-[11px] text-slate-500">#${t.mode_ortg_rk}</span></td>
-            <td class="py-2.5 px-3 mono-num text-slate-200">${t.mode_drtg.toFixed(1)} <span class="text-[11px] text-slate-500">#${t.mode_drtg_rk}</span></td>
-            <td class="py-2.5 px-3 mono-num text-slate-300">#${t.alt_rk} <span class="text-slate-500">(${t.alt_net >= 0 ? '+' : ''}${t.alt_net.toFixed(1)})</span>${diffStr}</td>
-            <td class="py-2.5 px-2.5 mono-num text-slate-300">#${t.kp_rk || '-'}</td>
-            <td class="py-2.5 px-2.5 mono-num text-slate-300">#${emRk}</td>
-            <td class="py-2.5 px-2.5 mono-num text-slate-300">#${t.bpi_rk || '-'}</td>
-            <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.elo.toFixed(0)} <span class="text-[11px] text-slate-500">#${t.elo_rk || '-'}</span></td>
-            <td class="py-2.5 px-2.5 mono-num ${t.inj_delta_pct < 0 ? 'text-rose-400 font-semibold' : 'text-slate-500'}">${t.inj_delta_pct.toFixed(2)}%</td>
-            <td class="py-2.5 px-2.5 mono-num text-slate-200">${t.mode_tempo.toFixed(1)}</td>
-            </tr>`;
+            <td class="mono-num font-bold text-white">#${t.mode_rk}</td>
+            <td>${teamCellHtml(t)}</td>
+            <td class="text-slate-400 mono-num">${esc(t.conf_short)}</td>
+            <td class="mono-num text-right text-slate-300">${t.w}-${t.l}</td>
+            <td class="mono-num text-right ${netCls}">${t.mode_net >= 0 ? '+' : ''}${t.mode_net.toFixed(2)}</td>
+            <td class="mono-num text-right text-slate-200">${t.mode_ortg.toFixed(1)} <span class="text-[10px] text-slate-500">#${t.mode_ortg_rk}</span></td>
+            <td class="mono-num text-right text-slate-200">${t.mode_drtg.toFixed(1)} <span class="text-[10px] text-slate-500">#${t.mode_drtg_rk}</span></td>
+            <td class="mono-num text-right text-slate-300">#${t.alt_rk} <span class="text-slate-500">(${t.alt_net >= 0 ? '+' : ''}${t.alt_net.toFixed(1)})</span>${diffStr}</td>
+            <td class="mono-num text-right text-slate-300">#${t.kp_rk || '-'}</td>
+            <td class="mono-num text-right text-slate-300">#${emRk}</td>
+            <td class="mono-num text-right text-slate-300">#${t.bpi_rk || '-'}</td>
+            <td class="mono-num text-right text-slate-300">${t.elo.toFixed(0)} <span class="text-[10px] text-slate-500">#${t.elo_rk || '-'}</span></td>
+            <td class="mono-num text-right ${t.inj_delta_pct < 0 ? 'text-rose-400 font-semibold' : 'text-slate-500'}">${t.inj_delta_pct.toFixed(2)}%</td>
+            <td class="mono-num text-right text-slate-200">${t.mode_tempo.toFixed(1)}</td>
+          </tr>`;
         }).join('');
       } else if (STATE.rkColPreset === 'fourfactors') {
         head.innerHTML = `<tr>
-          <th onclick="sortRankingsBy('mode_rk')" class="py-3 px-3 cursor-pointer hover:text-white">${rkLbl}${sIcon('mode_rk')}</th>
-          <th onclick="sortRankingsBy('team')" class="py-3 px-3 cursor-pointer hover:text-white">Team${sIcon('team')}</th>
-          <th onclick="sortRankingsBy('conf_short')" class="py-3 px-2.5 cursor-pointer hover:text-white">Conf${sIcon('conf_short')}</th>
-          <th onclick="sortRankingsBy('mode_tempo')" class="py-3 px-2.5 cursor-pointer hover:text-white">${tempoLbl}${sIcon('mode_tempo')}</th>
-          <th onclick="sortRankingsBy('efg_pct')" class="py-3 px-2.5 cursor-pointer hover:text-white">eFG%${sIcon('efg_pct')}</th>
-          <th onclick="sortRankingsBy('tov_pct')" class="py-3 px-2.5 cursor-pointer hover:text-white">TOV%${sIcon('tov_pct')}</th>
-          <th onclick="sortRankingsBy('orb_pct')" class="py-3 px-2.5 cursor-pointer hover:text-white">ORB%${sIcon('orb_pct')}</th>
-          <th onclick="sortRankingsBy('ftr')" class="py-3 px-2.5 cursor-pointer hover:text-white">FTr${sIcon('ftr')}</th>
-          <th onclick="sortRankingsBy('opp_efg_pct')" class="py-3 px-2.5 cursor-pointer hover:text-white">Opp eFG%${sIcon('opp_efg_pct')}</th>
-          <th onclick="sortRankingsBy('opp_tov_pct')" class="py-3 px-2.5 cursor-pointer hover:text-white">Opp TOV%${sIcon('opp_tov_pct')}</th>
-          <th onclick="sortRankingsBy('adj_net_ff')" class="py-3 px-2.5 cursor-pointer hover:text-white">Adj Net FF${sIcon('adj_net_ff')}</th>
-          <th onclick="sortRankingsBy('srs')" class="py-3 px-2.5 cursor-pointer hover:text-white">SRS${sIcon('srs')}</th>
-          <th onclick="sortRankingsBy('sos')" class="py-3 px-2.5 cursor-pointer hover:text-white">SOS${sIcon('sos')}</th>
+          <th onclick="sortRankingsBy('mode_rk')" class="cursor-pointer hover:text-white text-left">${rkLbl}${sIcon('mode_rk')}</th>
+          <th onclick="sortRankingsBy('team')" class="cursor-pointer hover:text-white text-left">Team${sIcon('team')}</th>
+          <th onclick="sortRankingsBy('conf_short')" class="cursor-pointer hover:text-white text-left">Conf${sIcon('conf_short')}</th>
+          <th onclick="sortRankingsBy('mode_tempo')" class="cursor-pointer hover:text-white text-right">${tempoLbl}${sIcon('mode_tempo')}</th>
+          <th onclick="sortRankingsBy('efg_pct')" class="cursor-pointer hover:text-white text-right">eFG%${sIcon('efg_pct')}</th>
+          <th onclick="sortRankingsBy('tov_pct')" class="cursor-pointer hover:text-white text-right">TOV%${sIcon('tov_pct')}</th>
+          <th onclick="sortRankingsBy('orb_pct')" class="cursor-pointer hover:text-white text-right">ORB%${sIcon('orb_pct')}</th>
+          <th onclick="sortRankingsBy('ftr')" class="cursor-pointer hover:text-white text-right">FTr${sIcon('ftr')}</th>
+          <th onclick="sortRankingsBy('opp_efg_pct')" class="cursor-pointer hover:text-white text-right">Opp eFG%${sIcon('opp_efg_pct')}</th>
+          <th onclick="sortRankingsBy('opp_tov_pct')" class="cursor-pointer hover:text-white text-right">Opp TOV%${sIcon('opp_tov_pct')}</th>
+          <th onclick="sortRankingsBy('adj_net_ff')" class="cursor-pointer hover:text-white text-right">Adj FF${sIcon('adj_net_ff')}</th>
+          <th onclick="sortRankingsBy('srs')" class="cursor-pointer hover:text-white text-right">SRS${sIcon('srs')}</th>
+          <th onclick="sortRankingsBy('sos')" class="cursor-pointer hover:text-white text-right">SOS${sIcon('sos')}</th>
         </tr>`;
         body.innerHTML = list.map(t => `<tr onclick="openTeamModalByName('${escJs(t.team)}')" class="hover:bg-slate-800/70 cursor-pointer transition">
-          <td class="py-2.5 px-3 mono-num font-bold text-white">#${t.mode_rk}</td>
-          <td class="py-2.5 px-3">${teamCellHtml(t)}</td>
-          <td class="py-2.5 px-2.5 text-xs text-slate-400 mono-num">${esc(t.conf_short)}</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-200">${t.mode_tempo.toFixed(1)}</td>
-          <td class="py-2.5 px-2.5 mono-num text-emerald-300">${t.efg_pct.toFixed(1)}%</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.tov_pct.toFixed(1)}%</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.orb_pct.toFixed(1)}%</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.ftr.toFixed(1)}%</td>
-          <td class="py-2.5 px-2.5 mono-num text-sky-300">${t.opp_efg_pct.toFixed(1)}%</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.opp_tov_pct.toFixed(1)}%</td>
-          <td class="py-2.5 px-2.5 mono-num font-semibold text-orange-300">${t.adj_net_ff.toFixed(2)}</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.srs.toFixed(2)}</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.sos.toFixed(2)}</td>
+          <td class="mono-num font-bold text-white">#${t.mode_rk}</td>
+          <td>${teamCellHtml(t)}</td>
+          <td class="text-slate-400 mono-num">${esc(t.conf_short)}</td>
+          <td class="mono-num text-right text-slate-200">${t.mode_tempo.toFixed(1)}</td>
+          <td class="mono-num text-right text-emerald-300">${t.efg_pct.toFixed(1)}%</td>
+          <td class="mono-num text-right text-slate-300">${t.tov_pct.toFixed(1)}%</td>
+          <td class="mono-num text-right text-slate-300">${t.orb_pct.toFixed(1)}%</td>
+          <td class="mono-num text-right text-slate-300">${t.ftr.toFixed(1)}%</td>
+          <td class="mono-num text-right text-sky-300">${t.opp_efg_pct.toFixed(1)}%</td>
+          <td class="mono-num text-right text-slate-300">${t.opp_tov_pct.toFixed(1)}%</td>
+          <td class="mono-num text-right font-semibold text-orange-300">${t.adj_net_ff.toFixed(2)}</td>
+          <td class="mono-num text-right text-slate-300">${t.srs.toFixed(2)}</td>
+          <td class="mono-num text-right text-slate-300">${t.sos.toFixed(2)}</td>
         </tr>`).join('');
       } else {
         head.innerHTML = `<tr>
-          <th onclick="sortRankingsBy('mode_rk')" class="py-3 px-3 cursor-pointer hover:text-white">${rkLbl}${sIcon('mode_rk')}</th>
-          <th onclick="sortRankingsBy('team')" class="py-3 px-3 cursor-pointer hover:text-white">Team${sIcon('team')}</th>
-          <th onclick="sortRankingsBy('ppg')" class="py-3 px-2.5 cursor-pointer hover:text-white">PPG${sIcon('ppg')}</th>
-          <th onclick="sortRankingsBy('opp_ppg')" class="py-3 px-2.5 cursor-pointer hover:text-white">Opp PPG${sIcon('opp_ppg')}</th>
-          <th onclick="sortRankingsBy('pd')" class="py-3 px-2.5 cursor-pointer hover:text-white">Margin${sIcon('pd')}</th>
-          <th onclick="sortRankingsBy('fg_pct')" class="py-3 px-2.5 cursor-pointer hover:text-white">FG%${sIcon('fg_pct')}</th>
-          <th onclick="sortRankingsBy('three_pct')" class="py-3 px-2.5 cursor-pointer hover:text-white">3P%${sIcon('three_pct')}</th>
-          <th onclick="sortRankingsBy('ft_pct')" class="py-3 px-2.5 cursor-pointer hover:text-white">FT%${sIcon('ft_pct')}</th>
-          <th onclick="sortRankingsBy('trb')" class="py-3 px-2.5 cursor-pointer hover:text-white">TRB${sIcon('trb')}</th>
-          <th onclick="sortRankingsBy('ast')" class="py-3 px-2.5 cursor-pointer hover:text-white">AST${sIcon('ast')}</th>
-          <th onclick="sortRankingsBy('avg_ht')" class="py-3 px-2.5 cursor-pointer hover:text-white">Avg Ht"${sIcon('avg_ht')}</th>
-          <th onclick="sortRankingsBy('exp')" class="py-3 px-2.5 cursor-pointer hover:text-white">Exp${sIcon('exp')}</th>
-          <th onclick="sortRankingsBy('continuity')" class="py-3 px-2.5 cursor-pointer hover:text-white">Cont%${sIcon('continuity')}</th>
+          <th onclick="sortRankingsBy('mode_rk')" class="cursor-pointer hover:text-white text-left">${rkLbl}${sIcon('mode_rk')}</th>
+          <th onclick="sortRankingsBy('team')" class="cursor-pointer hover:text-white text-left">Team${sIcon('team')}</th>
+          <th onclick="sortRankingsBy('ppg')" class="cursor-pointer hover:text-white text-right">PPG${sIcon('ppg')}</th>
+          <th onclick="sortRankingsBy('opp_ppg')" class="cursor-pointer hover:text-white text-right">Opp${sIcon('opp_ppg')}</th>
+          <th onclick="sortRankingsBy('pd')" class="cursor-pointer hover:text-white text-right">Margin${sIcon('pd')}</th>
+          <th onclick="sortRankingsBy('fg_pct')" class="cursor-pointer hover:text-white text-right">FG%${sIcon('fg_pct')}</th>
+          <th onclick="sortRankingsBy('three_pct')" class="cursor-pointer hover:text-white text-right">3P%${sIcon('three_pct')}</th>
+          <th onclick="sortRankingsBy('ft_pct')" class="cursor-pointer hover:text-white text-right">FT%${sIcon('ft_pct')}</th>
+          <th onclick="sortRankingsBy('trb')" class="cursor-pointer hover:text-white text-right">TRB${sIcon('trb')}</th>
+          <th onclick="sortRankingsBy('ast')" class="cursor-pointer hover:text-white text-right">AST${sIcon('ast')}</th>
+          <th onclick="sortRankingsBy('avg_ht')" class="cursor-pointer hover:text-white text-right">Ht"${sIcon('avg_ht')}</th>
+          <th onclick="sortRankingsBy('exp')" class="cursor-pointer hover:text-white text-right">Exp${sIcon('exp')}</th>
+          <th onclick="sortRankingsBy('continuity')" class="cursor-pointer hover:text-white text-right">Cont%${sIcon('continuity')}</th>
         </tr>`;
         body.innerHTML = list.map(t => `<tr onclick="openTeamModalByName('${escJs(t.team)}')" class="hover:bg-slate-800/70 cursor-pointer transition">
-          <td class="py-2.5 px-3 mono-num font-bold text-white">#${t.mode_rk}</td>
-          <td class="py-2.5 px-3">${teamCellHtml(t)}</td>
-          <td class="py-2.5 px-2.5 mono-num text-emerald-300">${t.ppg.toFixed(1)}</td>
-          <td class="py-2.5 px-2.5 mono-num text-sky-300">${t.opp_ppg.toFixed(1)}</td>
-          <td class="py-2.5 px-2.5 mono-num font-semibold ${t.pd >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${t.pd >= 0 ? '+' : ''}${t.pd.toFixed(1)}</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.fg_pct.toFixed(1)}%</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.three_pct.toFixed(1)}%</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.ft_pct.toFixed(1)}%</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.trb.toFixed(1)}</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.ast.toFixed(1)}</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.avg_ht ? t.avg_ht.toFixed(2) + '"' : '-'}</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.exp != null ? t.exp.toFixed(2) : '-'}</td>
-          <td class="py-2.5 px-2.5 mono-num text-slate-300">${t.continuity != null ? t.continuity.toFixed(1) + '%' : '-'}</td>
+          <td class="mono-num font-bold text-white">#${t.mode_rk}</td>
+          <td>${teamCellHtml(t)}</td>
+          <td class="mono-num text-right text-emerald-300">${t.ppg.toFixed(1)}</td>
+          <td class="mono-num text-right text-sky-300">${t.opp_ppg.toFixed(1)}</td>
+          <td class="mono-num text-right font-semibold ${t.pd >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${t.pd >= 0 ? '+' : ''}${t.pd.toFixed(1)}</td>
+          <td class="mono-num text-right text-slate-300">${t.fg_pct.toFixed(1)}%</td>
+          <td class="mono-num text-right text-slate-300">${t.three_pct.toFixed(1)}%</td>
+          <td class="mono-num text-right text-slate-300">${t.ft_pct.toFixed(1)}%</td>
+          <td class="mono-num text-right text-slate-300">${t.trb.toFixed(1)}</td>
+          <td class="mono-num text-right text-slate-300">${t.ast.toFixed(1)}</td>
+          <td class="mono-num text-right text-slate-300">${t.avg_ht ? t.avg_ht.toFixed(2) + '"' : '-'}</td>
+          <td class="mono-num text-right text-slate-300">${t.exp != null ? t.exp.toFixed(2) : '-'}</td>
+          <td class="mono-num text-right text-slate-300">${t.continuity != null ? t.continuity.toFixed(1) + '%' : '-'}</td>
         </tr>`).join('');
       }
     }
