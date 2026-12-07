@@ -1,3 +1,5 @@
-2026/12/05-09:44:17.453 c446e5 Reusing MANIFEST /Users/alexvazquez/Coding/cbb_stats/playwright_profile/Default/Local Storage/leveldb/MANIFEST-000001
-2026/12/05-09:44:17.454 c446e5 Recovering log #4
-2026/12/05-09:44:17.454 c446e5 Reusing old log /Users/alexvazquez/Coding/cbb_stats/playwright_profile/Default/Local Storage/leveldb/000004.log 
+2026/12/06-11:15:49.166 ccc967 Reusing MANIFEST /Users/alexvazquez/Coding/cbb_stats/playwright_profile/Default/Local Storage/leveldb/MANIFEST-000001
+2026/12/06-11:15:49.168 ccc967 Recovering log #4
+2026/12/06-11:15:49.169 ccc967 Level-0 table #6: started
+2026/12/06-11:15:49.172 ccc967 Level-0 table #6: 35800 bytes OK
+2026/12/06-11:15:49.173 ccc967 Delete type=0 #4
