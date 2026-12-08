@@ -732,44 +732,56 @@
     {
       "t1": "alabama state",
       "t2": "oklahoma",
-      "s1": null,
-      "s2": null,
+      "s1": 45,
+      "s2": 86,
       "models": {
         "Live Morey Z": {
           "wp1": 0.0281,
           "wp2": 0.9718,
           "ps1": 71,
-          "ps2": 99
+          "ps2": 99,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.0102,
           "wp2": 0.9898,
           "ps1": 64,
-          "ps2": 98
+          "ps2": 98,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.0134,
           "wp2": 0.9865,
           "ps1": 66,
-          "ps2": 99
+          "ps2": 99,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.0089,
           "wp2": 0.9911,
           "ps1": 64,
-          "ps2": 98
+          "ps2": 98,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.05,
           "wp2": 0.95,
           "ps1": 69,
-          "ps2": 92
+          "ps2": 92,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Base": {
           "wp1": 0.24,
           "wp2": 0.76,
           "ps1": 64,
-          "ps2": 73
+          "ps2": 73,
+          "acc": "TEAM",
+          "cert": "75%+"
         }
       }
     }
