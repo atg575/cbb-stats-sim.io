@@ -536,6 +536,8 @@ def extract_simulations(sim_path, match_team=None):
 
 
 BRACKET_ALIASES = {
+    "unc-wilimington": "UNC Wilmington",
+    "unc wilimington": "UNC Wilmington",
     "north carolina state": "N.C. State",
     "umkc": "Kansas City",
     "detroit": "Detroit Mercy",
@@ -852,7 +854,9 @@ def build_team_matcher(teams):
             if hit:
                 return hit
 
-        stripped = re.sub(r"[^a-z0-9 ]+", "", low).strip()
+        stripped = re.sub(r"[^a-z0-9 ]+", "", low.replace("-", " ")).strip()
+        stripped = re.sub(r"\s+", " ", stripped)
+        
         if len(stripped) >= 5:
             close = difflib.get_close_matches(stripped, all_keys, n=1, cutoff=0.94)
             if close:
@@ -1365,7 +1369,7 @@ def attach_team_logos(teams, prev_teams=None):
         if t["team"] in prev_logo_map:
             t["logo"] = prev_logo_map[t["team"]]
 
-    if os.environ.get("SKIP_BRACKETOLOGY_SYNC") == "1":
+    if os.environ.get("SKIP_BRACKETOLOGY_SYNC") == "1" and len(prev_logo_map) >= 300:
         return
 
     try:
@@ -1720,6 +1724,21 @@ def main():
                 prev_json = json.load(f)
         except Exception:
             prev_json = {}
+    if os.path.isfile(args.out):
+        try:
+            with open(args.out, "r", encoding="utf-8") as f:
+                prev_json = json.load(f)
+        except Exception:
+            try:
+                head_raw = subprocess.check_output(
+                    ["git", "show", "HEAD:docs/data.json"],
+                    cwd=base_dir,
+                    stderr=subprocess.DEVNULL,
+                    text=True,
+                )
+                prev_json = json.loads(head_raw)
+            except Exception:
+                prev_json = {}
     existing_ext = prev_json.get("external_bracketology", {})
     existing_rankings = prev_json.get("external_rankings", {})
 
