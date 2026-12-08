@@ -2,7 +2,15 @@ import os
 import subprocess
 import sys
 
+def sync_remote_before_pull():
+    print("Syncing overnight GitHub Actions commits (git pull --rebase)...")
+    res = subprocess.run(["git", "pull", "--rebase", "origin", "main"])
+    if res.returncode != 0:
+        print("ERROR: git pull --rebase failed. Commit or stash local changes first.")
+        sys.exit(1)
+
 def run_master_scraper():
+    sync_remote_before_pull()
     scripts = [
         "kenpom_puller.py",
         "height_puller.py",
