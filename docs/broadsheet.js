@@ -8,6 +8,7 @@
     'ratings.html',
     'models.html',
     'climate.html',
+    'simulator.html',
     'bracket.html'
   ];
 
@@ -16,7 +17,8 @@
     { href: 'schedule.html', label: 'Schedule' },
     { href: 'ratings.html', label: 'Power Ratings' },
     { href: 'models.html', label: 'Model Performance' },
-    { href: 'climate.html', label: 'Climate & Lab' },
+    { href: 'climate.html', label: 'Climate' },
+    { href: 'simulator.html', label: 'Matchup Lab' },
     { href: 'bracket.html', label: 'Bracketology' }
   ];
 
@@ -57,12 +59,17 @@
       sub: '6 simulation engines audited across 10 confidence tiers, cross-model agreement cohorts & historical game logs.'
     },
     'climate.html': {
-      code: 'Section C • Climate & Matchup Lab',
-      title: 'National Landscape & Monte Carlo Lab',
-      sub: 'Conference power hierarchy, rank stock watch, injury deltas & live custom head-to-head simulations.'
+      code: 'Section C • National Climate',
+      title: 'National Landscape & Momentum',
+      sub: 'Conference power hierarchy, 7-day rank stock watch & roster availability injury deltas.'
+    },
+    'simulator.html': {
+      code: 'Section D • Matchup Lab',
+      title: 'Head-to-Head Monte Carlo Simulator',
+      sub: 'Live custom 6-model Monte Carlo matchup engine & tale of the tape across all 365 Division I teams.'
     },
     'bracket.html': {
-      code: 'Section D • 2027 Bracketology',
+      code: 'Section E • 2027 Bracketology',
       title: '76-Team NCAA Tournament Projection',
       sub: 'Interactive 4-region visual bracket, Dayton Opening Round, bubble cutline & national bracketologist comparison.'
     }
