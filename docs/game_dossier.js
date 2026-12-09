@@ -27,18 +27,18 @@
 
   // Unadjusted box-score / Four-Factor metrics that map 1-to-1 between single-game box scores and data.json season averages
   const POPPER_SPECS = [
-    { key: 'efg_pct',     label: 'Shooting (eFG%)',        dir: 'desc', unit: '%',  weight: 1.35, gameKey: 'efgPct' },
-    { key: 'three_pct',   label: '3-Point Shooting',       dir: 'desc', unit: '%',  weight: 1.15, gameKey: 'threePct', minAttKey: 'tpa', minAtt: 8 },
-    { key: 'two_pct',     label: '2-Point Efficiency',     dir: 'desc', unit: '%',  weight: 1.10, gameKey: 'twoPct',   minAttKey: 'twoPa', minAtt: 10 },
-    { key: 'ft_pct',      label: 'Free Throw %',           dir: 'desc', unit: '%',  weight: 0.85, gameKey: 'ftPct',    minAttKey: 'fta', minAtt: 8 },
-    { key: 'tov_pct',     label: 'Ball Security (TOV%)',   dir: 'asc',  unit: '%',  weight: 1.25, gameKey: 'tovPct' },
-    { key: 'orb_pct',     label: 'Off. Rebounding %',      dir: 'desc', unit: '%',  weight: 1.15, gameKey: 'orbPct' },
-    { key: 'ftr',         label: 'Free Throw Rate (FTr)',  dir: 'desc', unit: '%',  weight: 0.95, gameKey: 'ftr' },
-    { key: 'opp_efg_pct', label: 'Shot Defense (Opp eFG%)',dir: 'asc',  unit: '%',  weight: 1.30, gameKey: 'oppEfgPct' },
-    { key: 'opp_tov_pct', label: 'Forced TOV%',            dir: 'desc', unit: '%',  weight: 1.15, gameKey: 'oppTovPct' },
-    { key: 'ast',         label: 'Ball Movement (AST)',    dir: 'desc', unit: '',   weight: 0.85, gameKey: 'ast' },
-    { key: 'trb',         label: 'Glass Control (REB)',    dir: 'desc', unit: '',   weight: 0.90, gameKey: 'trb' },
-    { key: 'ppg',         label: 'Scoring Output (PTS)',   dir: 'desc', unit: '',   weight: 0.80, gameKey: 'pts' }
+    { key: 'efg_pct',     family: 'shooting',   label: 'Shooting (eFG%)',         dir: 'desc', unit: '%', weight: 1.35, gameKey: 'efgPct',    gameSpread: 2.2 },
+    { key: 'three_pct',   family: 'shooting',   label: '3-Point Shooting',        dir: 'desc', unit: '%', weight: 1.15, gameKey: 'threePct',  gameSpread: 2.7, minAttKey: 'tpa', minAtt: 8 },
+    { key: 'two_pct',     family: 'shooting',   label: '2-Point Efficiency',      dir: 'desc', unit: '%', weight: 1.10, gameKey: 'twoPct',    gameSpread: 2.3, minAttKey: 'twoPa', minAtt: 10 },
+    { key: 'ft_pct',      family: 'freethrows', label: 'Free Throw %',            dir: 'desc', unit: '%', weight: 0.85, gameKey: 'ftPct',     gameSpread: 2.5, minAttKey: 'fta', minAtt: 8 },
+    { key: 'tov_pct',     family: 'turnovers',  label: 'Ball Security (TOV%)',    dir: 'asc',  unit: '%', weight: 1.25, gameKey: 'tovPct',    gameSpread: 2.5 },
+    { key: 'orb_pct',     family: 'rebounding', label: 'Off. Rebounding %',       dir: 'desc', unit: '%', weight: 1.15, gameKey: 'orbPct',    gameSpread: 2.1 },
+    { key: 'ftr',         family: 'freethrows', label: 'Free Throw Rate (FTr)',   dir: 'desc', unit: '%', weight: 0.95, gameKey: 'ftr',       gameSpread: 2.2 },
+    { key: 'opp_efg_pct', family: 'defense',    label: 'Shot Defense (Opp eFG%)', dir: 'asc',  unit: '%', weight: 1.30, gameKey: 'oppEfgPct', gameSpread: 2.2 },
+    { key: 'opp_tov_pct', family: 'turnovers',  label: 'Forced TOV%',             dir: 'desc', unit: '%', weight: 1.15, gameKey: 'oppTovPct', gameSpread: 2.5 },
+    { key: 'ast',         family: 'playmaking', label: 'Ball Movement (AST)',     dir: 'desc', unit: '',  weight: 0.85, gameKey: 'ast',       gameSpread: 1.9 },
+    { key: 'trb',         family: 'rebounding', label: 'Glass Control (REB)',     dir: 'desc', unit: '',  weight: 0.90, gameKey: 'trb',       gameSpread: 2.0 },
+    { key: 'ppg',         family: 'scoring',    label: 'Scoring Output (PTS)',    dir: 'desc', unit: '',  weight: 0.80, gameKey: 'pts',       gameSpread: 1.7 }
   ];
 
   const esc = (s) => String(s ?? '')
@@ -375,6 +375,22 @@
     }
     const raw = Math.round(((worse + 0.5 * ties) / vals.length) * 100);
     return Math.max(1, Math.min(99, raw));
+  }
+
+  function normCdf(z) {
+    const t = 1 / (1 + 0.2316419 * Math.abs(z));
+    const d = 0.3989422804014327 * Math.exp((-z * z) / 2);
+    const p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    return z >= 0 ? 1 - p : p;
+  }
+
+  function computeSingleGamePercentile(value, spec) {
+    const dist = STATE.statDist.get(spec.key);
+    if (!dist || typeof value !== 'number' || isNaN(value)) return 50;
+    const gameStd = Math.max(0.75, dist.std * (spec.gameSpread || 2.0));
+    const sign = spec.dir === 'desc' ? 1 : -1;
+    const z = ((value - dist.mean) * sign) / gameStd;
+    return Math.max(1, Math.min(99, Math.round(normCdf(z) * 100)));
   }
 
   function findTeamObj(name) {
@@ -761,25 +777,30 @@
 
       const dist = STATE.statDist.get(spec.key);
       if (!dist) return;
+      const gameStd = Math.max(0.75, dist.std * (spec.gameSpread || 2.0));
       const seasonAvg = (teamObj && typeof teamObj[spec.key] === 'number' && teamObj[spec.key] > 0)
         ? teamObj[spec.key]
         : dist.mean;
       const seasonRk = ranks[spec.key] || null;
-      const gamePctile = computeNationalPercentile(gameVal, spec.key);
+      const gamePctile = computeSingleGamePercentile(gameVal, spec);
 
       const sign = spec.dir === 'desc' ? 1 : -1;
       const rawDelta = gameVal - seasonAvg;
       const favorableDelta = rawDelta * sign;
-      const zVsSelf = favorableDelta / dist.std;
-      const zVsOpp = (typeof oppGameVal === 'number' ? (gameVal - oppGameVal) * sign : 0) / dist.std;
-      const zVsNat = ((gameVal - dist.mean) * sign) / dist.std;
+      const zVsSelf = favorableDelta / gameStd;
+      const zVsNat = ((gameVal - dist.mean) * sign) / gameStd;
+      const zVsOpp = (typeof oppGameVal === 'number' ? (gameVal - oppGameVal) * sign : 0) / gameStd;
 
       const orientation = isWinner ? 1 : -1;
-      const impact = orientation * (0.48 * zVsOpp + 0.32 * zVsSelf + 0.20 * zVsNat) * spec.weight;
+      const ownScore = orientation * (0.55 * zVsSelf + 0.45 * zVsNat);
+      let impact = orientation * (0.45 * zVsSelf + 0.30 * zVsNat + 0.25 * zVsOpp) * spec.weight;
+
+      // Require own performance to actually support the narrative (prevents mediocre stats riding opponent blowups)
+      if (ownScore < 0.05) impact -= 1.25;
 
       candidates.push({
         spec, gameVal, seasonAvg, rawDelta, favorableDelta,
-        seasonRk, totalN, gamePctile, impact
+        seasonRk, totalN, gamePctile, ownScore, impact
       });
     });
 
@@ -791,62 +812,99 @@
     const c0 = scorePaperPopperCandidates(stats0, stats1, obj0, winIdx === 0);
     const c1 = scorePaperPopperCandidates(stats1, stats0, obj1, winIdx === 1);
 
-    // Promote mirrored stats appearing in both sides' top 4 into full-width Main Paper Poppers
-    const top0 = c0.slice(0, 4);
-    const top1 = c1.slice(0, 4);
-    const shared = [];
-    const used0 = new Set();
-    const used1 = new Set();
+    const top0 = c0.filter((x) => x.ownScore >= 0.05).slice(0, 5);
+    const top1 = c1.filter((x) => x.ownScore >= 0.05).slice(0, 5);
+    const sharedCandidates = [];
 
+    // 1. Cross-side mirror pairs (e.g., eFG% vs Opp eFG%, TOV% vs Forced TOV%)
     MIRROR_PAIRS.forEach((pair) => {
       for (const [kLeft, kRight] of [[pair.a, pair.b], [pair.b, pair.a]]) {
         const hit0 = top0.find((x) => x.spec.key === kLeft);
         const hit1 = top1.find((x) => x.spec.key === kRight);
-        if (hit0 && hit1 && !used0.has(kLeft) && !used1.has(kRight)) {
-          shared.push({
+        if (hit0 && hit1) {
+          sharedCandidates.push({
             title: pair.title,
             leftItem: hit0,
             rightItem: hit1,
+            families: [hit0.spec.family, hit1.spec.family],
             combinedImpact: hit0.impact + hit1.impact
           });
-          used0.add(kLeft);
-          used1.add(kRight);
         }
       }
     });
 
-    shared.sort((a, b) => b.combinedImpact - a.combinedImpact);
-    const mainShared = shared.slice(0, 2);
+    // 2. Same-stat head-to-head battles where BOTH sides had genuine own-performance swings
+    top0.forEach((hit0) => {
+      const hit1 = top1.find((x) => x.spec.key === hit0.spec.key);
+      if (hit1) {
+        sharedCandidates.push({
+          title: `${hit0.spec.label} Battle`,
+          leftItem: hit0,
+          rightItem: hit1,
+          families: [hit0.spec.family],
+          combinedImpact: hit0.impact + hit1.impact
+        });
+      }
+    });
 
-    // Keep left & right columns strictly unique (no mirrored duplicates between sides)
-    const sideLimit = mainShared.length >= 2 ? 2 : (mainShared.length === 1 ? 2 : 3);
+    sharedCandidates.sort((a, b) => b.combinedImpact - a.combinedImpact);
+
+    const mainShared = [];
+    const used0 = new Set();
+    const used1 = new Set();
+    const sharedFamilies = new Set();
+
+    for (const sh of sharedCandidates) {
+      if (mainShared.length >= 2) break;
+      const k0 = sh.leftItem.spec.key;
+      const k1 = sh.rightItem.spec.key;
+      if (used0.has(k0) || used1.has(k1)) continue;
+      if (sh.families.some((f) => sharedFamilies.has(f))) continue;
+      mainShared.push(sh);
+      used0.add(k0);
+      used1.add(k1);
+      sh.families.forEach((f) => sharedFamilies.add(f));
+    }
+
+    const sideLimit = mainShared.length >= 1 ? 2 : 3;
     const leftSide = [];
     const rightSide = [];
+    const fam0 = new Set(sharedFamilies);
+    const fam1 = new Set(sharedFamilies);
 
-    const pickNext = (pool, ownUsed, oppUsed, targetArr) => {
-      for (const c of pool) {
-        if (targetArr.length >= sideLimit) break;
-        const k = c.spec.key;
-        const mirror = getMirrorKey(k);
-        if (ownUsed.has(k) || (mirror && oppUsed.has(mirror))) continue;
-        targetArr.push(c);
-        ownUsed.add(k);
-      }
+    const isEligible = (c, ownUsed, oppUsed, ownFam) => {
+      const k = c.spec.key;
+      const mirror = getMirrorKey(k);
+      if (ownUsed.has(k) || oppUsed.has(k)) return false;
+      if (mirror && oppUsed.has(mirror)) return false;
+      if (ownFam.has(c.spec.family)) return false;
+      return true;
     };
 
-    // Alternate picks so neither side crowds out the other
+    // Alternate picks across sides so neither side monopolizes a stat/mirror
     for (let round = 0; round < sideLimit; round++) {
       if (leftSide.length < sideLimit) {
-        const nextL = c0.find((c) => !used0.has(c.spec.key) && !(getMirrorKey(c.spec.key) && used1.has(getMirrorKey(c.spec.key))));
-        if (nextL) { leftSide.push(nextL); used0.add(nextL.spec.key); }
+        const nextL = c0.find((c) => isEligible(c, used0, used1, fam0));
+        if (nextL) { leftSide.push(nextL); used0.add(nextL.spec.key); fam0.add(nextL.spec.family); }
       }
       if (rightSide.length < sideLimit) {
-        const nextR = c1.find((c) => !used1.has(c.spec.key) && !(getMirrorKey(c.spec.key) && used0.has(getMirrorKey(c.spec.key))));
-        if (nextR) { rightSide.push(nextR); used1.add(nextR.spec.key); }
+        const nextR = c1.find((c) => isEligible(c, used1, used0, fam1));
+        if (nextR) { rightSide.push(nextR); used1.add(nextR.spec.key); fam1.add(nextR.spec.family); }
       }
     }
-    pickNext(c0, used0, used1, leftSide);
-    pickNext(c1, used1, used0, rightSide);
+
+    // Fallback fill if strict family cap leaves a slot empty
+    const fillSide = (pool, ownUsed, targetArr) => {
+      for (const c of pool) {
+        if (targetArr.length >= sideLimit) break;
+        if (!ownUsed.has(c.spec.key)) {
+          targetArr.push(c);
+          ownUsed.add(c.spec.key);
+        }
+      }
+    };
+    fillSide(c0, used0, leftSide);
+    fillSide(c1, used1, rightSide);
 
     return { mainShared, leftSide, rightSide };
   }

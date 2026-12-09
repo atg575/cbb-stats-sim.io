@@ -228,8 +228,8 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
-            <button id="brk-view-cards-btn" type="button" onclick="setBracketViewMode('cards')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white shadow">📋 Matchup Cards</button>
-            <button id="brk-view-tree-btn" type="button" onclick="setBracketViewMode('tree')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white">🏆 Visual Bracket</button>
+            <button id="brk-view-cards-btn" type="button" onclick="setBracketViewMode('cards')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white shadow">Matchups</button>
+            <button id="brk-view-tree-btn" type="button" onclick="setBracketViewMode('tree')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white">Bracket</button>
           </div>
           <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
             <button id="reg-btn-ALL" type="button" onclick="setBracketRegionView('ALL')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white">All 4 Regions</button>
@@ -334,8 +334,8 @@
             <input id="brk-comp-search" type="text" oninput="renderBracketComparisonTable()" placeholder="Search team or conference..." class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 w-52" />
             <select id="brk-comp-filter" onchange="renderBracketComparisonTable()" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-orange-500">
               <option value="ALL">All Projected &amp; Bubble Teams</option>
-              <option value="BULLISH">📈 Most Bullish (Our Model Higher)</option>
-              <option value="BEARISH">📉 Most Bearish (Our Model Lower)</option>
+              <option value="BULLISH">Most Bullish (Our Model Higher)</option>
+              <option value="BEARISH">Most Bearish (Our Model Lower)</option>
               <option value="DIFF2">Biggest Disagreements (|Δ| ≥ 2)</option>
               <option value="TOP4">Top 4 Seed Lines (Seeds 1–4)</option>
               <option value="OURS_ONLY">In Our 76-Team Field / Out in Source</option>
@@ -1205,13 +1205,13 @@
           <div class="text-[11px] text-slate-400 mono-num">Across ${diffs.length} common teams</div>
         </div>
         <div class="bg-slate-950/70 rounded-xl p-3 border border-emerald-500/30">
-          <div class="text-[10px] font-bold uppercase text-emerald-400">📈 Most Bullish (Our Model Higher)</div>
+          <div class="text-[10px] font-bold uppercase text-emerald-400">Most Bullish (Our Model Higher)</div>
           <div class="text-xs font-bold text-white mt-1 space-y-0.5 mono-num">
             ${bullish.length ? bullish.map(d => `<div>${esc(d.name)}: #${d.ours} vs #${d.theirs} <span class="text-emerald-400">(+${d.delta})</span></div>`).join('') : '<div class="text-slate-400">None</div>'}
           </div>
         </div>
         <div class="bg-slate-950/70 rounded-xl p-3 border border-rose-500/30">
-          <div class="text-[10px] font-bold uppercase text-rose-400">📉 Most Bearish (Our Model Lower)</div>
+          <div class="text-[10px] font-bold uppercase text-rose-400">Most Bearish (Our Model Lower)</div>
           <div class="text-xs font-bold text-white mt-1 space-y-0.5 mono-num">
             ${bearish.length ? bearish.map(d => `<div>${esc(d.name)}: #${d.ours} vs #${d.theirs} <span class="text-rose-400">(${d.delta})</span></div>`).join('') : '<div class="text-slate-400">None</div>'}
           </div>
