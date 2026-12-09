@@ -104,6 +104,80 @@
     .dh-stamp-total { background: #fef3c7; color: #92400e; border: 1px solid #d97706; }
     .dh-stamp-wrong { background: #ffe4e6; color: #9f1239; border: 1px solid #e11d48; }
     .dh-stamp-pending { background: #e8e0ce; color: #4a443b; border: 1px solid #9c917d; }
+  
+  /* Broadsheet Calendar Date Picker Popover (matches Model Performance) */
+    .dp-wrap { position: relative; }
+    .dp-trigger {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+      min-width: 178px; padding: 7px 10px;
+      background: #faf6ec; color: #181512;
+      border: 1px solid rgba(31, 27, 23, 0.42); border-radius: 2px;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .dp-trigger:hover { background: #f3ede0; border-color: #9a3412; }
+    .dp-popover {
+      position: absolute; top: calc(100% + 6px); right: 0; z-index: 60;
+      display: flex; flex-direction: row; width: 452px; max-width: calc(100vw - 32px);
+      background: #faf6ec; color: #181512;
+      border: 1px solid #1f1b17; border-radius: 2px;
+      box-shadow: -4px -3px 0 0 #eae1ce, 0 18px 40px -10px rgba(10, 9, 8, 0.55);
+      overflow: hidden;
+    }
+    .dp-popover.dp-hidden { display: none; }
+    .dp-presets {
+      width: 152px; flex-shrink: 0; padding: 10px;
+      background: #f0e8d6; border-right: 1px solid rgba(31, 27, 23, 0.25);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .dp-section-lbl {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: #6f675b;
+      padding: 2px 6px 4px;
+    }
+    .dp-preset-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      width: 100%; padding: 6px 8px; border: 1px solid transparent; border-radius: 2px;
+      background: transparent; color: #181512; text-align: left;
+      font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: background-color 0.12s ease;
+    }
+    .dp-preset-btn:hover { background: rgba(24, 21, 18, 0.08); }
+    .dp-preset-btn.dp-active { background: #181512; color: #f3ede0; border-color: #181512; }
+    .dp-preset-cnt { font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: 0.72; }
+    .dp-cal { flex: 1; padding: 10px 12px; min-width: 0; }
+    .dp-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .dp-cal-title { font-family: 'Playfair Display', Georgia, serif; font-size: 14px; font-weight: 800; color: #181512; }
+    .dp-nav-btn {
+      width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(31, 27, 23, 0.30); border-radius: 2px;
+      background: #f3ede0; color: #181512; font-family: 'JetBrains Mono', monospace; font-weight: 700;
+      cursor: pointer;
+    }
+    .dp-nav-btn:hover { background: #181512; color: #f3ede0; }
+    .dp-weekdays, .dp-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+    .dp-weekdays span { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #6f675b; padding: 3px 0; }
+    .dp-day {
+      position: relative; height: 32px; border: 1px solid transparent; border-radius: 2px;
+      background: transparent; color: #181512;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .dp-day:hover { background: rgba(154, 52, 18, 0.14); border-color: rgba(154, 52, 18, 0.45); }
+    .dp-day.dp-today { border-color: rgba(154, 52, 18, 0.55); background: rgba(154, 52, 18, 0.08); }
+    .dp-day.dp-selected { background: #9a3412 !important; color: #faf6ec !important; border-color: #7c2d12; font-weight: 800; }
+    .dp-dot { width: 4px; height: 4px; border-radius: 9999px; background: #9a3412; margin-top: 1px; }
+    .dp-day.dp-selected .dp-dot { background: #faf6ec; }
+    .dp-cal-foot {
+      margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(31, 27, 23, 0.18);
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6f675b;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    @media (max-width: 640px) {
+      .dp-popover { flex-direction: column; width: 300px; left: 0; right: auto; }
+      .dp-presets { width: 100%; border-right: none; border-bottom: 1px solid rgba(31, 27, 23, 0.25); }
+    }
   </style>
   <link rel="stylesheet" href="broadsheet.css" />
 </head>
@@ -168,20 +242,20 @@
 
     <!-- DAY-TO-DAY NAVIGATION & FILTER BAR -->
     <section class="bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-800 space-y-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-800 pb-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-800 pb-4">
         <!-- Day Stepper Controls -->
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-prev-day" type="button" onclick="stepScheduleDay(-1)" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-white border border-slate-700 transition" title="Previous Day (Left Arrow)">
-            ◀ Prev Day
+          <button id="btn-prev-day" type="button" onclick="stepScheduleDay(-1)" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-white border border-slate-700 transition" title="Previous Day (Left Arrow)">
+            ◀ Prev
           </button>
 
-          <div class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-center min-w-[215px]">
+          <button type="button" onclick="toggleScheduleDatePicker()" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-center min-w-[205px] hover:border-orange-500/60 transition cursor-pointer" title="Click to open calendar">
             <div id="sched-date-pretty" class="text-sm font-extrabold text-white leading-tight">Loading Date...</div>
             <div id="sched-date-counts" class="text-[10.5px] text-slate-400 mono-num mt-0.5">Syncing slate...</div>
-          </div>
+          </button>
 
-          <button id="btn-next-day" type="button" onclick="stepScheduleDay(1)" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-white border border-slate-700 transition" title="Next Day (Right Arrow)">
-            Next Day ▶
+          <button id="btn-next-day" type="button" onclick="stepScheduleDay(1)" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-white border border-slate-700 transition" title="Next Day (Right Arrow)">
+            Next ▶
           </button>
 
           <button type="button" onclick="jumpToToday()" class="px-2.5 py-2 rounded-lg bg-orange-500 text-white text-xs font-mono font-bold transition">
@@ -189,10 +263,34 @@
           </button>
         </div>
 
-        <!-- Date Dropdown, Status Filter & Team Search -->
+        <!-- Calendar Popover, Status Filter & Team Search -->
         <div class="flex flex-wrap items-center gap-2">
-          <select id="sched-date-select" onchange="selectScheduleDate(this.value)" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white font-mono focus:outline-none">
-          </select>
+          <div id="sched-date-picker-wrap" class="dp-wrap">
+            <button id="sched-date-trigger" type="button" onclick="toggleScheduleDatePicker()" class="dp-trigger" aria-haspopup="dialog" aria-expanded="false">
+              <span id="sched-date-trigger-label">Pick Date</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+
+            <div id="sched-date-popover" class="dp-popover dp-hidden" role="dialog" aria-label="Choose Schedule Date">
+              <div id="sched-dp-presets" class="dp-presets"></div>
+              <div class="dp-cal">
+                <div class="dp-cal-head">
+                  <button type="button" class="dp-nav-btn" onclick="shiftScheduleCalendarMonth(-1)" aria-label="Previous Month">‹</button>
+                  <span id="sched-dp-month-label" class="dp-cal-title">December 2026</span>
+                  <button type="button" class="dp-nav-btn" onclick="shiftScheduleCalendarMonth(1)" aria-label="Next Month">›</button>
+                </div>
+                <div class="dp-weekdays">
+                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                </div>
+                <div id="sched-dp-days" class="dp-days"></div>
+                <div class="dp-cal-foot">
+                  <span>● = simmed slate</span>
+                  <span id="sched-dp-note">Any date clickable</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <select id="sched-status-filter" onchange="renderScheduleDay()" class="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white font-mono focus:outline-none">
             <option value="ALL">All Games</option>
             <option value="UPCOMING">Scheduled / Live Only</option>
@@ -202,17 +300,24 @@
         </div>
       </div>
 
-      <!-- 6-Model Editorial Dot Legend -->
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+      <!-- 6-Model Editorial Dot Legend + Score Key -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
         <div id="sched-model-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-mono"></div>
-        <div class="text-[10.5px] font-mono text-slate-400 flex items-center gap-3 shrink-0">
+        <div class="text-[10.5px] font-mono text-slate-400 flex flex-wrap items-center gap-x-3.5 gap-y-1 shrink-0">
           <span class="inline-flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#9a3412;"></span> Correct Pick
+            <span class="font-semibold" style="color:#78716c; opacity:0.7;">74</span> Projected
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="font-extrabold" style="color:#b91c1c;">68</span> Live
+          </span>
+          <span class="opacity-40">|</span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#9a3412;"></span> Correct
           </span>
           <span class="inline-flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full inline-block border-2" style="border-color:#9a3412;opacity:.55;"></span> Missed
           </span>
-          <span>• Hover dots for details</span>
+          <span>• Hover dots</span>
         </div>
       </div>
     </section>
@@ -282,6 +387,9 @@
     let TEAM_MAP = new Map();
     let AVAILABLE_DATES = [];
     let ACTIVE_DATE = '';
+    let DATE_SIM_COUNTS = {};
+    let SCHED_CAL_YEAR = 2026;
+    let SCHED_CAL_MONTH = 11;
     const ESPN_TIME_CACHE = new Map(); // dateStr -> Map(normPairKey -> { ts, timeLabel, statusText, isLive, isFinal, espnS1, espnS2 })
     const ESPN_DAY_EVENTS = new Map(); // dateStr -> [{ t1, t2, timeInfo }]
     let ESPN_TEAM_INDEX = new Map();
@@ -463,9 +571,20 @@
     }
 
     function initAvailableDates() {
+      DATE_SIM_COUNTS = {};
       const set = new Set();
-      RAW_DATA.games.forEach(g => { if (g.d) set.add(String(g.d).slice(0, 10)); });
-      RAW_DATA.upcoming_games.forEach(g => { if (g.d) set.add(String(g.d).slice(0, 10)); });
+      RAW_DATA.games.forEach(g => {
+        if (!g.d) return;
+        const d = String(g.d).slice(0, 10);
+        set.add(d);
+        DATE_SIM_COUNTS[d] = (DATE_SIM_COUNTS[d] || 0) + 1;
+      });
+      RAW_DATA.upcoming_games.forEach(g => {
+        if (!g.d) return;
+        const d = String(g.d).slice(0, 10);
+        set.add(d);
+        DATE_SIM_COUNTS[d] = (DATE_SIM_COUNTS[d] || 0) + 1;
+      });
       if (RAW_DATA.build_date) set.add(String(RAW_DATA.build_date).slice(0, 10));
       AVAILABLE_DATES = Array.from(set).sort();
 
@@ -479,27 +598,104 @@
         ACTIVE_DATE = AVAILABLE_DATES[AVAILABLE_DATES.length - 1] || new Date().toLocaleDateString('en-CA');
       }
 
-      syncDateDropdown();
+      const [ay, am] = ACTIVE_DATE.split('-').map(Number);
+      SCHED_CAL_YEAR = ay;
+      SCHED_CAL_MONTH = am - 1;
+      syncScheduleDateTrigger();
     }
 
-    function syncDateDropdown() {
-      const sel = document.getElementById('sched-date-select');
-      if (!sel) return;
-      const datesDesc = [...new Set([...AVAILABLE_DATES, ACTIVE_DATE])].sort().reverse();
-      sel.innerHTML = datesDesc.map(d => {
-        const fin = RAW_DATA.games.filter(g => String(g.d || '').startsWith(d)).length;
-        const up = RAW_DATA.upcoming_games.filter(g => String(g.d || '').startsWith(d)).length;
-        const tag = d === RAW_DATA.build_date ? ' (Today)' : '';
-        return `<option value="${esc(d)}">${esc(d)}${tag} • ${up + fin} G</option>`;
+    function syncScheduleDateTrigger() {
+      const lbl = document.getElementById('sched-date-trigger-label');
+      if (!lbl) return;
+      const m = String(ACTIVE_DATE || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const shortLbl = m
+        ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+        : ACTIVE_DATE;
+      const todayTag = ACTIVE_DATE === RAW_DATA.build_date ? ' (Today)' : '';
+      lbl.textContent = `${shortLbl}${todayTag}`;
+    }
+
+    function renderScheduleDatePicker() {
+      const presetsEl = document.getElementById('sched-dp-presets');
+      const monthLbl = document.getElementById('sched-dp-month-label');
+      const daysEl = document.getElementById('sched-dp-days');
+      const noteEl = document.getElementById('sched-dp-note');
+      if (!presetsEl || !daysEl) return;
+
+      const todayIso = RAW_DATA.build_date || new Date().toLocaleDateString('en-CA');
+      const quickDates = [
+        { label: 'Yesterday', iso: shiftIsoDate(todayIso, -1) },
+        { label: 'Today',     iso: todayIso },
+        { label: 'Tomorrow',  iso: shiftIsoDate(todayIso, 1) },
+        { label: '+2 Days',   iso: shiftIsoDate(todayIso, 2) },
+        { label: '+3 Days',   iso: shiftIsoDate(todayIso, 3) }
+      ];
+
+      presetsEl.innerHTML = `<div class="dp-section-lbl">Quick Jump</div>` + quickDates.map(q => {
+        const cnt = DATE_SIM_COUNTS[q.iso] || 0;
+        const active = ACTIVE_DATE === q.iso;
+        return `
+          <button type="button" onclick="selectScheduleDate('${q.iso}')" class="dp-preset-btn ${active ? 'dp-active' : ''}">
+            <span>${q.label}</span>
+            <span class="dp-preset-cnt">${cnt > 0 ? cnt + 'G' : q.iso.slice(5)}</span>
+          </button>
+        `;
       }).join('');
-      sel.value = ACTIVE_DATE;
+
+      const firstOfMonth = new Date(SCHED_CAL_YEAR, SCHED_CAL_MONTH, 1);
+      monthLbl.textContent = firstOfMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      const startDow = firstOfMonth.getDay();
+      const daysInMonth = new Date(SCHED_CAL_YEAR, SCHED_CAL_MONTH + 1, 0).getDate();
+
+      let cells = '';
+      for (let i = 0; i < startDow; i++) cells += `<div></div>`;
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${SCHED_CAL_YEAR}-${String(SCHED_CAL_MONTH + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const cnt = DATE_SIM_COUNTS[iso] || 0;
+        const isSelected = iso === ACTIVE_DATE;
+        const isToday = iso === todayIso;
+        const cls = `${isSelected ? 'dp-selected' : ''} ${isToday && !isSelected ? 'dp-today' : ''}`;
+        const tip = cnt > 0 ? `${iso} • ${cnt} simmed game${cnt === 1 ? '' : 's'}` : `${iso} • View ESPN schedule`;
+        cells += `
+          <button type="button" class="dp-day ${cls}" onclick="selectScheduleDate('${iso}')" title="${tip}">
+            <span>${day}</span>
+            ${cnt > 0 ? '<span class="dp-dot"></span>' : ''}
+          </button>
+        `;
+      }
+      daysEl.innerHTML = cells;
+      if (noteEl) noteEl.textContent = ACTIVE_DATE;
+    }
+
+    function toggleScheduleDatePicker(forceOpen) {
+      const pop = document.getElementById('sched-date-popover');
+      const btn = document.getElementById('sched-date-trigger');
+      if (!pop || !btn) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : pop.classList.contains('dp-hidden');
+      pop.classList.toggle('dp-hidden', !shouldOpen);
+      btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      if (shouldOpen && /^\d{4}-\d{2}-\d{2}$/.test(ACTIVE_DATE)) {
+        const [fy, fm] = ACTIVE_DATE.split('-').map(Number);
+        SCHED_CAL_YEAR = fy;
+        SCHED_CAL_MONTH = fm - 1;
+        renderScheduleDatePicker();
+      }
+    }
+
+    function shiftScheduleCalendarMonth(delta) {
+      SCHED_CAL_MONTH += delta;
+      if (SCHED_CAL_MONTH < 0) { SCHED_CAL_MONTH = 11; SCHED_CAL_YEAR--; }
+      else if (SCHED_CAL_MONTH > 11) { SCHED_CAL_MONTH = 0; SCHED_CAL_YEAR++; }
+      renderScheduleDatePicker();
     }
 
     function selectScheduleDate(isoStr) {
       if (!isoStr) return;
       ACTIVE_DATE = isoStr;
       hideDotHover();
-      syncDateDropdown();
+      toggleScheduleDatePicker(false);
+      syncScheduleDateTrigger();
       renderScheduleDay();
       enrichDateWithEspnTimes(ACTIVE_DATE);
     }
@@ -730,18 +926,20 @@
         && typeof g.timeInfo.liveS1 === 'number' && typeof g.timeInfo.liveS2 === 'number';
       const simHref = `climate.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}#matchup-simulator-card`;
 
+      const isNonD1 = !t1Obj || !t2Obj;
+
       const scoreCell = (actualScore, liveScore, projScore, isWinner) => {
         if (g.completed && typeof actualScore === 'number') {
           return `<span class="mono-num text-sm ${isWinner ? 'font-extrabold text-emerald-400' : 'text-slate-400'}">${actualScore}</span>`;
         }
         if (hasLiveScore) {
           const projHtml = projScore !== null
-            ? `<span class="text-[11px] font-medium" style="color:#78716c; opacity:0.62;" title="Projected score">Proj ${projScore}</span>`
+            ? `<span class="text-xs font-medium" style="color:#78716c; opacity:0.65;" title="Projected score">${projScore}</span>`
             : '';
-          return `<span class="inline-flex items-baseline gap-2 mono-num shrink-0">${projHtml}<span class="text-sm font-extrabold" style="color:#b91c1c;">${liveScore}</span></span>`;
+          return `<span class="inline-flex items-baseline gap-2 mono-num shrink-0">${projHtml}<span class="text-sm font-extrabold" style="color:#b91c1c;" title="Live score">${liveScore}</span></span>`;
         }
         if (projScore !== null) {
-          return `<span class="mono-num text-xs font-medium" style="color:#78716c; opacity:0.65;" title="Projected score">Proj ${projScore}</span>`;
+          return `<span class="mono-num text-sm font-medium" style="color:#78716c; opacity:0.65;" title="Projected score">${projScore}</span>`;
         }
         return `<span class="mono-num text-xs" style="color:#78716c; opacity:0.5;">—</span>`;
       };
@@ -756,10 +954,12 @@
       }
 
       const statusRight = (g.completed && !g.unsimmed)
-      ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${rightCount >= 4 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${rightCount}/${totalModels} Right</span>`
-      : (g.completed && g.unsimmed)
-        ? `<span class="text-[10px] font-mono text-slate-400">Unsimmed</span>`
-        : `<a onclick="event.stopPropagation()" href="${simHref}" class="text-[10.5px] font-mono font-bold text-orange-400 hover:underline">Sim →</a>`;
+        ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${rightCount >= 4 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${rightCount}/${totalModels} Right</span>`
+        : (g.completed && g.unsimmed)
+          ? `<span class="text-[10px] font-mono text-slate-400">${isNonD1 ? 'Non-D1' : 'Unsimmed'}</span>`
+          : isNonD1
+            ? `<span class="text-[10px] font-mono" style="color:#78716c;">Non-D1</span>`
+            : `<a onclick="event.stopPropagation()" href="${simHref}" class="text-[10.5px] font-mono font-bold text-orange-400 hover:underline">Sim →</a>`;
 
       return `
         <article onclick="openScheduleGameDossier('${cardKey}')" class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex flex-col justify-between space-y-2.5 cursor-pointer hover:border-orange-500/60 transition">
@@ -791,23 +991,28 @@
           </div>
 
           <!-- Line & 6-Model Dots Footer -->
-        <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
-          ${g.unsimmed ? `
-            <span class="text-[10px] font-mono italic text-slate-400">No simulation yet</span>
-            <a onclick="event.stopPropagation()" href="${simHref}" class="px-2 py-0.5 rounded bg-orange-500 text-white text-[10px] font-mono font-bold hover:brightness-110 transition shrink-0">
-              Sim on Site →
-            </a>
-          ` : `
-            <div class="text-[10px] font-mono text-slate-400 truncate" title="${esc(spreadStr)} • O/U ${totalStr}">
-              ${g.completed
-                ? `Margin ${Math.abs(g.s1 - g.s2)} • Tot ${g.s1 + g.s2}`
-                : `<strong class="text-white">${esc(spreadStr)}</strong> • O/U ${totalStr}`}
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0" aria-label="Model prediction dots">
-              ${dotsHtml}
-            </div>
-          `}
-        </div>
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+            ${g.unsimmed ? (isNonD1 ? `
+              <span class="text-[10px] font-mono italic text-slate-400">Outside D1 database</span>
+              <button type="button" disabled onclick="event.stopPropagation()" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold cursor-not-allowed shrink-0" style="background:rgba(24,21,18,0.08); color:#78716c; border:1px solid rgba(31,27,23,0.22);">
+                Non-D1 Matchup
+              </button>
+            ` : `
+              <span class="text-[10px] font-mono italic text-slate-400">No simulation yet</span>
+              <a onclick="event.stopPropagation()" href="${simHref}" class="px-2 py-0.5 rounded bg-orange-500 text-white text-[10px] font-mono font-bold hover:brightness-110 transition shrink-0">
+                Sim on Site →
+              </a>
+            `) : `
+              <div class="text-[10px] font-mono text-slate-400 truncate" title="${esc(spreadStr)} • O/U ${totalStr}">
+                ${g.completed
+                  ? `Margin ${Math.abs(g.s1 - g.s2)} • Tot ${g.s1 + g.s2}`
+                  : `<strong class="text-white">${esc(spreadStr)}</strong> • O/U ${totalStr}`}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0" aria-label="Model prediction dots">
+                ${dotsHtml}
+              </div>
+            `}
+          </div>
         </article>
       `;
     }
@@ -1008,6 +1213,13 @@
 
       document.addEventListener('click', (e) => {
         if (!e.target.closest('.pred-dot')) hideDotHover();
+        const wrap = document.getElementById('sched-date-picker-wrap');
+        if (wrap && !wrap.contains(e.target) && !e.target.closest('#sched-date-pretty') && !e.target.closest('#sched-date-counts')) {
+          toggleScheduleDatePicker(false);
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') toggleScheduleDatePicker(false);
       });
 
       const ok = await loadDashboardData();
