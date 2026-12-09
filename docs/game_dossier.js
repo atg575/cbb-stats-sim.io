@@ -733,7 +733,20 @@
   // -------------------------------------------------------------------------
   // 4. "PAPER POPPERS" ENGINE (WINNING / LOSING DRIVERS VS SEASON & COUNTRY)
   // -------------------------------------------------------------------------
-  function buildPaperPoppersForSide(sideStats, oppStats, teamObj, isWinner) {
+  const MIRROR_PAIRS = [
+    { a: 'efg_pct', b: 'opp_efg_pct', title: 'Shooting vs. Shot Defense (eFG%)' },
+    { a: 'tov_pct', b: 'opp_tov_pct', title: 'Turnover Battle (TOV% / Forced TOV%)' }
+  ];
+
+  function getMirrorKey(key) {
+    for (const p of MIRROR_PAIRS) {
+      if (p.a === key) return p.b;
+      if (p.b === key) return p.a;
+    }
+    return null;
+  }
+
+  function scorePaperPopperCandidates(sideStats, oppStats, teamObj, isWinner) {
     if (!sideStats || !oppStats) return [];
     const teamKey = String(teamObj?.team || '').toLowerCase();
     const ranks = STATE.statRanks.get(teamKey) || {};
@@ -756,43 +769,145 @@
 
       const sign = spec.dir === 'desc' ? 1 : -1;
       const rawDelta = gameVal - seasonAvg;
-      const favorableDelta = rawDelta * sign;         // > 0 means played BETTER than own avg
+      const favorableDelta = rawDelta * sign;
       const zVsSelf = favorableDelta / dist.std;
       const zVsOpp = (typeof oppGameVal === 'number' ? (gameVal - oppGameVal) * sign : 0) / dist.std;
       const zVsNat = ((gameVal - dist.mean) * sign) / dist.std;
 
-      // Impact score oriented to explain why the winner won OR why the loser lost
       const orientation = isWinner ? 1 : -1;
       const impact = orientation * (0.48 * zVsOpp + 0.32 * zVsSelf + 0.20 * zVsNat) * spec.weight;
 
       candidates.push({
-        spec,
-        gameVal,
-        seasonAvg,
-        rawDelta,
-        favorableDelta,
-        seasonRk,
-        totalN,
-        gamePctile,
-        impact
+        spec, gameVal, seasonAvg, rawDelta, favorableDelta,
+        seasonRk, totalN, gamePctile, impact
       });
     });
 
-    // Avoid showing duplicate shooting stats if eFG% + 2P% + 3P% all crowd the top 3; keep best diverse drivers
     candidates.sort((a, b) => b.impact - a.impact);
-    const picked = [];
-    for (const c of candidates) {
-      if (picked.length >= 3) break;
-      if (c.impact <= 0.15 && picked.length >= 2) continue;
-      picked.push(c);
-    }
-    if (picked.length < 3) {
-      for (const c of candidates) {
-        if (picked.length >= 3) break;
-        if (!picked.includes(c)) picked.push(c);
+    return candidates;
+  }
+
+  function buildPairedPaperPoppers(stats0, stats1, obj0, obj1, winIdx) {
+    const c0 = scorePaperPopperCandidates(stats0, stats1, obj0, winIdx === 0);
+    const c1 = scorePaperPopperCandidates(stats1, stats0, obj1, winIdx === 1);
+
+    // Promote mirrored stats appearing in both sides' top 4 into full-width Main Paper Poppers
+    const top0 = c0.slice(0, 4);
+    const top1 = c1.slice(0, 4);
+    const shared = [];
+    const used0 = new Set();
+    const used1 = new Set();
+
+    MIRROR_PAIRS.forEach((pair) => {
+      for (const [kLeft, kRight] of [[pair.a, pair.b], [pair.b, pair.a]]) {
+        const hit0 = top0.find((x) => x.spec.key === kLeft);
+        const hit1 = top1.find((x) => x.spec.key === kRight);
+        if (hit0 && hit1 && !used0.has(kLeft) && !used1.has(kRight)) {
+          shared.push({
+            title: pair.title,
+            leftItem: hit0,
+            rightItem: hit1,
+            combinedImpact: hit0.impact + hit1.impact
+          });
+          used0.add(kLeft);
+          used1.add(kRight);
+        }
+      }
+    });
+
+    shared.sort((a, b) => b.combinedImpact - a.combinedImpact);
+    const mainShared = shared.slice(0, 2);
+
+    // Keep left & right columns strictly unique (no mirrored duplicates between sides)
+    const sideLimit = mainShared.length >= 2 ? 2 : (mainShared.length === 1 ? 2 : 3);
+    const leftSide = [];
+    const rightSide = [];
+
+    const pickNext = (pool, ownUsed, oppUsed, targetArr) => {
+      for (const c of pool) {
+        if (targetArr.length >= sideLimit) break;
+        const k = c.spec.key;
+        const mirror = getMirrorKey(k);
+        if (ownUsed.has(k) || (mirror && oppUsed.has(mirror))) continue;
+        targetArr.push(c);
+        ownUsed.add(k);
+      }
+    };
+
+    // Alternate picks so neither side crowds out the other
+    for (let round = 0; round < sideLimit; round++) {
+      if (leftSide.length < sideLimit) {
+        const nextL = c0.find((c) => !used0.has(c.spec.key) && !(getMirrorKey(c.spec.key) && used1.has(getMirrorKey(c.spec.key))));
+        if (nextL) { leftSide.push(nextL); used0.add(nextL.spec.key); }
+      }
+      if (rightSide.length < sideLimit) {
+        const nextR = c1.find((c) => !used1.has(c.spec.key) && !(getMirrorKey(c.spec.key) && used0.has(getMirrorKey(c.spec.key))));
+        if (nextR) { rightSide.push(nextR); used1.add(nextR.spec.key); }
       }
     }
-    return picked;
+    pickNext(c0, used0, used1, leftSide);
+    pickNext(c1, used1, used0, rightSide);
+
+    return { mainShared, leftSide, rightSide };
+  }
+
+  function renderSharedPopperCard(sharedItem, name0, name1, winIdx) {
+    const renderHalf = (item, teamName, isWinSide) => {
+      const { spec, gameVal, seasonAvg, rawDelta, favorableDelta, seasonRk, totalN, gamePctile } = item;
+      const isAbove = rawDelta >= 0;
+      const isGood = favorableDelta >= 0;
+      const deltaStr = `${rawDelta >= 0 ? '+' : ''}${rawDelta.toFixed(1)}${spec.unit}`;
+      const dirWord = Math.abs(rawDelta) < 0.05 ? 'ON AVG' : (isAbove ? 'ABOVE AVG' : 'BELOW AVG');
+      const badgeCls = isGood ? 'gd-stamp-green' : 'gd-stamp-red';
+      const barCol = gamePctile >= 75 ? '#065f46' : (gamePctile <= 25 ? '#9f1239' : '#9a3412');
+      return `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10.5px] gd-mono font-extrabold uppercase ${isWinSide ? 'gd-green' : 'gd-red'} truncate">
+              ${isWinSide ? '▲' : '▼'} ${esc(teamName)} • ${esc(spec.label)}
+            </span>
+            <span class="gd-stamp ${badgeCls}">${isAbove ? '▲' : '▼'} ${deltaStr} ${dirWord}</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2 gd-mono">
+            <div class="flex items-baseline gap-2">
+              <span class="text-xl font-extrabold ${isGood ? 'gd-green' : 'gd-red'}">${fmtStat(gameVal, spec.unit)}</span>
+              <span class="text-[10.5px] gd-sub">vs <strong>${fmtStat(seasonAvg, spec.unit)}</strong> avg</span>
+            </div>
+            <span class="text-[10.5px] font-bold gd-ink shrink-0">
+              Nat'l Avg: ${seasonRk ? '#' + seasonRk : '—'}<span class="gd-muted font-normal">/${totalN}</span>
+            </span>
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[10px] gd-mono">
+              <span class="gd-muted">Game Performance Percentile (vs D1)</span>
+              <span class="font-extrabold" style="color:${barCol};">${ordinal(gamePctile)} Percentile</span>
+            </div>
+            <div class="gd-pct-track">
+              <div class="gd-pct-fill" style="width:${gamePctile}%; background-color:${barCol};"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    };
+
+    const borderStyle = winIdx === 0
+      ? 'border-left: 3px solid var(--gd-green) !important; border-right: 3px solid var(--gd-red) !important;'
+      : 'border-left: 3px solid var(--gd-red) !important; border-right: 3px solid var(--gd-green) !important;';
+
+    return `
+      <div class="gd-popper-card p-3 space-y-2.5" style="${borderStyle}">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[#1f1b17]/20">
+          <span class="text-[10px] gd-mono font-extrabold uppercase tracking-[0.14em] gd-sienna">
+            ★ Main Paper Popper • ${esc(sharedItem.title)}
+          </span>
+          <span class="gd-stamp gd-stamp-sienna">Head-to-Head Swing Driver</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:divide-x md:divide-[#1f1b17]/20">
+          <div>${renderHalf(sharedItem.leftItem, name0, winIdx === 0)}</div>
+          <div class="md:pl-4">${renderHalf(sharedItem.rightItem, name1, winIdx === 1)}</div>
+        </div>
+      </div>
+    `;
   }
 
   function buildPreGamePoppers(tObj, oppObj) {
@@ -1235,14 +1350,18 @@
       `;
     } else if (parsed && parsed.teamStats && hasScores) {
       const winIdx = s1 >= s2 ? 0 : 1;
-      const loseIdx = 1 - winIdx;
-      const winName = winIdx === 0 ? game.t1 : game.t2;
-      const loseName = loseIdx === 0 ? game.t1 : game.t2;
-      const winObj = winIdx === 0 ? t1Obj : t2Obj;
-      const loseObj = loseIdx === 0 ? t1Obj : t2Obj;
+      const { mainShared, leftSide, rightSide } = buildPairedPaperPoppers(
+        parsed.teamStats[0], parsed.teamStats[1], t1Obj, t2Obj, winIdx
+      );
 
-      const winPoppers = buildPaperPoppersForSide(parsed.teamStats[winIdx], parsed.teamStats[loseIdx], winObj, true);
-      const losePoppers = buildPaperPoppersForSide(parsed.teamStats[loseIdx], parsed.teamStats[winIdx], loseObj, false);
+      const leftIsWin = winIdx === 0;
+      const rightIsWin = winIdx === 1;
+      const leftHdr = leftIsWin
+        ? `<span>▲ Keys to Victory • ${esc(game.t1)}</span><span class="gd-muted font-normal">Won ${s1}-${s2}</span>`
+        : `<span>▼ What Cost Them • ${esc(game.t1)}</span><span class="gd-muted font-normal">Lost ${s1}-${s2}</span>`;
+      const rightHdr = rightIsWin
+        ? `<span>▲ Keys to Victory • ${esc(game.t2)}</span><span class="gd-muted font-normal">Won ${s2}-${s1}</span>`
+        : `<span>▼ What Cost Them • ${esc(game.t2)}</span><span class="gd-muted font-normal">Lost ${s2}-${s1}</span>`;
 
       poppersHtml = `
         <section class="space-y-3 gd-rule-b pb-4">
@@ -1254,24 +1373,28 @@
             <span class="text-[10px] gd-mono gd-muted">Season Ranks &amp; Single-Game Percentiles vs. ${STATE.raw?.teams?.length || 365} D1 Teams</span>
           </div>
 
+          ${mainShared.length ? `
+            <div class="space-y-2.5">
+              ${mainShared.map((sh) => renderSharedPopperCard(sh, game.t1, game.t2, winIdx)).join('')}
+            </div>
+          ` : ''}
+
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="space-y-2">
-              <div class="text-[10.5px] gd-mono font-extrabold uppercase tracking-[0.12em] gd-green pb-1 gd-rule-b flex items-center justify-between">
-                <span>▲ Keys to Victory • ${esc(winName)}</span>
-                <span class="gd-muted font-normal">Won ${winIdx === 0 ? s1 + '-' + s2 : s2 + '-' + s1}</span>
+              <div class="text-[10.5px] gd-mono font-extrabold uppercase tracking-[0.12em] ${leftIsWin ? 'gd-green' : 'gd-red'} pb-1 gd-rule-b flex items-center justify-between">
+                ${leftHdr}
               </div>
               <div class="space-y-2">
-                ${winPoppers.map((p) => renderPopperCard(p, true)).join('')}
+                ${leftSide.map((p) => renderPopperCard(p, leftIsWin)).join('')}
               </div>
             </div>
 
             <div class="space-y-2">
-              <div class="text-[10.5px] gd-mono font-extrabold uppercase tracking-[0.12em] gd-red pb-1 gd-rule-b flex items-center justify-between">
-                <span>▼ What Cost Them • ${esc(loseName)}</span>
-                <span class="gd-muted font-normal">Lost ${loseIdx === 0 ? s1 + '-' + s2 : s2 + '-' + s1}</span>
+              <div class="text-[10.5px] gd-mono font-extrabold uppercase tracking-[0.12em] ${rightIsWin ? 'gd-green' : 'gd-red'} pb-1 gd-rule-b flex items-center justify-between">
+                ${rightHdr}
               </div>
               <div class="space-y-2">
-                ${losePoppers.map((p) => renderPopperCard(p, false)).join('')}
+                ${rightSide.map((p) => renderPopperCard(p, rightIsWin)).join('')}
               </div>
             </div>
           </div>

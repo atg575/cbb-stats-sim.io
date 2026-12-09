@@ -283,6 +283,8 @@
     let AVAILABLE_DATES = [];
     let ACTIVE_DATE = '';
     const ESPN_TIME_CACHE = new Map(); // dateStr -> Map(normPairKey -> { ts, timeLabel, statusText, isLive, isFinal, espnS1, espnS2 })
+    const ESPN_DAY_EVENTS = new Map(); // dateStr -> [{ t1, t2, timeInfo }]
+    let ESPN_TEAM_INDEX = new Map();
     let GAME_RENDER_REGISTRY = new Map();
 
     const MODEL_NAMES = ['Live Morey Z', 'Consensus Morey Z', 'Live Log5', 'Consensus Log5', 'Adj. Eff.', 'Base'];
@@ -346,6 +348,14 @@
         };
         ensureAVPollRanks();
         TEAM_MAP = new Map(RAW_DATA.teams.map(t => [t.team.toLowerCase(), t]));
+        ESPN_TEAM_INDEX = new Map();
+        RAW_DATA.teams.forEach(t => {
+          [t.espn_name, t.team, t.warren_name].forEach(alias => {
+            if (!alias) return;
+            ESPN_TEAM_INDEX.set(String(alias).trim().toLowerCase(), t.team);
+            ESPN_TEAM_INDEX.set(normTeamKey(alias), t.team);
+          });
+        });
         if (window.CbbDossier) window.CbbDossier.init(RAW_DATA);
 
         banner.classList.add('hidden');
@@ -504,6 +514,16 @@
       selectScheduleDate(RAW_DATA.build_date || AVAILABLE_DATES[AVAILABLE_DATES.length - 1]);
     }
 
+    function resolveEspnCompetitor(compTeam) {
+      if (!compTeam) return '';
+      const cands = [compTeam.displayName, compTeam.shortDisplayName, compTeam.location].filter(Boolean);
+      for (const c of cands) {
+        const hit = ESPN_TEAM_INDEX.get(c.trim().toLowerCase()) || ESPN_TEAM_INDEX.get(normTeamKey(c));
+        if (hit) return hit;
+      }
+      return compTeam.shortDisplayName || compTeam.location || compTeam.displayName || '';
+    }
+
     async function enrichDateWithEspnTimes(isoDate) {
       if (!isoDate || ESPN_TIME_CACHE.has(isoDate)) return;
       const yyyymmdd = isoDate.replace(/-/g, '');
@@ -513,6 +533,7 @@
         if (!resp.ok) throw new Error();
         const data = await resp.json();
         const map = new Map();
+        const dayEvents = [];
 
         (data.events || []).forEach(ev => {
           const comp = ev.competitions && ev.competitions[0];
@@ -525,51 +546,71 @@
           const detail = st.shortDetail || st.description || '';
           const state = st.state || 'pre'; // 'pre' | 'in' | 'post'
 
-          const c0 = comp.competitors[0];
-          const c1 = comp.competitors[1];
-          const names0 = [c0.team?.location, c0.team?.shortDisplayName, c0.team?.displayName, c0.team?.abbreviation].filter(Boolean).map(normTeamKey);
-          const names1 = [c1.team?.location, c1.team?.shortDisplayName, c1.team?.displayName, c1.team?.abbreviation].filter(Boolean).map(normTeamKey);
+          const awayC = comp.competitors.find(c => c.homeAway === 'away') || comp.competitors[0];
+          const homeC = comp.competitors.find(c => c.homeAway === 'home') || comp.competitors[1];
+          const rawScore = (c) => (state === 'in' || state === 'post') && c?.score != null && c.score !== '' && !isNaN(Number(c.score))
+            ? Number(c.score)
+            : null;
+          const awayScore = rawScore(awayC);
+          const homeScore = rawScore(homeC);
+
+          const aliasesFor = (c) => [c.team?.location, c.team?.shortDisplayName, c.team?.displayName, c.team?.abbreviation].filter(Boolean).map(normTeamKey);
+          const namesA = aliasesFor(awayC);
+          const namesH = aliasesFor(homeC);
+          const scoresByKey = new Map();
+          namesA.forEach(k => scoresByKey.set(k, awayScore));
+          namesH.forEach(k => scoresByKey.set(k, homeScore));
 
           const info = {
-         eventId: String(ev.id || comp.id || ''),
-         ts: isNaN(ts) ? null : ts,
-         timeLabel,
-         statusDetail: detail,
-         isLive: state === 'in',
-         isFinal: state === 'post'
-       };
+            eventId: String(ev.id || comp.id || ''),
+            ts: isNaN(ts) ? null : ts,
+            timeLabel,
+            statusDetail: detail,
+            isLive: state === 'in',
+            isFinal: state === 'post',
+            scoresByKey,
+            liveS1: awayScore,
+            liveS2: homeScore
+          };
 
-          names0.forEach(a => {
-            names1.forEach(b => {
-              const pair = [a, b].sort().join('|');
-              map.set(pair, info);
+          namesA.forEach(a => {
+            namesH.forEach(b => {
+              map.set([a, b].sort().join('|'), info);
             });
           });
+
+          const t1Canon = resolveEspnCompetitor(awayC.team);
+          const t2Canon = resolveEspnCompetitor(homeC.team);
+          if (t1Canon && t2Canon) {
+            dayEvents.push({
+              d: isoDate,
+              t1: t1Canon,
+              t2: t2Canon,
+              unsimmed: true,
+              completed: state === 'post',
+              s1: state === 'post' ? awayScore : null,
+              s2: state === 'post' ? homeScore : null,
+              m: null,
+              timeInfo: info
+            });
+          }
         });
 
         ESPN_TIME_CACHE.set(isoDate, map);
+        ESPN_DAY_EVENTS.set(isoDate, dayEvents);
         if (ACTIVE_DATE === isoDate) renderScheduleDay();
       } catch {
         ESPN_TIME_CACHE.set(isoDate, new Map());
+        ESPN_DAY_EVENTS.set(isoDate, []);
       }
     }
 
     function lookupGameTime(isoDate, g) {
-      // 1. Prefer explicit timestamp/time stored directly in data.json if present
-      if (g.tip_ts || g.time) {
-        const parsedTs = g.tip_ts || Date.parse(`${isoDate} ${g.time}`);
-        return {
-          ts: isNaN(parsedTs) ? null : parsedTs,
-          timeLabel: g.time || (!isNaN(parsedTs) ? new Date(parsedTs).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : ''),
-          statusDetail: g.status || '',
-          isLive: false,
-          isFinal: Boolean(g.completed)
-        };
-      }
-
-      // 2. Match against ESPN scoreboard enrichment cache using team & espn_name aliases
+      if (g.timeInfo) return g.timeInfo;
       const map = ESPN_TIME_CACHE.get(isoDate);
-      if (!map || map.size === 0) return { ts: null, timeLabel: '', statusDetail: '', isLive: false, isFinal: Boolean(g.completed) };
+      if (!map || map.size === 0) {
+        return { ts: null, timeLabel: g.time || '', statusDetail: '', isLive: false, isFinal: Boolean(g.completed), liveS1: null, liveS2: null };
+      }
 
       const t1Obj = TEAM_MAP.get(String(g.t1 || '').toLowerCase());
       const t2Obj = TEAM_MAP.get(String(g.t2 || '').toLowerCase());
@@ -579,10 +620,14 @@
       for (const a of k1s) {
         for (const b of k2s) {
           const hit = map.get([a, b].sort().join('|'));
-          if (hit) return hit;
+          if (hit) {
+            const liveS1 = hit.scoresByKey?.get(a) ?? null;
+            const liveS2 = hit.scoresByKey?.get(b) ?? null;
+            return { ...hit, liveS1, liveS2 };
+          }
         }
       }
-      return { ts: null, timeLabel: '', statusDetail: '', isLive: false, isFinal: Boolean(g.completed) };
+      return { ts: null, timeLabel: g.time || '', statusDetail: '', isLive: false, isFinal: Boolean(g.completed), liveS1: null, liveS2: null };
     }
 
     // -----------------------------------------------------------------------
@@ -681,6 +726,26 @@
       const t1Won = g.completed && g.s1 > g.s2;
       const t2Won = g.completed && g.s2 > g.s1;
 
+      const hasLiveScore = !g.completed && (g.timeInfo.isLive || g.timeInfo.isFinal)
+        && typeof g.timeInfo.liveS1 === 'number' && typeof g.timeInfo.liveS2 === 'number';
+      const simHref = `climate.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}#matchup-simulator-card`;
+
+      const scoreCell = (actualScore, liveScore, projScore, isWinner) => {
+        if (g.completed && typeof actualScore === 'number') {
+          return `<span class="mono-num text-sm ${isWinner ? 'font-extrabold text-emerald-400' : 'text-slate-400'}">${actualScore}</span>`;
+        }
+        if (hasLiveScore) {
+          const projHtml = projScore !== null
+            ? `<span class="text-[11px] font-medium" style="color:#78716c; opacity:0.62;" title="Projected score">Proj ${projScore}</span>`
+            : '';
+          return `<span class="inline-flex items-baseline gap-2 mono-num shrink-0">${projHtml}<span class="text-sm font-extrabold" style="color:#b91c1c;">${liveScore}</span></span>`;
+        }
+        if (projScore !== null) {
+          return `<span class="mono-num text-xs font-medium" style="color:#78716c; opacity:0.65;" title="Projected score">Proj ${projScore}</span>`;
+        }
+        return `<span class="mono-num text-xs" style="color:#78716c; opacity:0.5;">—</span>`;
+      };
+
       let statusLeft = '';
       if (g.completed) {
         statusLeft = `<span class="font-extrabold text-emerald-400">FINAL</span>${g.timeInfo.timeLabel ? ` <span class="text-slate-400">• ${esc(g.timeInfo.timeLabel)}</span>` : ''}`;
@@ -690,9 +755,11 @@
         statusLeft = `<span class="font-bold text-orange-400">${esc(g.timeInfo.timeLabel || 'Time TBD')}</span>`;
       }
 
-      const statusRight = g.completed
-        ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${rightCount >= 4 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${rightCount}/${totalModels} Right</span>`
-        : `<a onclick="event.stopPropagation()" href="climate.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}#matchup-simulator-card" class="text-[10.5px] font-mono font-bold text-orange-400 hover:underline">Sim →</a>`;
+      const statusRight = (g.completed && !g.unsimmed)
+      ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${rightCount >= 4 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${rightCount}/${totalModels} Right</span>`
+      : (g.completed && g.unsimmed)
+        ? `<span class="text-[10px] font-mono text-slate-400">Unsimmed</span>`
+        : `<a onclick="event.stopPropagation()" href="${simHref}" class="text-[10.5px] font-mono font-bold text-orange-400 hover:underline">Sim →</a>`;
 
       return `
         <article onclick="openScheduleGameDossier('${cardKey}')" class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex flex-col justify-between space-y-2.5 cursor-pointer hover:border-orange-500/60 transition">
@@ -710,9 +777,7 @@
                 ${r1 ? `<span class="text-[10px] font-mono text-slate-400 shrink-0">${r1}</span>` : ''}
                 <span class="text-sm ${g.completed ? (t1Won ? 'font-extrabold text-white' : 'font-medium text-slate-400') : 'font-bold text-white'} truncate">${esc(g.t1)}</span>
               </div>
-              <span class="mono-num text-sm ${g.completed ? (t1Won ? 'font-extrabold text-emerald-400' : 'text-slate-400') : 'font-bold text-slate-300'}">
-                ${g.completed ? g.s1 : (ps1 !== null ? ps1 : '—')}
-              </span>
+              ${scoreCell(g.s1, g.timeInfo.liveS1, ps1, t1Won)}
             </div>
 
             <div class="flex items-center justify-between gap-2">
@@ -721,14 +786,18 @@
                 ${r2 ? `<span class="text-[10px] font-mono text-slate-400 shrink-0">${r2}</span>` : ''}
                 <span class="text-sm ${g.completed ? (t2Won ? 'font-extrabold text-white' : 'font-medium text-slate-400') : 'font-bold text-white'} truncate">${esc(g.t2)}</span>
               </div>
-              <span class="mono-num text-sm ${g.completed ? (t2Won ? 'font-extrabold text-emerald-400' : 'text-slate-400') : 'font-bold text-slate-300'}">
-                ${g.completed ? g.s2 : (ps2 !== null ? ps2 : '—')}
-              </span>
+              ${scoreCell(g.s2, g.timeInfo.liveS2, ps2, t2Won)}
             </div>
           </div>
 
           <!-- Line & 6-Model Dots Footer -->
-          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+        <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+          ${g.unsimmed ? `
+            <span class="text-[10px] font-mono italic text-slate-400">No simulation yet</span>
+            <a onclick="event.stopPropagation()" href="${simHref}" class="px-2 py-0.5 rounded bg-orange-500 text-white text-[10px] font-mono font-bold hover:brightness-110 transition shrink-0">
+              Sim on Site →
+            </a>
+          ` : `
             <div class="text-[10px] font-mono text-slate-400 truncate" title="${esc(spreadStr)} • O/U ${totalStr}">
               ${g.completed
                 ? `Margin ${Math.abs(g.s1 - g.s2)} • Tot ${g.s1 + g.s2}`
@@ -737,7 +806,8 @@
             <div class="flex items-center gap-1.5 shrink-0" aria-label="Model prediction dots">
               ${dotsHtml}
             </div>
-          </div>
+          `}
+        </div>
         </article>
       `;
     }
@@ -754,6 +824,19 @@
       let completed = RAW_DATA.games
         .filter(g => String(g.d || '').startsWith(dateStr))
         .map((g, idx) => ({ ...g, completed: true, _origIdx: idx, timeInfo: lookupGameTime(dateStr, g) }));
+
+      const seenPairs = new Set(
+        [...upcoming, ...completed].map(g => [normTeamKey(g.t1), normTeamKey(g.t2)].sort().join('|'))
+      );
+
+      (ESPN_DAY_EVENTS.get(dateStr) || []).forEach((ev, idx) => {
+        const pairKey = [normTeamKey(ev.t1), normTeamKey(ev.t2)].sort().join('|');
+        if (seenPairs.has(pairKey)) return;
+        seenPairs.add(pairKey);
+        const item = { ...ev, _origIdx: 10000 + idx };
+        if (ev.completed) completed.push(item);
+        else upcoming.push(item);
+      });
 
       if (q) {
         const matches = (g) => {

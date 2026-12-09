@@ -1241,29 +1241,65 @@
       const con1 = [...teams].sort((a, b) => a.con_rk - b.con_rk)[0];
       const live1 = [...teams].sort((a, b) => a.live_rk - b.live_rk)[0];
 
-      const majorUpset = slateInfo.slate.find(g => {
-        if (!g.completed) return false;
+      // 1. Score true nationally relevant upsets (excludes tight matchups & mid/low-tier games)
+      const upsetCandidates = [];
+      slateInfo.slate.forEach(g => {
+        if (!g.completed) return;
         const m = g.m && (g.m['Live Morey Z'] || Object.values(g.m)[0]);
         const t1 = TEAM_MAP.get(g.t1.toLowerCase());
         const t2 = TEAM_MAP.get(g.t2.toLowerCase());
-        const winnerIs1 = g.s1 > g.s2;
-        const loser = winnerIs1 ? t2 : t1;
-        const favWp = m ? Math.max(m[0], m[1]) : 50;
-        const favWon = m ? ((m[0] >= m[1] && winnerIs1) || (m[1] > m[0] && !winnerIs1)) : true;
-        return (!favWon && favWp >= 72) || (loser && loser.av_rk <= 10);
-      });
+        if (!t1 || !t2) return;
 
-      const topGame = slateInfo.slate[0] || null;
-      const topG1 = topGame ? TEAM_MAP.get(topGame.t1.toLowerCase()) : null;
-      const topG2 = topGame ? TEAM_MAP.get(topGame.t2.toLowerCase()) : null;
-      const isBlockbuster = topGame && topG1 && topG2 && ((topG1.av_rk <= 25 && topG2.av_rk <= 25) || (Math.min(topG1.av_rk, topG2.av_rk) <= 10 && Math.max(topG1.av_rk, topG2.av_rk) <= 40));
+        const winnerIs1 = g.s1 > g.s2;
+        const winner = winnerIs1 ? t1 : t2;
+        const loser = winnerIs1 ? t2 : t1;
+        const rankGap = winner.av_rk - loser.av_rk; // positive = lower-ranked team won
+        if (rankGap <= 0) return;
+
+        const favWp = m ? Math.max(m[0], m[1]) : 50;
+        const favWon = m ? ((m[0] >= m[1] && winnerIs1) || (m[1] > m[0] && !winnerIs1)) : false;
+        if (favWon) return;
+
+        const isTop10Upset = loser.av_rk <= 10 && (rankGap >= 15 || winner.av_rk > 25) && favWp >= 65;
+        const isTop25Upset = loser.av_rk <= 25 && (rankGap >= 25 || winner.av_rk > 50) && favWp >= 68;
+        const isTop40Stunner = loser.av_rk <= 40 && rankGap >= 45 && favWp >= 82;
+        if (!isTop10Upset && !isTop25Upset && !isTop40Stunner) return;
+
+        const impact = (45 - loser.av_rk) * 3 + Math.min(rankGap, 120) * 0.6 + (favWp - 60) * 1.4;
+        upsetCandidates.push({ g, winner, loser, favWp, impact });
+      });
+      upsetCandidates.sort((a, b) => b.impact - a.impact);
+      const majorUpset = upsetCandidates[0] || null;
+
+      // 2. Score marquee / championship-race matchups (completed or upcoming)
+      const marqueeCandidates = [];
+      slateInfo.slate.forEach(g => {
+        const t1 = TEAM_MAP.get(g.t1.toLowerCase());
+        const t2 = TEAM_MAP.get(g.t2.toLowerCase());
+        if (!t1 || !t2) return;
+        const lo = Math.min(t1.av_rk, t2.av_rk);
+        const hi = Math.max(t1.av_rk, t2.av_rk);
+        const sameConf = Boolean(t1.conf && t1.conf === t2.conf);
+
+        const isTop25Clash = lo <= 25 && hi <= 25;
+        const isTop10Test = lo <= 10 && hi <= 45;
+        const isConfRaceClash = sameConf && lo <= 35 && hi <= 65;
+        if (!isTop25Clash && !isTop10Test && !isConfRaceClash) return;
+
+        let score = (200 - (lo + hi)) + (isTop25Clash ? 45 : 0) + (isConfRaceClash ? 20 : 0);
+        if (g.completed && Math.abs(g.s1 - g.s2) <= 6) score += 25; // reward close thrillers
+        if (g.completed) score += 10;
+        marqueeCandidates.push({ g, t1, t2, sameConf, isTop25Clash, score });
+      });
+      marqueeCandidates.sort((a, b) => b.score - a.score);
+      const headliner = marqueeCandidates[0] || null;
 
       const bigFaller = [...teams]
-        .filter(t => typeof t.av_rk_delta === 'number' && t.av_rk_delta <= -4 && (t.av_rk <= 75 || (t.av_rk + t.av_rk_delta) <= 45))
+        .filter(t => typeof t.av_rk_delta === 'number' && t.av_rk_delta <= -5 && (t.av_rk <= 45 || (t.av_rk + t.av_rk_delta) <= 25))
         .sort((a, b) => a.av_rk_delta - b.av_rk_delta)[0];
 
       const bigRiser = [...teams]
-        .filter(t => typeof t.av_rk_delta === 'number' && t.av_rk_delta >= 5 && t.av_rk <= 50)
+        .filter(t => typeof t.av_rk_delta === 'number' && t.av_rk_delta >= 5 && t.av_rk <= 35)
         .sort((a, b) => b.av_rk_delta - a.av_rk_delta)[0];
 
       const lastIn = bubble.lastFourIn[bubble.lastFourIn.length - 1];
@@ -1278,39 +1314,58 @@
       }
 
       if (majorUpset) {
-        const wTeam = majorUpset.s1 > majorUpset.s2 ? majorUpset.t1 : majorUpset.t2;
-        const lTeam = majorUpset.s1 > majorUpset.s2 ? majorUpset.t2 : majorUpset.t1;
-        const lObj = TEAM_MAP.get(lTeam.toLowerCase());
-        const wScore = Math.max(majorUpset.s1, majorUpset.s2);
-        const lScore = Math.min(majorUpset.s1, majorUpset.s2);
+        const { g, winner, loser, favWp } = majorUpset;
+        const wScore = Math.max(g.s1, g.s2);
+        const lScore = Math.min(g.s1, g.s2);
+        const wRankTag = winner.av_rk <= 50 ? `NO. ${winner.av_rk} ` : '';
         return {
-          kicker: '● Upset Watch • Final Result',
-          headline: `UPSET ALERT: ${wTeam.toUpperCase()} TOPPLES ${lObj ? 'NO. ' + lObj.av_rk + ' ' : ''}${lTeam.toUpperCase()}, ${wScore}-${lScore}`,
-          subhead: `Shockwaves hit the 2026-27 rankings as ${av1.team} holds No. 1 overall and ${modelStats.bestModel} paces the simulation engines at ${modelStats.bestPct.toFixed(1)}%.`
+          kicker: `● Upset Watch • ${loser.av_rk <= 10 ? 'Top-10' : 'Top-25'} Shocker`,
+          headline: `UPSET ALERT: ${wRankTag}${winner.team.toUpperCase()} TOPPLES NO. ${loser.av_rk} ${loser.team.toUpperCase()}, ${wScore}-${lScore}`,
+          subhead: `${winner.team} (${winner.w}-${winner.l}) overcomes a ${favWp.toFixed(0)}% pre-tip projection to stun ${loser.team} as ${av1.team} holds No. 1 overall.`
         };
       }
 
-      if (isBlockbuster) {
-        const m = topGame.m && (topGame.m['Live Morey Z'] || Object.values(topGame.m)[0]);
+      if (headliner) {
+        const { g, t1, t2, sameConf, isTop25Clash } = headliner;
+        const m = g.m && (g.m['Live Morey Z'] || Object.values(g.m)[0]);
         const spreadTxt = m && typeof m[2] === 'number' && typeof m[3] === 'number'
-          ? (m[2] >= m[3] ? `${topGame.t1} -${(m[2] - m[3]).toFixed(1)}` : `${topGame.t2} -${(m[3] - m[2]).toFixed(1)}`)
+          ? (m[2] >= m[3] ? `${g.t1} -${(m[2] - m[3]).toFixed(1)}` : `${g.t2} -${(m[3] - m[2]).toFixed(1)}`)
           : 'tight projection';
         const ouTxt = m && typeof m[2] === 'number' && typeof m[3] === 'number' ? `O/U ${(m[2] + m[3]).toFixed(1)}` : '';
-        const verb = topGame.completed ? 'SHOWDOWN DECIDED' : 'MARQUEE CLASH';
+
+        if (g.completed) {
+          const wObj = g.s1 > g.s2 ? t1 : t2;
+          const lObj = g.s1 > g.s2 ? t2 : t1;
+          const wScore = Math.max(g.s1, g.s2);
+          const lScore = Math.min(g.s1, g.s2);
+          const margin = wScore - lScore;
+          const kicker = sameConf
+            ? `● ${wObj.conf} Race • Marquee Result`
+            : (isTop25Clash ? '● Top-25 Showdown • Final' : '● Headliner Result • National Slate');
+          const verb = margin <= 6 ? 'HOLDS OFF' : (margin >= 15 ? 'ROLLS PAST' : 'TOPS');
+          const leadTag = margin <= 6 ? 'THRILLER' : (margin >= 15 ? 'STATEMENT WIN' : 'SHOWDOWN');
+          return {
+            kicker,
+            headline: `${leadTag}: NO. ${wObj.av_rk} ${wObj.team.toUpperCase()} ${verb} NO. ${lObj.av_rk} ${lObj.team.toUpperCase()}, ${wScore}-${lScore}`,
+            subhead: `No. ${wObj.av_rk} ${wObj.team} (${wObj.w}-${wObj.l}) headlines a ${slateInfo.slate.length}-game slate (pre-tip ${spreadTxt}${ouTxt ? ', ' + ouTxt : ''}) with major seed-line implications.`
+          };
+        }
+
+        const kicker = sameConf
+          ? `● ${t1.conf} Title Race • Featured Today`
+          : (isTop25Clash ? '● Top-25 Showdown • Tipping Today' : '● Marquee Clash • Seeding Stakes');
         return {
-          kicker: topGame.completed ? '● Headline Result & Implications' : '● Big Game Today • Seeding Stakes',
-          headline: `${verb}: NO. ${topG1.av_rk} ${topGame.t1.toUpperCase()} vs. NO. ${topG2.av_rk} ${topGame.t2.toUpperCase()}`,
-          subhead: topGame.completed
-            ? `Final ${topGame.s1}-${topGame.s2} (proj. ${spreadTxt}${ouTxt ? ', ' + ouTxt : ''}) headlines a ${slateInfo.slate.length}-game slate with major Top-10 and NCAA Tournament seed-line implications.`
-            : `Live Morey Z opens at ${spreadTxt}${ouTxt ? ' (' + ouTxt + ')' : ''} in today's headliner, while No. 1 ${av1.team} (+${av1.net_score.toFixed(1)}) sets the national pace.`
+          kicker,
+          headline: `MARQUEE CLASH: NO. ${t1.av_rk} ${g.t1.toUpperCase()} vs. NO. ${t2.av_rk} ${g.t2.toUpperCase()}`,
+          subhead: `Live Morey Z opens at ${spreadTxt}${ouTxt ? ' (' + ouTxt + ')' : ''} in today's headliner, while No. 1 ${av1.team} (+${av1.net_score.toFixed(1)}) sets the national pace.`
         };
       }
 
       if (bigFaller) {
         return {
           kicker: '● Rankings Slide • Stock Watch',
-          headline: `${bigFaller.team.toUpperCase()} CONTINUES SLIDE, DROPPING ${Math.abs(bigFaller.av_rk_delta)} SPOTS TO NO. ${bigFaller.av_rk}`,
-          subhead: `${bigFaller.team} (${bigFaller.w}-${bigFaller.l}) slips to +${bigFaller.net_score.toFixed(2)} Net as No. 1 ${av1.team} holds the top line${bigRiser ? ` and ${bigRiser.team} surges +${bigRiser.av_rk_delta} to No. ${bigRiser.av_rk}` : ''}.`
+          headline: `NO. ${bigFaller.av_rk} ${bigFaller.team.toUpperCase()} SLIDES ${Math.abs(bigFaller.av_rk_delta)} SPOTS IN NATIONAL POLL`,
+          subhead: `${bigFaller.team} (${bigFaller.w}-${bigFaller.l}) dips to +${bigFaller.net_score.toFixed(2)} Net as No. 1 ${av1.team} holds the top line${bigRiser ? ` and ${bigRiser.team} surges +${bigRiser.av_rk_delta} to No. ${bigRiser.av_rk}` : ''}.`
         };
       }
 
