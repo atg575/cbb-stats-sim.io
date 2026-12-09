@@ -536,6 +536,12 @@ def extract_simulations(sim_path, match_team=None):
 
 
 BRACKET_ALIASES = {
+    "colg": "Colgate",
+    "oru": "Oral Roberts",
+    "orst": "Oregon St.",
+    "low": "UMass Lowell",
+    "clmb": "Columbia",
+    "gramb": "Grambling St.",
     "unc-wilimington": "UNC Wilmington",
     "unc wilimington": "UNC Wilmington",
     "north carolina state": "N.C. State",
@@ -777,6 +783,17 @@ def build_team_matcher(teams):
             lookup[k] = canon
 
     all_keys = list(lookup.keys())
+
+    # Pass 3: Register unique ESPN ticker abbreviations (exact lookup only, excluded from fuzzy keys)
+    abbr_entries = [
+        (t["abbr"].strip().lower(), t["team"])
+        for t in teams
+        if t.get("abbr") and len(t["abbr"].strip()) >= 2
+    ]
+    abbr_counts = Counter(k for k, _ in abbr_entries)
+    for k, canon in abbr_entries:
+        if abbr_counts[k] == 1 and k not in lookup and k not in NON_TEAM_LABELS:
+            lookup[k] = canon
 
     def _try_direct(low):
         if low in BRACKET_ALIASES:
@@ -1359,15 +1376,22 @@ def fetch_external_rankings(teams, existing_ext=None):
     return ext
 
 def attach_team_logos(teams, prev_teams=None):
-    """Attach ESPN CDN logo URLs to each team dict using ESPN's public D1 teams API."""
+    """Attach ESPN CDN logo URLs and abbreviations using ESPN's public D1 teams API."""
     prev_logo_map = {
         t["team"]: t.get("logo", "")
         for t in (prev_teams or [])
         if t.get("team") and t.get("logo")
     }
+    prev_abbr_map = {
+        t["team"]: t.get("abbr", "")
+        for t in (prev_teams or [])
+        if t.get("team") and t.get("abbr")
+    }
     for t in teams:
         if t["team"] in prev_logo_map:
             t["logo"] = prev_logo_map[t["team"]]
+        if t["team"] in prev_abbr_map:
+            t["abbr"] = prev_abbr_map[t["team"]]
 
     if os.environ.get("SKIP_BRACKETOLOGY_SYNC") == "1" and len(prev_logo_map) >= 300:
         return
@@ -1387,10 +1411,12 @@ def attach_team_logos(teams, prev_teams=None):
             for t in teams if t.get("espn_name")
         }
         logo_map = {}
+        abbr_map = {}
 
         for entry in espn_teams:
             tm = entry.get("team", {})
             tid = tm.get("id")
+            abbr = (tm.get("abbreviation") or "").strip().lower()
             logos = tm.get("logos") or []
             logo_url = logos[0].get("href") if logos else (
                 f"https://a.espncdn.com/i/teamlogos/ncaa/500/{tid}.png" if tid else ""
@@ -1398,7 +1424,6 @@ def attach_team_logos(teams, prev_teams=None):
             if not logo_url:
                 continue
 
-            # Try exact espn_name match first, then displayName / location / shortDisplayName
             canon = None
             for cand in (
                 tm.get("displayName", ""),
@@ -1415,14 +1440,19 @@ def attach_team_logos(teams, prev_teams=None):
                 canon = match_team(cand)
                 if canon:
                     break
-            if canon and canon not in logo_map:
-                logo_map[canon] = logo_url
+            if canon:
+                if canon not in logo_map:
+                    logo_map[canon] = logo_url
+                if abbr and canon not in abbr_map:
+                    abbr_map[canon] = abbr
 
         matched = 0
         for t in teams:
             if t["team"] in logo_map:
                 t["logo"] = logo_map[t["team"]]
                 matched += 1
+            if t["team"] in abbr_map:
+                t["abbr"] = abbr_map[t["team"]]
         print(f"[Logos Sync] Attached ESPN logos to {matched}/{len(teams)} teams.")
     except Exception as exc:
         print(f"[Logos Sync] Skipped ({exc}); keeping cached logos.")
@@ -1717,13 +1747,6 @@ def main():
         sys.exit(1)
 
     # Load previously saved data.json first so cached logos/snapshots are available
-    prev_json = {}
-    if os.path.isfile(args.out):
-        try:
-            with open(args.out, "r", encoding="utf-8") as f:
-                prev_json = json.load(f)
-        except Exception:
-            prev_json = {}
     if os.path.isfile(args.out):
         try:
             with open(args.out, "r", encoding="utf-8") as f:
