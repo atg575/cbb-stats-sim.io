@@ -2,22 +2,26 @@ name: Morning CBB Pull, Sim & Site Build
 
 on:
   schedule:
-    # First check at 7:30 AM ET (quietly skips if CBBRef hasn't updated yet)
+    # First check at 7:30 AM ET (quietly skips if any source hasn't updated yet)
     - cron: '30 7 * * *'
       timezone: 'America/New_York'
-    # Second check at 9:00 AM ET (skips if 7:30 succeeded; alerts & fails if still stale)
-    - cron: '0 9 * * *'
+    # Second check at 9:05 AM ET (skips if 7:30 succeeded; alerts & fails if still stale)
+    - cron: '5 9 * * *'
       timezone: 'America/New_York'
   workflow_dispatch:
     inputs:
       force_pull:
-        description: 'Force pull/sim even if CBBRef has not updated today'
+        description: 'Force pull/sim even if a source has not updated today'
         required: false
         default: false
         type: boolean
 
 permissions:
   contents: write
+
+concurrency:
+  group: morning-cbb-pipeline
+  cancel-in-progress: false
 
 jobs:
   morning-update:
@@ -36,28 +40,28 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: Install base Python dependencies
+      - name: Install Python dependencies
         run: pip install -r requirements.txt
 
-      - name: 0. Check if CBBRef updated today
-        id: freshness
+      - name: 0. Pre-pull check (CBBRef freshness)
+        id: pre_freshness
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
-          FLAGS="--skip-if-done"
+          FLAGS="--pre-pull --skip-if-done"
           if [ "${{ inputs.force_pull }}" = "true" ]; then
-            FLAGS="--force"
+            FLAGS="--pre-pull --force"
           elif [ "${{ github.event.schedule }}" = "30 7 * * *" ]; then
-            FLAGS="--skip-if-done --quiet-stale"
+            FLAGS="--pre-pull --skip-if-done --quiet-stale"
           fi
           python3 check_freshness.py $FLAGS
 
       - name: Install Playwright Chromium
-        if: steps.freshness.outputs.ready == 'true'
+        if: steps.pre_freshness.outputs.ready == 'true'
         run: playwright install --with-deps chromium
 
       - name: 1. Run batch_pull.py
-        if: steps.freshness.outputs.ready == 'true'
+        if: steps.pre_freshness.outputs.ready == 'true'
         env:
           KENPOM_EMAIL: ${{ secrets.KENPOM_EMAIL }}
           KENPOM_PASSWORD: ${{ secrets.KENPOM_PASSWORD }}
@@ -66,16 +70,30 @@ jobs:
           SKIP_SITE_BUILD: "1"
         run: python3 batch_pull.py
 
+      - name: 1b. Post-pull check (KenPom, EvanMiya, BPI & Warren ELO freshness)
+        id: post_freshness
+        if: steps.pre_freshness.outputs.ready == 'true'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          FLAGS="--post-pull"
+          if [ "${{ inputs.force_pull }}" = "true" ]; then
+            FLAGS="--post-pull --force"
+          elif [ "${{ github.event.schedule }}" = "30 7 * * *" ]; then
+            FLAGS="--post-pull --quiet-stale"
+          fi
+          python3 check_freshness.py $FLAGS
+
       - name: 2. Run batch_sim.py for today's slate
-        if: steps.freshness.outputs.ready == 'true'
+        if: steps.post_freshness.outputs.ready == 'true'
         run: python3 batch_sim.py
 
       - name: 3. Build docs/data.json (full sync)
-        if: steps.freshness.outputs.ready == 'true'
+        if: steps.post_freshness.outputs.ready == 'true'
         run: python3 build_pages_site.py
 
       - name: 4. Commit & push updates to GitHub Pages
-        if: steps.freshness.outputs.ready == 'true'
+        if: steps.post_freshness.outputs.ready == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
