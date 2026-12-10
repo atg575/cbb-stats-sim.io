@@ -598,6 +598,39 @@
     .stamp-upcoming { background: #e8e0ce; color: #4a443b; border: 1px solid #9c917d; }
     .stamp-sienna { background: #ffedd5; color: #9a3412; border: 1px solid #c2410c; }
 
+    /* Smooth glowing "Recording / Live in Progress" indicator (never dims all the way out) */
+    @keyframes livePulseGlow {
+      0%, 100% {
+        color: #b91c1c;
+        border-color: rgba(220, 38, 38, 0.92);
+        background-color: rgba(254, 226, 226, 0.92);
+        box-shadow: 0 0 8px rgba(220, 38, 38, 0.55), inset 0 0 4px rgba(220, 38, 38, 0.22);
+        opacity: 1;
+      }
+      50% {
+        color: #dc2626;
+        border-color: rgba(220, 38, 38, 0.45);
+        background-color: rgba(254, 226, 226, 0.62);
+        box-shadow: 0 0 2px rgba(220, 38, 38, 0.20), inset 0 0 1px rgba(220, 38, 38, 0.08);
+        opacity: 0.78;
+      }
+    }
+    .stamp-live-rec {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid #dc2626;
+      animation: livePulseGlow 2.1s ease-in-out infinite;
+    }
+    .stamp-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #dc2626;
+      box-shadow: 0 0 6px rgba(220, 38, 38, 0.85);
+      flex-shrink: 0;
+    }
+
     .uni-row-hover:hover { background-color: rgba(24, 21, 18, 0.055); }
 
     /* Newspaper filter pills for Stock Watch */
@@ -863,7 +896,7 @@
 
                   <div class="uni-rule-t mt-2 pt-1.5 flex items-center justify-between text-[10px] font-mono uni-muted">
                     <span>Click any team for dossier</span>
-                    <a href="climate.html#matchup-simulator-card" class="font-bold text-[#9a3412] hover:underline">Sim Lab →</a>
+                    <a href="simulator.html" class="font-bold text-[#9a3412] hover:underline">Sim Lab →</a>
                   </div>
                 </div>
               </div>
@@ -971,6 +1004,8 @@
     // -----------------------------------------------------------------------
     let RAW_DATA = { teams: [], games: [], upcoming_games: [], build_date: '', external_rankings: {} };
     let TEAM_MAP = new Map();
+    let HOME_ESPN_MAP = new Map();
+    const normTeamKey = (s) => String(s || '').toLowerCase().replace(/\bst\.\b/g, 'state').replace(/[^a-z0-9]+/g, ' ').trim();
 
     const MODEL_NAMES = ['Live Morey Z', 'Consensus Morey Z', 'Live Log5', 'Consensus Log5', 'Adj. Eff.', 'Base'];
 
@@ -1394,6 +1429,67 @@
       return { cls: 'stamp-wrong', label: a || 'WRONG' };
     }
 
+    async function enrichHomeSlateWithEspn(isoDate, modelStats, bubble) {
+      if (!isoDate) return;
+      try {
+        const url = `https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=${isoDate.replace(/-/g, '')}&groups=50&limit=400`;
+        const resp = await fetch(url);
+        if (!resp.ok) return;
+        const data = await resp.json();
+        const map = new Map();
+
+        (data.events || []).forEach(ev => {
+          const comp = ev.competitions?.[0];
+          if (!comp || (comp.competitors || []).length < 2) return;
+          const ts = Date.parse(ev.date || comp.date || '');
+          const timeLabel = !isNaN(ts)
+            ? new Date(ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+            : '';
+          const st = comp.status?.type || {};
+          const state = st.state || 'pre';
+          const awayC = comp.competitors.find(c => c.homeAway === 'away') || comp.competitors[0];
+          const homeC = comp.competitors.find(c => c.homeAway === 'home') || comp.competitors[1];
+          const getScore = (c) => (state === 'in' || state === 'post') && c?.score !== '' && !isNaN(Number(c?.score)) ? Number(c.score) : null;
+
+          const aliases = (c) => [c.team?.location, c.team?.shortDisplayName, c.team?.displayName, c.team?.abbreviation].filter(Boolean).map(normTeamKey);
+          const aKeys = aliases(awayC), hKeys = aliases(homeC);
+          const scoresByKey = new Map();
+          aKeys.forEach(k => scoresByKey.set(k, getScore(awayC)));
+          hKeys.forEach(k => scoresByKey.set(k, getScore(homeC)));
+
+          const info = {
+            timeLabel,
+            statusDetail: st.shortDetail || st.description || '',
+            isLive: state === 'in',
+            isFinal: state === 'post',
+            scoresByKey
+          };
+          aKeys.forEach(a => hKeys.forEach(h => map.set([a, h].sort().join('|'), info)));
+        });
+
+        HOME_ESPN_MAP = map;
+        renderUniNewspaper(modelStats, bubble);
+      } catch {
+        // fail silently and keep fallback labels
+      }
+    }
+
+    function lookupHomeEspnGame(g) {
+      const t1 = TEAM_MAP.get(String(g.t1 || '').toLowerCase());
+      const t2 = TEAM_MAP.get(String(g.t2 || '').toLowerCase());
+      const k1s = [g.t1, t1?.espn_name].filter(Boolean).map(normTeamKey);
+      const k2s = [g.t2, t2?.espn_name].filter(Boolean).map(normTeamKey);
+      for (const a of k1s) {
+        for (const b of k2s) {
+          const hit = HOME_ESPN_MAP.get([a, b].sort().join('|'));
+          if (hit) {
+            return { ...hit, liveS1: hit.scoresByKey?.get(a) ?? null, liveS2: hit.scoresByKey?.get(b) ?? null };
+          }
+        }
+      }
+      return null;
+    }
+
     function renderUniNewspaper(modelStats, bubble) {
       const slateInfo = getTodayCombinedSlate();
       const hl = buildNewspaperHeadline(modelStats, bubble, slateInfo);
@@ -1479,16 +1575,28 @@
             const picks = MODEL_NAMES.filter(mn => g.m && g.m[mn]).map(mn => (g.m[mn][0] >= g.m[mn][1] ? g.t1 : g.t2));
             const favTeam = wp1 >= wp2 ? g.t1 : g.t2;
             const agreeCount = picks.filter(p => p === favTeam).length;
+            const espn = lookupHomeEspnGame(g);
+            const isLive = Boolean(espn?.isLive);
+            const hasLiveScores = isLive && typeof espn.liveS1 === 'number' && typeof espn.liveS2 === 'number';
+
+            const statusBadge = isLive
+              ? `<span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-extrabold uppercase tracking-wider stamp-live-rec" title="${esc(espn.statusDetail || 'Live')}">
+                   <span class="stamp-live-dot"></span>LIVE${espn.statusDetail ? ' • ' + esc(espn.statusDetail) : ''}
+                 </span>`
+              : `<span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase tracking-wider stamp-upcoming">
+                   ${esc(espn?.timeLabel || 'TBD')}
+                 </span>`;
+
             return `
               <div onclick="window.openGameDossier({ d: '${escJs(g.d)}', t1: '${escJs(g.t1)}', t2: '${escJs(g.t2)}', s1: null, s2: null, completed: false })" class="py-1.5 px-1 uni-row-hover cursor-pointer transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
                 <div class="min-w-0 space-y-0.5">
                   <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px]">
                     <span onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t1)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline font-bold uni-ink">
-                      ${logoHtml(g.t1, 'w-4 h-4', true)}${r1Tag}${esc(g.t1)}
+                      ${logoHtml(g.t1, 'w-4 h-4', true)}${r1Tag}${esc(g.t1)}${hasLiveScores ? ` <span class="mono-num font-extrabold text-[#b91c1c]">${espn.liveS1}</span>` : ''}
                     </span>
                     <span class="text-[10px] font-mono uni-muted">vs.</span>
                     <span onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t2)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline font-bold uni-ink">
-                      ${logoHtml(g.t2, 'w-4 h-4', true)}${r2Tag}${esc(g.t2)}
+                      ${logoHtml(g.t2, 'w-4 h-4', true)}${r2Tag}${esc(g.t2)}${hasLiveScores ? ` <span class="mono-num font-extrabold text-[#b91c1c]">${espn.liveS2}</span>` : ''}
                     </span>
                   </div>
                   <div class="text-[10.5px] font-mono uni-muted flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
@@ -1498,10 +1606,8 @@
                   </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase tracking-wider stamp-upcoming">
-                    TODAY
-                  </span>
-                  <a onclick="event.stopPropagation()" href="climate.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}#matchup-simulator-card" class="text-[10.5px] font-mono font-bold text-[#9a3412] hover:underline">
+                  ${statusBadge}
+                  <a onclick="event.stopPropagation()" href="simulator.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}" class="text-[10.5px] font-mono font-bold text-[#9a3412] hover:underline">
                     Sim →
                   </a>
                 </div>
@@ -2050,6 +2156,10 @@
       const modelStats = computeRecentModelSummary();
       const bubble = computeQuickBubble76();
       renderUniNewspaper(modelStats, bubble);
+      const slateMeta = getTodayCombinedSlate();
+      if (!slateMeta.isFallbackDate) {
+        enrichHomeSlateWithEspn(slateMeta.slateDateLabel, modelStats, bubble);
+      }
       renderHomeStockWatch();
       renderHomeBubblePulse(bubble);
       renderHomeDirectory(modelStats, bubble);

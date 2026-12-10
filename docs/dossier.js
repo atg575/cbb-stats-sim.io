@@ -471,8 +471,7 @@
     const netRk = ext.net?.[t.team];
     const apRk = ext.ap?.[t.team];
 
-    document.getElementById('d-name').textContent =
-      `${t.team}${t.espn_name && t.espn_name.toLowerCase() !== t.team.toLowerCase() ? ' (' + t.espn_name + ')' : ''}`;
+    document.getElementById('d-name').textContent = t.espn_name || t.team;
     document.getElementById('d-sub').textContent =
       `${t.conf || 'D1'} • Record: ${num(t.w)}-${num(t.l)} (${(num(t.wl_pct) * 100).toFixed(1)}%) • Proj Conf: ${t.proj_conf_wl || 'N/A'}`;
 
@@ -648,9 +647,12 @@
       <!-- ACTION FOOTER -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
         <span class="text-[10.5px] d-mono d-muted">Press Esc or click outside to close</span>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="schedule.html?team=${encodeURIComponent(t.team)}" class="d-btn-secondary px-3 py-1.5 text-xs d-mono font-bold transition">
+            Full Schedule →
+          </a>
           ${secondaryLink}
-          <a href="climate.html?a=${encodeURIComponent(t.team)}#matchup-simulator-card" class="d-btn-primary px-3.5 py-1.5 text-xs d-mono font-bold transition">
+          <a href="simulator.html?a=${encodeURIComponent(t.team)}" class="d-btn-primary px-3.5 py-1.5 text-xs d-mono font-bold transition">
             Sim Matchup →
           </a>
         </div>

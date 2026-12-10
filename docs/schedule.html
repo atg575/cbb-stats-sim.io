@@ -62,8 +62,97 @@
       opacity: 1;
     }
     .pred-dot-pending {
-      border: 1px solid rgba(24, 21, 18, 0.35);
-      opacity: 0.88;
+      opacity: 0.34;
+      filter: saturate(0.45);
+      border: 1.5px dashed rgba(24, 21, 18, 0.70);
+      box-shadow: inset 0 0 0 1.5px rgba(243, 237, 224, 0.65);
+    }
+    .pred-dot-pending:hover,
+    .pred-dot-pending:focus-visible {
+      opacity: 0.92;
+      filter: saturate(1);
+    }
+
+    /* Searchable Broadsheet Dropdown (Conference & Team Pickers) */
+    .cf-dd-wrap { position: relative; }
+    .cf-dd-trigger {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+      min-width: 196px; max-width: 240px; padding: 7px 10px;
+      background: #faf6ec; color: #181512;
+      border: 1px solid rgba(31, 27, 23, 0.42); border-radius: 2px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600;
+      cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .cf-dd-trigger:hover { background: #f3ede0; border-color: #9a3412; }
+    .cf-dd-panel {
+      position: absolute; top: calc(100% + 6px); right: 0; z-index: 62;
+      width: 280px; max-width: calc(100vw - 32px);
+      background: #faf6ec; color: #181512;
+      border: 1px solid #1f1b17; border-radius: 2px;
+      box-shadow: -4px -3px 0 0 #eae1ce, 0 18px 40px -10px rgba(10, 9, 8, 0.55);
+      overflow: hidden;
+    }
+    .cf-dd-panel.cf-hidden { display: none; }
+    .cf-dd-search-box {
+      padding: 8px; background: #f0e8d6; border-bottom: 1px solid rgba(31, 27, 23, 0.25);
+    }
+    .cf-dd-search-input {
+      width: 100%; padding: 6px 8px;
+      background: #faf6ec !important; color: #181512 !important;
+      border: 1px solid rgba(31, 27, 23, 0.35) !important; border-radius: 2px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; outline: none;
+    }
+    .cf-dd-search-input:focus { border-color: #9a3412 !important; }
+    .cf-dd-list { max-height: 310px; overflow-y: auto; padding: 4px; }
+    .cf-dd-sep {
+      margin: 4px 6px; border-top: 1px solid rgba(31, 27, 23, 0.18);
+      padding-top: 4px; font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #6f675b;
+    }
+    .cf-dd-opt {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 8px; border: 1px solid transparent; border-radius: 2px;
+      background: transparent; color: #181512; text-align: left;
+      font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: background-color 0.12s ease;
+    }
+    .cf-dd-opt:hover { background: rgba(154, 52, 18, 0.11); }
+    .cf-dd-opt.cf-active { background: #181512; color: #f3ede0; }
+    .cf-logo-badge {
+      width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 8px; font-weight: 800;
+      border-radius: 2px; background: rgba(24, 21, 18, 0.08); color: #4a443b;
+    }
+
+    /* Segmented toggle buttons */
+    .sched-seg {
+      display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+      background: rgba(24, 21, 18, 0.06); border: 1px solid rgba(31, 27, 23, 0.35); border-radius: 2px;
+    }
+    .sched-seg-btn {
+      padding: 5px 10px; border-radius: 1px; cursor: pointer;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; border: none; transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .sched-seg-active { background: #181512 !important; color: #f3ede0 !important; }
+    .sched-seg-inactive { background: transparent !important; color: #4a443b !important; }
+    .sched-seg-inactive:hover { background: rgba(24, 21, 18, 0.09) !important; color: #181512 !important; }
+
+    /* Team Schedule Row Ledger */
+    .ts-row {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr) 120px 128px;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(31, 27, 23, 0.16);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+    .ts-row:hover { background-color: rgba(24, 21, 18, 0.055); }
+    @media (max-width: 720px) {
+      .ts-row { grid-template-columns: 64px minmax(0, 1fr) auto; }
+      .ts-row-dots { grid-column: 1 / -1; justify-content: flex-start !important; padding-top: 4px; }
     }
 
     /* Floating Hover Card (matches Efficiency Chart hover aesthetic) */
@@ -240,37 +329,64 @@
       Loading 2026-27 CBB dataset (data.json)...
     </div>
 
-    <!-- DAY-TO-DAY NAVIGATION & FILTER BAR -->
+    <!-- MODE SWITCHER, DATE / TEAM CONTROLS & SEARCHABLE CONFERENCE FILTER -->
     <section class="bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-800 space-y-4">
+      <!-- Top Row: View Mode (By Date vs Team Schedule) + Filters -->
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-800 pb-4">
-        <!-- Day Stepper Controls -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-prev-day" type="button" onclick="stepScheduleDay(-1)" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-white border border-slate-700 transition" title="Previous Day (Left Arrow)">
-            ◀ Prev
-          </button>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Mode Switcher -->
+          <div class="sched-seg" role="group" aria-label="Schedule View Mode">
+            <button id="mode-btn-date" type="button" onclick="setScheduleViewMode('date')" class="sched-seg-btn sched-seg-active">By Date</button>
+            <button id="mode-btn-team" type="button" onclick="setScheduleViewMode('team')" class="sched-seg-btn sched-seg-inactive">Team Schedule</button>
+          </div>
 
-          <button type="button" onclick="toggleScheduleDatePicker()" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-center min-w-[205px] hover:border-orange-500/60 transition cursor-pointer" title="Click to open calendar">
-            <div id="sched-date-pretty" class="text-sm font-extrabold text-white leading-tight">Loading Date...</div>
-            <div id="sched-date-counts" class="text-[10.5px] text-slate-400 mono-num mt-0.5">Syncing slate...</div>
-          </button>
+          <!-- BY DATE STEPPER -->
+          <div id="date-controls-group" class="flex flex-wrap items-center gap-2">
+            <button id="btn-prev-day" type="button" onclick="stepScheduleDay(-1)" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-white border border-slate-700 transition" title="Previous Day (Left Arrow)">
+              ◀ Prev
+            </button>
+            <button type="button" onclick="toggleScheduleDatePicker()" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-center min-w-[205px] hover:border-orange-500/60 transition cursor-pointer" title="Click to open calendar">
+              <div id="sched-date-pretty" class="text-sm font-extrabold text-white leading-tight">Loading Date...</div>
+              <div id="sched-date-counts" class="text-[10.5px] text-slate-400 mono-num mt-0.5">Syncing slate...</div>
+            </button>
+            <button id="btn-next-day" type="button" onclick="stepScheduleDay(1)" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-white border border-slate-700 transition" title="Next Day (Right Arrow)">
+              Next ▶
+            </button>
+            <button type="button" onclick="jumpToToday()" class="px-2.5 py-2 rounded-lg bg-orange-500 text-white text-xs font-mono font-bold transition">
+              Today
+            </button>
+          </div>
 
-          <button id="btn-next-day" type="button" onclick="stepScheduleDay(1)" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-white border border-slate-700 transition" title="Next Day (Right Arrow)">
-            Next ▶
-          </button>
+          <!-- BY TEAM PICKER (searchable dropdown) -->
+          <div id="team-controls-group" class="hidden flex flex-wrap items-center gap-2">
+            <div id="team-picker-wrap" class="cf-dd-wrap">
+              <button id="team-picker-trigger" type="button" onclick="toggleTeamPicker()" class="cf-dd-trigger" style="min-width:240px;max-width:300px;" aria-haspopup="listbox" aria-expanded="false">
+                <span id="team-picker-label" class="inline-flex items-center gap-2 truncate">Select a Team...</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+              <div id="team-picker-panel" class="cf-dd-panel cf-hidden" style="left:0;right:auto;width:300px;">
+                <div class="cf-dd-search-box">
+                  <input id="team-picker-search" type="text" oninput="renderTeamPickerList()" placeholder="Type team name..." class="cf-dd-search-input" />
+                </div>
+                <div id="team-picker-list" class="cf-dd-list"></div>
+              </div>
+            </div>
 
-          <button type="button" onclick="jumpToToday()" class="px-2.5 py-2 rounded-lg bg-orange-500 text-white text-xs font-mono font-bold transition">
-            Today
-          </button>
+            <div class="sched-seg" role="group" aria-label="Rows or Cards Layout">
+              <button id="ts-layout-rows" type="button" onclick="setTeamLayout('rows')" class="sched-seg-btn sched-seg-active">☰ Rows</button>
+              <button id="ts-layout-cards" type="button" onclick="setTeamLayout('cards')" class="sched-seg-btn sched-seg-inactive">▦ Cards</button>
+            </div>
+          </div>
         </div>
 
-        <!-- Calendar Popover, Status Filter & Team Search -->
-        <div class="flex flex-wrap items-center gap-2">
+        <!-- Right-Side Filters (Date mode only: Calendar, Conference Dropdown, Status, Team Search) -->
+        <div id="date-filters-group" class="flex flex-wrap items-center gap-2">
+          <!-- Calendar Popover -->
           <div id="sched-date-picker-wrap" class="dp-wrap">
             <button id="sched-date-trigger" type="button" onclick="toggleScheduleDatePicker()" class="dp-trigger" aria-haspopup="dialog" aria-expanded="false">
               <span id="sched-date-trigger-label">Pick Date</span>
               <span aria-hidden="true">▾</span>
             </button>
-
             <div id="sched-date-popover" class="dp-popover dp-hidden" role="dialog" aria-label="Choose Schedule Date">
               <div id="sched-dp-presets" class="dp-presets"></div>
               <div class="dp-cal">
@@ -279,15 +395,24 @@
                   <span id="sched-dp-month-label" class="dp-cal-title">December 2026</span>
                   <button type="button" class="dp-nav-btn" onclick="shiftScheduleCalendarMonth(1)" aria-label="Next Month">›</button>
                 </div>
-                <div class="dp-weekdays">
-                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-                </div>
+                <div class="dp-weekdays"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
                 <div id="sched-dp-days" class="dp-days"></div>
-                <div class="dp-cal-foot">
-                  <span>● = simmed slate</span>
-                  <span id="sched-dp-note">Any date clickable</span>
-                </div>
+                <div class="dp-cal-foot"><span>● = simmed slate</span><span id="sched-dp-note">Any date clickable</span></div>
               </div>
+            </div>
+          </div>
+
+          <!-- Searchable Conference / Tier Dropdown (Top 100, Power 6, All 32 Confs w/ Logos) -->
+          <div id="conf-dd-wrap" class="cf-dd-wrap">
+            <button id="conf-dd-trigger" type="button" onclick="toggleConfDropdown()" class="cf-dd-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span id="conf-dd-label" class="inline-flex items-center gap-1.5 truncate">All Conferences</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            <div id="conf-dd-panel" class="cf-dd-panel cf-hidden">
+              <div class="cf-dd-search-box">
+                <input id="conf-dd-search" type="text" oninput="renderConfDropdownList()" placeholder="Search conference..." class="cf-dd-search-input" />
+              </div>
+              <div id="conf-dd-list" class="cf-dd-list"></div>
             </div>
           </div>
 
@@ -296,60 +421,64 @@
             <option value="UPCOMING">Scheduled / Live Only</option>
             <option value="FINAL">Completed Only</option>
           </select>
-          <input id="sched-search" type="text" oninput="renderScheduleDay()" placeholder="Search team or conf..." class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 w-44 focus:outline-none" />
+
+          <input id="sched-search" type="text" oninput="renderScheduleDay()" placeholder="Search team..." class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 w-36 sm:w-40 focus:outline-none" />
         </div>
       </div>
 
-      <!-- 6-Model Editorial Dot Legend + Score Key -->
+      <!-- 6-Model Editorial Dot Legend + Score & Grading Key -->
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
         <div id="sched-model-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-mono"></div>
-        <div class="text-[10.5px] font-mono text-slate-400 flex flex-wrap items-center gap-x-3.5 gap-y-1 shrink-0">
+        <div class="text-[10.5px] font-mono text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1 shrink-0">
           <span class="inline-flex items-center gap-1.5">
-            <span class="font-semibold" style="color:#78716c; opacity:0.7;">74</span> Projected
+            <span class="font-semibold" style="color:#78716c; opacity:0.7;">74</span> Proj
           </span>
           <span class="inline-flex items-center gap-1.5">
             <span class="font-extrabold" style="color:#b91c1c;">68</span> Live
           </span>
           <span class="opacity-40">|</span>
           <span class="inline-flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#9a3412;"></span> Correct
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#9a3412;"></span> Hit
           </span>
           <span class="inline-flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full inline-block border-2" style="border-color:#9a3412;opacity:.55;"></span> Missed
+            <span class="w-2.5 h-2.5 rounded-full inline-block border-2" style="border-color:#9a3412;opacity:.55;"></span> Miss
           </span>
-          <span>• Hover dots</span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#9a3412;opacity:0.34;filter:saturate(0.45);border:1.5px dashed rgba(24,21,18,0.75);"></span> Ungraded
+          </span>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 1: SCHEDULED & IN-PROGRESS GAMES (CHRONOLOGICAL BY TIPOFF TIME) -->
-    <section id="sched-upcoming-section" class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-4">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-800 pb-2.5">
-        <div>
-          <span class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-orange-400">Chronological Tipoff Order • Earliest → Latest</span>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white">Scheduled &amp; Live Games</h3>
+    <!-- BY-DATE VIEW SECTIONS -->
+    <div id="date-view-wrapper" class="space-y-5">
+      <section id="sched-upcoming-section" class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-800 pb-2.5">
+          <div>
+            <span class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-orange-400">Chronological Tipoff Order • Earliest → Latest</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Scheduled &amp; Live Games</h3>
+          </div>
+          <span id="sched-upcoming-badge" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-950 text-slate-300 border border-slate-800">0 Scheduled</span>
         </div>
-        <span id="sched-upcoming-badge" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-950 text-slate-300 border border-slate-800">
-          0 Scheduled
-        </span>
-      </div>
+        <div id="sched-upcoming-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </section>
 
-      <div id="sched-upcoming-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-    </section>
-
-    <!-- SECTION 2: COMPLETED GAMES (SORTED LATEST TO EARLIEST) -->
-    <section id="sched-completed-section" class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-4">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-800 pb-2.5">
-        <div>
-          <span class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-emerald-400">Graded Finals • Latest → Earliest</span>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white">Completed Games &amp; Model Accuracy Dots</h3>
+      <section id="sched-completed-section" class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-800 pb-2.5">
+          <div>
+            <span class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-emerald-400">Graded Finals • Latest → Earliest</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Completed Games &amp; Model Accuracy Dots</h3>
+          </div>
+          <span id="sched-completed-badge" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-950 text-emerald-400 border border-slate-800">0 Completed</span>
         </div>
-        <span id="sched-completed-badge" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-950 text-emerald-400 border border-slate-800">
-          0 Completed
-        </span>
-      </div>
+        <div id="sched-completed-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </section>
+    </div>
 
-      <div id="sched-completed-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    <!-- TEAM FULL SCHEDULE VIEW SECTION -->
+    <section id="team-schedule-section" class="hidden bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-4">
+      <div id="ts-header-banner" class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3.5"></div>
+      <div id="ts-body-container"></div>
     </section>
   </main>
 
@@ -412,6 +541,152 @@
 
     const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const escJs = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+    const POWER6_SHORTS = new Set(['SEC', 'ACC', 'B10', 'B12', 'BE', 'P12']);
+
+    // ESPN CDN conference logo slugs (automatically enriched by ESPN's public /groups API)
+    const CONF_LOGO_SLUGS = {
+      SEC: 'sec', ACC: 'acc', B10: 'big_ten', B12: 'big_12', BE: 'big_east', P12: 'pac_12',
+      MWC: 'mountain_west', A10: 'atlantic_10', WCC: 'west_coast', AAC: 'american',
+      MVC: 'missouri_valley', CUSA: 'conference_usa', MAC: 'mid_american', SB: 'sun_belt',
+      CAA: 'caa', BW: 'big_west', SC: 'southern', Ivy: 'ivy', BSky: 'big_sky',
+      Sum: 'summit', Horz: 'horizon', BSth: 'big_south', Slnd: 'southland',
+      ASUN: 'atlantic_sun', UAC: 'wac', MAAC: 'maac', OVC: 'ohio_valley',
+      Pat: 'patriot', AE: 'america_east', MEAC: 'meac', SWAC: 'swac', NEC: 'northeast'
+    };
+
+    let CONF_LIST = [];           // [{ short, full, logo }]
+    let CONF_LOGO_MAP = new Map();
+    let ACTIVE_CONF_FILTER = 'ALL'; // 'ALL' | 'TOP100' | 'POWER6' | conf_short
+    let VIEW_MODE = 'date';         // 'date' | 'team'
+    let TEAM_LAYOUT = 'rows';       // 'rows' | 'cards'
+    let ACTIVE_TEAM_NAME = '';
+    const TEAM_SCHEDULE_CACHE = new Map(); // teamName -> array of normalized games
+
+    function initConferenceList() {
+      const seen = new Map();
+      RAW_DATA.teams.forEach(t => {
+        if (!t.conf_short || seen.has(t.conf_short)) return;
+        const slug = CONF_LOGO_SLUGS[t.conf_short];
+        const logo = slug ? `https://a.espncdn.com/i/teamlogos/ncaa_conf/500/${slug}.png` : '';
+        seen.set(t.conf_short, { short: t.conf_short, full: t.conf || t.conf_short, logo });
+        if (logo) CONF_LOGO_MAP.set(t.conf_short, logo);
+      });
+      CONF_LIST = Array.from(seen.values()).sort((a, b) => a.full.localeCompare(b.full));
+      renderConfDropdownList();
+      enrichConferenceLogosFromEspn();
+    }
+
+    async function enrichConferenceLogosFromEspn() {
+      try {
+        const resp = await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/groups');
+        if (!resp.ok) return;
+        const data = await resp.json();
+        const groups = [];
+        (data.groups || []).forEach(g => {
+          if (Array.isArray(g.children)) groups.push(...g.children);
+          else groups.push(g);
+        });
+        groups.forEach(g => {
+          const logo = g.logo || g.logos?.[0]?.href || '';
+          if (!logo) return;
+          const names = [g.name, g.shortName, g.abbreviation].filter(Boolean).map(s => s.toLowerCase());
+          CONF_LIST.forEach(c => {
+            if (names.some(n => n === c.full.toLowerCase() || n === c.short.toLowerCase() || n.includes(c.full.toLowerCase()))) {
+              c.logo = logo;
+              CONF_LOGO_MAP.set(c.short, logo);
+            }
+          });
+        });
+        renderConfDropdownList();
+        syncConfTriggerLabel();
+      } catch {}
+    }
+
+    function confLogoTag(short, full) {
+      const url = CONF_LOGO_MAP.get(short) || '';
+      const fallback = esc(short.slice(0, 3).toUpperCase());
+      if (!url) return `<span class="cf-logo-badge">${fallback}</span>`;
+      return `<span class="w-[18px] h-[18px] inline-flex items-center justify-center shrink-0">
+        <img src="${esc(url)}" alt="${esc(full || short)}" loading="lazy"
+          onerror="this.parentElement.outerHTML='<span class=\\'cf-logo-badge\\'>${fallback}</span>'"
+          class="w-full h-full object-contain" />
+      </span>`;
+    }
+
+    function toggleConfDropdown(forceOpen) {
+      const panel = document.getElementById('conf-dd-panel');
+      const btn = document.getElementById('conf-dd-trigger');
+      if (!panel || !btn) return;
+      const open = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('cf-hidden');
+      panel.classList.toggle('cf-hidden', !open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        const inp = document.getElementById('conf-dd-search');
+        if (inp) { inp.value = ''; inp.focus(); }
+        renderConfDropdownList();
+      }
+    }
+
+    function selectConfFilter(val) {
+      ACTIVE_CONF_FILTER = val;
+      syncConfTriggerLabel();
+      toggleConfDropdown(false);
+      renderScheduleDay();
+    }
+
+    function syncConfTriggerLabel() {
+      const el = document.getElementById('conf-dd-label');
+      if (!el) return;
+      if (ACTIVE_CONF_FILTER === 'ALL') el.innerHTML = 'All Conferences';
+      else if (ACTIVE_CONF_FILTER === 'TOP100') el.innerHTML = '★ Top 100 Games';
+      else if (ACTIVE_CONF_FILTER === 'POWER6') el.innerHTML = '⚡ Power 6 Games';
+      else {
+        const c = CONF_LIST.find(x => x.short === ACTIVE_CONF_FILTER);
+        el.innerHTML = c ? `${confLogoTag(c.short, c.full)}<span class="truncate">${esc(c.full)}</span>` : esc(ACTIVE_CONF_FILTER);
+      }
+    }
+
+    function renderConfDropdownList() {
+      const list = document.getElementById('conf-dd-list');
+      if (!list) return;
+      const q = (document.getElementById('conf-dd-search')?.value || '').trim().toLowerCase();
+
+      const presets = [
+        { val: 'ALL',    label: 'All Conferences', icon: '🏀', sub: 'All D1' },
+        { val: 'TOP100', label: 'Top 100 Games',   icon: '★',  sub: 'AV #1–100' },
+        { val: 'POWER6', label: 'Power 6 Games',   icon: '⚡', sub: 'P6 Leagues' }
+      ].filter(p => !q || p.label.toLowerCase().includes(q));
+
+      const filteredConfs = CONF_LIST.filter(c =>
+        !q || c.full.toLowerCase().includes(q) || c.short.toLowerCase().includes(q)
+      );
+
+      let html = presets.map(p => `
+        <button type="button" onclick="selectConfFilter('${p.val}')" class="cf-dd-opt ${ACTIVE_CONF_FILTER === p.val ? 'cf-active' : ''}">
+          <span class="inline-flex items-center gap-2 min-w-0">
+            <span class="w-[18px] text-center shrink-0">${p.icon}</span>
+            <span class="truncate">${p.label}</span>
+          </span>
+          <span class="text-[10px] font-mono opacity-65 shrink-0">${p.sub}</span>
+        </button>
+      `).join('');
+
+      if (filteredConfs.length) {
+        html += `<div class="cf-dd-sep">Conferences (${filteredConfs.length})</div>`;
+        html += filteredConfs.map(c => `
+          <button type="button" onclick="selectConfFilter('${escJs(c.short)}')" class="cf-dd-opt ${ACTIVE_CONF_FILTER === c.short ? 'cf-active' : ''}">
+            <span class="inline-flex items-center gap-2 min-w-0">
+              ${confLogoTag(c.short, c.full)}
+              <span class="truncate">${esc(c.full)}</span>
+            </span>
+            <span class="text-[10px] font-mono opacity-65 shrink-0">${esc(c.short)}</span>
+          </button>
+        `).join('');
+      }
+
+      list.innerHTML = html || `<div class="p-3 text-center text-xs font-mono opacity-60">No matching conference</div>`;
+    }
 
     function normTeamKey(name) {
       return String(name || '')
@@ -890,41 +1165,16 @@
         : '—';
       const totalStr = (typeof ps1 === 'number' && typeof ps2 === 'number') ? (ps1 + ps2).toFixed(1) : '—';
 
-      // Build the 6 model prediction dots
-      let rightCount = 0;
-      let totalModels = 0;
-      const dotsHtml = MODEL_NAMES.map((mName, idx) => {
-        const md = g.m && g.m[mName];
-        if (!md) return '';
-        totalModels++;
-        const col = MODEL_COLORS[mName];
-        let dotCls = 'pred-dot-pending';
-        if (g.completed) {
-          const hit = isModelCorrect(md[4]);
-          if (hit) rightCount++;
-          dotCls = hit ? 'pred-dot-hit' : 'pred-dot-miss';
-        }
-        const styleAttr = dotCls === 'pred-dot-miss'
-          ? `border-color:${col};`
-          : `background-color:${col};`;
-        return `<button type="button"
-          class="pred-dot ${dotCls}"
-          style="${styleAttr}"
-          aria-label="${esc(mName)} prediction"
-          onmouseenter="showDotHover(event, '${cardKey}', ${idx})"
-          onfocus="showDotHover(event, '${cardKey}', ${idx})"
-          onmouseleave="hideDotHover()"
-          onblur="hideDotHover()"
-          onclick="event.stopPropagation(); showDotHover(event, '${cardKey}', ${idx})"
-        ></button>`;
-      }).join('');
+      // Use shared dot builder so ungraded games get the faded dashed style
+      const { html: dotsHtml, rightCount, totalModels } = buildModelDotsHtml(g, cardKey);
+      const isGraded = g.graded !== undefined ? g.graded : (g.completed && !g.unsimmed);
 
       const t1Won = g.completed && g.s1 > g.s2;
       const t2Won = g.completed && g.s2 > g.s1;
 
       const hasLiveScore = !g.completed && (g.timeInfo.isLive || g.timeInfo.isFinal)
         && typeof g.timeInfo.liveS1 === 'number' && typeof g.timeInfo.liveS2 === 'number';
-      const simHref = `climate.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}#matchup-simulator-card`;
+      const simHref = `simulator.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}`;
 
       const isNonD1 = !t1Obj || !t2Obj;
 
@@ -953,10 +1203,10 @@
         statusLeft = `<span class="font-bold text-orange-400">${esc(g.timeInfo.timeLabel || 'Time TBD')}</span>`;
       }
 
-      const statusRight = (g.completed && !g.unsimmed)
+      const statusRight = isGraded
         ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${rightCount >= 4 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${rightCount}/${totalModels} Right</span>`
-        : (g.completed && g.unsimmed)
-          ? `<span class="text-[10px] font-mono text-slate-400">${isNonD1 ? 'Non-D1' : 'Unsimmed'}</span>`
+        : g.completed
+          ? `<span class="text-[10px] font-mono text-slate-400">${isNonD1 ? 'Non-D1' : (g.unsimmed ? 'Unsimmed' : 'Ungraded')}</span>`
           : isNonD1
             ? `<span class="text-[10px] font-mono" style="color:#78716c;">Non-D1</span>`
             : `<a onclick="event.stopPropagation()" href="${simHref}" class="text-[10.5px] font-mono font-bold text-orange-400 hover:underline">Sim →</a>`;
@@ -1004,7 +1254,7 @@
               </a>
             `) : `
               <div class="text-[10px] font-mono text-slate-400 truncate" title="${esc(spreadStr)} • O/U ${totalStr}">
-                ${g.completed
+                ${g.completed && typeof g.s1 === 'number' && typeof g.s2 === 'number'
                   ? `Margin ${Math.abs(g.s1 - g.s2)} • Tot ${g.s1 + g.s2}`
                   : `<strong class="text-white">${esc(spreadStr)}</strong> • O/U ${totalStr}`}
               </div>
@@ -1016,7 +1266,7 @@
         </article>
       `;
     }
-
+    
     function renderScheduleDay() {
       const q = (document.getElementById('sched-search')?.value || '').trim().toLowerCase();
       const statusFilter = document.getElementById('sched-status-filter')?.value || 'ALL';
@@ -1043,18 +1293,31 @@
         else upcoming.push(item);
       });
 
-      if (q) {
-        const matches = (g) => {
-          const t1Obj = TEAM_MAP.get(String(g.t1 || '').toLowerCase());
-          const t2Obj = TEAM_MAP.get(String(g.t2 || '').toLowerCase());
-          return g.t1.toLowerCase().includes(q)
+      const matchesFilters = (g) => {
+        const t1Obj = TEAM_MAP.get(String(g.t1 || '').toLowerCase());
+        const t2Obj = TEAM_MAP.get(String(g.t2 || '').toLowerCase());
+
+        if (ACTIVE_CONF_FILTER === 'TOP100') {
+          const r1 = t1Obj?.av_rk ?? 999, r2 = t2Obj?.av_rk ?? 999;
+          if (r1 > 100 && r2 > 100) return false; // switch to (r1 > 100 || r2 > 100) for Top-100 vs Top-100 only
+        } else if (ACTIVE_CONF_FILTER === 'POWER6') {
+          if (!POWER6_SHORTS.has(t1Obj?.conf_short) && !POWER6_SHORTS.has(t2Obj?.conf_short)) return false;
+        } else if (ACTIVE_CONF_FILTER !== 'ALL') {
+          if (t1Obj?.conf_short !== ACTIVE_CONF_FILTER && t2Obj?.conf_short !== ACTIVE_CONF_FILTER) return false;
+        }
+
+        if (q) {
+          const hit = g.t1.toLowerCase().includes(q)
             || g.t2.toLowerCase().includes(q)
-            || (t1Obj && (t1Obj.conf.toLowerCase().includes(q) || t1Obj.conf_short.toLowerCase().includes(q)))
-            || (t2Obj && (t2Obj.conf.toLowerCase().includes(q) || t2Obj.conf_short.toLowerCase().includes(q)));
-        };
-        upcoming = upcoming.filter(matches);
-        completed = completed.filter(matches);
-      }
+            || (t1Obj?.espn_name || '').toLowerCase().includes(q)
+            || (t2Obj?.espn_name || '').toLowerCase().includes(q);
+          if (!hit) return false;
+        }
+        return true;
+      };
+
+      upcoming = upcoming.filter(matchesFilters);
+      completed = completed.filter(matchesFilters);
 
       // Upcoming: earliest tipoff time first (live games bubble right to the top, then earliest tip)
       upcoming.sort((a, b) => {
@@ -1120,6 +1383,389 @@
       }
     }
 
+    function setScheduleViewMode(mode) {
+      VIEW_MODE = mode === 'team' ? 'team' : 'date';
+      const isTeam = VIEW_MODE === 'team';
+
+      document.getElementById('mode-btn-date').className = `sched-seg-btn ${!isTeam ? 'sched-seg-active' : 'sched-seg-inactive'}`;
+      document.getElementById('mode-btn-team').className = `sched-seg-btn ${isTeam ? 'sched-seg-active' : 'sched-seg-inactive'}`;
+      document.getElementById('date-controls-group').classList.toggle('hidden', isTeam);
+      document.getElementById('date-filters-group').classList.toggle('hidden', isTeam);
+      document.getElementById('team-controls-group').classList.toggle('hidden', !isTeam);
+      document.getElementById('date-view-wrapper').classList.toggle('hidden', isTeam);
+      document.getElementById('team-schedule-section').classList.toggle('hidden', !isTeam);
+
+      if (isTeam) {
+        if (!ACTIVE_TEAM_NAME) {
+          const top1 = [...RAW_DATA.teams].sort((a, b) => a.av_rk - b.av_rk)[0];
+          ACTIVE_TEAM_NAME = top1 ? top1.team : '';
+        }
+        selectTeamForSchedule(ACTIVE_TEAM_NAME);
+      } else {
+        renderScheduleDay();
+      }
+    }
+
+    function setTeamLayout(layout) {
+      TEAM_LAYOUT = layout === 'cards' ? 'cards' : 'rows';
+      document.getElementById('ts-layout-rows').className = `sched-seg-btn ${TEAM_LAYOUT === 'rows' ? 'sched-seg-active' : 'sched-seg-inactive'}`;
+      document.getElementById('ts-layout-cards').className = `sched-seg-btn ${TEAM_LAYOUT === 'cards' ? 'sched-seg-active' : 'sched-seg-inactive'}`;
+      if (ACTIVE_TEAM_NAME) renderTeamScheduleView(ACTIVE_TEAM_NAME);
+    }
+
+    function toggleTeamPicker(forceOpen) {
+      const panel = document.getElementById('team-picker-panel');
+      const btn = document.getElementById('team-picker-trigger');
+      if (!panel || !btn) return;
+      const open = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('cf-hidden');
+      panel.classList.toggle('cf-hidden', !open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        const inp = document.getElementById('team-picker-search');
+        if (inp) { inp.value = ''; inp.focus(); }
+        renderTeamPickerList();
+      }
+    }
+
+    function renderTeamPickerList() {
+      const list = document.getElementById('team-picker-list');
+      if (!list) return;
+      const q = (document.getElementById('team-picker-search')?.value || '').trim().toLowerCase();
+      const sorted = [...RAW_DATA.teams].sort((a, b) => a.av_rk - b.av_rk);
+      const hits = q
+        ? sorted.filter(t => t.team.toLowerCase().includes(q) || (t.espn_name || '').toLowerCase().includes(q) || (t.conf || '').toLowerCase().includes(q))
+        : sorted;
+
+      list.innerHTML = hits.slice(0, 60).map(t => `
+        <button type="button" onclick="selectTeamForSchedule('${escJs(t.team)}')" class="cf-dd-opt ${ACTIVE_TEAM_NAME === t.team ? 'cf-active' : ''}">
+          <span class="inline-flex items-center gap-2 min-w-0">
+            ${logoHtml(t.team, 'w-4 h-4')}
+            <span class="truncate">${esc(t.team)}</span>
+          </span>
+          <span class="text-[10px] font-mono opacity-65 shrink-0">#${t.av_rk} • ${esc(t.conf_short)}</span>
+        </button>
+      `).join('') || `<div class="p-3 text-center text-xs font-mono opacity-60">No matching team</div>`;
+    }
+
+    function selectTeamForSchedule(teamName) {
+      if (!teamName) return;
+      ACTIVE_TEAM_NAME = teamName;
+      toggleTeamPicker(false);
+      const tObj = TEAM_MAP.get(teamName.toLowerCase());
+      const lbl = document.getElementById('team-picker-label');
+      if (lbl) {
+        lbl.innerHTML = tObj
+          ? `${logoHtml(tObj.team, 'w-4 h-4')}<span class="truncate">#${tObj.av_rk} ${esc(tObj.espn_name || tObj.team)}</span>`
+          : esc(teamName);
+      }
+      renderTeamScheduleView(teamName);
+      loadTeamFullScheduleFromEspn(teamName);
+    }
+
+    function findLoggedSimForTeamGame(teamName, oppName, isoDate) {
+      const kSelf = normTeamKey(teamName);
+      const kOpp = normTeamKey(oppName);
+      const search = (arr, completed) => {
+        for (const g of arr) {
+          const gDate = String(g.d || '').slice(0, 10);
+          if (isoDate && gDate) {
+            const diffDays = Math.abs(Date.parse(gDate) - Date.parse(isoDate)) / 86400000;
+            if (diffDays > 1.5) continue;
+          }
+          const k1 = normTeamKey(g.t1), k2 = normTeamKey(g.t2);
+          if ((k1 === kSelf && k2 === kOpp) || (k1 === kOpp && k2 === kSelf)) {
+            return { ...g, completed };
+          }
+        }
+        return null;
+      };
+      return search(RAW_DATA.games, true) || search(RAW_DATA.upcoming_games, false);
+    }
+
+    async function loadTeamFullScheduleFromEspn(teamName) {
+      if (TEAM_SCHEDULE_CACHE.has(teamName)) {
+        renderTeamScheduleView(teamName);
+        return;
+      }
+      const tObj = TEAM_MAP.get(teamName.toLowerCase());
+      const idMatch = String(tObj?.logo || '').match(/\/(\d+)\.png/);
+      const espnId = idMatch ? idMatch[1] : null;
+      if (!espnId) {
+        TEAM_SCHEDULE_CACHE.set(teamName, buildFallbackTeamSchedule(teamName));
+        renderTeamScheduleView(teamName);
+        return;
+      }
+
+      try {
+        const url = `https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/${espnId}/schedule`;
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error();
+        const data = await resp.json();
+        const rows = [];
+
+        (data.events || []).forEach(ev => {
+          const comp = ev.competitions?.[0];
+          if (!comp || (comp.competitors || []).length < 2) return;
+          const ts = Date.parse(ev.date || comp.date || '');
+          const dtObj = !isNaN(ts) ? new Date(ts) : null;
+          const isoDate = dtObj
+            ? `${dtObj.getFullYear()}-${String(dtObj.getMonth() + 1).padStart(2, '0')}-${String(dtObj.getDate()).padStart(2, '0')}`
+            : String(ev.date || '').slice(0, 10);
+          const timeLabel = dtObj ? dtObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : 'TBD';
+
+          const st = comp.status?.type || {};
+          const state = st.state || 'pre'; // 'pre' | 'in' | 'post'
+          const selfC = comp.competitors.find(c => String(c.id || c.team?.id) === String(espnId)) || comp.competitors[0];
+          const oppC = comp.competitors.find(c => c !== selfC) || comp.competitors[1];
+          const oppCanon = resolveEspnCompetitor(oppC.team);
+          const isHome = selfC.homeAway === 'home';
+          const isNeutral = Boolean(comp.neutralSite);
+
+          const venue = comp.venue || {};
+          const cityState = [venue.address?.city, venue.address?.state].filter(Boolean).join(', ');
+          const neutralPlace = [venue.fullName, cityState].filter(Boolean).join(' • ') || comp.notes?.[0]?.headline || 'Neutral Site';
+
+          const parseSc = (c) => {
+            const v = c?.score?.value ?? c?.score;
+            return (state === 'in' || state === 'post') && v !== undefined && v !== null && v !== '' && !isNaN(Number(v)) ? Number(v) : null;
+          };
+          const selfScore = parseSc(selfC);
+          const oppScore = parseSc(oppC);
+
+          // Align with away/home (t1 = away, t2 = home) for card & dossier compatibility
+          const awayName = isHome ? oppCanon : teamName;
+          const homeName = isHome ? teamName : oppCanon;
+          const awaySc = isHome ? oppScore : selfScore;
+          const homeSc = isHome ? selfScore : oppScore;
+
+          const logged = findLoggedSimForTeamGame(teamName, oppCanon, isoDate);
+          const isGraded = Boolean(logged && logged.completed);
+          const t1 = logged ? logged.t1 : awayName;
+          const t2 = logged ? logged.t2 : homeName;
+          const t1IsSelf = normTeamKey(t1) === normTeamKey(teamName);
+
+          rows.push({
+            d: logged?.d || isoDate,
+            ts: isNaN(ts) ? Date.parse(isoDate) : ts,
+            t1,
+            t2,
+            s1: isGraded ? logged.s1 : (state === 'post' ? (t1IsSelf ? selfScore : oppScore) : null),
+            s2: isGraded ? logged.s2 : (state === 'post' ? (t1IsSelf ? oppScore : selfScore) : null),
+            m: logged?.m || null,
+            completed: isGraded || state === 'post',
+            graded: isGraded,
+            unsimmed: !logged,
+            selfTeam: teamName,
+            oppTeam: oppCanon,
+            siteType: isNeutral ? 'neutral' : (isHome ? 'home' : 'away'),
+            neutralPlace: isNeutral ? neutralPlace : '',
+            selfScore,
+            oppScore,
+            timeInfo: {
+              eventId: String(ev.id || comp.id || ''),
+              ts: isNaN(ts) ? null : ts,
+              timeLabel,
+              statusDetail: st.shortDetail || st.description || '',
+              isLive: state === 'in',
+              isFinal: state === 'post',
+              liveS1: t1IsSelf ? selfScore : oppScore,
+              liveS2: t1IsSelf ? oppScore : selfScore
+            }
+          });
+        });
+
+        rows.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        TEAM_SCHEDULE_CACHE.set(teamName, rows.length ? rows : buildFallbackTeamSchedule(teamName));
+      } catch {
+        TEAM_SCHEDULE_CACHE.set(teamName, buildFallbackTeamSchedule(teamName));
+      }
+
+      if (VIEW_MODE === 'team' && ACTIVE_TEAM_NAME === teamName) {
+        renderTeamScheduleView(teamName);
+      }
+    }
+
+    function buildFallbackTeamSchedule(teamName) {
+      const kSelf = normTeamKey(teamName);
+      const combine = [
+        ...RAW_DATA.games.map(g => ({ ...g, completed: true, graded: true })),
+        ...RAW_DATA.upcoming_games.map(g => ({ ...g, completed: false, graded: false }))
+      ].filter(g => normTeamKey(g.t1) === kSelf || normTeamKey(g.t2) === kSelf);
+
+      return combine.map(g => {
+        const isAway = normTeamKey(g.t1) === kSelf;
+        const oppTeam = isAway ? g.t2 : g.t1;
+        return {
+          ...g,
+          ts: Date.parse(g.d) || 0,
+          unsimmed: false,
+          selfTeam: teamName,
+          oppTeam,
+          siteType: isAway ? 'away' : 'home',
+          neutralPlace: '',
+          selfScore: g.completed ? (isAway ? g.s1 : g.s2) : null,
+          oppScore: g.completed ? (isAway ? g.s2 : g.s1) : null,
+          timeInfo: { ts: Date.parse(g.d) || null, timeLabel: '', statusDetail: '', isLive: false, isFinal: g.completed }
+        };
+      }).sort((a, b) => a.ts - b.ts);
+    }
+
+    function buildModelDotsHtml(g, cardKey) {
+      let rightCount = 0, totalModels = 0;
+      const isGraded = g.graded !== undefined ? g.graded : (g.completed && !g.unsimmed);
+      const html = MODEL_NAMES.map((mName, idx) => {
+        const md = g.m && g.m[mName];
+        if (!md) return '';
+        totalModels++;
+        const col = MODEL_COLORS[mName];
+        let dotCls = 'pred-dot-pending';
+        if (isGraded) {
+          const hit = isModelCorrect(md[4]);
+          if (hit) rightCount++;
+          dotCls = hit ? 'pred-dot-hit' : 'pred-dot-miss';
+        }
+        const styleAttr = dotCls === 'pred-dot-miss' ? `border-color:${col};` : `background-color:${col};`;
+        return `<button type="button" class="pred-dot ${dotCls}" style="${styleAttr}" aria-label="${esc(mName)} prediction"
+          onmouseenter="showDotHover(event, '${cardKey}', ${idx})" onfocus="showDotHover(event, '${cardKey}', ${idx})"
+          onmouseleave="hideDotHover()" onblur="hideDotHover()"
+          onclick="event.stopPropagation(); showDotHover(event, '${cardKey}', ${idx})"></button>`;
+      }).join('');
+      return { html, rightCount, totalModels };
+    }
+
+    function renderTeamScheduleRow(g, cardKey) {
+      const oppObj = TEAM_MAP.get(String(g.oppTeam || '').toLowerCase());
+      const oppRk = oppObj ? `<span class="text-[10px] font-mono text-slate-400 shrink-0">#${oppObj.av_rk}</span>` : '';
+      const isNonD1 = !oppObj || !TEAM_MAP.get(String(g.selfTeam || '').toLowerCase());
+      const simHref = `simulator.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}`;
+
+      const dtMatch = String(g.d || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+      const shortDate = dtMatch
+        ? new Date(Number(dtMatch[1]), Number(dtMatch[2]) - 1, Number(dtMatch[3])).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+        : g.d;
+
+      const prefix = g.siteType === 'away'
+        ? `<span class="w-6 text-center font-mono text-[11px] font-bold text-slate-400 shrink-0">@</span>`
+        : (g.siteType === 'neutral'
+          ? `<span class="w-6 text-center font-mono text-[10px] font-bold text-orange-400 shrink-0" title="Neutral Site">N</span>`
+          : `<span class="w-6 text-center font-mono text-[11px] font-bold text-slate-400 shrink-0">vs.</span>`);
+
+      const neutralTag = g.siteType === 'neutral'
+        ? `<div class="text-[10px] font-mono text-slate-400 truncate mt-0.5">Neutral • ${esc(g.neutralPlace)}</div>`
+        : '';
+
+      // Score / Result column
+      const mPrimary = (g.m && (g.m['Live Morey Z'] || Object.values(g.m)[0])) || null;
+      const t1IsSelf = normTeamKey(g.t1) === normTeamKey(g.selfTeam);
+      const projSelf = mPrimary ? (t1IsSelf ? mPrimary[2] : mPrimary[3]) : null;
+      const projOpp = mPrimary ? (t1IsSelf ? mPrimary[3] : mPrimary[2]) : null;
+
+      let scoreHtml = '';
+      if (g.completed && typeof g.selfScore === 'number' && typeof g.oppScore === 'number') {
+        const won = g.selfScore > g.oppScore;
+        scoreHtml = `<span class="mono-num text-xs sm:text-sm font-extrabold ${won ? 'text-emerald-400' : 'text-rose-400'}">${won ? 'W' : 'L'} ${g.selfScore}-${g.oppScore}</span>`;
+      } else if (g.timeInfo.isLive && typeof g.selfScore === 'number' && typeof g.oppScore === 'number') {
+        scoreHtml = `<div class="text-right mono-num leading-tight">
+          <div class="text-xs font-extrabold" style="color:#b91c1c;">● ${g.selfScore}-${g.oppScore}</div>
+          <div class="text-[9.5px]" style="color:#78716c;">${esc(g.timeInfo.statusDetail || 'LIVE')}</div>
+        </div>`;
+      } else if (projSelf !== null && projOpp !== null) {
+        scoreHtml = `<div class="text-right mono-num leading-tight">
+          <div class="text-xs font-semibold" style="color:#78716c;opacity:0.7;">${projSelf}-${projOpp}</div>
+          <div class="text-[9.5px] text-slate-400">${esc(g.timeInfo.timeLabel || 'TBD')}</div>
+        </div>`;
+      } else {
+        scoreHtml = `<span class="mono-num text-xs text-slate-400">${esc(g.timeInfo.timeLabel || 'TBD')}</span>`;
+      }
+
+      // Dots / Action column
+      const { html: dotsHtml, rightCount, totalModels } = buildModelDotsHtml(g, cardKey);
+      let rightColHtml = '';
+      if (!g.unsimmed && dotsHtml) {
+        rightColHtml = `<div class="flex items-center justify-end gap-1.5">${dotsHtml}</div>`;
+      } else if (isNonD1) {
+        rightColHtml = `<span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold" style="background:rgba(24,21,18,0.08);color:#78716c;border:1px solid rgba(31,27,23,0.22);">Non-D1</span>`;
+      } else {
+        rightColHtml = `<a onclick="event.stopPropagation()" href="${simHref}" class="px-2 py-0.5 rounded bg-orange-500 text-white text-[10px] font-mono font-bold hover:brightness-110 transition">Sim on Site →</a>`;
+      }
+
+      return `
+        <div onclick="openScheduleGameDossier('${cardKey}')" class="ts-row">
+          <div class="mono-num text-xs font-bold text-slate-400 whitespace-nowrap">${esc(shortDate)}</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 min-w-0">
+              ${prefix}
+              ${logoHtml(g.oppTeam, 'w-5 h-5')}
+              ${oppRk}
+              <span onclick="event.stopPropagation(); ${oppObj ? `openTeamModalByName('${escJs(g.oppTeam)}')` : ''}" class="text-sm font-bold text-white truncate ${oppObj ? 'hover:underline cursor-pointer' : ''}">
+                ${esc(g.oppTeam)}
+              </span>
+            </div>
+            ${neutralTag}
+          </div>
+          <div class="text-right shrink-0">${scoreHtml}</div>
+          <div class="ts-row-dots flex items-center justify-end shrink-0">${rightColHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderTeamScheduleView(teamName) {
+      const tObj = TEAM_MAP.get(String(teamName || '').toLowerCase());
+      const hdr = document.getElementById('ts-header-banner');
+      const body = document.getElementById('ts-body-container');
+      if (!hdr || !body) return;
+
+      const games = TEAM_SCHEDULE_CACHE.get(teamName);
+      hdr.innerHTML = `
+        <div class="flex items-center gap-3 min-w-0">
+          ${logoHtml(teamName, 'w-10 h-10')}
+          <div class="min-w-0">
+            <div class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-orange-400">
+              ${tObj ? `AV #${tObj.av_rk} • ${esc(tObj.conf)} (${tObj.w}-${tObj.l})` : 'Full Season Schedule'}
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white truncate">${esc(tObj?.espn_name || teamName)} — 2026-27 Schedule</h3>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          ${tObj ? `<button type="button" onclick="openTeamModalByName('${escJs(tObj.team)}')" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-white border border-slate-700">Team Dossier →</button>` : ''}
+        </div>
+      `;
+
+      if (!games) {
+        body.innerHTML = `<div class="p-8 text-center text-xs font-mono text-slate-400">Loading full season schedule from ESPN...</div>`;
+        return;
+      }
+
+      GAME_RENDER_REGISTRY = new Map();
+      renderModelLegend(games.filter(g => g.graded));
+
+      if (TEAM_LAYOUT === 'cards') {
+        body.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          ${games.map((g, i) => {
+            const key = `ts_${i}`;
+            GAME_RENDER_REGISTRY.set(key, g);
+            return renderGameCard(g, key);
+          }).join('')}
+        </div>`;
+      } else {
+        body.innerHTML = `
+          <div class="rounded-xl border border-slate-800 overflow-hidden bg-slate-950/60">
+            <div class="ts-row bg-slate-950 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400" style="cursor:default;border-bottom:1.5px solid #1f1b17;">
+              <div>Date</div>
+              <div>Matchup</div>
+              <div class="text-right">Score / Tip</div>
+              <div class="text-right">6-Model Dots</div>
+            </div>
+            ${games.map((g, i) => {
+              const key = `ts_${i}`;
+              GAME_RENDER_REGISTRY.set(key, g);
+              return renderTeamScheduleRow(g, key);
+            }).join('')}
+          </div>
+        `;
+      }
+    }
+
     // -----------------------------------------------------------------------
     // FLOATING HOVER CARD FOR MODEL PREDICTION DOTS
     // -----------------------------------------------------------------------
@@ -1130,6 +1776,7 @@
       if (!card || !g || !mName || !g.m || !g.m[mName]) return;
 
       const [wp1, wp2, ps1, ps2, accOrPick, cert] = g.m[mName];
+      const isGraded = g.graded !== undefined ? g.graded : (g.completed && !g.unsimmed);
       const col = MODEL_COLORS[mName];
       const pickIsT1 = wp1 >= wp2;
       const pickTeam = pickIsT1 ? g.t1 : g.t2;
@@ -1145,7 +1792,7 @@
       document.getElementById('dh-model-name').textContent = mName;
 
       const stampEl = document.getElementById('dh-grade-stamp');
-      const stamp = g.completed ? gradeStampInfo(accOrPick) : gradeStampInfo('');
+      const stamp = isGraded ? gradeStampInfo(accOrPick) : gradeStampInfo('');
       stampEl.className = `px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase shrink-0 ${stamp.cls}`;
       stampEl.textContent = stamp.label;
 
@@ -1164,12 +1811,16 @@
       document.getElementById('dh-proj-line').textContent = `Proj: ${ps1}-${ps2} (${spreadStr} • O/U ${totalStr})`;
 
       const outcomeRow = document.getElementById('dh-outcome-row');
-      if (g.completed) {
-        const winner = g.s1 > g.s2 ? g.t1 : g.t2;
+      if (isGraded) {
         const hit = isModelCorrect(accOrPick);
         outcomeRow.innerHTML = `
           <span class="truncate">Final: <strong>${esc(g.t1)} ${g.s1}</strong> – <strong>${esc(g.t2)} ${g.s2}</strong></span>
           <span class="font-extrabold shrink-0 ${hit ? 'text-[#065f46]' : 'text-[#9f1239]'}">${hit ? '✓ HIT' : '✕ MISS'}</span>
+        `;
+      } else if (g.completed && typeof g.s1 === 'number' && typeof g.s2 === 'number') {
+        outcomeRow.innerHTML = `
+          <span class="truncate">Final: <strong>${esc(g.t1)} ${g.s1}</strong> – <strong>${esc(g.t2)} ${g.s2}</strong></span>
+          <span class="font-bold shrink-0 text-[#6f675b]">UNGRADED</span>
         `;
       } else {
         outcomeRow.innerHTML = `
@@ -1205,7 +1856,7 @@
       fetchLastMainCommitDate();
 
       window.addEventListener('keydown', (e) => {
-        if (!['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+        if (VIEW_MODE === 'date' && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
           if (e.key === 'ArrowLeft') { e.preventDefault(); stepScheduleDay(-1); }
           else if (e.key === 'ArrowRight') { e.preventDefault(); stepScheduleDay(1); }
         }
@@ -1213,21 +1864,45 @@
 
       document.addEventListener('click', (e) => {
         if (!e.target.closest('.pred-dot')) hideDotHover();
-        const wrap = document.getElementById('sched-date-picker-wrap');
-        if (wrap && !wrap.contains(e.target) && !e.target.closest('#sched-date-pretty') && !e.target.closest('#sched-date-counts')) {
+
+        const dateWrap = document.getElementById('sched-date-picker-wrap');
+        if (dateWrap && !dateWrap.contains(e.target) && !e.target.closest('#sched-date-pretty') && !e.target.closest('#sched-date-counts')) {
           toggleScheduleDatePicker(false);
         }
+
+        const confWrap = document.getElementById('conf-dd-wrap');
+        if (confWrap && !confWrap.contains(e.target)) {
+          toggleConfDropdown(false);
+        }
+
+        const teamWrap = document.getElementById('team-picker-wrap');
+        if (teamWrap && !teamWrap.contains(e.target)) {
+          toggleTeamPicker(false);
+        }
       });
+
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') toggleScheduleDatePicker(false);
+        if (e.key === 'Escape') {
+          toggleScheduleDatePicker(false);
+          toggleConfDropdown(false);
+          toggleTeamPicker(false);
+        }
       });
 
       const ok = await loadDashboardData();
       if (!ok) return;
 
       initAvailableDates();
-      renderScheduleDay();
-      enrichDateWithEspnTimes(ACTIVE_DATE);
+      initConferenceList();
+
+      const urlTeam = new URLSearchParams(window.location.search).get('team');
+      if (urlTeam && TEAM_MAP.has(urlTeam.toLowerCase())) {
+        ACTIVE_TEAM_NAME = TEAM_MAP.get(urlTeam.toLowerCase()).team;
+        setScheduleViewMode('team');
+      } else {
+        renderScheduleDay();
+        enrichDateWithEspnTimes(ACTIVE_DATE);
+      }
     });
   </script>
 
