@@ -2,22 +2,22 @@ name: Morning CBB Pull, Sim & Site Build
 
 on:
   schedule:
-    # Daily at 7:05 AM Eastern (handles EST/EDT automatically — change 7 -> 8 for 8:05 AM ET)
-    - cron: '5 7 * * *'
+    # First check at 7:30 AM ET (quietly skips if CBBRef hasn't updated yet)
+    - cron: '30 7 * * *'
+      timezone: 'America/New_York'
+    # Second check at 9:00 AM ET (skips if 7:30 succeeded; alerts & fails if still stale)
+    - cron: '0 9 * * *'
       timezone: 'America/New_York'
   workflow_dispatch:
     inputs:
-      date:
-        description: 'Optional YYYY-MM-DD slate date override (blank = today ET)'
+      force_pull:
+        description: 'Force pull/sim even if CBBRef has not updated today'
         required: false
-        default: ''
+        default: false
+        type: boolean
 
 permissions:
   contents: write
-
-concurrency:
-  group: cbb-pipeline
-  cancel-in-progress: false
 
 jobs:
   morning-update:
@@ -36,41 +36,53 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: Install Python & Playwright dependencies
-        run: |
-          pip install -r requirements.txt
-          playwright install --with-deps chromium
+      - name: Install base Python dependencies
+        run: pip install -r requirements.txt
 
-      - name: 1. Run batch_pull.py (scrapers + stats_master.json)
+      - name: 0. Check if CBBRef updated today
+        id: freshness
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          FLAGS="--skip-if-done"
+          if [ "${{ inputs.force_pull }}" = "true" ]; then
+            FLAGS="--force"
+          elif [ "${{ github.event.schedule }}" = "30 7 * * *" ]; then
+            FLAGS="--skip-if-done --quiet-stale"
+          fi
+          python3 check_freshness.py $FLAGS
+
+      - name: Install Playwright Chromium
+        if: steps.freshness.outputs.ready == 'true'
+        run: playwright install --with-deps chromium
+
+      - name: 1. Run batch_pull.py
+        if: steps.freshness.outputs.ready == 'true'
         env:
           KENPOM_EMAIL: ${{ secrets.KENPOM_EMAIL }}
           KENPOM_PASSWORD: ${{ secrets.KENPOM_PASSWORD }}
           EVANMIYA_EMAIL: ${{ secrets.EVANMIYA_EMAIL }}
           EVANMIYA_PASSWORD: ${{ secrets.EVANMIYA_PASSWORD }}
-          SKIP_SITE_BUILD: '1'
+          SKIP_SITE_BUILD: "1"
         run: python3 batch_pull.py
 
       - name: 2. Run batch_sim.py for today's slate
-        env:
-          SKIP_SITE_BUILD: '1'
-        run: |
-          if [ -n "${{ inputs.date }}" ]; then
-            python3 batch_sim.py "${{ inputs.date }}"
-          else
-            python3 batch_sim.py
-          fi
+        if: steps.freshness.outputs.ready == 'true'
+        run: python3 batch_sim.py
 
-      - name: 3. Build docs/data.json & rank_history.json (single full sync)
+      - name: 3. Build docs/data.json (full sync)
+        if: steps.freshness.outputs.ready == 'true'
         run: python3 build_pages_site.py
 
       - name: 4. Commit & push updates to GitHub Pages
+        if: steps.freshness.outputs.ready == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/stats_master.json data/sims/ docs/data.json docs/rank_history.json
+          git add data/raw/ data/stats_master.json data/sims/ docs/data.json docs/rank_history.json
           if ! git diff --cached --quiet; then
             git commit -m "Morning CBB update ($(date '+%Y-%m-%d'))"
-            git pull --rebase --autostash origin main
+            git pull --rebase origin main
             git push origin main
           else
             echo "No changes to commit; skipping push."
