@@ -1,0 +1,621 @@
+{
+  "date": "2026-12-11",
+  "games": [
+    {
+      "t1": "denver",
+      "t2": "utsa",
+      "s1": null,
+      "s2": null,
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.8185,
+          "wp2": 0.1814,
+          "ps1": 86,
+          "ps2": 73
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.8783,
+          "wp2": 0.1216,
+          "ps1": 83,
+          "ps2": 66
+        },
+        "Live Log5": {
+          "wp1": 0.8606,
+          "wp2": 0.1394,
+          "ps1": 83,
+          "ps2": 68
+        },
+        "Consensus Log5": {
+          "wp1": 0.8773,
+          "wp2": 0.1226,
+          "ps1": 83,
+          "ps2": 66
+        },
+        "Adj. Eff.": {
+          "wp1": 0.8024,
+          "wp2": 0.1975,
+          "ps1": 86,
+          "ps2": 73
+        },
+        "Base": {
+          "wp1": 0.6374,
+          "wp2": 0.3624,
+          "ps1": 74,
+          "ps2": 69
+        }
+      }
+    },
+    {
+      "t1": "tennessee state",
+      "t2": "western illinois",
+      "s1": null,
+      "s2": null,
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.941,
+          "wp2": 0.0588,
+          "ps1": 87,
+          "ps2": 65
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.9507,
+          "wp2": 0.0493,
+          "ps1": 81,
+          "ps2": 58
+        },
+        "Live Log5": {
+          "wp1": 0.9328,
+          "wp2": 0.0672,
+          "ps1": 80,
+          "ps2": 59
+        },
+        "Consensus Log5": {
+          "wp1": 0.9512,
+          "wp2": 0.0488,
+          "ps1": 81,
+          "ps2": 58
+        },
+        "Adj. Eff.": {
+          "wp1": 0.9435,
+          "wp2": 0.0564,
+          "ps1": 84,
+          "ps2": 62
+        },
+        "Base": {
+          "wp1": 0.8848,
+          "wp2": 0.1151,
+          "ps1": 89,
+          "ps2": 72
+        }
+      }
+    },
+    {
+      "t1": "uncg",
+      "t2": "north carolina state",
+      "s1": null,
+      "s2": null,
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.0955,
+          "wp2": 0.9044,
+          "ps1": 77,
+          "ps2": 95
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.056,
+          "wp2": 0.944,
+          "ps1": 72,
+          "ps2": 95
+        },
+        "Live Log5": {
+          "wp1": 0.0576,
+          "wp2": 0.9424,
+          "ps1": 73,
+          "ps2": 96
+        },
+        "Consensus Log5": {
+          "wp1": 0.0567,
+          "wp2": 0.9433,
+          "ps1": 72,
+          "ps2": 95
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1152,
+          "wp2": 0.8847,
+          "ps1": 76,
+          "ps2": 94
+        },
+        "Base": {
+          "wp1": 0.0769,
+          "wp2": 0.923,
+          "ps1": 75,
+          "ps2": 96
+        }
+      }
+    },
+    {
+      "t1": "south carolina state",
+      "t2": "northern kentucky",
+      "s1": null,
+      "s2": null,
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.096,
+          "wp2": 0.904,
+          "ps1": 67,
+          "ps2": 85
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.09,
+          "wp2": 0.91,
+          "ps1": 61,
+          "ps2": 80
+        },
+        "Live Log5": {
+          "wp1": 0.0734,
+          "wp2": 0.9266,
+          "ps1": 61,
+          "ps2": 81
+        },
+        "Consensus Log5": {
+          "wp1": 0.0876,
+          "wp2": 0.9123,
+          "ps1": 61,
+          "ps2": 80
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1509,
+          "wp2": 0.8491,
+          "ps1": 68,
+          "ps2": 83
+        },
+        "Base": {
+          "wp1": 0.2737,
+          "wp2": 0.7261,
+          "ps1": 67,
+          "ps2": 75
+        }
+      }
+    },
+    {
+      "t1": "army",
+      "t2": "columbia",
+      "s1": null,
+      "s2": null,
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.4755,
+          "wp2": 0.5242,
+          "ps1": 66,
+          "ps2": 67
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.4635,
+          "wp2": 0.5363,
+          "ps1": 61,
+          "ps2": 63
+        },
+        "Live Log5": {
+          "wp1": 0.5072,
+          "wp2": 0.4926,
+          "ps1": 63,
+          "ps2": 62
+        },
+        "Consensus Log5": {
+          "wp1": 0.4636,
+          "wp2": 0.5364,
+          "ps1": 61,
+          "ps2": 63
+        },
+        "Adj. Eff.": {
+          "wp1": 0.4194,
+          "wp2": 0.5804,
+          "ps1": 66,
+          "ps2": 68
+        },
+        "Base": {
+          "wp1": 0.3517,
+          "wp2": 0.6482,
+          "ps1": 76,
+          "ps2": 82
+        }
+      }
+    },
+    {
+      "t1": "north carolina central",
+      "t2": "drake",
+      "s1": null,
+      "s2": null,
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.6232,
+          "wp2": 0.3765,
+          "ps1": 77,
+          "ps2": 73
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.6847,
+          "wp2": 0.3153,
+          "ps1": 75,
+          "ps2": 68
+        },
+        "Live Log5": {
+          "wp1": 0.6181,
+          "wp2": 0.3818,
+          "ps1": 74,
+          "ps2": 70
+        },
+        "Consensus Log5": {
+          "wp1": 0.6853,
+          "wp2": 0.3147,
+          "ps1": 75,
+          "ps2": 68
+        },
+        "Adj. Eff.": {
+          "wp1": 0.6741,
+          "wp2": 0.3257,
+          "ps1": 77,
+          "ps2": 71
+        },
+        "Base": {
+          "wp1": 0.2659,
+          "wp2": 0.7339,
+          "ps1": 70,
+          "ps2": 79
+        }
+      }
+    },
+    {
+      "t1": "tennessee",
+      "t2": "purdue",
+      "s1": null,
+      "s2": null,
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.9702,
+          "wp2": 0.0297,
+          "ps1": 83,
+          "ps2": 57
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.9616,
+          "wp2": 0.0383,
+          "ps1": 77,
+          "ps2": 53
+        },
+        "Live Log5": {
+          "wp1": 0.9733,
+          "wp2": 0.0267,
+          "ps1": 78,
+          "ps2": 53
+        },
+        "Consensus Log5": {
+          "wp1": 0.9598,
+          "wp2": 0.0402,
+          "ps1": 77,
+          "ps2": 53
+        },
+        "Adj. Eff.": {
+          "wp1": 0.9387,
+          "wp2": 0.0612,
+          "ps1": 78,
+          "ps2": 57
+        },
+        "Base": {
+          "wp1": 0.3403,
+          "wp2": 0.6595,
+          "ps1": 82,
+          "ps2": 88
+        }
+      }
+    },
+    {
+      "t1": "wyoming",
+      "t2": "colorado state",
+      "s1": null,
+      "s2": null,
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.8732,
+          "wp2": 0.1268,
+          "ps1": 94,
+          "ps2": 78
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.8942,
+          "wp2": 0.1058,
+          "ps1": 91,
+          "ps2": 73
+        },
+        "Live Log5": {
+          "wp1": 0.9047,
+          "wp2": 0.0952,
+          "ps1": 93,
+          "ps2": 74
+        },
+        "Consensus Log5": {
+          "wp1": 0.8931,
+          "wp2": 0.1068,
+          "ps1": 91,
+          "ps2": 73
+        },
+        "Adj. Eff.": {
+          "wp1": 0.8337,
+          "wp2": 0.1662,
+          "ps1": 91,
+          "ps2": 77
+        },
+        "Base": {
+          "wp1": 0.6003,
+          "wp2": 0.3994,
+          "ps1": 86,
+          "ps2": 82
+        }
+      }
+    },
+    {
+      "t1": "grand canyon",
+      "t2": "memphis",
+      "s1": null,
+      "s2": null,
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.6984,
+          "wp2": 0.3016,
+          "ps1": 94,
+          "ps2": 86
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.7531,
+          "wp2": 0.2468,
+          "ps1": 91,
+          "ps2": 81
+        },
+        "Live Log5": {
+          "wp1": 0.7083,
+          "wp2": 0.2916,
+          "ps1": 91,
+          "ps2": 83
+        },
+        "Consensus Log5": {
+          "wp1": 0.7515,
+          "wp2": 0.2484,
+          "ps1": 91,
+          "ps2": 81
+        },
+        "Adj. Eff.": {
+          "wp1": 0.7216,
+          "wp2": 0.2783,
+          "ps1": 94,
+          "ps2": 85
+        },
+        "Base": {
+          "wp1": 0.431,
+          "wp2": 0.569,
+          "ps1": 87,
+          "ps2": 90
+        }
+      }
+    },
+    {
+      "t1": "wichita state",
+      "t2": "kansas state",
+      "s1": null,
+      "s2": null,
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.997,
+          "wp2": 0.003,
+          "ps1": 105,
+          "ps2": 65
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.9995,
+          "wp2": 0.0005,
+          "ps1": 106,
+          "ps2": 58
+        },
+        "Live Log5": {
+          "wp1": 0.9992,
+          "wp2": 0.0008,
+          "ps1": 106,
+          "ps2": 59
+        },
+        "Consensus Log5": {
+          "wp1": 0.9994,
+          "wp2": 0.0006,
+          "ps1": 106,
+          "ps2": 58
+        },
+        "Adj. Eff.": {
+          "wp1": 0.9938,
+          "wp2": 0.0062,
+          "ps1": 102,
+          "ps2": 66
+        },
+        "Base": {
+          "wp1": 0.8517,
+          "wp2": 0.1482,
+          "ps1": 96,
+          "ps2": 81
+        }
+      }
+    },
+    {
+      "t1": "lamar",
+      "t2": "oregon state",
+      "s1": null,
+      "s2": null,
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.0618,
+          "wp2": 0.9381,
+          "ps1": 83,
+          "ps2": 106
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0204,
+          "wp2": 0.9796,
+          "ps1": 77,
+          "ps2": 108
+        },
+        "Live Log5": {
+          "wp1": 0.0373,
+          "wp2": 0.9627,
+          "ps1": 80,
+          "ps2": 107
+        },
+        "Consensus Log5": {
+          "wp1": 0.0197,
+          "wp2": 0.9803,
+          "ps1": 77,
+          "ps2": 108
+        },
+        "Adj. Eff.": {
+          "wp1": 0.0579,
+          "wp2": 0.9421,
+          "ps1": 79,
+          "ps2": 104
+        },
+        "Base": {
+          "wp1": 0.3778,
+          "wp2": 0.622,
+          "ps1": 96,
+          "ps2": 101
+        }
+      }
+    },
+    {
+      "t1": "prairie view a&m",
+      "t2": "san diego",
+      "s1": null,
+      "s2": null,
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1342,
+          "wp2": 0.8656,
+          "ps1": 71,
+          "ps2": 86
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.115,
+          "wp2": 0.885,
+          "ps1": 65,
+          "ps2": 83
+        },
+        "Live Log5": {
+          "wp1": 0.111,
+          "wp2": 0.889,
+          "ps1": 66,
+          "ps2": 84
+        },
+        "Consensus Log5": {
+          "wp1": 0.1126,
+          "wp2": 0.8874,
+          "ps1": 65,
+          "ps2": 83
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1633,
+          "wp2": 0.8367,
+          "ps1": 68,
+          "ps2": 82
+        },
+        "Base": {
+          "wp1": 0.2088,
+          "wp2": 0.7912,
+          "ps1": 70,
+          "ps2": 81
+        }
+      }
+    },
+    {
+      "t1": "northern iowa",
+      "t2": "uc irvine",
+      "s1": null,
+      "s2": null,
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.0115,
+          "wp2": 0.9885,
+          "ps1": 61,
+          "ps2": 93
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0031,
+          "wp2": 0.9969,
+          "ps1": 55,
+          "ps2": 93
+        },
+        "Live Log5": {
+          "wp1": 0.0065,
+          "wp2": 0.9935,
+          "ps1": 56,
+          "ps2": 92
+        },
+        "Consensus Log5": {
+          "wp1": 0.0031,
+          "wp2": 0.9969,
+          "ps1": 55,
+          "ps2": 93
+        },
+        "Adj. Eff.": {
+          "wp1": 0.0149,
+          "wp2": 0.9851,
+          "ps1": 60,
+          "ps2": 90
+        },
+        "Base": {
+          "wp1": 0.4549,
+          "wp2": 0.5451,
+          "ps1": 81,
+          "ps2": 82
+        }
+      }
+    },
+    {
+      "t1": "montana state",
+      "t2": "san diego state",
+      "s1": null,
+      "s2": null,
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1506,
+          "wp2": 0.8493,
+          "ps1": 76,
+          "ps2": 91
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.174,
+          "wp2": 0.8259,
+          "ps1": 73,
+          "ps2": 86
+        },
+        "Live Log5": {
+          "wp1": 0.1768,
+          "wp2": 0.8232,
+          "ps1": 74,
+          "ps2": 88
+        },
+        "Consensus Log5": {
+          "wp1": 0.173,
+          "wp2": 0.827,
+          "ps1": 73,
+          "ps2": 87
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1674,
+          "wp2": 0.8324,
+          "ps1": 75,
+          "ps2": 89
+        },
+        "Base": {
+          "wp1": 0.6707,
+          "wp2": 0.3292,
+          "ps1": 95,
+          "ps2": 89
+        }
+      }
+    }
+  ]
+}
