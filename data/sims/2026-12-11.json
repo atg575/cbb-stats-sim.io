@@ -4,44 +4,56 @@
     {
       "t1": "denver",
       "t2": "utsa",
-      "s1": null,
-      "s2": null,
+      "s1": 81,
+      "s2": 73,
       "models": {
         "Live Morey Z": {
           "wp1": 0.8185,
           "wp2": 0.1814,
           "ps1": 86,
-          "ps2": 73
+          "ps2": 73,
+          "acc": "ALL",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.8783,
           "wp2": 0.1216,
           "ps1": 83,
-          "ps2": 66
+          "ps2": 66,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.8606,
           "wp2": 0.1394,
           "ps1": 83,
-          "ps2": 68
+          "ps2": 68,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.8773,
           "wp2": 0.1226,
           "ps1": 83,
-          "ps2": 66
+          "ps2": 66,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.8024,
           "wp2": 0.1975,
           "ps1": 86,
-          "ps2": 73
+          "ps2": 73,
+          "acc": "ALL",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.6374,
           "wp2": 0.3624,
           "ps1": 74,
-          "ps2": 69
+          "ps2": 69,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         }
       }
     },
