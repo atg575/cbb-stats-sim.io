@@ -649,20 +649,21 @@
       transition: opacity 0.3s ease;
     }
 
-    /* Click-or-Scroll to Unfold Glimmering Arrow Cue */
+    /* Click-or-Scroll to Unfold Glimmering Arrow Cue (compositor-safe, no backdrop flicker) */
     #unfold-cue {
       position: absolute;
       bottom: 54px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 0, 0);
       z-index: 26;
+      isolation: isolate;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 6px 14px;
       border-radius: 9999px;
-      background: rgba(24, 21, 18, 0.86);
-      border: 1px solid rgba(245, 198, 132, 0.45);
+      background: rgba(24, 21, 18, 0.94);
+      border: 1px solid rgba(245, 198, 132, 0.50);
       color: #f3ede0;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
@@ -671,20 +672,18 @@
       text-transform: uppercase;
       cursor: pointer;
       overflow: hidden;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       box-shadow: 0 6px 20px -4px rgba(10, 9, 8, 0.55), 0 0 14px rgba(234, 88, 12, 0.22);
       transition: opacity 0.35s ease, transform 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     #unfold-cue:hover {
       border-color: rgba(249, 115, 22, 0.85);
       box-shadow: 0 8px 24px -4px rgba(10, 9, 8, 0.65), 0 0 20px rgba(249, 115, 22, 0.38);
-      transform: translateX(-50%) translateY(-1px);
+      transform: translate3d(-50%, -1px, 0);
     }
     #unfold-cue.cue-hidden {
       opacity: 0;
       pointer-events: none;
-      transform: translateX(-50%) translateY(6px);
+      transform: translate3d(-50%, 6px, 0);
     }
 
     /* Sweeping light glimmer across the pill */
@@ -697,12 +696,12 @@
         110deg,
         transparent 0%,
         rgba(255, 247, 230, 0.10) 30%,
-        rgba(255, 247, 230, 0.52) 50%,
-        rgba(249, 115, 22, 0.26) 62%,
+        rgba(255, 247, 230, 0.48) 50%,
+        rgba(249, 115, 22, 0.24) 62%,
         transparent 82%
       );
-      transform: translateX(-160%) skewX(-18deg);
-      animation: unfoldGlimmerSweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      transform: translate3d(-160%, 0, 0) skewX(-18deg);
+      animation: unfoldGlimmerSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
       pointer-events: none;
     }
 
@@ -710,30 +709,28 @@
       display: inline-flex;
       align-items: center;
       color: #fb923c;
-      filter: drop-shadow(0 0 5px rgba(249, 115, 22, 0.65));
-      animation: unfoldArrowBob 1.9s ease-in-out infinite;
+      animation: unfoldArrowBob 2s ease-in-out infinite;
     }
 
     @keyframes unfoldGlimmerSweep {
-      0%   { transform: translateX(-160%) skewX(-18deg); }
-      52%  { transform: translateX(290%) skewX(-18deg); }
-      100% { transform: translateX(290%) skewX(-18deg); }
+      0%   { transform: translate3d(-160%, 0, 0) skewX(-18deg); }
+      52%  { transform: translate3d(290%, 0, 0) skewX(-18deg); }
+      100% { transform: translate3d(290%, 0, 0) skewX(-18deg); }
     }
     @keyframes unfoldArrowBob {
-      0%, 100% { transform: translateY(-1.5px); opacity: 0.88; }
-      50%      { transform: translateY(2.5px); opacity: 1; }
+      0%, 100% { transform: translate3d(0, -1.5px, 0); opacity: 0.88; }
+      50%      { transform: translate3d(0, 2.5px, 0); opacity: 1; }
     }
 
     /* Light stone mode styling */
     html:not(.dark) #unfold-cue {
-      background: rgba(250, 246, 236, 0.94);
+      background: rgba(250, 246, 236, 0.96);
       border-color: rgba(154, 52, 18, 0.45);
       color: #181512;
       box-shadow: 0 6px 18px -4px rgba(24, 21, 18, 0.18), 0 0 12px rgba(154, 52, 18, 0.14);
     }
     html:not(.dark) .unfold-cue-arrow {
       color: #9a3412;
-      filter: drop-shadow(0 0 4px rgba(154, 52, 18, 0.35));
     }
     
     /* Mobile / narrow screens */
@@ -1088,7 +1085,7 @@
       </button>
       
       <!-- Scroll Stage Guide & Quick-Jump Pill -->
-      <div id="scroll-cue" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-900/88 border border-stone-700/80 backdrop-blur-md text-[11px] font-mono text-stone-200 shadow-lg">
+      <div id="scroll-cue" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-900/95 border border-stone-700/80 text-[11px] font-mono text-stone-200 shadow-lg">
         <button id="stage-dot-0" type="button" onclick="scrollToPaperPhase(0)" class="px-2 py-0.5 rounded-full bg-orange-500 text-white font-bold transition">1. Front Page</button>
         <span class="text-stone-600">•</span>
         <button id="stage-dot-1" type="button" onclick="scrollToPaperPhase(0.44)" class="px-2 py-0.5 rounded-full text-stone-300 hover:text-white transition">2. Games &amp; Top 10</button>
@@ -2024,12 +2021,18 @@
     }
 
     // -----------------------------------------------------------------------
-    // TWO-PHASE SMOOTH SCROLL CONTROLLER
+    // TWO-PHASE SMOOTH SCROLL CONTROLLER (IDLE-FREE & CUSTOM EASED JUMP)
     // -----------------------------------------------------------------------
     const ZOOM_CTRL = {
       targetP: 0,
       currentP: 0,
+      lastRenderedP: -1,
+      lastTime: 0,
+      lastStageIdx: -1,
+      lastCueHidden: null,
+      forceRender: true,
       rafId: null,
+      scrollAnimId: null,
       m: {
         topH: 640,
         bottomH: 520,
@@ -2042,6 +2045,20 @@
         ty2: -460
       }
     };
+
+    function ensurePaperAnimLoop() {
+      if (!ZOOM_CTRL.rafId) {
+        ZOOM_CTRL.lastTime = 0;
+        ZOOM_CTRL.rafId = requestAnimationFrame(tickPaperAnimation);
+      }
+    }
+
+    function cancelProgrammaticScroll() {
+      if (ZOOM_CTRL.scrollAnimId) {
+        cancelAnimationFrame(ZOOM_CTRL.scrollAnimId);
+        ZOOM_CTRL.scrollAnimId = null;
+      }
+    }
 
     function measurePaperMetrics() {
       const header = document.getElementById('site-header');
@@ -2060,18 +2077,17 @@
       const bottomH = bottomHalf.offsetHeight || 520;
 
       if (leftCurl) {
-        // top is -4px, so topH + 4 lands the wrapped spine flush on the bottom fold edge
         leftCurl.style.height = `${Math.max(100, topH + 4)}px`;
+      }
+      if (backTopStack) {
+        backTopStack.style.height = `${topH.toFixed(1)}px`;
       }
       if (backBottomStage) {
         backBottomStage.style.top = `${topH - 1}px`;
         backBottomStage.style.height = `${bottomH}px`;
       }
 
-      if (window.innerWidth <= 900) {
-        if (backTopStack) backTopStack.style.height = `${topH}px`;
-        return;
-      }
+      if (window.innerWidth <= 900) return;
 
       const viewport = document.getElementById('uni-sticky-viewport');
       const paperStack = document.getElementById('uni-paper-stack');
@@ -2096,12 +2112,10 @@
       const rotH = stackW * Math.sin(rad) + stackH * Math.cos(rad);
       const startScale = Math.max(0.50, Math.min(0.82, (vw * 0.86) / rotW, (availH * 0.96) / rotH));
 
-      // Stage 2: Fit the entire front page (including the 18px top-left back pages) below the header
       const fullFrontH = topH + 20;
       const zoomScale = Math.max(0.70, Math.min(1.06, (vw - 56) / (pw + 54), availH / fullFrontH));
       const frontCenterY = (topH - 18) / 2;
 
-      // Stage 3: Frame the unfolded lower half cleanly above the bottom pill
       const unfoldScale = Math.max(0.62, Math.min(1.00, (vw - 56) / (pw + 44), availH / (bottomH + 16)));
       const bottomCenterY = topH + bottomH / 2;
 
@@ -2110,6 +2124,8 @@
       const ty2 = availCenterY - originY - (bottomCenterY - originY) * unfoldScale;
 
       ZOOM_CTRL.m = { topH, bottomH, originY, startScale, zoomScale, unfoldScale, ty0, ty1, ty2 };
+      ZOOM_CTRL.forceRender = true;
+      ensurePaperAnimLoop();
     }
 
     function updateScrollTarget() {
@@ -2126,6 +2142,7 @@
       const scrollableDist = Math.max(1, stage.offsetHeight - viewport.offsetHeight);
       const scrolled = Math.max(0, hdrH - rect.top);
       ZOOM_CTRL.targetP = Math.max(0, Math.min(1, scrolled / scrollableDist));
+      ensurePaperAnimLoop();
     }
 
     function scrollToPaperPhase(targetProgress) {
@@ -2133,13 +2150,35 @@
       const stage = document.getElementById('uni-scroll-stage');
       const viewport = document.getElementById('uni-sticky-viewport');
       if (!stage || !viewport) return;
+
       const scrollableDist = Math.max(1, stage.offsetHeight - viewport.offsetHeight);
       const stageTop = stage.getBoundingClientRect().top + window.scrollY;
       const hdrH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 68;
-      window.scrollTo({
-        top: Math.max(0, stageTop - hdrH + targetProgress * scrollableDist),
-        behavior: 'smooth'
-      });
+      const endY = Math.max(0, stageTop - hdrH + targetProgress * scrollableDist);
+      const startY = window.scrollY;
+      const deltaY = endY - startY;
+      if (Math.abs(deltaY) < 2) return;
+
+      cancelProgrammaticScroll();
+
+      // Slower, distance-scaled glide (~1.1s for short jumps, ~1.75s for full unfold)
+      const duration = Math.round(Math.max(1050, Math.min(1800, Math.abs(deltaY) * 0.95)));
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = easeInOutCubic(t);
+        window.scrollTo({ top: startY + deltaY * eased, behavior: 'instant' });
+        updateScrollTarget();
+
+        if (t < 1) {
+          ZOOM_CTRL.scrollAnimId = requestAnimationFrame(step);
+        } else {
+          ZOOM_CTRL.scrollAnimId = null;
+        }
+      };
+
+      ZOOM_CTRL.scrollAnimId = requestAnimationFrame(step);
     }
 
     function clamp01(x) { return Math.max(0, Math.min(1, x)); }
@@ -2148,100 +2187,125 @@
 
     function updateStageButtons(p) {
       const activeIdx = p < 0.25 ? 0 : (p < 0.65 ? 1 : 2);
-      [0, 1, 2].forEach(i => {
-        const btn = document.getElementById('stage-dot-' + i);
-        if (!btn) return;
-        btn.className = i === activeIdx
-          ? 'px-2 py-0.5 rounded-full bg-orange-500 text-white font-bold transition'
-          : 'px-2 py-0.5 rounded-full text-stone-300 hover:text-white transition';
-      });
-      const unfoldCue = document.getElementById('unfold-cue');
-      if (unfoldCue) unfoldCue.classList.toggle('cue-hidden', p >= 0.62);
+      if (activeIdx !== ZOOM_CTRL.lastStageIdx) {
+        ZOOM_CTRL.lastStageIdx = activeIdx;
+        [0, 1, 2].forEach(i => {
+          const btn = document.getElementById('stage-dot-' + i);
+          if (!btn) return;
+          btn.className = i === activeIdx
+            ? 'px-2 py-0.5 rounded-full bg-orange-500 text-white font-bold transition'
+            : 'px-2 py-0.5 rounded-full text-stone-300 hover:text-white transition';
+        });
+      }
+      const shouldHideCue = p >= 0.62;
+      if (shouldHideCue !== ZOOM_CTRL.lastCueHidden) {
+        ZOOM_CTRL.lastCueHidden = shouldHideCue;
+        const unfoldCue = document.getElementById('unfold-cue');
+        if (unfoldCue) unfoldCue.classList.toggle('cue-hidden', shouldHideCue);
+      }
     }
 
-    function tickPaperAnimation() {
+    function tickPaperAnimation(now) {
+      ZOOM_CTRL.rafId = null;
       const paperStack = document.getElementById('uni-paper-stack');
-      const backTopStack = document.getElementById('uni-back-top-stack');
       const bottomHinge = document.getElementById('uni-bottom-hinge');
       const bottomShadow = document.getElementById('uni-bottom-fold-shadow');
       const clouds = document.getElementById('sky-clouds');
 
       if (window.innerWidth > 900 && paperStack && bottomHinge) {
+        const dt = ZOOM_CTRL.lastTime ? Math.min(0.05, Math.max(0.004, (now - ZOOM_CTRL.lastTime) / 1000)) : 0.016;
+        ZOOM_CTRL.lastTime = now;
+
         const diff = ZOOM_CTRL.targetP - ZOOM_CTRL.currentP;
-        ZOOM_CTRL.currentP += Math.abs(diff) < 0.00035 ? diff : diff * 0.095;
+        const alpha = 1 - Math.exp(-9.0 * dt);
+        ZOOM_CTRL.currentP += Math.abs(diff) < 0.0003 ? diff : diff * alpha;
 
         const p = ZOOM_CTRL.currentP;
-        const m = ZOOM_CTRL.m;
+        if (ZOOM_CTRL.forceRender || Math.abs(p - ZOOM_CTRL.lastRenderedP) > 0.0001) {
+          ZOOM_CTRL.forceRender = false;
+          ZOOM_CTRL.lastRenderedP = p;
+          const m = ZOOM_CTRL.m;
 
-        const p1 = easeInOutCubic(clamp01(p / 0.42));
-        const rawP2 = clamp01((p - 0.46) / 0.46);
-        const p2 = easeInOutCubic(rawP2);
+          const p1 = easeInOutCubic(clamp01(p / 0.42));
+          const rawP2 = clamp01((p - 0.46) / 0.46);
+          const p2 = easeInOutCubic(rawP2);
 
-        const rotDeg = -17 * (1 - p1);
-        const scale = p <= 0.44 ? lerp(m.startScale, m.zoomScale, p1) : lerp(m.zoomScale, m.unfoldScale, p2);
-        const translateY = p <= 0.44 ? lerp(m.ty0, m.ty1, p1) : lerp(m.ty1, m.ty2, p2);
+          const rotDeg = -17 * (1 - p1);
+          const scale = p <= 0.44 ? lerp(m.startScale, m.zoomScale, p1) : lerp(m.zoomScale, m.unfoldScale, p2);
+          const translateY = p <= 0.44 ? lerp(m.ty0, m.ty1, p1) : lerp(m.ty1, m.ty2, p2);
 
-        paperStack.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) rotate(${rotDeg.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+          paperStack.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) rotate(${rotDeg.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
 
-        const foldCurveFactor = 1 - clamp01(p2 * 2.2);
-        const rootStyle = document.documentElement.style;
-        rootStyle.setProperty('--fold-radius-br-x', `${(24 * foldCurveFactor).toFixed(1)}px`);
-        rootStyle.setProperty('--fold-radius-br-y', `${(14 * foldCurveFactor).toFixed(1)}px`);
-        rootStyle.setProperty('--fold-shade', foldCurveFactor.toFixed(3));
+          // Scope fold variables to #uni-paper-stack instead of :root to prevent whole-page repaints
+          const foldCurveFactor = 1 - clamp01(p2 * 2.2);
+          paperStack.style.setProperty('--fold-radius-br-x', `${(24 * foldCurveFactor).toFixed(1)}px`);
+          paperStack.style.setProperty('--fold-radius-br-y', `${(14 * foldCurveFactor).toFixed(1)}px`);
+          paperStack.style.setProperty('--fold-shade', foldCurveFactor.toFixed(3));
 
-        if (backTopStack) {
-          backTopStack.style.height = `${m.topH.toFixed(1)}px`;
-        }
+          const frontVisible = p2 > 0.001;
+          bottomHinge.style.visibility = frontVisible ? 'visible' : 'hidden';
+          bottomHinge.style.transform = `rotateX(${(-114 * (1 - p2)).toFixed(2)}deg)`;
+          bottomHinge.style.opacity = clamp01(p2 * 4.5).toFixed(3);
+          bottomHinge.style.pointerEvents = p2 > 0.35 ? 'auto' : 'none';
 
-        const frontAngle = -114 * (1 - p2);
-        bottomHinge.style.transform = `rotateX(${frontAngle.toFixed(2)}deg)`;
-        bottomHinge.style.opacity = clamp01(p2 * 4.5).toFixed(3);
-        bottomHinge.style.pointerEvents = p2 > 0.35 ? 'auto' : 'none';
-
-        if (bottomShadow) {
-          const shadowRemain = 1 - clamp01(p2 * 1.38);
-          bottomShadow.style.opacity = Math.pow(shadowRemain, 1.6).toFixed(3);
-        }
-
-        const backStaggers = [0.05, 0.11, 0.17];
-        backStaggers.forEach((delay, idx) => {
-          const hinge = document.getElementById(`uni-back-hinge-${idx + 1}`);
-          const shade = document.getElementById(`uni-back-shade-${idx + 1}`);
-          if (!hinge) return;
-          const bp = easeInOutCubic(clamp01((rawP2 - delay) / (1 - delay)));
-          const bAngle = -118 * (1 - bp);
-          hinge.style.transform = `rotateX(${bAngle.toFixed(2)}deg)`;
-          hinge.style.opacity = clamp01(bp * 4.2).toFixed(3);
-          if (shade) {
-            const bShadow = 1 - clamp01(bp * 1.35);
-            shade.style.opacity = Math.pow(bShadow, 1.5).toFixed(3);
+          if (bottomShadow) {
+            const shadowRemain = 1 - clamp01(p2 * 1.38);
+            bottomShadow.style.opacity = Math.pow(shadowRemain, 1.6).toFixed(3);
           }
-        });
 
-        if (clouds) {
-          clouds.style.opacity = (1 - p1 * 0.55 - p2 * 0.25).toFixed(3);
+          const backStaggers = [0.05, 0.11, 0.17];
+          backStaggers.forEach((delay, idx) => {
+            const hinge = document.getElementById(`uni-back-hinge-${idx + 1}`);
+            const shade = document.getElementById(`uni-back-shade-${idx + 1}`);
+            if (!hinge) return;
+            const bp = easeInOutCubic(clamp01((rawP2 - delay) / (1 - delay)));
+            hinge.style.visibility = bp > 0.001 ? 'visible' : 'hidden';
+            hinge.style.transform = `rotateX(${(-118 * (1 - bp)).toFixed(2)}deg)`;
+            hinge.style.opacity = clamp01(bp * 4.2).toFixed(3);
+            if (shade) {
+              const bShadow = 1 - clamp01(bp * 1.35);
+              shade.style.opacity = Math.pow(bShadow, 1.5).toFixed(3);
+            }
+          });
+
+          if (clouds) {
+            clouds.style.opacity = (1 - p1 * 0.55 - p2 * 0.25).toFixed(3);
+          }
+
+          updateStageButtons(p);
         }
 
-        updateStageButtons(p);
+        if (Math.abs(ZOOM_CTRL.targetP - ZOOM_CTRL.currentP) >= 0.0003) {
+          ZOOM_CTRL.rafId = requestAnimationFrame(tickPaperAnimation);
+        }
       }
-
-      ZOOM_CTRL.rafId = requestAnimationFrame(tickPaperAnimation);
     }
 
     function initScrollZoom() {
       measurePaperMetrics();
       updateScrollTarget();
       ZOOM_CTRL.currentP = ZOOM_CTRL.targetP;
+      ZOOM_CTRL.forceRender = true;
+      ensurePaperAnimLoop();
+
+      // Remove the cloud opening veil from layout once its intro completes
+      const veil = document.getElementById('cloud-opening-veil');
+      if (veil) {
+        veil.addEventListener('animationend', () => { veil.style.display = 'none'; }, { once: true });
+      }
 
       window.addEventListener('scroll', updateScrollTarget, { passive: true });
+      window.addEventListener('wheel', cancelProgrammaticScroll, { passive: true });
+      window.addEventListener('touchstart', cancelProgrammaticScroll, { passive: true });
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Space', 'Home', 'End'].includes(e.code)) {
+          cancelProgrammaticScroll();
+        }
+      });
       window.addEventListener('resize', () => {
         measurePaperMetrics();
         updateScrollTarget();
       });
-
-      if (!ZOOM_CTRL.rafId) {
-        ZOOM_CTRL.rafId = requestAnimationFrame(tickPaperAnimation);
-      }
     }
 
     // -----------------------------------------------------------------------
