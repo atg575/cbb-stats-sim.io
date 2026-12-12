@@ -44,43 +44,36 @@
     .bracket-team-slot:hover { background-color: rgba(249, 115, 22, 0.16); }
     .bracket-team-slot.picked { background-color: rgba(16, 185, 129, 0.2); font-weight: 700; }
 
-    /* Stacked play-in slot — keeps the exact 2x4 matchup card grid intact */
-    .bk-playin-slot {
-      display: flex;
-      align-items: stretch;
-      gap: 8px;
-      padding: 4px 8px;
-    }
+    /* Stacked play-in slot — aligns logos cleanly with single-team rows */
     .bk-playin-seedcol {
-      width: 22px;
+      width: 20px;
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      border-right: 1px solid rgba(31, 27, 23, 0.14);
-      padding-right: 6px;
+      gap: 3px;
     }
     .bk-playin-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 8px;
+      font-size: 7.5px;
       font-weight: 800;
       line-height: 1;
-      letter-spacing: 0.04em;
-      padding: 2px 3px;
+      letter-spacing: 0.03em;
+      padding: 2px 2.5px;
       border-radius: 2px;
       text-transform: uppercase;
-      background: rgba(154, 52, 18, 0.12);
+      background: rgba(154, 52, 18, 0.14);
       color: #9a3412;
-      border: 1px solid rgba(154, 52, 18, 0.30);
+      border: 1px solid rgba(154, 52, 18, 0.35);
     }
     .bk-playin-teams {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      justify-content: center;
+      gap: 4px;
     }
     .bk-playin-row {
       display: flex;
@@ -458,29 +451,33 @@
       </span>`;
     }
     
-    function renderPlayInSlot(seed, teamA, teamB, isAutoBid) {
+    function renderPlayInSlot(seed, slot, rkKey, isBottomRow) {
+      const isAutoBid = String(slot.bidType || '').startsWith('AQ');
       const tag = isAutoBid ? 'AQ' : 'AL';
+      const seedColor = isBottomRow ? 'text-sky-400' : 'text-orange-400';
+      const borderCls = isBottomRow ? 'pt-1.5 border-t border-slate-800/60' : '';
+
       const row = (t) => `
         <div onclick="event.stopPropagation(); openTeamModalByName('${escJs(t.team)}')"
-            class="bk-playin-row cursor-pointer hover:underline"
-            title="${esc(t.espn_name || t.team)} (${esc(t.conf_short)}) • AV #${t.av_rk}">
+             class="bk-playin-row cursor-pointer hover:underline"
+             title="${esc(t.espn_name || t.team)} (${esc(t.conf_short)}) • #${t[rkKey]}">
           <div class="flex items-center gap-1.5 min-w-0">
-            ${logoHtml(t.team, 'w-3.5 h-3.5')}
-            <span class="bk-playin-name">${esc(t.team)}</span>
+            ${bracketLogoHtml(t.team, 'w-4 h-4')}
+            <span class="bk-playin-name text-orange-300">${esc(t.team)}</span>
           </div>
-          <span class="text-[9.5px] font-mono opacity-60 shrink-0">#${t.av_rk}</span>
+          <span class="text-[9.5px] font-mono text-slate-400 shrink-0">#${t[rkKey]}</span>
         </div>
       `;
 
       return `
-        <div class="bk-playin-slot" title="${isAutoBid ? 'Auto-Bid' : 'At-Large'} Play-In">
+        <div class="flex items-stretch gap-2 text-xs ${borderCls}" title="${isAutoBid ? 'Auto-Bid' : 'At-Large'} Play-In">
           <div class="bk-playin-seedcol">
-            <span class="text-[11px] font-mono font-bold opacity-70 leading-none">${seed}</span>
+            <span class="w-5 h-5 rounded bg-slate-800 ${seedColor} font-mono font-bold text-[11px] flex items-center justify-center shrink-0">${seed}</span>
             <span class="bk-playin-tag">${tag}</span>
           </div>
           <div class="bk-playin-teams">
-            ${row(teamA)}
-            ${row(teamB)}
+            ${row(slot.team)}
+            ${row(slot.teamB)}
           </div>
         </div>
       `;
@@ -1187,9 +1184,26 @@
       const gridEl = document.getElementById('brk-regions-grid');
       gridEl.className = (STATE.bracketViewMode === 'cards' ? '' : 'hidden ') + (regionsToShow.length === 1 ? 'grid grid-cols-1 gap-5' : 'grid grid-cols-1 lg:grid-cols-2 gap-5');
 
-      const slotLbl = (slot) => !slot.isPlayIn
-        ? `<div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0">${bracketLogoHtml(slot.team.team, 'w-5 h-5')}<span class="font-bold text-white truncate">${esc(slot.team.team)}</span> <span class="text-[10px] text-slate-400 mono-num shrink-0">(${esc(slot.team.conf_short)})</span></div><span class="text-[10px] font-mono text-slate-400 shrink-0">#${slot.team[b.rkKey]}</span></div>`
-        : `<div class="flex items-center justify-between gap-2"><div class="flex items-center gap-1.5 min-w-0 truncate">${bracketLogoHtml(slot.team.team, 'w-4 h-4')}<span class="font-bold text-orange-300 truncate">${esc(slot.team.team)}</span> / ${bracketLogoHtml(slot.teamB.team, 'w-4 h-4')}<span class="font-bold text-orange-300 truncate">${esc(slot.teamB.team)}</span></div><span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-orange-500/20 text-orange-300 shrink-0">${slot.bidType}</span></div>`;
+      const renderSlotRow = (seed, slot, isBottomRow) => {
+        if (slot.isPlayIn) {
+          return renderPlayInSlot(seed, slot, b.rkKey, isBottomRow);
+        }
+        const seedColor = isBottomRow ? 'text-sky-400' : 'text-orange-400';
+        const borderCls = isBottomRow ? 'pt-1.5 border-t border-slate-800/60' : '';
+        return `
+          <div class="flex items-center gap-2 text-xs ${borderCls}">
+            <span class="w-5 h-5 rounded bg-slate-800 ${seedColor} font-mono font-bold text-[11px] flex items-center justify-center shrink-0">${seed}</span>
+            <div class="flex-1 min-w-0 flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5 min-w-0" title="${esc(slot.team.espn_name || slot.team.team)} (${esc(slot.team.conf_short)})">
+                ${bracketLogoHtml(slot.team.team, 'w-5 h-5')}
+                <span class="font-bold text-white truncate">${esc(slot.team.team)}</span>
+                <span class="hidden xl:inline text-[10px] text-slate-400 mono-num shrink-0">(${esc(slot.team.conf_short)})</span>
+              </div>
+              <span class="text-[10px] font-mono text-slate-400 shrink-0">#${slot.team[b.rkKey]}</span>
+            </div>
+          </div>
+        `;
+      };
 
       gridEl.innerHTML = regionsToShow.map(reg => {
         const slots = b.regions[reg];
@@ -1201,9 +1215,9 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               ${R64_PAIRS.map(([sH, sL]) => `
-                <div onclick="simulateBracketMatchup('${escJs(slots[sH].team.team)}', '${escJs(slots[sL].team.team)}')" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800/90 border border-slate-800/90 cursor-pointer transition space-y-1.5">
-                  <div class="flex items-center gap-2 text-xs"><span class="w-5 h-5 rounded bg-slate-800 text-orange-400 font-mono font-bold text-[11px] flex items-center justify-center shrink-0">${sH}</span><div class="flex-1 min-w-0">${slotLbl(slots[sH])}</div></div>
-                  <div class="flex items-center gap-2 text-xs pt-1 border-t border-slate-800/60"><span class="w-5 h-5 rounded bg-slate-800 text-sky-400 font-mono font-bold text-[11px] flex items-center justify-center shrink-0">${sL}</span><div class="flex-1 min-w-0">${slotLbl(slots[sL])}</div></div>
+                <div onclick="simulateBracketMatchup('${escJs(slots[sH].team.team)}', '${escJs(slots[sL].team.team)}')" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800/90 border border-slate-800/90 cursor-pointer transition flex flex-col justify-center gap-1.5">
+                  ${renderSlotRow(sH, slots[sH], false)}
+                  ${renderSlotRow(sL, slots[sL], true)}
                 </div>
               `).join('')}
             </div>
