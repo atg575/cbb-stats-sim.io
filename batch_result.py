@@ -32,29 +32,30 @@ def normalize_name(name):
 
 
 def get_accuracy(pred_away, pred_home, act_away, act_home, prob_away=None, prob_home=None):
+    EPS = 1e-9
     pred_margin = pred_away - pred_home
     act_margin = act_away - act_home
-    
+
     pred_total = pred_away + pred_home
     act_total = act_away + act_home
-    
-    if prob_away is not None and prob_home is not None and prob_away != prob_home:
+
+    if prob_away is not None and prob_home is not None and abs(prob_away - prob_home) > EPS:
         pred_winner = "Away" if prob_away > prob_home else "Home"
     else:
-        pred_winner = "Away" if pred_away > pred_home else "Home" if pred_home > pred_away else "Tie"
+        pred_winner = "Away" if pred_away > pred_home + EPS else "Home" if pred_home > pred_away + EPS else "Tie"
     act_winner = "Away" if act_away > act_home else "Home" if act_home > act_away else "Tie"
-    
+
     margin_diff = abs(pred_margin - act_margin)
     max_margin = max(abs(pred_margin), abs(act_margin))
-    margin_pct = (margin_diff / max_margin) if max_margin != 0 else 0
-    
-    margin_exact = (margin_diff == 0)
-    total_exact = (pred_total == act_total)
-    margin_accurate = (margin_diff <= 5) or (margin_pct <= 0.4)
-    total_accurate = abs(pred_total - act_total) <= 10
+    margin_pct = (margin_diff / max_margin) if max_margin > EPS else 0.0
+
+    # Match exact rounded final score so 1-decimal projections can still earn SUPER ALL
+    exact_score = (int(round(pred_away)) == int(act_away)) and (int(round(pred_home)) == int(act_home))
+    margin_accurate = (margin_diff <= 5.0 + EPS) or (margin_pct <= 0.4 + EPS)
+    total_accurate = abs(pred_total - act_total) <= 10.0 + EPS
     winner_accurate = (pred_winner == act_winner)
-    
-    if margin_exact and total_exact and winner_accurate: return "SUPER ALL"
+
+    if exact_score and winner_accurate: return "SUPER ALL"
     elif margin_accurate and total_accurate and winner_accurate: return "ALL"
     elif margin_accurate and winner_accurate: return "TEAM AND DIFF"
     elif winner_accurate: return "TEAM"
@@ -186,6 +187,7 @@ def grade_games(url_date):
     url = f"https://www.warrennolan.com/basketball/2027/scores-live?type=All%20Games&date={url_date}"
     headers = {"User-Agent": "Mozilla/5.0"}
     resp = requests.get(url, headers=headers, timeout=15)
+    resp.raise_for_status()
     soup = BeautifulSoup(resp.content, 'html.parser')
 
     # Only scrape game boxes that are strictly FINAL
@@ -209,13 +211,18 @@ def grade_games(url_date):
                 break
 
         if act_away is None or act_home is None:
-            g["s1"] = None
-            g["s2"] = None
-            for m_data in g.get("models", {}).values():
-                m_data.pop("acc", None)
-                m_data.pop("cert", None)
-            print(f"Skipping {away_raw.title()} vs {home_raw.title()} - Game not Final yet.")
-            continue
+            # Never erase an already-graded final score if Warren Nolan hiccups on a later run
+            if g.get("s1") is not None and g.get("s2") is not None:
+                act_away = int(g["s1"])
+                act_home = int(g["s2"])
+            else:
+                g["s1"] = None
+                g["s2"] = None
+                for m_data in g.get("models", {}).values():
+                    m_data.pop("acc", None)
+                    m_data.pop("cert", None)
+                print(f"Skipping {away_raw.title()} vs {home_raw.title()} - Game not Final yet.")
+                continue
 
         g["s1"] = int(act_away)
         g["s2"] = int(act_home)

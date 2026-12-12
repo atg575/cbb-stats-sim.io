@@ -444,13 +444,11 @@ def extract_simulations(sim_path, match_team=None):
                 continue  # skip old ungraded rows
 
             m_dict = {}
-            for m_name, (win_c, scr_c, acc_c, cert_c) in model_cols.items():
-                if max(win_c, scr_c) >= len(r1) or max(win_c, scr_c) >= len(r2):
-                    continue
-                wp1 = pct_val(r1[win_c], 1)
-                wp2 = pct_val(r2[win_c], 1)
-                ps1 = opt_int(r1[scr_c])
-                ps2 = opt_int(r2[scr_c])
+            for m_name, md in (g.get("models") or {}).items():
+                wp1 = pct_val(md.get("wp1"), 1)
+                wp2 = pct_val(md.get("wp2"), 1)
+                ps1 = num(md.get("ps1"), 1, None) if md.get("ps1") is not None else None
+                ps2 = num(md.get("ps2"), 1, None) if md.get("ps2") is not None else None
                 if ps1 is None or ps2 is None:
                     continue
                 acc = normalize_accuracy(r1[acc_c]) if acc_c < len(r1) else ""

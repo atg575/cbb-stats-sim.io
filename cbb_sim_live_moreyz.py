@@ -1,33 +1,146 @@
 import json
 import math
 import os
+
+import numpy as np
 import pandas as pd
-import random
+
 
 def moreyz(team_rate, opp_allow_rate, league_avg):
-    """
-    Calculates the Elo-equivalent Morey probability of an event occurring.
-    """
-    if league_avg == 0 or league_avg == 1: 
-        return team_rate # Fallback to prevent division by zero
-    
-    std_dev = math.sqrt(league_avg * (1 - league_avg))
-    
-    # 2. Convert raw team deviations into Z-scores
+    """Calculates the Morey Z matchup probability of an event occurring."""
+    if not (0.0 < league_avg < 1.0):
+        return team_rate
+
+    std_dev = math.sqrt(league_avg * (1.0 - league_avg))
     z_offense = (team_rate - league_avg) / std_dev
     z_defense = (opp_allow_rate - league_avg) / std_dev
-    
-    # 3. Aggregate Z-scores and divide by the variance dampener (sqrt(2))
-    z_matchup = (z_offense + z_defense) / math.sqrt(2)
-    
-    # 4. Scale back into the league baseline probability distribution
-    p_matchup = (z_matchup * std_dev) + league_avg
-    
-    return p_matchup
+    z_matchup = (z_offense + z_defense) / math.sqrt(2.0)
+    return (z_matchup * std_dev) + league_avg
 
-# Calculate league averages
+
+def _log5_rate(a, b, l):
+    """Calculates the Log5 matchup probability of an event occurring."""
+    if not (0.0 < l < 1.0):
+        return a
+    num = (a * b) / l
+    den = num + (((1.0 - a) * (1.0 - b)) / (1.0 - l))
+    return num / den if den != 0 else a
+
+
+def _clamp(x, lo=0.0, hi=1.0, fallback=None):
+    try:
+        v = float(x)
+        if not math.isfinite(v):
+            return lo if fallback is None else fallback
+        return max(lo, min(hi, v))
+    except (TypeError, ValueError):
+        return lo if fallback is None else fallback
+
+
+def _safe_pos(d, key, default, lo=1e-6):
+    """Return positive finite float from dict, falling back to default if 0/missing/NaN."""
+    try:
+        v = float(d.get(key))
+        if not math.isfinite(v) or v <= 0.0:
+            return default
+        return max(lo, v)
+    except (TypeError, ValueError):
+        return default
+
+
+def _safe_num(d, key, default):
+    return _clamp(d.get(key), -1e6, 1e6, default)
+
+
+# 29 mutually exclusive single-roll outcomes (0..28):
+# 0:  TOV
+# 1:  Made 3pt
+# 2:  Made 3pt + 1 (make FT -> 4 pts)
+# 3:  Made 3pt + 1 (miss FT -> ORB, continue)
+# 4:  Made 3pt + 1 (miss FT -> DRB)
+# 5:  3FT (3/3)
+# 6:  3FT (2/3, made 3rd FT)
+# 7:  3FT (2/3, missed 3rd FT -> ORB, continue)
+# 8:  3FT (2/3, missed 3rd FT -> DRB)
+# 9:  3FT (1/3, made 3rd FT)
+# 10: 3FT (1/3, missed 3rd FT -> ORB, continue)
+# 11: 3FT (1/3, missed 3rd FT -> DRB)
+# 12: 3FT (0/3 -> ORB, continue)
+# 13: 3FT (0/3 -> DRB)
+# 14: Missed 3pt -> ORB (continue)
+# 15: Missed 3pt -> DRB
+# 16: Made 2pt
+# 17: Made 2pt + 1 (make FT -> 3 pts)
+# 18: Made 2pt + 1 (miss FT -> ORB, continue)
+# 19: Made 2pt + 1 (miss FT -> DRB)
+# 20: 2FT (2/2)
+# 21: 2FT (1/2, made 2nd FT)
+# 22: 2FT (1/2, missed 2nd FT -> ORB, continue)
+# 23: 2FT (1/2, missed 2nd FT -> DRB)
+# 24: 2FT (0/2 -> ORB, continue)
+# 25: 2FT (0/2 -> DRB)
+# 26: Missed 2pt -> ORB (continue)
+# 27: Missed 2pt -> DRB
+# 28: Non-shooting Personal Foul (checks half-resetting team bonus threshold)
+_PTS_LUT = np.array([
+    0, 3, 4, 3, 3,
+    3, 2, 2, 2, 1, 1, 1, 0, 0,
+    0, 0,
+    2, 3, 2, 2,
+    2, 1, 1, 1, 0, 0,
+    0, 0,
+    0,
+], dtype=np.int32)
+
+_FL_LUT = np.array([
+    0, 0, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1,
+    0, 0,
+    0, 1, 1, 1,
+    1, 1, 1, 1, 1, 1,
+    0, 0,
+    1,
+], dtype=np.int16)
+
+# [2pm, 2pa, 3pm, 3pa, ftm, fta, orb, opp_drb, tov, opp_pf]
+_STAT_LUT = np.array([
+    [0, 0, 0, 0, 0, 0, 0, 0, 1, 0],  # 0  TOV
+    [0, 0, 1, 1, 0, 0, 0, 0, 0, 0],  # 1  3M
+    [0, 0, 1, 1, 1, 1, 0, 0, 0, 1],  # 2  3M+1 make FT
+    [0, 0, 1, 1, 0, 1, 1, 0, 0, 1],  # 3  3M+1 miss FT -> ORB
+    [0, 0, 1, 1, 0, 1, 0, 1, 0, 1],  # 4  3M+1 miss FT -> DRB
+    [0, 0, 0, 0, 3, 3, 0, 0, 0, 1],  # 5  3FT 3/3
+    [0, 0, 0, 0, 2, 3, 0, 0, 0, 1],  # 6  3FT 2/3 make last
+    [0, 0, 0, 0, 2, 3, 1, 0, 0, 1],  # 7  3FT 2/3 miss last -> ORB
+    [0, 0, 0, 0, 2, 3, 0, 1, 0, 1],  # 8  3FT 2/3 miss last -> DRB
+    [0, 0, 0, 0, 1, 3, 0, 0, 0, 1],  # 9  3FT 1/3 make last
+    [0, 0, 0, 0, 1, 3, 1, 0, 0, 1],  # 10 3FT 1/3 miss last -> ORB
+    [0, 0, 0, 0, 1, 3, 0, 1, 0, 1],  # 11 3FT 1/3 miss last -> DRB
+    [0, 0, 0, 0, 0, 3, 1, 0, 0, 1],  # 12 3FT 0/3 -> ORB
+    [0, 0, 0, 0, 0, 3, 0, 1, 0, 1],  # 13 3FT 0/3 -> DRB
+    [0, 0, 0, 1, 0, 0, 1, 0, 0, 0],  # 14 Missed 3 -> ORB
+    [0, 0, 0, 1, 0, 0, 0, 1, 0, 0],  # 15 Missed 3 -> DRB
+    [1, 1, 0, 0, 0, 0, 0, 0, 0, 0],  # 16 2M
+    [1, 1, 0, 0, 1, 1, 0, 0, 0, 1],  # 17 2M+1 make FT
+    [1, 1, 0, 0, 0, 1, 1, 0, 0, 1],  # 18 2M+1 miss FT -> ORB
+    [1, 1, 0, 0, 0, 1, 0, 1, 0, 1],  # 19 2M+1 miss FT -> DRB
+    [0, 0, 0, 0, 2, 2, 0, 0, 0, 1],  # 20 2FT 2/2
+    [0, 0, 0, 0, 1, 2, 0, 0, 0, 1],  # 21 2FT 1/2 make last
+    [0, 0, 0, 0, 1, 2, 1, 0, 0, 1],  # 22 2FT 1/2 miss last -> ORB
+    [0, 0, 0, 0, 1, 2, 0, 1, 0, 1],  # 23 2FT 1/2 miss last -> DRB
+    [0, 0, 0, 0, 0, 2, 1, 0, 0, 1],  # 24 2FT 0/2 -> ORB
+    [0, 0, 0, 0, 0, 2, 0, 1, 0, 1],  # 25 2FT 0/2 -> DRB
+    [0, 1, 0, 0, 0, 0, 1, 0, 0, 0],  # 26 Missed 2 -> ORB
+    [0, 1, 0, 0, 0, 0, 0, 1, 0, 0],  # 27 Missed 2 -> DRB
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 1],  # 28 Non-shooting Personal Foul
+], dtype=np.int64)
+
+_IS_ORB_CONT = np.zeros(29, dtype=bool)
+_IS_ORB_CONT[[3, 7, 10, 12, 14, 18, 22, 24, 26]] = True
+
+
 def calculate_league_averages(df):
-    averages = {
+    return {
         'Possessions': df['Possessions'].mean(),
         'Opp Possessions': df['Opp Possessions'].mean(),
         'ORtg': df['ORtg'].mean(),
@@ -36,146 +149,504 @@ def calculate_league_averages(df):
         'Opp TS%': df['Opp TS%'].mean(),
         'Pace': df['Pace'].mean(),
         'FT%': df['FT%'].mean(),
-        'eFG%' : df['eFG%'].mean(), 
-        'Opp eFG%' : df['Opp eFG%'].mean(),
-        'STL%' : df['STL%'].mean(),
-        'Opp STL%' : df['Opp STL%'].mean(),
-        'BLK%' : df['BLK%'].mean(),
-        'Adj. Net FF' : df['Adj. Net FF'].mean(),
+        'eFG%': df['eFG%'].mean(),
+        'Opp eFG%': df['Opp eFG%'].mean(),
+        'STL%': df['STL%'].mean(),
+        'Opp STL%': df['Opp STL%'].mean(),
+        'BLK%': df['BLK%'].mean(),
+        'Adj. Net FF': df['Adj. Net FF'].mean(),
         'Adj. Tempo': df['Adj. Tempo'].mean() if 'Adj. Tempo' in df.columns else 0,
-        
-        # --- Add these missing Adj averages ---
         'Adj. ORtg': df['Adj. ORtg'].mean() if 'Adj. ORtg' in df.columns else 0,
         'Adj. DRtg': df['Adj. DRtg'].mean() if 'Adj. DRtg' in df.columns else 0,
-        'PF' : df['PF'].mean(),
-        # --- ADD THESE NEW AVERAGES FOR moreyz ---
+        'PF': df['PF'].mean(),
+        '2PA': df['2PA'].mean(),
+        '3PA': df['3PA'].mean(),
         '2P%': df['2P%'].mean(),
         '3P%': df['3P%'].mean(),
         'TOV%': df['TOV%'].mean(),
         'ORB%': df['ORB%'].mean(),
         'FTr': df['FTr'].mean(),
-        # ---------------------------------------
         'Live ORtg': df['Live ORtg'].mean() if 'Live ORtg' in df.columns else 0,
         'Live DRtg': df['Live DRtg'].mean() if 'Live DRtg' in df.columns else 0,
         'Live Tempo': df['Live Tempo'].mean() if 'Live Tempo' in df.columns else 0,
-
         'Consensus ORtg': df['Consensus ORtg'].mean() if 'Consensus ORtg' in df.columns else 0,
         'Consensus DRtg': df['Consensus DRtg'].mean() if 'Consensus DRtg' in df.columns else 0,
         'Consensus Tempo': df['Consensus Tempo'].mean() if 'Consensus Tempo' in df.columns else 0,
     }
-    return averages
 
-# Calculate relative strengths
-def calculate_relative_strengths(team_stats, opponent_stats, league_averages):
+
+def calculate_model_strengths(team_stats, opponent_stats, league_averages, rating_mode="live"):
     """
-    Calculate relative strengths for a team compared to the league average.
+    Unified relative-strength calculator for all 6 models with zero/NaN guards.
+    rating_mode: 'live' | 'consensus' | 'adj_eff' | 'base'
     """
-    relative_strengths = {
-        'Offensive Advantage': ((team_stats['Live ORtg']+opponent_stats['Live DRtg']) / (2*league_averages['Live ORtg'])),#*(1+0.005*(team_stats['Heat Index']-opponent_stats['Heat Index'])),
-        'Defensive Advantage': league_averages['Live DRtg'] / ((team_stats['Live ORtg']+opponent_stats['Live DRtg'])/2),#*(1+0.005*(opponent_stats['Heat Index']-team_stats['Heat Index'])),
-        'Shooting Advantage': (team_stats['eFG%'] +opponent_stats['Opp eFG%'])/ (2*league_averages['eFG%'])*(1+0.001*(team_stats['Live ORtg']-opponent_stats['Live DRtg'])),#*(1+0.001*(team_stats['Heat Index']-opponent_stats['Heat Index'])),
-        'Opponent Shooting Defense': (league_averages['Opp eFG%']/opponent_stats['Opp eFG%'])*(1+0.001*(opponent_stats['Live DRtg']-team_stats['Live ORtg'])),#*(1+0.001*(opponent_stats['Heat Index']-team_stats['Heat Index'])),
-        'Pace Adjustment': (team_stats['Pace'] / league_averages['Pace'])*(1-0.001*(team_stats['Live Tempo']-opponent_stats['Live Tempo'])),#*(1+0.001*(team_stats['Heat Index']-opponent_stats['Heat Index'])),
-        'Size Advantage': (1+0.05*(team_stats['Eff. Ht']-opponent_stats['Eff. Ht'])),
+    efg = _safe_pos(team_stats, 'eFG%', 0.51, 0.20)
+    opp_efg = _safe_pos(opponent_stats, 'Opp eFG%', 0.51, 0.20)
+    la_efg = _safe_pos(league_averages, 'eFG%', 0.51, 0.20)
+    la_opp_efg = _safe_pos(league_averages, 'Opp eFG%', 0.51, 0.20)
+    pace = _safe_pos(team_stats, 'Pace', 68.0, 45.0)
+    la_pace = _safe_pos(league_averages, 'Pace', 68.0, 45.0)
+
+    if rating_mode == "base":
+        ortg = _safe_pos(team_stats, 'ORtg', 105.0, 60.0)
+        opp_ortg = _safe_pos(opponent_stats, 'Opp ORtg', 105.0, 60.0)
+        la_ortg = _safe_pos(league_averages, 'ORtg', 105.0, 60.0)
+        la_drtg = _safe_pos(league_averages, 'DRtg', 105.0, 60.0)
+        srs_t = _safe_num(team_stats, 'SRS', 0.0)
+        srs_o = _safe_num(opponent_stats, 'SRS', 0.0)
+        srs_off = max(0.5, 1.0 + 0.001 * (srs_t - srs_o))
+        srs_def = max(0.5, 1.0 + 0.001 * (srs_o - srs_t))
+        return {
+            'Offensive Advantage': (ortg / la_ortg) * srs_off,
+            'Defensive Advantage': (la_drtg / opp_ortg) / srs_def,
+            'Shooting Advantage': (efg / la_efg) * srs_off,
+            'Opponent Shooting Defense': (la_opp_efg / opp_efg) / srs_def,
+            'Pace Adjustment': (pace / la_pace) * srs_off,
+            'Size Advantage': 1.0,
+        }
+
+    prefix_map = {
+        "live": ("Live ORtg", "Live DRtg", "Live Tempo"),
+        "consensus": ("Consensus ORtg", "Consensus DRtg", "Consensus Tempo"),
+        "adj_eff": ("Adj. ORtg", "Adj. DRtg", "Adj. Tempo"),
     }
-    return relative_strengths
+    o_key, d_key, t_key = prefix_map[rating_mode]
 
-# Simulate a possession
-def simulate_possession_with_balanced_probs(team_stats, opponent_stats, league_averages, relative_strengths):
+    t_ortg = _safe_pos(team_stats, o_key, 105.0, 60.0)
+    o_drtg = _safe_pos(opponent_stats, d_key, 105.0, 60.0)
+    la_ortg = _safe_pos(league_averages, o_key, 105.0, 60.0)
+    la_drtg = _safe_pos(league_averages, d_key, 105.0, 60.0)
+    t_tempo = _safe_pos(team_stats, t_key, 68.0, 45.0)
+    o_tempo = _safe_pos(opponent_stats, t_key, 68.0, 45.0)
+    ht_t = _safe_num(team_stats, 'Eff. Ht', 0.0)
+    ht_o = _safe_num(opponent_stats, 'Eff. Ht', 0.0)
+
+    avg_eff = (t_ortg + o_drtg) / 2.0
+    return {
+        'Offensive Advantage': avg_eff / la_ortg,
+        'Defensive Advantage': la_drtg / avg_eff,
+        'Shooting Advantage': ((efg + opp_efg) / (2.0 * la_efg)) * max(0.5, 1.0 + 0.001 * (t_ortg - o_drtg)),
+        'Opponent Shooting Defense': (la_opp_efg / opp_efg) * max(0.5, 1.0 + 0.001 * (o_drtg - t_ortg)),
+        'Pace Adjustment': (pace / la_pace) * max(0.5, 1.0 - 0.001 * (t_tempo - o_tempo)),
+        'Size Advantage': max(0.5, 1.0 + 0.05 * (ht_t - ht_o)),
+    }
+
+
+def calculate_relative_strengths(team_stats, opponent_stats, league_averages):
+    """Backwards-compatible alias for Live relative strengths."""
+    return calculate_model_strengths(team_stats, opponent_stats, league_averages, rating_mode="live")
+
+
+def precompute_flat_probs(
+    team_stats, opponent_stats, league_averages, rs, prob_mode="moreyz", use_size_orb=False
+):
     """
-    Simulate a possession incorporating balanced probabilities.
+    Precompute the 29-outcome possession probability distribution once per matchup.
+    Keeps your original relative_strengths multipliers while fixing the 2PA/3PA baseline,
+    non-shooting PF double-count, and shooting-foul ordering that caused score inflation.
     """
-    two_attemp_prob = (moreyz(team_stats['2PA'] / team_stats['Possessions'], opponent_stats['Opp 2PA'] / opponent_stats['Opp Possessions'], league_averages['2P%']/league_averages['Possessions']))
-    
-    two_attemp_prob *= relative_strengths['Offensive Advantage'] / relative_strengths['Defensive Advantage']#*relative_strengths['Pace Adjustment'] 
+    poss = _safe_pos(team_stats, 'Possessions', 70.0, 1.0)
+    opp_poss = _safe_pos(opponent_stats, 'Opp Possessions', 70.0, 1.0)
+    la_poss = _safe_pos(league_averages, 'Possessions', 70.0, 1.0)
 
-    three_attempt_prob = (moreyz(team_stats['3PA'] / team_stats['Possessions'], opponent_stats['Opp 3PA'] / opponent_stats['Opp Possessions'], league_averages['3P%']/league_averages['Possessions']))
-    
-    three_attempt_prob *= relative_strengths['Offensive Advantage'] / relative_strengths['Defensive Advantage']#*relative_strengths['Pace Adjustment'] 
-    
-    # --- moreyz ELO MATCHUP PROBABILITIES ---
-    fg_success_prob = moreyz(team_stats['2P%'], opponent_stats['Opp 2P%'], league_averages['2P%'])
-    fg_success_prob *= relative_strengths['Shooting Advantage'] / relative_strengths['Opponent Shooting Defense']
+    l_2pa = _safe_pos(league_averages, '2PA', 35.5, 5.0) / la_poss
+    l_3pa = _safe_pos(league_averages, '3PA', 23.0, 5.0) / la_poss
+    l_pf = _safe_pos(league_averages, 'PF', 17.5, 5.0) / la_poss
 
-    three_success_prob = moreyz(team_stats['3P%'], opponent_stats['Opp 3P%'], league_averages['3P%'])
-    three_success_prob *= relative_strengths['Shooting Advantage'] / relative_strengths['Opponent Shooting Defense']
+    off_def_ratio = _clamp(
+        rs['Offensive Advantage'] / max(1e-6, rs['Defensive Advantage']), 0.1, 10.0, 1.0
+    )
+    shoot_ratio = _clamp(
+        rs['Shooting Advantage'] / max(1e-6, rs['Opponent Shooting Defense']), 0.1, 10.0, 1.0
+    )
 
-    turnover_prob = moreyz(team_stats['TOV%'], opponent_stats['Opp TOV%'], league_averages['TOV%'])
-    
-    offensive_rebound_prob = moreyz(team_stats['ORB%'], opponent_stats['Opp ORB%'], league_averages['ORB%'])
+    if prob_mode in ("moreyz", "log5"):
+        fn = moreyz if prob_mode == "moreyz" else _log5_rate
+        two_p = fn(team_stats['2PA'] / poss, opponent_stats['Opp 2PA'] / opp_poss, l_2pa) * off_def_ratio
+        three_p = fn(team_stats['3PA'] / poss, opponent_stats['Opp 3PA'] / opp_poss, l_3pa) * off_def_ratio
+        fg_s = fn(team_stats['2P%'], opponent_stats['Opp 2P%'], league_averages['2P%']) * shoot_ratio
+        th_s = fn(team_stats['3P%'], opponent_stats['Opp 3P%'], league_averages['3P%']) * shoot_ratio
+        tov_p = fn(team_stats['TOV%'], opponent_stats['Opp TOV%'], league_averages['TOV%'])
+        orb_p = fn(team_stats['ORB%'], opponent_stats['Opp ORB%'], league_averages['ORB%'])
+        ft_p = fn(team_stats['FTr'], opponent_stats['Opp FTr'], league_averages['FTr'])
+        # ~50% of total personal fouls are non-shooting (floor/off-ball); shooting fouls are modeled below
+        fl_p = fn(team_stats['PF'] / poss, opponent_stats['Opp PF'] / opp_poss, l_pf) * 0.50
+    else:
+        two_p = ((team_stats['2PA'] / poss) + (opponent_stats['Opp 2PA'] / opp_poss)) / 2.0
+        three_p = ((team_stats['3PA'] / poss) + (opponent_stats['Opp 3PA'] / opp_poss)) / 2.0
+        pace_mult = _clamp(rs.get('Pace Adjustment', 1.0), 0.5, 2.0, 1.0) if prob_mode == "base" else 1.0
+        two_p *= pace_mult * off_def_ratio
+        three_p *= pace_mult * off_def_ratio
+        fg_s = ((team_stats['2P%'] + opponent_stats['Opp 2P%']) / 2.0) * shoot_ratio
+        th_s = ((team_stats['3P%'] + opponent_stats['Opp 3P%']) / 2.0) * shoot_ratio
+        tov_p = (team_stats['TOV%'] + opponent_stats['Opp TOV%']) / 2.0
+        orb_p = (team_stats['ORB%'] + opponent_stats['Opp ORB%']) / 2.0
+        ft_p = (team_stats['FTr'] + opponent_stats['Opp FTr']) / 2.0
+        fl_p = ((team_stats['PF'] + opponent_stats['Opp PF']) / (4.0 * poss)) * 0.50
 
-    free_throw_prob = moreyz(team_stats['FTr'], opponent_stats['Opp FTr'], league_averages['FTr'])
-    # --------------------------------------
+    if use_size_orb:
+        orb_p *= _clamp(rs.get('Size Advantage', 1.0), 0.5, 2.0, 1.0)
 
-    foul_prob = moreyz(team_stats['PF']/team_stats['Possessions'], opponent_stats['Opp PF']/(opponent_stats['Opp Possessions']), league_averages['PF']/(league_averages['Possessions']))
+    tov_p = _clamp(tov_p, 0.0, 10.0, 0.15)
+    three_p = _clamp(three_p, 0.0, 10.0, 0.30)
+    two_p = _clamp(two_p, 0.0, 10.0, 0.45)
+    fl_p = _clamp(fl_p, 0.0, 10.0, 0.10)
+    tot = tov_p + three_p + two_p + fl_p
+    if tot <= 0.0:
+        tov_p, three_p, two_p, fl_p = 0.15, 0.30, 0.45, 0.10
+    else:
+        tov_p /= tot
+        three_p /= tot
+        two_p /= tot
+        fl_p /= tot
 
-    total_prob = turnover_prob + three_attempt_prob + two_attemp_prob + foul_prob
+    fg_s = _clamp(fg_s, 0.0, 1.0, 0.50)
+    th_s = _clamp(th_s, 0.0, 1.0, 0.33)
+    orb_p = _clamp(orb_p, 0.0, 1.0, 0.30)
+    ft_p = _clamp(ft_p, 0.0, 1.0, 0.33)
 
-    turnover_prob /= total_prob
-    three_attempt_prob /= total_prob
-    two_attemp_prob /= total_prob
-    foul_prob /= total_prob
+    p = _clamp(team_stats.get('FT%'), 0.0, 1.0, 0.72)
+    q = 1.0 - p
+    ft_orb = _clamp((team_stats['ORB%'] + opponent_stats['Opp ORB%']) / 5.0, 0.0, 1.0, 0.12)
+    ft_drb = 1.0 - ft_orb
 
-    # Determine outcome
-    rand = random.random()
-    if rand < turnover_prob:
-        return "Turnover"
-    elif rand < turnover_prob + three_attempt_prob:
-            rand = random.random()    
-            if rand < three_success_prob:
-                if random.random() < (free_throw_prob/20):
-                    return "Made 3pt and 1"
-                return "Made 3pt"
-            rand = random.random() 
-            if rand < (free_throw_prob/10):
-                return "3 Free Throws"
+    # Shooting fouls branch BEFORE make/miss so realized 2P% & 3P% stay true to team stats
+    # and FTr produces realistic ~19-20 FTA/game instead of ~28-32
+    foul_on_2 = _clamp(ft_p * 0.40, 0.0, 0.45)
+    foul_on_3 = _clamp(ft_p / 25.0, 0.0, 0.12)
+
+    p_3ft = three_p * foul_on_3
+    p_3fga = three_p * (1.0 - foul_on_3)
+    p_3m1 = p_3fga * th_s * _clamp(ft_p / 20.0)
+    p_3m = p_3fga * th_s * (1.0 - _clamp(ft_p / 20.0))
+    p_3ob = p_3fga * (1.0 - th_s) * orb_p
+    p_3db = p_3fga * (1.0 - th_s) * (1.0 - orb_p)
+
+    p_2ft = two_p * foul_on_2
+    p_2fga = two_p * (1.0 - foul_on_2)
+    p_2m1 = p_2fga * fg_s * _clamp(ft_p / 5.0)
+    p_2m = p_2fga * fg_s * (1.0 - _clamp(ft_p / 5.0))
+    p_2ob = p_2fga * (1.0 - fg_s) * orb_p
+    p_2db = p_2fga * (1.0 - fg_s) * (1.0 - orb_p)
+
+    flat = np.array([
+        tov_p,
+        p_3m, p_3m1 * p, p_3m1 * q * ft_orb, p_3m1 * q * ft_drb,
+        p_3ft * (p ** 3),
+        p_3ft * (2.0 * p * p * q),
+        p_3ft * (p * p * q * ft_orb),
+        p_3ft * (p * p * q * ft_drb),
+        p_3ft * (p * q * q),
+        p_3ft * (2.0 * p * q * q * ft_orb),
+        p_3ft * (2.0 * p * q * q * ft_drb),
+        p_3ft * ((q ** 3) * ft_orb),
+        p_3ft * ((q ** 3) * ft_drb),
+        p_3ob, p_3db,
+        p_2m, p_2m1 * p, p_2m1 * q * ft_orb, p_2m1 * q * ft_drb,
+        p_2ft * (p * p),
+        p_2ft * (q * p),
+        p_2ft * (p * q * ft_orb),
+        p_2ft * (p * q * ft_drb),
+        p_2ft * (q * q * ft_orb),
+        p_2ft * (q * q * ft_drb),
+        p_2ob, p_2db,
+        fl_p,
+    ], dtype=np.float64)
+
+    flat = np.maximum(np.nan_to_num(flat, nan=0.0, posinf=0.0, neginf=0.0), 0.0)
+    s = flat.sum()
+    if s <= 0.0:
+        flat[0] = 1.0
+    else:
+        flat /= s
+    return flat, p, ft_orb
+
+
+def _sim_side_batch_np(
+    rng, flat_probs, ft_pct, ft_orb, n_games, n_poss,
+    track_stats=False, is_overtime=False, initial_fouls=None
+):
+    if n_games <= 0 or n_poss <= 0:
+        empty_f = np.zeros(n_games, dtype=np.int16) if initial_fouls is None else initial_fouls.copy()
+        return np.zeros(n_games, dtype=np.int32), ([0] * 10 if track_stats else None), empty_f
+
+    cdf32 = np.cumsum(flat_probs).astype(np.float32)
+    cdf32[-1] = np.float32(1.0)
+    ft32 = np.float32(ft_pct)
+    ftorb32 = np.float32(ft_orb)
+
+    u_init = rng.random((n_poss, n_games), dtype=np.float32)
+    out_init = np.minimum(np.searchsorted(cdf32, u_init, side='right'), 28)
+    pts = _PTS_LUT[out_init].sum(axis=0, dtype=np.int32)
+
+    if track_stats:
+        counts = np.bincount(out_init.ravel(), minlength=29).astype(np.int64)
+        extra_ftm = extra_fta = extra_orb = extra_drb = 0
+
+    half_mark = -1 if is_overtime else (n_poss // 2)
+    opp_fouls = (
+        np.zeros(n_games, dtype=np.int16)
+        if initial_fouls is None
+        else initial_fouls.astype(np.int16, copy=True)
+    )
+
+    def _resolve_pf(pfi, cont_parts):
+        nonlocal extra_ftm, extra_fta, extra_orb, extra_drb
+        f = opp_fouls[pfi]
+
+        # <7 team fouls: non-bonus, offense retains possession
+        low = pfi[f < 7]
+        if low.size:
+            cont_parts.append(low)
+
+        # 7-9 team fouls: real 1-and-1 bonus (symmetric for both teams)
+        b1 = pfi[(f >= 7) & (f < 10)]
+        if b1.size:
+            m1 = rng.random(b1.size, dtype=np.float32) < ft32
+            n_m1 = int(m1.sum())
+            if track_stats:
+                extra_fta += b1.size
+                extra_ftm += n_m1
+            if n_m1:
+                b1_m1 = b1[m1]
+                pts[b1_m1] += 1
+                m2 = rng.random(n_m1, dtype=np.float32) < ft32
+                n_m2 = int(m2.sum())
+                if track_stats:
+                    extra_fta += n_m1
+                    extra_ftm += n_m2
+                if n_m2:
+                    pts[b1_m1[m2]] += 1
+                miss2 = b1_m1[~m2]
             else:
-                rand = random.random()
-                if rand < offensive_rebound_prob:
-                    return "Offensive Rebound"
-                else:
-                    return "Defensive Rebound"
-    elif rand < turnover_prob + three_attempt_prob + two_attemp_prob:
-            rand = random.random()            
-            if rand < fg_success_prob:
-                if random.random() < free_throw_prob/5:
-                    return "Made 2pt and 1"
-                return "Made 2pt" 
-            rand = random.random()           
-            if rand < free_throw_prob:
-                return "2 Free Throws"
-            else:
-                rand = random.random()
-                if rand < offensive_rebound_prob:
-                    return "Offensive Rebound"
-                else:
-                    return "Defensive Rebound"
-    elif rand < turnover_prob + three_attempt_prob + two_attemp_prob + foul_prob:
-        return "Personal Foul"
+                miss2 = np.empty(0, dtype=np.int32)
+            miss1 = b1[~m1]
+            missed_last = (
+                np.concatenate((miss1, miss2))
+                if (miss1.size and miss2.size)
+                else (miss1 if miss1.size else miss2)
+            )
+            if missed_last.size:
+                got_orb = rng.random(missed_last.size, dtype=np.float32) < ftorb32
+                n_ob = int(got_orb.sum())
+                if track_stats:
+                    extra_orb += n_ob
+                    extra_drb += (missed_last.size - n_ob)
+                if n_ob:
+                    cont_parts.append(missed_last[got_orb])
 
-# Assign team stats
+        # 10+ team fouls: real 2-shot double bonus (symmetric for both teams)
+        b2 = pfi[f >= 10]
+        if b2.size:
+            m1 = rng.random(b2.size, dtype=np.float32) < ft32
+            m2 = rng.random(b2.size, dtype=np.float32) < ft32
+            pts[b2] += m1.astype(np.int32) + m2.astype(np.int32)
+            if track_stats:
+                extra_fta += 2 * b2.size
+                extra_ftm += int(m1.sum()) + int(m2.sum())
+            miss2 = b2[~m2]
+            if miss2.size:
+                got_orb = rng.random(miss2.size, dtype=np.float32) < ftorb32
+                n_ob = int(got_orb.sum())
+                if track_stats:
+                    extra_orb += n_ob
+                    extra_drb += (miss2.size - n_ob)
+                if n_ob:
+                    cont_parts.append(miss2[got_orb])
+
+    for p_idx in range(n_poss):
+        if p_idx == half_mark:
+            opp_fouls.fill(0)
+        o = out_init[p_idx]
+        opp_fouls += _FL_LUT[o]
+
+        cont_parts = []
+        orb_idx = np.flatnonzero(_IS_ORB_CONT[o])
+        if orb_idx.size:
+            cont_parts.append(orb_idx)
+        pf_idx = np.flatnonzero(o == 28)
+        if pf_idx.size:
+            _resolve_pf(pf_idx, cont_parts)
+
+        active = (
+            np.concatenate(cont_parts)
+            if len(cont_parts) > 1
+            else (cont_parts[0] if cont_parts else None)
+        )
+        while active is not None and active.size > 0:
+            u = rng.random(active.size, dtype=np.float32)
+            o2 = np.minimum(np.searchsorted(cdf32, u, side='right'), 28)
+            pts[active] += _PTS_LUT[o2]
+            opp_fouls[active] += _FL_LUT[o2]
+            if track_stats:
+                counts += np.bincount(o2, minlength=29)
+
+            cont_parts = []
+            orb_m = _IS_ORB_CONT[o2]
+            if orb_m.any():
+                cont_parts.append(active[orb_m])
+            pf_m = (o2 == 28)
+            if pf_m.any():
+                _resolve_pf(active[pf_m], cont_parts)
+            active = (
+                np.concatenate(cont_parts)
+                if len(cont_parts) > 1
+                else (cont_parts[0] if cont_parts else None)
+            )
+
+    if track_stats:
+        totals = (counts @ _STAT_LUT).tolist()
+        totals[4] += extra_ftm
+        totals[5] += extra_fta
+        totals[6] += extra_orb
+        totals[7] += extra_drb
+        return pts, totals, opp_fouls
+    return pts, None, opp_fouls
+
+
+def simulate_matchup_vectorized(
+    team1_data, team2_data, league_averages, num_possessions, team_strengths,
+    n_sims=250_000, track_stats=False, chunk_size=50_000, prob_mode="moreyz", use_size_orb=False
+):
+    """Run n_sims games (with NCAA OT foul carry-over & exact box stats) in vectorized NumPy."""
+    f1, ft1, fto1 = precompute_flat_probs(
+        team1_data['team'], team2_data['opponent'], league_averages, team_strengths[0],
+        prob_mode=prob_mode, use_size_orb=use_size_orb
+    )
+    f2, ft2, fto2 = precompute_flat_probs(
+        team2_data['team'], team1_data['opponent'], league_averages, team_strengths[1],
+        prob_mode=prob_mode, use_size_orb=use_size_orb
+    )
+
+    rng = np.random.default_rng()
+    ot_poss = max(1, int(round(num_possessions / 8.0)))
+
+    away_wins = home_wins = ot_games = double_ot_games = 0
+    pts1_sum = pts2_sum = 0
+    poss_sum = 0
+    t1_tot = [0] * 10
+    t2_tot = [0] * 10
+
+    def _accum_stats(off1, off2):
+        for k in (0, 1, 2, 3, 4, 5, 6, 8):
+            t1_tot[k] += off1[k]
+            t2_tot[k] += off2[k]
+        t1_tot[7] += off2[7]
+        t1_tot[9] += off2[9]
+        t2_tot[7] += off1[7]
+        t2_tot[9] += off1[9]
+
+    done = 0
+    while done < n_sims:
+        c = min(chunk_size, n_sims - done)
+        p1, s1, f_opp1 = _sim_side_batch_np(rng, f1, ft1, fto1, c, num_possessions, track_stats=track_stats)
+        p2, s2, f_opp2 = _sim_side_batch_np(rng, f2, ft2, fto2, c, num_possessions, track_stats=track_stats)
+        poss_sum += c * num_possessions
+        if track_stats:
+            _accum_stats(s1, s2)
+
+        # NCAA rules: 2nd-half team fouls carry into overtime with no mid-OT reset
+        tied = (p1 == p2)
+        ot_round = 0
+        while tied.any() and ot_round < 10:
+            ot_round += 1
+            n_ot = int(tied.sum())
+            if ot_round == 1:
+                ot_games += n_ot
+            elif ot_round == 2:
+                double_ot_games += n_ot
+            ot1, os1, f_ot1 = _sim_side_batch_np(
+                rng, f1, ft1, fto1, n_ot, ot_poss,
+                track_stats=track_stats, is_overtime=True, initial_fouls=f_opp1[tied],
+            )
+            ot2, os2, f_ot2 = _sim_side_batch_np(
+                rng, f2, ft2, fto2, n_ot, ot_poss,
+                track_stats=track_stats, is_overtime=True, initial_fouls=f_opp2[tied],
+            )
+            poss_sum += n_ot * ot_poss
+            if track_stats:
+                _accum_stats(os1, os2)
+            p1[tied] += ot1
+            p2[tied] += ot2
+            f_opp1[tied] = f_ot1
+            f_opp2[tied] = f_ot2
+            tied = (p1 == p2)
+
+        if tied.any():
+            coin = rng.random(int(tied.sum())) < 0.5
+            p1[tied] += coin.astype(np.int32)
+            p2[tied] += (~coin).astype(np.int32)
+
+        away_wins += int((p1 > p2).sum())
+        home_wins += int((p2 > p1).sum())
+        pts1_sum += int(p1.sum())
+        pts2_sum += int(p2.sum())
+        done += c
+
+    wp1 = round(away_wins / n_sims, 4)
+    wp2 = round(1.0 - wp1, 4)
+    return {
+        "wp1": wp1,
+        "wp2": wp2,
+        "ps1": round(pts1_sum / n_sims, 1),
+        "ps2": round(pts2_sum / n_sims, 1),
+        "pts1_sum": pts1_sum,
+        "pts2_sum": pts2_sum,
+        "avg_poss": poss_sum / n_sims,
+        "t1_totals": t1_tot if track_stats else None,
+        "t2_totals": t2_tot if track_stats else None,
+        "ot_pct": round(ot_games / n_sims * 100, 2),
+        "double_ot_pct": round(double_ot_games / n_sims * 100, 2),
+    }
+
+
+def simulate_game_with_rebounds_and_adjustments(
+    team1_data, team2_data, league_averages, num_possessions, team_strengths
+):
+    """Single-game wrapper kept for backwards compatibility."""
+    res = simulate_matchup_vectorized(
+        team1_data, team2_data, league_averages, num_possessions, team_strengths,
+        n_sims=1, track_stats=True, chunk_size=1, prob_mode="moreyz", use_size_orb=False
+    )
+    return {
+        'Team 1': {
+            'Name': team1_data['team']['Kenpom Name'],
+            'Score': int(res['pts1_sum']),
+            'Stats': tuple(res['t1_totals']),
+        },
+        'Team 2': {
+            'Name': team2_data['team']['Kenpom Name'],
+            'Score': int(res['pts2_sum']),
+            'Stats': tuple(res['t2_totals']),
+        },
+    }
+
+
 def assign_full_team_stats(df, team_name):
-    if team_name not in df['School'].values and team_name not in df['Warren Name'].values:
+    raw = str(team_name).strip()
+    low = raw.lower()
+    if raw in df['School'].values:
+        team_data = df[df['School'] == raw].iloc[0]
+    elif low in df['Warren Name'].values:
+        team_data = df[df['Warren Name'] == low].iloc[0]
+    elif raw in df['Warren Name'].values:
+        team_data = df[df['Warren Name'] == raw].iloc[0]
+    else:
         raise ValueError(f"Team '{team_name}' not found in the dataset.")
-    if team_name in df['School'].values:
-        team_data = df[df['School'] == team_name].iloc[0]
-    elif team_name in df['Warren Name'].values:
-        team_data = df[df['Warren Name'] == team_name].iloc[0]
-        
-# Calculate the average number of possessions
+
     team_stats = {
         'Kenpom Name': team_data['Kenpom Name'],
         'CBBRef Name': team_data['CBBRef Name'],
-        'Warren Name': team_data['CBBRef Name'],
+        'Warren Name': team_data['Warren Name'],
         'School': team_data['School'],
-        'Possessions': team_data['Possessions'],  # Ensure this matches your dataset
+        'Possessions': team_data['Possessions'],
         'Pace': team_data['Pace'],
         'FG': team_data['FG'],
         'FGA': team_data['FGA'],
         'FG%': team_data['FG%'],
         '2P': team_data['2P'],
         '2PA': team_data['2PA'],
-        '2P%': team_data['2P%'],        
+        '2P%': team_data['2P%'],
         '3P': team_data['3P'],
         '3PA': team_data['3PA'],
         '3P%': team_data['3P%'],
@@ -209,7 +680,6 @@ def assign_full_team_stats(df, team_name):
         'Consensus Net Rtg': team_data['Consensus Net Rtg'],
         'Consensus Tempo': team_data['Consensus Tempo'],
         'Adj. Net FF': team_data['Adj. Net FF'],
-        'Pace': team_data['Pace'],
         'SRS': team_data['SRS'],
         'Eff. Ht': team_data['Eff. Ht'],
         'Adj. ORtg': team_data['Adj. ORtg'],
@@ -224,7 +694,7 @@ def assign_full_team_stats(df, team_name):
         'Opp FG%': team_data['Opp FG%'],
         'Opp 2P': team_data['Opp 2P'],
         'Opp 2PA': team_data['Opp 2PA'],
-        'Opp 2P%': team_data['Opp 2P%'],        
+        'Opp 2P%': team_data['Opp 2P%'],
         'Opp 3P': team_data['Opp 3P'],
         'Opp 3PA': team_data['Opp 3PA'],
         'Opp 3P%': team_data['Opp 3P%'],
@@ -234,7 +704,6 @@ def assign_full_team_stats(df, team_name):
         'Opp STL': team_data['Opp STL'],
         'Opp BLK': team_data['Opp BLK'],
         'Opp TOV': team_data['Opp TOV'],
-        'Opp PF': team_data['PF'],
         'Opp ORtg': team_data['Opp ORtg'],
         'Opp FTr': team_data['Opp FTr'],
         'Opp 3PAr': team_data['Opp 3PAr'],
@@ -266,275 +735,11 @@ def assign_full_team_stats(df, team_name):
         'Adj. Net Rtg': team_data['Adj. Net Rtg'],
         'Adj. Tempo': team_data['Adj. Tempo'],
     }
-    
     return {'team': team_stats, 'opponent': opponent_stats}
 
-# Simulate a game
-def simulate_game_with_rebounds_and_adjustments(
-    team1_data, team2_data, league_averages, num_possessions, team_strengths
-):
-    """
-    Simulate a full basketball game and return exact box-score counters for both teams.
-    Preserves the exact RNG sequence and scoring behavior of the original Live Morey Z engine.
-    """
-    team1_score = 0
-    team2_score = 0
-    team1_fouls = 0
-    team2_fouls = 0
-    team1_strengths, team2_strengths = team_strengths
 
-    # Fast local integer counters: [twoPm, twoPa, tpm, tpa, ftm, fta, orb, drb, tov, pf]
-    t1_2pm = t1_2pa = t1_3pm = t1_3pa = t1_ftm = t1_fta = t1_orb = t1_drb = t1_tov = t1_pf = 0
-    t2_2pm = t2_2pa = t2_3pm = t2_3pa = t2_ftm = t2_fta = t2_orb = t2_drb = t2_tov = t2_pf = 0
-
-    t1_team = team1_data['team']
-    t1_opp = team1_data['opponent']
-    t2_team = team2_data['team']
-    t2_opp = team2_data['opponent']
-    t1_ft_pct = t1_team['FT%']
-    t2_ft_pct = t2_team['FT%']
-    t1_ft_orb = (t1_team['ORB%'] + t2_opp['Opp ORB%']) / 5
-    t2_ft_orb = (t2_team['ORB%'] + t1_opp['Opp ORB%']) / 5
-    half_mark = num_possessions / 2
-
-    for p_idx in range(num_possessions):
-        if p_idx == half_mark:
-            team1_fouls = 0
-            team2_fouls = 0
-
-        # Team 1 possession
-        while True:
-            team1_outcome = simulate_possession_with_balanced_probs(
-                t1_team, t2_opp, league_averages, team1_strengths
-            )
-            if team1_outcome == "Personal Foul":
-                team2_fouls += 1
-                t2_pf += 1
-                if 7 <= team2_fouls < 10:
-                    team1_outcome = "1 and 1"
-                elif team2_fouls >= 10:
-                    team1_outcome = "2 Free Throws"
-                else:
-                    continue
-
-                if team1_outcome == "1 and 1":
-                    points = 0
-                    for _ in range(0, 1):
-                        t1_fta += 1
-                        if random.random() < t1_ft_pct:
-                            points += 1
-                            t1_ftm += 1
-                        else:
-                            break
-                    team1_score += points
-                    if random.random() < t1_ft_orb:
-                        t1_orb += 1
-                        continue
-                    t2_drb += 1
-                    break
-                elif team1_outcome == "2 Free Throws":
-                    points = 0
-                    for _ in range(0, 1):
-                        t1_fta += 1
-                        points = 1 if random.random() < t1_ft_pct else 0
-                        t1_ftm += points
-                        team1_score += points
-                    break
-            elif team1_outcome == "Made 2pt" or team1_outcome == "Made 2pt and 1":
-                t1_2pm += 1
-                t1_2pa += 1
-                points = 2
-                team1_score += points
-                if team1_outcome == "Made 2pt and 1":
-                    team1_fouls += 1
-                    t2_pf += 1
-                    t1_fta += 1
-                    if random.random() < t1_ft_pct:
-                        t1_ftm += 1
-                        points += 1
-                        team1_score += points
-                    elif random.random() < t1_ft_orb:
-                        t1_orb += 1
-                        continue
-                    else:
-                        t2_drb += 1
-                        break
-            elif team1_outcome == "Made 3pt" or team1_outcome == "Made 3pt and 1":
-                t1_3pm += 1
-                t1_3pa += 1
-                points = 3
-                team1_score += points
-                if team1_outcome == "Made 3pt and 1":
-                    team1_fouls += 1
-                    t2_pf += 1
-                    t1_fta += 1
-                    if random.random() < t1_ft_pct:
-                        t1_ftm += 1
-                        points += 1
-                        team1_score += points
-                    elif random.random() < t1_ft_orb:
-                        t1_orb += 1
-                        continue
-                    else:
-                        t2_drb += 1
-                        break
-            elif team1_outcome == "2 Free Throws":
-                team2_fouls += 1
-                t2_pf += 1
-                for _ in range(0, 1):
-                    t1_fta += 1
-                    made = 1 if random.random() < t1_ft_pct else 0
-                    t1_ftm += made
-                    team1_score += made
-            elif team1_outcome == "3 Free Throws":
-                team2_fouls += 1
-                t2_pf += 1
-                for _ in range(0, 2):
-                    t1_fta += 1
-                    made = 1 if random.random() < t1_ft_pct else 0
-                    t1_ftm += made
-                    team1_score += made
-            elif team1_outcome == "Missed 2pt - Offensive Rebound":
-                t1_2pa += 1
-                t1_orb += 1
-                continue
-            elif team1_outcome == "Missed 3pt - Offensive Rebound":
-                t1_3pa += 1
-                t1_orb += 1
-                continue
-            elif team1_outcome == "Missed 2pt - Defensive Rebound":
-                t1_2pa += 1
-                t2_drb += 1
-                break
-            elif team1_outcome == "Missed 3pt - Defensive Rebound":
-                t1_3pa += 1
-                t2_drb += 1
-                break
-            elif team1_outcome == "Turnover":
-                t1_tov += 1
-                break
-            else:
-                break
-            break
-
-        # Team 2 possession
-        while True:
-            team2_outcome = simulate_possession_with_balanced_probs(
-                t2_team, t1_opp, league_averages, team2_strengths
-            )
-            if team2_outcome == "Personal Foul":
-                team1_fouls += 1
-                t1_pf += 1
-                if 7 <= team1_fouls < 10:
-                    team2_outcome = "1 and 1"
-                if team1_fouls >= 10:
-                    team2_outcome = "2 Free Throws"
-                else:
-                    continue
-
-                if team2_outcome == "2 Free Throws":
-                    points = 0
-                    for _ in range(0, 1):
-                        t2_fta += 1
-                        made = 1 if random.random() < t2_ft_pct else 0
-                        t2_ftm += made
-                        points += made
-                        team2_score += points
-                    break
-            elif team2_outcome == "Made 2pt" or team2_outcome == "Made 2pt and 1":
-                t2_2pm += 1
-                t2_2pa += 1
-                points = 2
-                team2_score += points
-                if team2_outcome == "Made 2pt and 1":
-                    team1_fouls += 1
-                    t1_pf += 1
-                    t2_fta += 1
-                    if random.random() < t2_ft_pct:
-                        t2_ftm += 1
-                        points += 1
-                        team2_score += points
-                    elif random.random() < t2_ft_orb:
-                        t2_orb += 1
-                        continue
-                    else:
-                        t1_drb += 1
-                        break
-            elif team2_outcome == "Made 3pt" or team2_outcome == "Made 3pt and 1":
-                t2_3pm += 1
-                t2_3pa += 1
-                points = 3
-                team2_score += points
-                if team2_outcome == "Made 3pt and 1":
-                    team1_fouls += 1
-                    t1_pf += 1
-                    t2_fta += 1
-                    if random.random() < t2_ft_pct:
-                        t2_ftm += 1
-                        points += 1
-                        team2_score += points
-                    elif random.random() < t2_ft_orb:
-                        t2_orb += 1
-                        continue
-                    else:
-                        t1_drb += 1
-                        break
-            elif team2_outcome == "2 Free Throws":
-                team1_fouls += 1
-                t1_pf += 1
-                points = 0
-                for _ in range(0, 1):
-                    t2_fta += 1
-                    made = 1 if random.random() < t2_ft_pct else 0
-                    t2_ftm += made
-                    points += made
-                    team2_score += points
-            elif team2_outcome == "3 Free Throws":
-                team1_fouls += 1
-                t1_pf += 1
-                for _ in range(0, 2):
-                    t2_fta += 1
-                    made = 1 if random.random() < t2_ft_pct else 0
-                    t2_ftm += made
-                    team2_score += made
-            elif team2_outcome == "Missed 2pt - Offensive Rebound":
-                t2_2pa += 1
-                t2_orb += 1
-                continue
-            elif team2_outcome == "Missed 3pt - Offensive Rebound":
-                t2_3pa += 1
-                t2_orb += 1
-                continue
-            elif team2_outcome == "Missed 2pt - Defensive Rebound":
-                t2_2pa += 1
-                t1_drb += 1
-                break
-            elif team2_outcome == "Missed 3pt - Defensive Rebound":
-                t2_3pa += 1
-                t1_drb += 1
-                break
-            elif team2_outcome == "Turnover":
-                t2_tov += 1
-                break
-            else:
-                break
-            break
-
-    return {
-        'Team 1': {
-            'Name': t1_team['Kenpom Name'],
-            'Score': team1_score,
-            'Stats': (t1_2pm, t1_2pa, t1_3pm, t1_3pa, t1_ftm, t1_fta, t1_orb, t1_drb, t1_tov, t1_pf),
-        },
-        'Team 2': {
-            'Name': t2_team['Kenpom Name'],
-            'Score': team2_score,
-            'Stats': (t2_2pm, t2_2pa, t2_3pm, t2_3pa, t2_ftm, t2_fta, t2_orb, t2_drb, t2_tov, t2_pf),
-        },
-    }
-
-# Correct file path
 file_path = os.path.join("data", "stats_master.json")
+
 
 def load_dataset(file_path=None):
     if file_path is None:
@@ -549,170 +754,54 @@ def load_dataset(file_path=None):
     else:
         df = pd.read_excel(file_path, sheet_name='Worksheet', header=1)
 
-    # Check and adjust columns
-    #print("Dataset Columns:", df.columns.tolist())
-
-    # Ensure relevant columns match the dataset
     relevant_columns = [
-        'Kenpom Name', 'CBBRef Name', 'Warren Name','School', 'Possessions',
-        'Pace', 'FG', 'FGA', 'FG%', '2P', '2PA', '2P%', '3P', '3PA', '3P%', 
+        'Kenpom Name', 'CBBRef Name', 'Warren Name', 'School', 'Possessions',
+        'Pace', 'FG', 'FGA', 'FG%', '2P', '2PA', '2P%', '3P', '3PA', '3P%',
         'FT%', 'ORB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'ORtg', '2C%',
-        'FTr', '3PAr', 'TS%', 'TRB%', 'AST%', 'STL%', 'BLK%', 'eFG%', 'TOV%', 
-        'ORB%', 'FT/FGA', 'Opp FG', 'Opp FGA', 'Opp FG%', 'Opp 2P', 'Opp 2PA', 
-        'Opp 2P%', 'Opp 3P', 'Opp 3PA', 'Opp 3P%', 'Opp ORB', 'Opp TRB', 'Opp 2C%', 'Opp AST', 
-        'Opp STL', 'Opp BLK', 'Opp TOV', 'Opp PF', 'Opp ORtg', 'Opp FTr', 'Opp 3PAr', 
-        'Opp TS%', 'Opp TRB%', 'Opp AST%', 'Opp STL%', 'Opp BLK%', 'Opp eFG%', 
-        'Opp TOV%', 'Opp ORB%', 'Opp FT/FGA', 'Opp Possessions', 'Adj. Net FF','Adj. Net FF',
-        'Adj. ORtg','Adj. DRtg', 'Adj. Net Rtg', 'Adj. Tempo', 'Net Score', 'SRS', 'Eff. Ht',
+        'FTr', '3PAr', 'TS%', 'TRB%', 'AST%', 'STL%', 'BLK%', 'eFG%', 'TOV%',
+        'ORB%', 'FT/FGA', 'Opp FG', 'Opp FGA', 'Opp FG%', 'Opp 2P', 'Opp 2PA',
+        'Opp 2P%', 'Opp 3P', 'Opp 3PA', 'Opp 3P%', 'Opp ORB', 'Opp TRB', 'Opp 2C%', 'Opp AST',
+        'Opp STL', 'Opp BLK', 'Opp TOV', 'Opp PF', 'Opp ORtg', 'Opp FTr', 'Opp 3PAr',
+        'Opp TS%', 'Opp TRB%', 'Opp AST%', 'Opp STL%', 'Opp BLK%', 'Opp eFG%',
+        'Opp TOV%', 'Opp ORB%', 'Opp FT/FGA', 'Opp Possessions', 'Adj. Net FF',
+        'Adj. ORtg', 'Adj. DRtg', 'Adj. Net Rtg', 'Adj. Tempo', 'Net Score', 'SRS', 'Eff. Ht',
         'Live ORtg', 'Live DRtg', 'Live Net Rtg', 'Live Tempo',
-        'Consensus ORtg', 'Consensus DRtg', 'Consensus Net Rtg', 'Consensus Tempo'
+        'Consensus ORtg', 'Consensus DRtg', 'Consensus Net Rtg', 'Consensus Tempo',
     ]
 
-    # Check if all columns exist
     missing_columns = [col for col in relevant_columns if col not in df.columns]
     if missing_columns:
         raise KeyError(f"The following columns are missing from the dataset: {missing_columns}")
 
-    # Extract relevant columns
-    df_relevant_with_opponent = df[relevant_columns].copy()
+    df_relevant = df[relevant_columns].copy()
+    league_averages = calculate_league_averages(df_relevant)
+    return df_relevant, league_averages
 
-    df_relevant_with_opponent.head()
-
-    # Calculate league averages
-    league_averages = calculate_league_averages(df_relevant_with_opponent)
-
-    return df_relevant_with_opponent, league_averages
-    #print("Columns in dataset:", df.columns.tolist())
-
-def initialize_game(away_score, home_score, away_wins, home_wins, ot_games, double_ot_games):
-    away_score = 0
-    home_score = 0
-    away_wins = 0
-    home_wins = 0
-    ot_games = 0
-    double_ot_games = 0
-    return away_score, home_score, away_wins, home_wins, ot_games, double_ot_games
 
 if __name__ == "__main__":
-# Assign team stats
-    
     away_name = input("Enter Away team name: ").strip().title()
     home_name = input("Enter Home team name: ").strip().title()
 
-    df_relevant_with_opponent, league_averages = load_dataset(file_path)
+    df_stats, league_averages = load_dataset(file_path)
+    df_stats['School'] = df_stats['School'].str.strip().str.title()
 
-    df_relevant_with_opponent['School'] = df_relevant_with_opponent['School'].str.strip()
-    df_relevant_with_opponent['School'] = df_relevant_with_opponent['School'].str.title()  # Standardize casing
+    team1_data = assign_full_team_stats(df_stats, away_name)
+    team2_data = assign_full_team_stats(df_stats, home_name)
 
-    [away_score, home_score, away_wins, home_wins, ot_games, double_ot_games] = [0,0,0,0,0,0]
-    outcomes = [away_score, home_score, away_wins, home_wins, ot_games, double_ot_games]
-        
-    team1_data = assign_full_team_stats(df_relevant_with_opponent, away_name)
-    team2_data = assign_full_team_stats(df_relevant_with_opponent, home_name)
+    team1_strengths = calculate_model_strengths(team1_data['team'], team2_data['opponent'], league_averages, "live")
+    team2_strengths = calculate_model_strengths(team2_data['team'], team1_data['opponent'], league_averages, "live")
+    num_possessions = int(round((team1_data['team']['Live Tempo'] + team2_data['team']['Live Tempo']) / 2))
 
-    team1_strengths = calculate_relative_strengths(team1_data['team'], team2_data['opponent'], league_averages)
-    team2_strengths = calculate_relative_strengths(team2_data['team'], team1_data['opponent'], league_averages)
-    team_strengths = [team1_strengths, team2_strengths]
+    n_sims = 250_000
+    res = simulate_matchup_vectorized(
+        team1_data, team2_data, league_averages, num_possessions,
+        [team1_strengths, team2_strengths], n_sims=n_sims, track_stats=True
+    )
 
-    num_possessions = int(round((team1_data['team']['Live Tempo']+team2_data['team']['Live Tempo'])/2))
-    
-    # Simulate 25000 games
-    for _ in range(0,24999):
-
-        game_result = simulate_game_with_rebounds_and_adjustments(
-        team1_data, team2_data, league_averages, num_possessions, team_strengths
-        )
-
-        if game_result['Team 1']['Score'] == game_result['Team 2']['Score']:
-            ot_games += 1
-            game_result = simulate_game_with_rebounds_and_adjustments(
-            team1_data, team2_data, league_averages, int(num_possessions/8), team_strengths)
-            if game_result['Team 1']['Score'] == game_result['Team 2']['Score']:
-                double_ot_games += 1
-                game_result = simulate_game_with_rebounds_and_adjustments(
-                team1_data, team2_data, league_averages, int(num_possessions/8), team_strengths
-                )
-
-        if game_result['Team 1']['Score'] > game_result['Team 2']['Score']:
-            away_wins += 1
-        elif game_result['Team 1']['Score'] < game_result['Team 2']['Score']:
-            home_wins += 1
-
-        away_score += game_result['Team 1']['Score']
-        home_score += game_result['Team 2']['Score']
-
-    away_win_pct = round(away_wins/250, 2)
-    home_win_pct = round(home_wins/250, 2)
-        
-    final_away_score = int(away_score/25000)
-    final_home_score = int(home_score/25000)
-
-    # Extract logs
-    #team1_log = pd.DataFrame(game_result['Team 1']['Log'])
-    #team2_log = pd.DataFrame(game_result['Team 2']['Log'])
-
-    # Display results
-    print(f"Final Score: {game_result['Team 1']['Name']} {final_away_score} - "
-        f"{game_result['Team 2']['Name']} {final_home_score}"
-        f"\nWin Possibility Percentage: {game_result['Team 1']['Name']} {away_win_pct} - "
-        f"{game_result['Team 2']['Name']} {home_win_pct}"
-        f"\n{ot_games/100} OT Pct | {double_ot_games/100} 2OT Pct")
-
-    #team1_log.head(), team2_log.head()
-
-#def run_simulation(team1_name, team2_name, df_stats, league_averages):
-    #try:
-       # team1_data = assign_full_team_stats(df_stats, team1_name)
-        #team2_data = assign_full_team_stats(df_stats, team2_name)
-
-        # Ensure possessions are available
-       # num_possessions = int((team1_data['team'].get('Possessions', 70) + team2_data['team'].get('Possessions', 70)) / 3)
-
-        # Simulate 1000 games
-       # total_team1_score = 0
-       # total_team2_score = 0
-       # team1_wins = 0
-       # team2_wins = 0
-
-      #  for _ in range(1000):
-      #      game_result = simulate_game_with_rebounds_and_adjustments(team1_data, team2_data, league_averages, num_possessions)
-      #      total_team1_score += game_result['Team 1']['Score']
-      #      total_team2_score += game_result['Team 2']['Score']
-
-       #     if game_result['Team 1']['Score'] > game_result['Team 2']['Score']:
-      #          team1_wins += 1
-       #     else:
-      #          team2_wins += 1
-
-        # Calculate final scores and win probabilities
-      #  team1_score = round(total_team1_score / 1000)
-       # team2_score = round(total_team2_score / 1000)
-       # team1_win_pct = round((team1_wins / 1000) * 100, 1)
-       # team2_win_pct = round((team2_wins / 1000) * 100, 1)
-
-      #  return {
-      #      "Team 1": team1_name, 
-       #     "Team 2": team2_name,
-        #    "Simulated Score 1": team1_score, 
-         #   "Simulated Score 2": team2_score,
-          #  "Win Probability 1": f"{team1_win_pct}%",
-           # "Win Probability 2": f"{team2_win_pct}%"
-        #}
-    
-    #except Exception as e:
-     #   print(f"Simulation failed for {team1_name} vs {team2_name}: {e}")
-      #  return None
-
-
-# Ensure no code runs when importing this file
-#if __name__ == "__main__":
-    # Example usage (ONLY runs when the script is executed directly)
-   # team1_name = input("Enter Away team name: ").strip().title()
-   # team2_name = input("Enter Home team name: ").strip().title()
-
-   # stats_file = "2024-25 Men's College Basketball Stats.xlsx"
-   # df_stats = pd.read_excel(stats_file, header=1)
-   # league_averages = calculate_league_averages(df_stats)
-
-   # result = run_simulation(team1_name, team2_name, df_stats, league_averages)
-   # print(result)
+    t1_name = team1_data['team']['Kenpom Name']
+    t2_name = team2_data['team']['Kenpom Name']
+    print(
+        f"\nFinal Score ({n_sims:,} sims): {t1_name} {res['ps1']:.1f} - {t2_name} {res['ps2']:.1f}\n"
+        f"Win Probability: {t1_name} {res['wp1']*100:.2f}% - {t2_name} {res['wp2']*100:.2f}%\n"
+        f"OT: {res['ot_pct']:.2f}% | 2OT: {res['double_ot_pct']:.2f}%"
+    )

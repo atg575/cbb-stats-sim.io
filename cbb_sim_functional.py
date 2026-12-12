@@ -509,188 +509,110 @@ def simulate_game_with_rebounds_and_adjustments(
         'Team 2': {'Name': team2_data['team']['Kenpom Name'], 'Score': team2_score, 'Log': team2_log},
     }
 
-# Correct file path
-file_path = r"2026-27 Men's College Basketball Stats_code.xlsx"
-
-# Load the dataset
-try:
-    # Adjust header row based on your dataset's structure
-    df = pd.read_excel(file_path, sheet_name='Worksheet', header=1)  # Use header=0 if the first row contains column names
-except FileNotFoundError:
-    raise FileNotFoundError(f"File not found. Ensure the file exists at: {file_path}")
-
-# Check and adjust columns
-#print("Dataset Columns:", df.columns.tolist())
-
-# Ensure relevant columns match the dataset
-relevant_columns = [
-    'Kenpom Name', 'School', 'Possessions', 'Pace', 'FG', 'FGA', 'FG%', '2P', '2PA', '2P%', '3P', '3PA', '3P%', 
-    'FT%', 'ORB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'ORtg',
-    'FTr', '3PAr', 'TS%', 'TRB%', 'AST%', 'STL%', 'BLK%', 'eFG%', 'TOV%', 
-    'ORB%', 'FT/FGA', 'Opp FG', 'Opp FGA', 'Opp FG%', 'Opp 2P', 'Opp 2PA', 
-    'Opp 2P%', 'Opp 3P', 'Opp 3PA', 'Opp 3P%', 'Opp ORB', 'Opp TRB', 'Opp AST', 
-    'Opp STL', 'Opp BLK', 'Opp TOV', 'Opp PF', 'Opp ORtg', 'Opp FTr', 'Opp 3PAr', 
-    'Opp TS%', 'Opp TRB%', 'Opp AST%', 'Opp STL%', 'Opp BLK%', 'Opp eFG%', 
-    'Opp TOV%', 'Opp ORB%', 'Opp FT/FGA', 'Opp Possessions', 'Adj. Net FF','Adj. Net FF',
-    'Adj. ORtg','Adj. DRtg', 'Adj. Net Rtg', 'Adj. Tempo', 'Net Score', 'SRS'
-]
-
-# Check if all columns exist
-missing_columns = [col for col in relevant_columns if col not in df.columns]
-if missing_columns:
-    raise KeyError(f"The following columns are missing from the dataset: {missing_columns}")
-
-# Extract relevant columns
-df_relevant_with_opponent = df[relevant_columns].copy()
-
-df_relevant_with_opponent.head()
-
-# Calculate league averages
-league_averages = calculate_league_averages(df_relevant_with_opponent)
-
-#print("Columns in dataset:", df.columns.tolist())
-away_log = [];
-home_log = [];
-
 if __name__ == "__main__":
-# Assign team stats
-    
+    import json
+    import os
+
+    json_path = os.path.join("data", "stats_master.json")
+    excel_path = r"2026-27 Men's College Basketball Stats_code.xlsx"
+
+    if os.path.isfile(json_path):
+        with open(json_path, "r", encoding="utf-8") as f:
+            payload = json.load(f)
+        df = pd.DataFrame(payload.get("teams", payload))
+    elif os.path.isfile(excel_path):
+        df = pd.read_excel(excel_path, sheet_name='Worksheet', header=1)
+    else:
+        raise FileNotFoundError(f"Neither {json_path} nor {excel_path} was found.")
+
+    relevant_columns = [
+        'Kenpom Name', 'School', 'Possessions', 'Pace', 'FG', 'FGA', 'FG%', '2P', '2PA', '2P%', '3P', '3PA', '3P%',
+        'FT%', 'ORB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'ORtg',
+        'FTr', '3PAr', 'TS%', 'TRB%', 'AST%', 'STL%', 'BLK%', 'eFG%', 'TOV%',
+        'ORB%', 'FT/FGA', 'Opp FG', 'Opp FGA', 'Opp FG%', 'Opp 2P', 'Opp 2PA',
+        'Opp 2P%', 'Opp 3P', 'Opp 3PA', 'Opp 3P%', 'Opp ORB', 'Opp TRB', 'Opp AST',
+        'Opp STL', 'Opp BLK', 'Opp TOV', 'Opp PF', 'Opp ORtg', 'Opp FTr', 'Opp 3PAr',
+        'Opp TS%', 'Opp TRB%', 'Opp AST%', 'Opp STL%', 'Opp BLK%', 'Opp eFG%',
+        'Opp TOV%', 'Opp ORB%', 'Opp FT/FGA', 'Opp Possessions', 'Adj. Net FF',
+        'Adj. ORtg', 'Adj. DRtg', 'Adj. Net Rtg', 'Adj. Tempo', 'Net Score', 'SRS',
+    ]
+
+    missing_columns = [col for col in relevant_columns if col not in df.columns]
+    if missing_columns:
+        raise KeyError(f"The following columns are missing from the dataset: {missing_columns}")
+
+    df_relevant_with_opponent = df[relevant_columns].copy()
+    league_averages = calculate_league_averages(df_relevant_with_opponent)
+
     away_name = input("Enter Away team name: ").strip().title()
     home_name = input("Enter Home team name: ").strip().title()
 
-    df_relevant_with_opponent['School'] = df_relevant_with_opponent['School'].str.strip()
-    df_relevant_with_opponent['School'] = df_relevant_with_opponent['School'].str.title()  # Standardize casing
+    df_relevant_with_opponent['School'] = df_relevant_with_opponent['School'].str.strip().str.title()
 
     away_score = 0
     home_score = 0
-
     away_wins = 0
     home_wins = 0
     ot_games = 0
     double_ot_games = 0
+    away_log = []
+    home_log = []
 
-    team1_name = away_name
-    team2_name = home_name
-        
-    team1_data = assign_full_team_stats(df_relevant_with_opponent, team1_name)
-    team2_data = assign_full_team_stats(df_relevant_with_opponent, team2_name)
+    team1_data = assign_full_team_stats(df_relevant_with_opponent, away_name)
+    team2_data = assign_full_team_stats(df_relevant_with_opponent, home_name)
 
     team1_strengths = calculate_relative_strengths(team1_data['team'], team2_data['opponent'], league_averages)
     team2_strengths = calculate_relative_strengths(team2_data['team'], team1_data['opponent'], league_averages)
     team_strengths = [team1_strengths, team2_strengths]
 
-    num_possessions = int(round((team1_data['team']['Possessions'] + team1_data['opponent']['Opp Possessions']+ team2_data['team']['Possessions']+team2_data['opponent']['Opp Possessions'])/2.1))
-    
-    # Simulate 10000 games
-    for _ in range(0,24999):
-        
+    num_possessions = int(round((
+        team1_data['team']['Possessions']
+        + team1_data['opponent']['Opp Possessions']
+        + team2_data['team']['Possessions']
+        + team2_data['opponent']['Opp Possessions']
+    ) / 2.1))
+
+    for _ in range(25000):
         game_result = simulate_game_with_rebounds_and_adjustments(
-        team1_data, team2_data, league_averages, num_possessions, team_strengths
+            team1_data, team2_data, league_averages, num_possessions, team_strengths
         )
+        s1 = game_result['Team 1']['Score']
+        s2 = game_result['Team 2']['Score']
 
-        if game_result['Team 1']['Score'] == game_result['Team 2']['Score']:
+        if s1 == s2:
             ot_games += 1
-            game_result = simulate_game_with_rebounds_and_adjustments(
-            team1_data, team2_data, league_averages, int(num_possessions/8))
-            if game_result['Team 1']['Score'] == game_result['Team 2']['Score']:
+            ot_res = simulate_game_with_rebounds_and_adjustments(
+                team1_data, team2_data, league_averages, int(num_possessions / 8), team_strengths
+            )
+            s1 += ot_res['Team 1']['Score']
+            s2 += ot_res['Team 2']['Score']
+            if s1 == s2:
                 double_ot_games += 1
-                game_result = simulate_game_with_rebounds_and_adjustments(
-                team1_data, team2_data, league_averages, int(num_possessions/8)
+                ot2_res = simulate_game_with_rebounds_and_adjustments(
+                    team1_data, team2_data, league_averages, int(num_possessions / 8), team_strengths
                 )
+                s1 += ot2_res['Team 1']['Score']
+                s2 += ot2_res['Team 2']['Score']
 
-        if game_result['Team 1']['Score'] > game_result['Team 2']['Score']:
+        if s1 > s2:
             away_wins += 1
-        elif game_result['Team 1']['Score'] < game_result['Team 2']['Score']:
+        elif s1 < s2:
             home_wins += 1
 
-        away_score += game_result['Team 1']['Score']
-        home_score += game_result['Team 2']['Score']
-        
+        away_score += s1
+        home_score += s2
         away_log.append(away_score)
         home_log.append(home_score)
 
-        team1_log = pd.DataFrame(game_result['Team 1']['Log'])
-        team2_log = pd.DataFrame(game_result['Team 2']['Log'])
+    away_win_pct = round(away_wins / 250, 2)
+    home_win_pct = round(home_wins / 250, 2)
+    final_away_score = round(away_score / 25000, 1)
+    final_home_score = round(home_score / 25000, 1)
 
-    away_win_pct = round(away_wins/250, 2)
-    home_win_pct = round(home_wins/250, 2)
-        
-    final_away_score = int(away_score/25000)
-    final_home_score = int(home_score/25000)
-
-    # Display results
-    print(f"Final Score: {game_result['Team 1']['Name']} {final_away_score} - "
-        f"{game_result['Team 2']['Name']} {final_home_score}"
-        f"\nWin Possibility Percentage: {game_result['Team 1']['Name']} {away_win_pct} - "
-        f"{game_result['Team 2']['Name']} {home_win_pct}"
-        f"\n{ot_games/100} OT Pct | {double_ot_games/100} 2OT Pct")
-
-
-    # Extract logs
-    team1_log.head(), team2_log.head()
-
-    team_logs = {
-        team1_name : away_log,
-        team2_name: home_log
-        }
-
-    log_df = pd.DataFrame(team_logs)
-
-    #log_df.to_csv(f"{team1_name}_vs_{team2_name}_game_log.csv")
-
-#def run_simulation(team1_name, team2_name, df_stats, league_averages):
-    #try:
-       # team1_data = assign_full_team_stats(df_stats, team1_name)
-        #team2_data = assign_full_team_stats(df_stats, team2_name)
-
-        # Ensure possessions are available
-       # num_possessions = int((team1_data['team'].get('Possessions', 70) + team2_data['team'].get('Possessions', 70)) / 3)
-
-        # Simulate 1000 games
-       # total_team1_score = 0
-       # total_team2_score = 0
-       # team1_wins = 0
-       # team2_wins = 0
-
-      #  for _ in range(1000):
-      #      game_result = simulate_game_with_rebounds_and_adjustments(team1_data, team2_data, league_averages, num_possessions)
-      #      total_team1_score += game_result['Team 1']['Score']
-      #      total_team2_score += game_result['Team 2']['Score']
-
-       #     if game_result['Team 1']['Score'] > game_result['Team 2']['Score']:
-      #          team1_wins += 1
-       #     else:
-      #          team2_wins += 1
-
-        # Calculate final scores and win probabilities
-      #  team1_score = round(total_team1_score / 1000)
-       # team2_score = round(total_team2_score / 1000)
-       # team1_win_pct = round((team1_wins / 1000) * 100, 1)
-       # team2_win_pct = round((team2_wins / 1000) * 100, 1)
-
-      #  return {
-      #      "Team 1": team1_name, 
-       #     "Team 2": team2_name,
-        #    "Simulated Score 1": team1_score, 
-         #   "Simulated Score 2": team2_score,
-          #  "Win Probability 1": f"{team1_win_pct}%",
-           # "Win Probability 2": f"{team2_win_pct}%"
-        #}
-    
-    #except Exception as e:
-     #   print(f"Simulation failed for {team1_name} vs {team2_name}: {e}")
-      #  return None
-
-
-# Ensure no code runs when importing this file
-#if __name__ == "__main__":
-    # Example usage (ONLY runs when the script is executed directly)
-   # team1_name = input("Enter Away team name: ").strip().title()
-   # team2_name = input("Enter Home team name: ").strip().title()
-
-   # stats_file = "2024-25 Men's College Basketball Stats.xlsx"
-   # df_stats = pd.read_excel(stats_file, header=1)
-   # league_averages = calculate_league_averages(df_stats)
-
-   # result = run_simulation(team1_name, team2_name, df_stats, league_averages)
-   # print(result)
+    print(
+        f"Final Score: {team1_data['team']['Kenpom Name']} {final_away_score} - "
+        f"{team2_data['team']['Kenpom Name']} {final_home_score}"
+        f"\nWin Possibility Percentage: {team1_data['team']['Kenpom Name']} {away_win_pct} - "
+        f"{team2_data['team']['Kenpom Name']} {home_win_pct}"
+        f"\n{ot_games / 250:.2f}% OT Pct | {double_ot_games / 250:.2f}% 2OT Pct"
+    )

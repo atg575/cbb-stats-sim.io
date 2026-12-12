@@ -44,6 +44,70 @@
     .bracket-team-slot:hover { background-color: rgba(249, 115, 22, 0.16); }
     .bracket-team-slot.picked { background-color: rgba(16, 185, 129, 0.2); font-weight: 700; }
 
+    /* Aligned 5-Round Interactive Bracket Grid & Fork Connectors */
+    .bk-tree-headers,
+    .bk-tree-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(176px, 1fr));
+      column-gap: 24px;
+      row-gap: 0;
+    }
+    .bk-tree-grid {
+      grid-template-rows: repeat(8, minmax(66px, 1fr));
+    }
+    .bk-tree-cell {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 5px 0;
+    }
+    .bk-tree-card {
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Straight connector from Opening Round play-in card into its R64 game */
+    .bk-tree-from-pi::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      width: 24px;
+      top: 50%;
+      height: 1.5px;
+      background: rgba(120, 113, 108, 0.52);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    /* Fork connector spanning the exact midpoints (25% to 75%) of the two feeder games */
+    .bk-tree-fork::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      width: 12px;
+      top: 25%;
+      bottom: 25%;
+      border-top: 1.5px solid rgba(120, 113, 108, 0.52);
+      border-bottom: 1.5px solid rgba(120, 113, 108, 0.52);
+      border-right: 1.5px solid rgba(120, 113, 108, 0.52);
+      border-top-right-radius: 3px;
+      border-bottom-right-radius: 3px;
+      pointer-events: none;
+    }
+    .bk-tree-fork::after {
+      content: '';
+      position: absolute;
+      left: -12px;
+      width: 12px;
+      top: 50%;
+      height: 1.5px;
+      background: rgba(120, 113, 108, 0.52);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
     /* Stacked play-in slot — aligns logos cleanly with single-team rows */
     .bk-playin-seedcol {
       width: 20px;
@@ -1006,10 +1070,54 @@
       return 1 / (1 + Math.exp(-diff / 6.5));
     }
 
+    function getDownstreamKeys(key) {
+      const mPi = key.match(/^([^_]+)_PI_(\d+)$/);
+      if (mPi) {
+        const reg = mPi[1], seed = Number(mPi[2]);
+        const r64Idx = R64_PAIRS.findIndex(([a, b]) => a === seed || b === seed);
+        if (r64Idx === -1) return [];
+        const r32Key = `${reg}_R32_${r64Idx}`;
+        return [r32Key, ...getDownstreamKeys(r32Key)];
+      }
+      const mR32 = key.match(/^([^_]+)_R32_(\d+)$/);
+      if (mR32) {
+        const next = `${mR32[1]}_S16_${Math.floor(Number(mR32[2]) / 2)}`;
+        return [next, ...getDownstreamKeys(next)];
+      }
+      const mS16 = key.match(/^([^_]+)_S16_(\d+)$/);
+      if (mS16) {
+        const next = `${mS16[1]}_E8_${Math.floor(Number(mS16[2]) / 2)}`;
+        return [next, ...getDownstreamKeys(next)];
+      }
+      const mE8 = key.match(/^([^_]+)_E8_(\d+)$/);
+      if (mE8) {
+        const next = `${mE8[1]}_CHAMP`;
+        return [next, ...getDownstreamKeys(next)];
+      }
+      const mChamp = key.match(/^([^_]+)_CHAMP$/);
+      if (mChamp) {
+        const ffIdx = (mChamp[1] === 'Midwest' || mChamp[1] === 'West') ? 0 : 1;
+        const next = `FF_${ffIdx}`;
+        return [next, ...getDownstreamKeys(next)];
+      }
+      if (key === 'FF_0' || key === 'FF_1') return ['CHAMP'];
+      return [];
+    }
+
     function pickBracketSlot(key, teamName, seed) {
       const t = RAW_DATA.teams.find(x => x.team === teamName);
       if (!t) return;
+      const prevTeam = BRACKET_PICKS[key]?.team?.team;
       BRACKET_PICKS[key] = { team: t, seed };
+
+      // Clear downstream rounds if a previously advanced team was replaced
+      if (prevTeam && prevTeam !== teamName) {
+        getDownstreamKeys(key).forEach(dk => {
+          if (BRACKET_PICKS[dk]?.team?.team === prevTeam) {
+            delete BRACKET_PICKS[dk];
+          }
+        });
+      }
       renderBracketVisualTree();
     }
 
@@ -1032,8 +1140,25 @@
       const regChamps = {};
       b.regionOrder.forEach(reg => {
         const slots = b.regions[reg];
+
+        // 1. Simulate / pick Opening Round Play-In winners first
+        for (let seed = 1; seed <= 16; seed++) {
+          const sl = slots[seed];
+          if (sl && sl.isPlayIn) {
+            BRACKET_PICKS[`${reg}_PI_${seed}`] = choose(
+              { team: sl.team, seed },
+              { team: sl.teamB, seed }
+            );
+          }
+        }
+
+        const r64Entry = (seed) => {
+          const sl = slots[seed];
+          return sl.isPlayIn ? BRACKET_PICKS[`${reg}_PI_${seed}`] : { team: sl.team, seed };
+        };
+
         const r32 = R64_PAIRS.map(([sH, sL], i) => {
-          const w = choose({ team: slots[sH].team, seed: sH }, { team: slots[sL].team, seed: sL });
+          const w = choose(r64Entry(sH), r64Entry(sL));
           BRACKET_PICKS[`${reg}_R32_${i}`] = w;
           return w;
         });
@@ -1069,72 +1194,131 @@
       const container = document.getElementById('brk-visual-tree-container');
       const regionsToShow = STATE.bracketRegionView === 'ALL' ? b.regionOrder : [STATE.bracketRegionView];
 
-      const slotHtml = (entry, nextKey, isPicked) => {
-        if (!entry) return `<div class="bracket-team-slot text-slate-500 italic">TBD</div>`;
+      const slotHtml = (entry, nextKey, isPicked, pendingSeed = null, pendingLabel = 'TBD') => {
+        if (!entry) {
+          if (pendingSeed !== null) {
+            return `<div class="bracket-team-slot text-slate-400 italic cursor-default" title="Select winner in Opening Round">
+              <span class="flex items-center min-w-0 flex-1">
+                <span class="w-6 text-right font-mono font-bold text-orange-400 shrink-0 pr-2 mr-2 border-r border-slate-700/60 mono-num">${pendingSeed}</span>
+                <span class="truncate text-[10.5px]">${esc(pendingLabel)}</span>
+              </span>
+            </div>`;
+          }
+          return `<div class="bracket-team-slot text-slate-500 italic cursor-default">TBD</div>`;
+        }
         return `<div onclick="pickBracketSlot('${nextKey}', '${escJs(entry.team.team)}', ${entry.seed})" class="bracket-team-slot ${isPicked ? 'picked text-emerald-300' : 'text-slate-200'}">
           <span class="flex items-center min-w-0 flex-1">
             <span class="w-6 text-right font-mono font-bold text-orange-400 shrink-0 pr-2 mr-2 border-r border-slate-700/60 mono-num">${entry.seed}</span>
-            <span class="inline-flex items-center gap-2 min-w-0 flex-1">
+            <span class="inline-flex items-center gap-1.5 min-w-0 flex-1">
               ${bracketLogoHtml(entry.team.team, 'w-4 h-4')}
               <span class="truncate">${esc(entry.team.team)}</span>
             </span>
           </span>
-          <span class="text-[9px] font-mono text-slate-400 shrink-0 ml-2">${esc(entry.team.conf_short)}</span>
+          <span class="text-[9px] font-mono text-slate-400 shrink-0 ml-1.5">${esc(entry.team.conf_short)}</span>
         </div>`;
       };
 
       const regBlocks = regionsToShow.map(reg => {
         const slots = b.regions[reg];
-        const r64Col = R64_PAIRS.map(([sH, sL], i) => {
+        const cells = [];
+
+        // Columns 1 & 2: Opening Round Play-In (aligned to row i+1) & Round of 64
+        R64_PAIRS.forEach(([sH, sL], i) => {
+          const rowStart = i + 1;
+          const piSeed = slots[sL].isPlayIn ? sL : (slots[sH].isPlayIn ? sH : null);
+
+          if (piSeed !== null) {
+            const piSlot = slots[piSeed];
+            const piKey = `${reg}_PI_${piSeed}`;
+            const piPicked = BRACKET_PICKS[piKey]?.team?.team;
+            const isAq = String(piSlot.bidType || '').startsWith('AQ');
+            cells.push(`
+              <div class="bk-tree-cell" style="grid-column: 1; grid-row: ${rowStart} / span 1;">
+                <div class="bk-tree-card rounded-lg border border-orange-500/40 bg-slate-900 overflow-hidden divide-y divide-slate-800/60" title="${isAq ? 'Auto-Bid' : 'At-Large'} Opening Round Play-In">
+                  ${slotHtml({ team: piSlot.team, seed: piSeed }, piKey, piPicked === piSlot.team.team)}
+                  ${slotHtml({ team: piSlot.teamB, seed: piSeed }, piKey, piPicked === piSlot.teamB.team)}
+                </div>
+              </div>
+            `);
+          }
+
           const nextK = `${reg}_R32_${i}`;
           const picked = BRACKET_PICKS[nextK]?.team?.team;
-          const a = { team: slots[sH].team, seed: sH }, c = { team: slots[sL].team, seed: sL };
-          return `<div class="rounded-lg border border-slate-800 bg-slate-900 overflow-hidden divide-y divide-slate-800/60">
-            ${slotHtml(a, nextK, picked === a.team.team)}
-            ${slotHtml(c, nextK, picked === c.team.team)}
-          </div>`;
-        }).join('');
+          const entryH = slots[sH].isPlayIn ? (BRACKET_PICKS[`${reg}_PI_${sH}`] || null) : { team: slots[sH].team, seed: sH };
+          const entryL = slots[sL].isPlayIn ? (BRACKET_PICKS[`${reg}_PI_${sL}`] || null) : { team: slots[sL].team, seed: sL };
+          const labelH = slots[sH].isPlayIn ? `${String(slots[sH].bidType || '').startsWith('AQ') ? 'AQ' : 'AL'} Play-In Winner` : 'TBD';
+          const labelL = slots[sL].isPlayIn ? `${String(slots[sL].bidType || '').startsWith('AQ') ? 'AQ' : 'AL'} Play-In Winner` : 'TBD';
 
-        const r32Col = [0, 1, 2, 3].map(i => {
+          cells.push(`
+            <div class="bk-tree-cell ${piSeed !== null ? 'bk-tree-from-pi' : ''}" style="grid-column: 2; grid-row: ${rowStart} / span 1;">
+              <div class="bk-tree-card rounded-lg border border-slate-800 bg-slate-900 overflow-hidden divide-y divide-slate-800/60">
+                ${slotHtml(entryH, nextK, Boolean(entryH && picked === entryH.team.team), slots[sH].isPlayIn ? sH : null, labelH)}
+                ${slotHtml(entryL, nextK, Boolean(entryL && picked === entryL.team.team), slots[sL].isPlayIn ? sL : null, labelL)}
+              </div>
+            </div>
+          `);
+        });
+
+        // Column 3: Round of 32 (4 games, each spanning 2 R64 rows)
+        for (let i = 0; i < 4; i++) {
           const nextK = `${reg}_S16_${i}`;
-          const a = BRACKET_PICKS[`${reg}_R32_${i * 2}`], c = BRACKET_PICKS[`${reg}_R32_${i * 2 + 1}`];
+          const a = BRACKET_PICKS[`${reg}_R32_${i * 2}`];
+          const c = BRACKET_PICKS[`${reg}_R32_${i * 2 + 1}`];
           const picked = BRACKET_PICKS[nextK]?.team?.team;
-          return `<div class="rounded-lg border border-slate-800 bg-slate-900 overflow-hidden divide-y divide-slate-800/60">
-            ${slotHtml(a, nextK, a && picked === a.team.team)}
-            ${slotHtml(c, nextK, c && picked === c.team.team)}
-          </div>`;
-        }).join('');
+          cells.push(`
+            <div class="bk-tree-cell bk-tree-fork" style="grid-column: 3; grid-row: ${i * 2 + 1} / span 2;">
+              <div class="bk-tree-card rounded-lg border border-slate-800 bg-slate-900 overflow-hidden divide-y divide-slate-800/60">
+                ${slotHtml(a, nextK, Boolean(a && picked === a.team.team))}
+                ${slotHtml(c, nextK, Boolean(c && picked === c.team.team))}
+              </div>
+            </div>
+          `);
+        }
 
-        const s16Col = [0, 1].map(i => {
+        // Column 4: Sweet 16 (2 games, each spanning 4 R64 rows)
+        for (let i = 0; i < 2; i++) {
           const nextK = `${reg}_E8_${i}`;
-          const a = BRACKET_PICKS[`${reg}_S16_${i * 2}`], c = BRACKET_PICKS[`${reg}_S16_${i * 2 + 1}`];
+          const a = BRACKET_PICKS[`${reg}_S16_${i * 2}`];
+          const c = BRACKET_PICKS[`${reg}_S16_${i * 2 + 1}`];
           const picked = BRACKET_PICKS[nextK]?.team?.team;
-          return `<div class="rounded-lg border border-slate-800 bg-slate-900 overflow-hidden divide-y divide-slate-800/60">
-            ${slotHtml(a, nextK, a && picked === a.team.team)}
-            ${slotHtml(c, nextK, c && picked === c.team.team)}
-          </div>`;
-        }).join('');
+          cells.push(`
+            <div class="bk-tree-cell bk-tree-fork" style="grid-column: 4; grid-row: ${i * 4 + 1} / span 4;">
+              <div class="bk-tree-card rounded-lg border border-slate-800 bg-slate-900 overflow-hidden divide-y divide-slate-800/60">
+                ${slotHtml(a, nextK, Boolean(a && picked === a.team.team))}
+                ${slotHtml(c, nextK, Boolean(c && picked === c.team.team))}
+              </div>
+            </div>
+          `);
+        }
 
-        const e8A = BRACKET_PICKS[`${reg}_E8_0`], e8B = BRACKET_PICKS[`${reg}_E8_1`];
+        // Column 5: Elite 8 (1 game spanning all 8 R64 rows)
+        const e8A = BRACKET_PICKS[`${reg}_E8_0`];
+        const e8B = BRACKET_PICKS[`${reg}_E8_1`];
         const champ = BRACKET_PICKS[`${reg}_CHAMP`];
+        cells.push(`
+          <div class="bk-tree-cell bk-tree-fork" style="grid-column: 5; grid-row: 1 / span 8;">
+            <div class="bk-tree-card rounded-lg border border-orange-500/40 bg-slate-900 overflow-hidden divide-y divide-slate-800/60">
+              ${slotHtml(e8A, `${reg}_CHAMP`, Boolean(e8A && champ?.team?.team === e8A.team.team))}
+              ${slotHtml(e8B, `${reg}_CHAMP`, Boolean(e8B && champ?.team?.team === e8B.team.team))}
+            </div>
+          </div>
+        `);
 
         return `
-          <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800 min-w-[720px] space-y-2.5">
+          <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800 min-w-[990px] space-y-2.5">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <span class="text-sm font-extrabold text-white">${reg} Region <span class="text-xs font-mono text-orange-300 ml-1">${b.regionMeta[reg].city}</span></span>
               <span class="text-xs font-mono text-emerald-400">Region Winner: <strong>${champ ? `#${champ.seed} ${esc(champ.team.team)}` : 'TBD'}</strong></span>
             </div>
-            <div class="grid grid-cols-4 gap-3 items-center">
-              <div class="space-y-1.5"><div class="text-[10px] font-mono uppercase text-slate-400">Round of 64</div>${r64Col}</div>
-              <div class="space-y-4"><div class="text-[10px] font-mono uppercase text-slate-400">Round of 32</div>${r32Col}</div>
-              <div class="space-y-10"><div class="text-[10px] font-mono uppercase text-slate-400">Sweet 16</div>${s16Col}</div>
-              <div class="space-y-2">
-                <div class="text-[10px] font-mono uppercase text-orange-400">Elite 8</div>
-                <div class="rounded-lg border border-orange-500/40 bg-slate-900 overflow-hidden divide-y divide-slate-800/60">
-                  ${slotHtml(e8A, `${reg}_CHAMP`, e8A && champ?.team?.team === e8A.team.team)}
-                  ${slotHtml(e8B, `${reg}_CHAMP`, e8B && champ?.team?.team === e8B.team.team)}
-                </div>
-              </div>
+            <div class="bk-tree-headers text-[10px] font-mono uppercase text-slate-400 pb-1 border-b border-slate-800/40">
+              <div class="text-orange-400 font-bold">Opening Round (Play-In)</div>
+              <div>Round of 64</div>
+              <div>Round of 32</div>
+              <div>Sweet 16</div>
+              <div class="text-orange-400 font-bold">Elite 8</div>
+            </div>
+            <div class="bk-tree-grid">
+              ${cells.join('')}
             </div>
           </div>
         `;
@@ -1146,19 +1330,19 @@
       const ff0 = BRACKET_PICKS.FF_0, ff1 = BRACKET_PICKS.FF_1, natChamp = BRACKET_PICKS.CHAMP;
 
       const ffHtml = `
-        <div class="bg-slate-950/80 rounded-2xl p-4 border border-orange-500/40 min-w-[720px] grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+        <div class="bg-slate-950/80 rounded-2xl p-4 border border-orange-500/40 min-w-[990px] grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
           <div class="space-y-1.5">
             <div class="text-[10px] font-mono uppercase text-orange-400 font-bold">Final Four Semifinal 1 (Detroit)</div>
             <div class="rounded-lg border border-slate-800 bg-slate-900 overflow-hidden divide-y divide-slate-800/60">
-              ${slotHtml(mw, 'FF_0', mw && ff0?.team?.team === mw.team.team)}
-              ${slotHtml(we, 'FF_0', we && ff0?.team?.team === we.team.team)}
+              ${slotHtml(mw, 'FF_0', Boolean(mw && ff0?.team?.team === mw.team.team))}
+              ${slotHtml(we, 'FF_0', Boolean(we && ff0?.team?.team === we.team.team))}
             </div>
           </div>
           <div class="space-y-1.5 text-center">
             <div class="text-[10px] font-mono uppercase text-emerald-400 font-bold">🏆 2027 National Championship</div>
             <div class="rounded-lg border border-emerald-500/50 bg-slate-900 overflow-hidden divide-y divide-slate-800/60 text-left">
-              ${slotHtml(ff0, 'CHAMP', ff0 && natChamp?.team?.team === ff0.team.team)}
-              ${slotHtml(ff1, 'CHAMP', ff1 && natChamp?.team?.team === ff1.team.team)}
+              ${slotHtml(ff0, 'CHAMP', Boolean(ff0 && natChamp?.team?.team === ff0.team.team))}
+              ${slotHtml(ff1, 'CHAMP', Boolean(ff1 && natChamp?.team?.team === ff1.team.team))}
             </div>
             <div class="text-xs font-extrabold text-amber-300 mono-num pt-1">
               Champion: ${natChamp ? `#${natChamp.seed} ${esc(natChamp.team.team)}` : 'Click teams to pick'}
@@ -1167,8 +1351,8 @@
           <div class="space-y-1.5">
             <div class="text-[10px] font-mono uppercase text-orange-400 font-bold">Final Four Semifinal 2 (Detroit)</div>
             <div class="rounded-lg border border-slate-800 bg-slate-900 overflow-hidden divide-y divide-slate-800/60">
-              ${slotHtml(ea, 'FF_1', ea && ff1?.team?.team === ea.team.team)}
-              ${slotHtml(so, 'FF_1', so && ff1?.team?.team === so.team.team)}
+              ${slotHtml(ea, 'FF_1', Boolean(ea && ff1?.team?.team === ea.team.team))}
+              ${slotHtml(so, 'FF_1', Boolean(so && ff1?.team?.team === so.team.team))}
             </div>
           </div>
         </div>
