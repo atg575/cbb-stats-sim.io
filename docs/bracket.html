@@ -44,6 +44,60 @@
     .bracket-team-slot:hover { background-color: rgba(249, 115, 22, 0.16); }
     .bracket-team-slot.picked { background-color: rgba(16, 185, 129, 0.2); font-weight: 700; }
 
+    /* Stacked play-in slot — keeps the exact 2x4 matchup card grid intact */
+    .bk-playin-slot {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      padding: 4px 8px;
+    }
+    .bk-playin-seedcol {
+      width: 22px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border-right: 1px solid rgba(31, 27, 23, 0.14);
+      padding-right: 6px;
+    }
+    .bk-playin-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      padding: 2px 3px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      background: rgba(154, 52, 18, 0.12);
+      color: #9a3412;
+      border: 1px solid rgba(154, 52, 18, 0.30);
+    }
+    .bk-playin-teams {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .bk-playin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      line-height: 1.15;
+    }
+    .bk-playin-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     /* Light Mode Overrides */
     html:not(.dark) body { background-color: #f8fafc; color: #0f172a; }
     html:not(.dark) header { background-color: rgba(255, 255, 255, 0.94) !important; border-bottom-color: #e2e8f0 !important; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06) !important; }
@@ -120,7 +174,6 @@
       </nav>
 
       <!-- Top-Right Auto Sunrise/Sunset Light & Dark Toggle -->
-      <!-- Top-Right Auto Sunrise/Sunset Light & Dark Toggle -->
       <div class="flex items-center gap-2 ml-auto">
         <div class="flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80" title="Auto switches to Light at sunrise and Dark at sunset">
           <button id="theme-btn-auto" type="button" onclick="setThemeMode('auto'); requestGeoForSun();" class="px-2 py-1 rounded-md text-[11px] font-bold transition bg-orange-500 text-white">Auto</button>
@@ -165,7 +218,7 @@
           </span>
         </div>
         <h2 id="brk-hero-title" class="text-xl sm:text-2xl font-extrabold text-white">
-          2027 NCAA Tournament Bracketology &amp; Bubble Watch (Net Score Projection)
+          2027 NCAA Tournament Bracketology &amp; Bubble Watch
         </h2>
         <p class="text-xs sm:text-sm text-slate-300 max-w-3xl">
           Expanded <strong>76-team field</strong> featuring <strong>32 automatic qualifiers</strong> and <strong>44 at-large selections</strong>. The 12 lowest-seeded AQs and 12 lowest-seeded at-large teams play in the <strong>12-game Opening Round</strong> in Dayton for spots in the 64-team main bracket.
@@ -199,7 +252,7 @@
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-amber-400">76-Team Cutline &amp; Bubble Watch</span>
           <h3 class="text-base sm:text-lg font-extrabold text-white">At-Large Cutline Breakdown (44 At-Large Bids)</h3>
-          <p class="text-xs text-slate-400">Top 32 At-Large teams earn direct Round of 64 byes; At-Large #33–#44 (<strong>Last 12 In</strong>) play in the Dayton Opening Round.</p>
+          <p class="text-xs text-slate-400">Top 32 At-Large teams earn direct Round of 64 byes; At-Large #33–#44 (<strong>Last 12 In</strong>) play in the Opening Round in Dayton.</p>
         </div>
         <span id="brk-cutline-badge" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-950 text-orange-300 border border-slate-800">
           Cutline: At-Large #44
@@ -222,9 +275,9 @@
     <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-xl space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-800 pb-3">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">S-Curve Regional Seeding (Seeds 1–16)</span>
-          <h3 class="text-base sm:text-lg font-extrabold text-white">Projected 2027 Regional Brackets &amp; Interactive Visual Tree</h3>
-          <p class="text-xs text-slate-400">Click teams in the Visual Bracket to advance picks to Detroit, or switch to Matchup Cards to launch head-to-head simulations.</p>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Snake Regional Seeding</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-white">Projected 2027 Regions</h3>
+          <p class="text-xs text-slate-400">Click teams in the Visual Bracket to make picks, or switch to Matchup Cards to launch head-to-head simulations.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
@@ -405,6 +458,34 @@
       </span>`;
     }
     
+    function renderPlayInSlot(seed, teamA, teamB, isAutoBid) {
+      const tag = isAutoBid ? 'AQ' : 'AL';
+      const row = (t) => `
+        <div onclick="event.stopPropagation(); openTeamModalByName('${escJs(t.team)}')"
+            class="bk-playin-row cursor-pointer hover:underline"
+            title="${esc(t.espn_name || t.team)} (${esc(t.conf_short)}) • AV #${t.av_rk}">
+          <div class="flex items-center gap-1.5 min-w-0">
+            ${logoHtml(t.team, 'w-3.5 h-3.5')}
+            <span class="bk-playin-name">${esc(t.team)}</span>
+          </div>
+          <span class="text-[9.5px] font-mono opacity-60 shrink-0">#${t.av_rk}</span>
+        </div>
+      `;
+
+      return `
+        <div class="bk-playin-slot" title="${isAutoBid ? 'Auto-Bid' : 'At-Large'} Play-In">
+          <div class="bk-playin-seedcol">
+            <span class="text-[11px] font-mono font-bold opacity-70 leading-none">${seed}</span>
+            <span class="bk-playin-tag">${tag}</span>
+          </div>
+          <div class="bk-playin-teams">
+            ${row(teamA)}
+            ${row(teamB)}
+          </div>
+        </div>
+      `;
+    }
+
     let CURRENT_BRACKET_DATA = null;
     let BRACKET_PICKS = {}; // { 'Midwest_R32_0': teamObj, ..., 'FF_0': teamObj, 'CHAMP': teamObj }
 
