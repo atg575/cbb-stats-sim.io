@@ -251,6 +251,37 @@
         background: rgba(24, 21, 18, 0.06) !important; font-family: 'JetBrains Mono', monospace;
         font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #6f675b !important;
         padding: 4px 8px;
+
+      #cbb-game-card table.gd-linescore {
+      border-collapse: collapse;
+      background: #eae1ce !important;
+      border: 1px solid #1f1b17 !important;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+      }
+      #cbb-game-card table.gd-linescore th {
+        padding: 3px 9px;
+        font-size: 9.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #6f675b !important;
+        background: #e1d6bf !important;
+        border-bottom: 1px solid #1f1b17 !important;
+      }
+      #cbb-game-card table.gd-linescore td {
+        padding: 3.5px 9px;
+        font-size: 11px;
+        color: #181512 !important;
+        border-bottom: 1px solid rgba(31, 27, 23, 0.16);
+      }
+      #cbb-game-card table.gd-linescore tr:last-child td { border-bottom: none; }
+      #cbb-game-card table.gd-linescore th.gd-ls-tot,
+      #cbb-game-card table.gd-linescore td.gd-ls-tot {
+        border-left: 1px solid rgba(31, 27, 23, 0.35);
+        background: rgba(24, 21, 18, 0.05);
+        font-weight: 800;
+      }
       }
     `;
     document.head.appendChild(style);
@@ -714,16 +745,18 @@
     const stType = comp?.status?.type || {};
     const isFinal = Boolean(game.completed || stType.state === 'post');
     const isLive = stType.state === 'in';
-    const hasBoxStats = Boolean(bt1?.statistics?.length && bt2?.statistics?.length);
+    const hasBoxStats = Boolean((isLive || isFinal) && bt1?.statistics?.length && bt2?.statistics?.length);
 
     let teamStats = null;
     let players = [[], []];
     if (hasBoxStats) {
       const ts1 = extractTeamStatsFromEspn(bt1, s1);
       const ts2 = extractTeamStatsFromEspn(bt2, s2);
-      finalizePairedTeamStats(ts1, ts2);
-      teamStats = [ts1, ts2];
-      players = [parsePlayerBoxScore(bp1, ts1), parsePlayerBoxScore(bp2, ts2)];
+      if (ts1.fga > 0 || ts2.fga > 0 || ts1.pts > 0 || ts2.pts > 0) {
+        finalizePairedTeamStats(ts1, ts2);
+        teamStats = [ts1, ts2];
+        players = [parsePlayerBoxScore(bp1, ts1), parsePlayerBoxScore(bp2, ts2)];
+      }
     }
 
     const venue = summary.gameInfo?.venue?.fullName || '';
@@ -1031,44 +1064,160 @@
   // -------------------------------------------------------------------------
   // 5. TEAM STAT SHEET & PLAYER BOX SCORE (BASIC / ADVANCED TOGGLE)
   // -------------------------------------------------------------------------
+
+  function buildProjectedMatchupStats(game, t1Obj, t2Obj) {
+    if (!t1Obj || !t2Obj) return null;
+
+    // If batch_sim.py exports exact simulated box-score stats into data.json (game.proj_stats), use them directly
+    if (game.proj_stats && Array.isArray(game.proj_stats) && game.proj_stats.length === 2) {
+      return { sourceLabel: 'Live Morey Z • 25,000-Sim Averages', stats: game.proj_stats };
+    }
+
+    // Pull projected score from stored simulation models (prefer Live Morey Z, fallback to average across models)
+    let ps1 = null, ps2 = null, modelLabel = 'Matchup Model';
+    if (game.m && Object.keys(game.m).length > 0) {
+      const lmz = game.m['Live Morey Z'];
+      if (lmz && typeof lmz[2] === 'number' && typeof lmz[3] === 'number') {
+        ps1 = lmz[2];
+        ps2 = lmz[3];
+        modelLabel = 'Live Morey Z';
+      } else {
+        const valid = Object.values(game.m).filter((arr) => typeof arr?.[2] === 'number' && typeof arr?.[3] === 'number');
+        if (valid.length) {
+          ps1 = Math.round(valid.reduce((s, a) => s + a[2], 0) / valid.length);
+          ps2 = Math.round(valid.reduce((s, a) => s + a[3], 0) / valid.length);
+          modelLabel = `${valid.length}-Model Blend`;
+        }
+      }
+    }
+
+    const pace = Number((((num(t1Obj.live_tempo, 68.5) + num(t2Obj.live_tempo, 68.5)) / 2)).toFixed(1));
+    if (ps1 === null || ps2 === null) {
+      const d1O = STATE.statDist.get('ppg')?.mean ? (STATE.statDist.get('ppg').mean / 0.69) : 106.5;
+      ps1 = Math.round(((num(t1Obj.live_ortg, d1O) + num(t2Obj.live_drtg, d1O) - d1O) / 100) * pace);
+      ps2 = Math.round(((num(t2Obj.live_ortg, d1O) + num(t1Obj.live_drtg, d1O) - d1O) / 100) * pace);
+    }
+
+    const d1Efg = STATE.statDist.get('efg_pct')?.mean || 52.0;
+    const d1Tov = STATE.statDist.get('tov_pct')?.mean || 15.1;
+    const d1Orb = STATE.statDist.get('orb_pct')?.mean || 33.0;
+    const d1Ftr = STATE.statDist.get('ftr')?.mean || 35.8;
+
+    const projectSide = (off, def, projPts, oppProjPts) => {
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const efg = clamp(num(off.efg_pct, d1Efg) + num(def.opp_efg_pct, d1Efg) - d1Efg, 35, 68);
+      const tovPct = clamp(num(off.tov_pct, d1Tov) + num(def.opp_tov_pct, d1Tov) - d1Tov, 7, 28);
+      const orbPct = clamp(num(off.orb_pct, d1Orb) + num(def.opp_orb_pct, d1Orb) - d1Orb, 14, 50);
+      const ftr = clamp(num(off.ftr, d1Ftr) + num(def.opp_ftr, d1Ftr) - d1Ftr, 12, 65);
+
+      const tov = pace * (tovPct / 100);
+      const ftPct = clamp(num(off.ft_pct, 71), 50, 88) / 100;
+      const twoPct = clamp(num(off.two_pct, 52), 35, 72) / 100;
+      const threePct = clamp(num(off.three_pct, 33.5), 22, 46) / 100;
+      const fgBase = clamp(num(off.fg_pct, 45), 34, 58) / 100;
+      const threePar = clamp((2 * Math.max(0.02, (num(off.efg_pct, 52) - num(off.fg_pct, 45)) / 100)) / Math.max(0.20, threePct), 0.18, 0.55);
+
+      const ptsPerFgaRaw = 2 * (efg / 100) + (ftr / 100) * ftPct;
+      const estFga = clamp((pace - tov) / (1 - (orbPct / 100) * (1 - fgBase) + 0.44 * (ftr / 100)), 42, 78);
+      const ratio = projPts / Math.max(40, estFga * ptsPerFgaRaw);
+
+      const fga = Math.round(estFga * Math.pow(ratio, 0.35));
+      const fta = Math.max(4, Math.round(fga * (ftr / 100)));
+      let ftm = Math.min(fta, Math.round(fta * ftPct));
+      const tpa = Math.max(6, Math.round(fga * threePar));
+      const twoPa = Math.max(10, fga - tpa);
+
+      const remPts = Math.max(20, Math.round(projPts) - ftm);
+      const shotScale = remPts / Math.max(10, 2 * twoPa * twoPct + 3 * tpa * threePct);
+      const tpm = Math.min(tpa, Math.max(1, Math.round(tpa * threePct * shotScale)));
+      const twoPm = Math.min(twoPa, Math.max(1, Math.round((remPts - 3 * tpm) / 2)));
+      const fgm = twoPm + tpm;
+
+      // Reconcile ±1 rounding drift into FTM so 2*2PM + 3*3PM + FTM equals projected PTS
+      const ptsDiff = Math.round(projPts) - (2 * twoPm + 3 * tpm + ftm);
+      if (Math.abs(ptsDiff) <= 2 && ftm + ptsDiff >= 0 && ftm + ptsDiff <= fta) ftm += ptsDiff;
+      const pts = 2 * twoPm + 3 * tpm + ftm;
+
+      const misses = Math.max(1, fga - fgm);
+      const orb = Math.round(misses * (orbPct / 100));
+      const paceScale = pace / Math.max(58, num(off.live_tempo, pace));
+      const ast = Math.round(num(off.ast, 14) * paceScale);
+      const stl = Math.round(num(off.stl, 6.5) * paceScale);
+      const blk = Math.round(num(off.blk, 3.5) * paceScale);
+
+      const efgFinal = ((fgm + 0.5 * tpm) / fga) * 100;
+      const tsPct = (pts / (2 * (fga + 0.44 * fta))) * 100;
+
+      return {
+        pts, fgm, fga, fgPct: (fgm / fga) * 100,
+        twoPm, twoPa, twoPct: (twoPm / twoPa) * 100,
+        tpm, tpa, threePct: (tpm / tpa) * 100,
+        ftm, fta, ftPct: (ftm / fta) * 100,
+        orb, drb: 0, trb: 0, ast, stl, blk, tov: Math.round(tov),
+        efgPct: efgFinal, tsPct, tovPct, orbPct, ftr: (fta / fga) * 100,
+        astPct: (ast / Math.max(1, fgm)) * 100, threePAr: (tpa / fga) * 100,
+        ortg: (pts / pace) * 100, drtg: (oppProjPts / pace) * 100, pace
+      };
+    };
+
+    const p1 = projectSide(t1Obj, t2Obj, ps1, ps2);
+    const p2 = projectSide(t2Obj, t1Obj, ps2, ps1);
+    p1.drb = Math.max(10, (p2.fga - p2.fgm) - p2.orb);
+    p2.drb = Math.max(10, (p1.fga - p1.fgm) - p1.orb);
+    p1.trb = p1.orb + p1.drb;
+    p2.trb = p2.orb + p2.drb;
+
+    return { sourceLabel: `${modelLabel} Projected Box Score`, stats: [p1, p2] };
+  }
+
   function renderTeamStatSheetHtml(ctx) {
     const { game, parsed, t1Obj, t2Obj } = ctx;
     const isAdv = STATE.statMode === 'advanced';
     const hasLiveBox = Boolean(parsed && parsed.teamStats);
 
     // Pre-game fallback: compare season averages from data.json
+    // Pre-game: show simulation-projected matchup box score (falls back cleanly if team missing)
     if (!hasLiveBox) {
-      if (!t1Obj || !t2Obj) {
+      const proj = buildProjectedMatchupStats(game, t1Obj, t2Obj);
+      if (!proj) {
         return `<div class="gd-box p-4 text-center text-xs gd-mono gd-muted">Box score stats will populate automatically once tipoff begins.</div>`;
       }
+      const [a, b] = proj.stats;
+      const avgNote = (tObj, key, unit = '') => {
+        if (!tObj || typeof tObj[key] !== 'number' || tObj[key] <= 0) return '';
+        return ` <span class="text-[9.5px] gd-muted font-normal">(avg ${tObj[key].toFixed(1)}${unit})</span>`;
+      };
+
       const rows = isAdv
         ? [
-            ['Consensus ORtg', t1Obj.con_ortg?.toFixed(1), t2Obj.con_ortg?.toFixed(1), 'desc'],
-            ['Consensus DRtg', t1Obj.con_drtg?.toFixed(1), t2Obj.con_drtg?.toFixed(1), 'asc'],
-            ['Live Net Rtg', `${num(t1Obj.live_net) >= 0 ? '+' : ''}${num(t1Obj.live_net).toFixed(1)}`, `${num(t2Obj.live_net) >= 0 ? '+' : ''}${num(t2Obj.live_net).toFixed(1)}`, 'desc'],
-            ['Consensus Tempo', num(t1Obj.con_tempo).toFixed(1), num(t2Obj.con_tempo).toFixed(1), null],
-            ['Effective FG% (eFG%)', `${num(t1Obj.efg_pct).toFixed(1)}%`, `${num(t2Obj.efg_pct).toFixed(1)}%`, 'desc'],
-            ['Opp. eFG%', `${num(t1Obj.opp_efg_pct).toFixed(1)}%`, `${num(t2Obj.opp_efg_pct).toFixed(1)}%`, 'asc'],
-            ['Turnover Rate (TOV%)', `${num(t1Obj.tov_pct).toFixed(1)}%`, `${num(t2Obj.tov_pct).toFixed(1)}%`, 'asc'],
-            ['Forced TOV%', `${num(t1Obj.opp_tov_pct).toFixed(1)}%`, `${num(t2Obj.opp_tov_pct).toFixed(1)}%`, 'desc'],
-            ['Off. Rebound % (ORB%)', `${num(t1Obj.orb_pct).toFixed(1)}%`, `${num(t2Obj.orb_pct).toFixed(1)}%`, 'desc'],
-            ['Free Throw Rate (FTr)', `${num(t1Obj.ftr).toFixed(1)}%`, `${num(t2Obj.ftr).toFixed(1)}%`, 'desc']
+            ['Proj. Off. Rating (ORtg)', a.ortg.toFixed(1), b.ortg.toFixed(1), 'desc'],
+            ['Proj. Def. Rating (DRtg)', a.drtg.toFixed(1), b.drtg.toFixed(1), 'asc'],
+            ['Proj. Possessions (Pace)', a.pace.toFixed(1), b.pace.toFixed(1), null],
+            ['Proj. eFG%', `${a.efgPct.toFixed(1)}%${avgNote(t1Obj, 'efg_pct', '%')}`, `${b.efgPct.toFixed(1)}%${avgNote(t2Obj, 'efg_pct', '%')}`, 'desc', a.efgPct, b.efgPct],
+            ['Proj. True Shooting % (TS%)', `${a.tsPct.toFixed(1)}%`, `${b.tsPct.toFixed(1)}%`, 'desc', a.tsPct, b.tsPct],
+            ['Proj. Turnover Rate (TOV%)', `${a.tovPct.toFixed(1)}%${avgNote(t1Obj, 'tov_pct', '%')}`, `${b.tovPct.toFixed(1)}%${avgNote(t2Obj, 'tov_pct', '%')}`, 'asc', a.tovPct, b.tovPct],
+            ['Proj. Off. Rebound % (ORB%)', `${a.orbPct.toFixed(1)}%${avgNote(t1Obj, 'orb_pct', '%')}`, `${b.orbPct.toFixed(1)}%${avgNote(t2Obj, 'orb_pct', '%')}`, 'desc', a.orbPct, b.orbPct],
+            ['Proj. Free Throw Rate (FTr)', `${a.ftr.toFixed(1)}%${avgNote(t1Obj, 'ftr', '%')}`, `${b.ftr.toFixed(1)}%${avgNote(t2Obj, 'ftr', '%')}`, 'desc', a.ftr, b.ftr],
+            ...(a.astPct != null ? [['Proj. Assist Rate (AST%)', `${a.astPct.toFixed(1)}%`, `${b.astPct.toFixed(1)}%`, 'desc', a.astPct, b.astPct]] : []),
+            ['Proj. 3-Point Attempt Rate', `${a.threePAr.toFixed(1)}%`, `${b.threePAr.toFixed(1)}%`, null]
           ]
         : [
-            ['Points Per Game', num(t1Obj.ppg).toFixed(1), num(t2Obj.ppg).toFixed(1), 'desc'],
-            ['Opp. PPG', num(t1Obj.opp_ppg).toFixed(1), num(t2Obj.opp_ppg).toFixed(1), 'asc'],
-            ['Field Goal %', `${num(t1Obj.fg_pct).toFixed(1)}%`, `${num(t2Obj.fg_pct).toFixed(1)}%`, 'desc'],
-            ['2-Point %', `${num(t1Obj.two_pct).toFixed(1)}%`, `${num(t2Obj.two_pct).toFixed(1)}%`, 'desc'],
-            ['3-Point %', `${num(t1Obj.three_pct).toFixed(1)}%`, `${num(t2Obj.three_pct).toFixed(1)}%`, 'desc'],
-            ['Free Throw %', `${num(t1Obj.ft_pct).toFixed(1)}%`, `${num(t2Obj.ft_pct).toFixed(1)}%`, 'desc'],
-            ['Total Rebounds', num(t1Obj.trb).toFixed(1), num(t2Obj.trb).toFixed(1), 'desc'],
-            ['Offensive Rebounds', num(t1Obj.orb_pg).toFixed(1), num(t2Obj.orb_pg).toFixed(1), 'desc'],
-            ['Assists', num(t1Obj.ast).toFixed(1), num(t2Obj.ast).toFixed(1), 'desc'],
-            ['Steals / Blocks', `${num(t1Obj.stl).toFixed(1)} / ${num(t1Obj.blk).toFixed(1)}`, `${num(t2Obj.stl).toFixed(1)} / ${num(t2Obj.blk).toFixed(1)}`, null],
-            ['Turnovers', num(t1Obj.tov).toFixed(1), num(t2Obj.tov).toFixed(1), 'asc']
+            ['Projected Points', `${a.pts}`, `${b.pts}`, 'desc', a.pts, b.pts],
+            ['Field Goals', `${a.fgm}-${a.fga} (${a.fgPct.toFixed(1)}%)`, `${b.fgm}-${b.fga} (${b.fgPct.toFixed(1)}%)`, 'desc', a.fgPct, b.fgPct],
+            ['2-Point FGs', `${a.twoPm}-${a.twoPa} (${a.twoPct.toFixed(1)}%)`, `${b.twoPm}-${b.twoPa} (${b.twoPct.toFixed(1)}%)`, 'desc', a.twoPct, b.twoPct],
+            ['3-Point FGs', `${a.tpm}-${a.tpa} (${a.threePct.toFixed(1)}%)`, `${b.tpm}-${b.tpa} (${b.threePct.toFixed(1)}%)`, 'desc', a.threePct, b.threePct],
+            ['Free Throws', `${a.ftm}-${a.fta} (${a.ftPct.toFixed(1)}%)`, `${b.ftm}-${b.fta} (${b.ftPct.toFixed(1)}%)`, 'desc', a.ftPct, b.ftPct],
+            ['Rebounds (ORB / DRB)', `${a.trb} (${a.orb} / ${a.drb})`, `${b.trb} (${b.orb} / ${b.drb})`, 'desc', a.trb, b.trb],
+            ...(a.ast != null ? [['Assists', `${a.ast}`, `${b.ast}`, 'desc', a.ast, b.ast]] : []),
+            ...(a.stl != null ? [['Steals / Blocks', `${a.stl} / ${a.blk}`, `${b.stl} / ${b.blk}`, null]] : []),
+            ['Turnovers', `${a.tov}`, `${b.tov}`, 'asc', a.tov, b.tov],
+            ...(a.pf != null ? [['Personal Fouls', `${a.pf}`, `${b.pf}`, 'asc', a.pf, b.pf]] : [])
           ];
 
-      return buildComparisonTableHtml(game.t1, game.t2, rows, 'Season Averages Comparison');
+      const caption = isAdv
+        ? `${proj.sourceLabel} • Advanced`
+        : `${proj.sourceLabel} • Basic`;
+      return buildComparisonTableHtml(game.t1, game.t2, rows, caption);
     }
 
     const [a, b] = parsed.teamStats;
@@ -1347,14 +1496,43 @@
       </div>
 
       ${(periodCount > 0 || parsed?.venue) ? `
-        <div class="mt-3 pt-2.5 border-t border-[#1f1b17]/20 flex flex-wrap items-center justify-between gap-2 text-[10.5px] gd-mono">
-          <span class="gd-muted">${esc(parsed?.venue || '')}${parsed?.attendance ? ` • Att: ${Number(parsed.attendance).toLocaleString()}` : ''}</span>
+        <div class="mt-3 pt-2.5 border-t border-[#1f1b17]/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-[10.5px] gd-mono">
+          <div class="gd-muted leading-snug">
+            ${esc(parsed?.venue || '')}${parsed?.attendance ? ` • Att: ${Number(parsed.attendance).toLocaleString()}` : ''}
+          </div>
           ${periodCount > 0 ? `
-            <div class="inline-flex items-center gap-2.5 bg-[#eae1ce] px-2.5 py-1 border border-[#1f1b17]/25">
-              <span class="gd-muted font-bold">${periodLabels.join(' / ')} / T:</span>
-              <span><strong>${esc(game.t1)}</strong> ${ls1.join('-')} (${s1})</span>
-              <span class="gd-muted">|</span>
-              <span><strong>${esc(game.t2)}</strong> ${ls2.join('-')} (${s2})</span>
+            <div class="overflow-x-auto shrink-0">
+              <table class="gd-linescore">
+                <thead>
+                  <tr>
+                    <th class="text-left" style="min-width:130px;">Team</th>
+                    ${periodLabels.map((lbl) => `<th class="text-right">${lbl}</th>`).join('')}
+                    <th class="text-right gd-ls-tot">T</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="${t1Won ? 'font-extrabold gd-ink' : 'gd-sub'} whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5">
+                        ${t1Obj?.logo ? `<img src="${esc(t1Obj.logo)}" alt="" class="w-3.5 h-3.5 object-contain shrink-0" />` : ''}
+                        <span>${esc(game.t1)}</span>
+                      </span>
+                    </td>
+                    ${periodLabels.map((_, idx) => `<td class="text-right">${esc(ls1[idx] ?? '—')}</td>`).join('')}
+                    <td class="text-right gd-ls-tot ${t1Won ? 'gd-green' : 'gd-ink'}">${hasScores ? s1 : '—'}</td>
+                  </tr>
+                  <tr>
+                    <td class="${t2Won ? 'font-extrabold gd-ink' : 'gd-sub'} whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5">
+                        ${t2Obj?.logo ? `<img src="${esc(t2Obj.logo)}" alt="" class="w-3.5 h-3.5 object-contain shrink-0" />` : ''}
+                        <span>${esc(game.t2)}</span>
+                      </span>
+                    </td>
+                    ${periodLabels.map((_, idx) => `<td class="text-right">${esc(ls2[idx] ?? '—')}</td>`).join('')}
+                    <td class="text-right gd-ls-tot ${t2Won ? 'gd-green' : 'gd-ink'}">${hasScores ? s2 : '—'}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>` : ''}
         </div>
       ` : ''}
@@ -1499,13 +1677,18 @@
     }
 
     // Box Score & Team Stat Sheet with Basic / Advanced Toggle (default: Basic)
+    const hasLiveBox = Boolean(parsed && parsed.teamStats);
     const statsSectionHtml = loadingEspn ? '' : `
       <section class="space-y-3.5 gd-rule-b pb-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[10px] gd-mono font-extrabold uppercase tracking-[0.14em] gd-sienna">Official Stat Sheet &amp; Box Score</span>
+            <span class="text-[10px] gd-mono font-extrabold uppercase tracking-[0.14em] gd-sienna">
+              ${hasLiveBox ? 'Official Stat Sheet &amp; Box Score' : 'Pre-Tip Simulation Stat Projections'}
+            </span>
             <h3 class="gd-headline font-black text-xl leading-tight">
-              ${STATE.statMode === 'basic' ? 'Basic Team &amp; Player Stats' : 'Advanced Efficiency &amp; Four-Factor Stats'}
+              ${hasLiveBox
+                ? (STATE.statMode === 'basic' ? 'Basic Team &amp; Player Stats' : 'Advanced Efficiency &amp; Four-Factor Stats')
+                : (STATE.statMode === 'basic' ? 'Projected Team Box Score' : 'Projected Efficiency &amp; Four-Factor Stats')}
             </h3>
           </div>
           <div class="gd-seg" role="group" aria-label="Toggle Basic or Advanced Stats">

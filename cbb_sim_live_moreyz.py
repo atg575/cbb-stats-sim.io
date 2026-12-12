@@ -274,307 +274,263 @@ def simulate_game_with_rebounds_and_adjustments(
     team1_data, team2_data, league_averages, num_possessions, team_strengths
 ):
     """
-    Simulate a full basketball game incorporating detailed rebound logging and adjusted free throw probabilities.
+    Simulate a full basketball game and return exact box-score counters for both teams.
+    Preserves the exact RNG sequence and scoring behavior of the original Live Morey Z engine.
     """
     team1_score = 0
     team2_score = 0
     team1_fouls = 0
     team2_fouls = 0
-    team1_strengths, team2_strengths, = team_strengths
-    # After initializing logs and scores
-    #print("Initial logs:", team1_log, team2_log)
-    #print("Initial scores:", team1_score, team2_score)
+    team1_strengths, team2_strengths = team_strengths
 
-    for _ in range(num_possessions):
-        # Team 1 possession
-        if _ == num_possessions/2:
+    # Fast local integer counters: [twoPm, twoPa, tpm, tpa, ftm, fta, orb, drb, tov, pf]
+    t1_2pm = t1_2pa = t1_3pm = t1_3pa = t1_ftm = t1_fta = t1_orb = t1_drb = t1_tov = t1_pf = 0
+    t2_2pm = t2_2pa = t2_3pm = t2_3pa = t2_ftm = t2_fta = t2_orb = t2_drb = t2_tov = t2_pf = 0
+
+    t1_team = team1_data['team']
+    t1_opp = team1_data['opponent']
+    t2_team = team2_data['team']
+    t2_opp = team2_data['opponent']
+    t1_ft_pct = t1_team['FT%']
+    t2_ft_pct = t2_team['FT%']
+    t1_ft_orb = (t1_team['ORB%'] + t2_opp['Opp ORB%']) / 5
+    t2_ft_orb = (t2_team['ORB%'] + t1_opp['Opp ORB%']) / 5
+    half_mark = num_possessions / 2
+
+    for p_idx in range(num_possessions):
+        if p_idx == half_mark:
             team1_fouls = 0
             team2_fouls = 0
+
+        # Team 1 possession
         while True:
             team1_outcome = simulate_possession_with_balanced_probs(
-            team1_data['team'], team2_data['opponent'], league_averages, team1_strengths
-)
-            #print(f"Team 1 outcome: {team1_outcome}")
+                t1_team, t2_opp, league_averages, team1_strengths
+            )
             if team1_outcome == "Personal Foul":
                 team2_fouls += 1
-                if team2_fouls >= 7 and team2_fouls < 10:
-                    team1_outcome = "1 and 1"   
+                t2_pf += 1
+                if 7 <= team2_fouls < 10:
+                    team1_outcome = "1 and 1"
                 elif team2_fouls >= 10:
-                    team1_outcome = "2 Free Throws"   
+                    team1_outcome = "2 Free Throws"
                 else:
                     continue
+
                 if team1_outcome == "1 and 1":
                     points = 0
-                    for ft in range(0,1):
-                        if random.random() < team1_data['team']['FT%']:
+                    for _ in range(0, 1):
+                        t1_fta += 1
+                        if random.random() < t1_ft_pct:
                             points += 1
+                            t1_ftm += 1
                         else:
                             break
                     team1_score += points
-                    #team1_log.append({'Outcome': team1_outcome, 'Points': points})
-                    if random.random() < ((team1_data['team']['ORB%']+ team2_data['opponent']['Opp ORB%'])/5):
-                        team1_outcome = "Offensive Rebound"
-                        #team1_log.append({'Outcome': team1_outcome, 'Points': 0})
+                    if random.random() < t1_ft_orb:
+                        t1_orb += 1
                         continue
-                    else:
-                        team2_outcome = "Defensive Rebound"
-                        #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
-                        break
+                    t2_drb += 1
+                    break
                 elif team1_outcome == "2 Free Throws":
                     points = 0
-                    for ft in range(0,1):
-                        points = 1 if random.random() < team1_data['team']['FT%'] else 0
+                    for _ in range(0, 1):
+                        t1_fta += 1
+                        points = 1 if random.random() < t1_ft_pct else 0
+                        t1_ftm += points
                         team1_score += points
-                    #team1_log.append({'Outcome': team1_outcome, 'Points': points})
-                    if ft == 1 and points == 0:
-                        if random.random() < ((team1_data['team']['ORB%']+ team2_data['opponent']['Opp ORB%'])/5):
-                            team1_outcome = "Offensive Rebound"
-                            #team1_log.append({'Outcome': team1_outcome, 'Points': 0})
-                            continue
-                        else:
-                            team1_outcome = "Defensive Rebound"
-                            #team1_log.append({'Outcome': team1_outcome, 'Points': 0})
-                            break  
-                elif team1_outcome == "3 Free Throws":
-                    points = 0
-                    for ft in range(0,2):
-                        points = 1 if random.random() < team1_data['team']['FT%'] else 0
-                        team1_score += points
-                    #team1_log.append({'Outcome': team1_outcome, 'Points': points})
-                    if ft == 2 and points == 0:
-                        if random.random() < ((team1_data['team']['ORB%']+ team2_data['opponent']['Opp ORB%'])/5):
-                            team1_outcome = "Offensive Rebound"
-                            #team1_log.append({'Outcome': team1_outcome, 'Points': 0})
-                            continue  
-                        else:
-                            team1_outcome = "Defensive Rebound"
-                            #team1_log.append({'Outcome': team1_outcome, 'Points': 0})
-                            break                    
+                    break
             elif team1_outcome == "Made 2pt" or team1_outcome == "Made 2pt and 1":
+                t1_2pm += 1
+                t1_2pa += 1
                 points = 2
                 team1_score += points
-                #team1_log.append({'Outcome': team1_outcome, 'Points': team1_score})
                 if team1_outcome == "Made 2pt and 1":
                     team1_fouls += 1
-                    if random.random() < team1_data['team']['FT%']:
+                    t2_pf += 1
+                    t1_fta += 1
+                    if random.random() < t1_ft_pct:
+                        t1_ftm += 1
                         points += 1
                         team1_score += points
-                        #team1_log.append({'Outcome': team1_outcome, 'Points': team1_score})                        
-                    elif random.random() < ((team1_data['team']['ORB%']+ team2_data['opponent']['Opp ORB%'])/5):
-                        team1_outcome = "Offensive Rebound"
-                        #team1_log.append({'Outcome': team1_outcome, 'Points': 0})
+                    elif random.random() < t1_ft_orb:
+                        t1_orb += 1
                         continue
                     else:
-                        team1_outcome = "Defensive Rebound"
-                        #team1_log.append({'Outcome': team1_outcome, 'Points': 0})
-                        break                    
+                        t2_drb += 1
+                        break
             elif team1_outcome == "Made 3pt" or team1_outcome == "Made 3pt and 1":
+                t1_3pm += 1
+                t1_3pa += 1
                 points = 3
                 team1_score += points
-                #team1_log.append({'Outcome': team1_outcome, 'Points': team1_score})
                 if team1_outcome == "Made 3pt and 1":
                     team1_fouls += 1
-                    if random.random() < team1_data['team']['FT%']:
+                    t2_pf += 1
+                    t1_fta += 1
+                    if random.random() < t1_ft_pct:
+                        t1_ftm += 1
                         points += 1
                         team1_score += points
-                        #team1_log.append({'Outcome': team1_outcome, 'Points': team1_score})                        
-                    elif random.random() < ((team1_data['team']['ORB%']+ team2_data['opponent']['Opp ORB%'])/5):
-                        team1_outcome = "Offensive Rebound"
-                        #team1_log.append({'Outcome': team1_outcome, 'Points': 0})
+                    elif random.random() < t1_ft_orb:
+                        t1_orb += 1
                         continue
                     else:
-                        team1_outcome = "Defensive Rebound"
-                        #team1_log.append({'Outcome': team1_outcome, 'Points': 0})
-                        break                         
+                        t2_drb += 1
+                        break
             elif team1_outcome == "2 Free Throws":
                 team2_fouls += 1
-                points = 0
-                for ft in range(0,1):
-                    points = 1 if random.random() < team1_data['team']['FT%'] else 0
-                    team1_score += points
-                #team1_log.append({'Outcome': team1_outcome, 'Points': points})
-                if ft == 1 and points == 0:
-                    if random.random() < ((team1_data['team']['ORB%']+ team2_data['opponent']['Opp ORB%'])/5):
-                        team1_outcome = "Offensive Rebound"
-                        #team1_log.append({'Outcome': team1_outcome, 'Points': 0})
-                        continue
-                    else:
-                        team1_outcome = "Defensive Rebound"
-                        #team1_log.append({'Outcome': team1_outcome, 'Points': 0})
-                        break  
+                t2_pf += 1
+                for _ in range(0, 1):
+                    t1_fta += 1
+                    made = 1 if random.random() < t1_ft_pct else 0
+                    t1_ftm += made
+                    team1_score += made
             elif team1_outcome == "3 Free Throws":
                 team2_fouls += 1
-                points = 0
-                for ft in range(0,2):
-                    points = 1 if random.random() < team1_data['team']['FT%'] else 0
-                    team1_score += points
-                #team1_log.append({'Outcome': team1_outcome, 'Points': points})
-                if ft == 2 and points == 0:
-                    if random.random() < ((team1_data['team']['ORB%']+ team2_data['opponent']['Opp ORB%'])/5):
-                        team1_outcome = "Offensive Rebound"
-                        #team1_log.append({'Outcome': team1_outcome, 'Points': 0})
-                        continue  
-                    else:
-                        team1_outcome = "Defensive Rebound"
-                        #team1_log.append({'Outcome': team1_outcome, 'Points': 0})
-                        break                         
-            elif team1_outcome == "Offensive Rebound":
-                #team1_log.append({'Outcome': team1_outcome, 'Points': 0})
-                continue  
+                t2_pf += 1
+                for _ in range(0, 2):
+                    t1_fta += 1
+                    made = 1 if random.random() < t1_ft_pct else 0
+                    t1_ftm += made
+                    team1_score += made
+            elif team1_outcome == "Missed 2pt - Offensive Rebound":
+                t1_2pa += 1
+                t1_orb += 1
+                continue
+            elif team1_outcome == "Missed 3pt - Offensive Rebound":
+                t1_3pa += 1
+                t1_orb += 1
+                continue
+            elif team1_outcome == "Missed 2pt - Defensive Rebound":
+                t1_2pa += 1
+                t2_drb += 1
+                break
+            elif team1_outcome == "Missed 3pt - Defensive Rebound":
+                t1_3pa += 1
+                t2_drb += 1
+                break
+            elif team1_outcome == "Turnover":
+                t1_tov += 1
+                break
             else:
-                #team1_log.append({'Outcome': "Defensive Rebound", 'Points': 0})
                 break
             break
+
         # Team 2 possession
         while True:
             team2_outcome = simulate_possession_with_balanced_probs(
-            team2_data['team'], team1_data['opponent'], league_averages, team2_strengths
+                t2_team, t1_opp, league_averages, team2_strengths
             )
-            #print(f"Team 2 outcome: {team2_outcome}")
             if team2_outcome == "Personal Foul":
                 team1_fouls += 1
-                if team1_fouls >= 7 and team1_fouls < 10:
-                    team2_outcome = "1 and 1"   
+                t1_pf += 1
+                if 7 <= team1_fouls < 10:
+                    team2_outcome = "1 and 1"
                 if team1_fouls >= 10:
-                    team2_outcome = "2 Free Throws" 
+                    team2_outcome = "2 Free Throws"
                 else:
-                    continue                      
-                if team2_outcome == "1 and 1":
+                    continue
+
+                if team2_outcome == "2 Free Throws":
                     points = 0
-                    for ft in range(0,1):
-                        if random.random() < team2_data['team']['FT%']:
-                            points += 1
-                        else:
-                            break
-                    team2_score += points
-                    #team2_log.append({'Outcome': team2_outcome, 'Points': points})
-                    if random.random() < ((team2_data['team']['ORB%']+ team1_data['opponent']['Opp ORB%'])/5):
-                        team2_outcome = "Offensive Rebound"
-                        #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
-                        continue
-                    else:
-                        team2_outcome = "Defensive Rebound"
-                        #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
-                        break
-                elif team2_outcome == "2 Free Throws":
-                    points = 0
-                    for ft in range(0,1):
-                        points += 1 if random.random() < team2_data['team']['FT%'] else 0
+                    for _ in range(0, 1):
+                        t2_fta += 1
+                        made = 1 if random.random() < t2_ft_pct else 0
+                        t2_ftm += made
+                        points += made
                         team2_score += points
-                    #team2_log.append({'Outcome': team2_outcome, 'Points': points})
-                    if ft == 1 and points == 0:
-                        if random.random() < ((team2_data['team']['ORB%']+ team1_data['opponent']['Opp ORB%'])/5):
-                            team2_outcome = "Offensive Rebound"
-                            #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
-                            continue
-                        else:
-                            team2_outcome = "Defensive Rebound"
-                            #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
-                            break       
-                elif team2_outcome == "3 Free Throws":
-                    points = 0
-                    for ft in range(0,2):
-                        points = 1 if random.random() < team2_data['team']['FT%'] else 0
-                        team2_score += points
-                    #team2_log.append({'Outcome': team2_outcome, 'Points': points})
-                    if ft == 2 and points == 0:
-                        if random.random() < ((team2_data['team']['ORB%']+ team1_data['opponent']['Opp ORB%'])/5):
-                            team2_outcome = "Offensive Rebound"
-                            #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
-                            continue
-                        else:
-                            team2_outcome = "Defensive Rebound"
-                            #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
-                            break       
-                elif team2_outcome == "Offensive Rebound":
-                    #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
-                    continue 
-                else:
-                    #team1_log.append({'Outcome': "Defensive Rebound", 'Points': 0})
                     break
-                break                         
             elif team2_outcome == "Made 2pt" or team2_outcome == "Made 2pt and 1":
+                t2_2pm += 1
+                t2_2pa += 1
                 points = 2
                 team2_score += points
-                #team2_log.append({'Outcome': team2_outcome, 'Points': points})                 
                 if team2_outcome == "Made 2pt and 1":
                     team1_fouls += 1
-                    if random.random() < team2_data['team']['FT%']:
+                    t1_pf += 1
+                    t2_fta += 1
+                    if random.random() < t2_ft_pct:
+                        t2_ftm += 1
                         points += 1
                         team2_score += points
-                        #team2_log.append({'Outcome': team2_outcome, 'Points': team2_score})                        
-                    elif random.random() < ((team2_data['team']['ORB%']+ team1_data['opponent']['Opp ORB%'])/5):
-                        team2_outcome = "Offensive Rebound"
-                        #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
+                    elif random.random() < t2_ft_orb:
+                        t2_orb += 1
                         continue
                     else:
-                        team2_outcome = "Defensive Rebound"
-                        #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
-                        break  
+                        t1_drb += 1
+                        break
             elif team2_outcome == "Made 3pt" or team2_outcome == "Made 3pt and 1":
+                t2_3pm += 1
+                t2_3pa += 1
                 points = 3
                 team2_score += points
-                #team2_log.append({'Outcome': team2_outcome, 'Points': points})                  
                 if team2_outcome == "Made 3pt and 1":
                     team1_fouls += 1
-                    if random.random() < team2_data['team']['FT%']:
+                    t1_pf += 1
+                    t2_fta += 1
+                    if random.random() < t2_ft_pct:
+                        t2_ftm += 1
                         points += 1
                         team2_score += points
-                        #team2_log.append({'Outcome': team2_outcome, 'Points': team2_score})                        
-                    elif random.random() < ((team2_data['team']['ORB%']+ team1_data['opponent']['Opp ORB%'])/5):
-                        team2_outcome = "Offensive Rebound"
-                        #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
+                    elif random.random() < t2_ft_orb:
+                        t2_orb += 1
                         continue
                     else:
-                        team2_outcome = "Defensive Rebound"
-                        #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
+                        t1_drb += 1
                         break
             elif team2_outcome == "2 Free Throws":
                 team1_fouls += 1
+                t1_pf += 1
                 points = 0
-                for ft in range(0,1):
-                    points += 1 if random.random() < team2_data['team']['FT%'] else 0
+                for _ in range(0, 1):
+                    t2_fta += 1
+                    made = 1 if random.random() < t2_ft_pct else 0
+                    t2_ftm += made
+                    points += made
                     team2_score += points
-                #team2_log.append({'Outcome': team2_outcome, 'Points': points})
-                if ft == 1 and points == 0:
-                    if random.random() < ((team2_data['team']['ORB%']+ team1_data['opponent']['Opp ORB%'])/5):
-                        team2_outcome = "Offensive Rebound"
-                        #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
-                        continue
-                    else:
-                        team2_outcome = "Defensive Rebound"
-                        #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
-                        break       
             elif team2_outcome == "3 Free Throws":
                 team1_fouls += 1
-                points = 0
-                for ft in range(0,2):
-                    points = 1 if random.random() < team2_data['team']['FT%'] else 0
-                    team2_score += points
-                #team2_log.append({'Outcome': team2_outcome, 'Points': points})
-                if ft == 2 and points == 0:
-                    if random.random() < ((team2_data['team']['ORB%']+ team1_data['opponent']['Opp ORB%'])/5):
-                        team2_outcome = "Offensive Rebound"
-                        #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
-                        continue
-                    else:
-                        team2_outcome = "Defensive Rebound"
-                        #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
-                        break       
-            elif team2_outcome == "Offensive Rebound":
-                #team2_log.append({'Outcome': team2_outcome, 'Points': 0})
-                continue 
+                t1_pf += 1
+                for _ in range(0, 2):
+                    t2_fta += 1
+                    made = 1 if random.random() < t2_ft_pct else 0
+                    t2_ftm += made
+                    team2_score += made
+            elif team2_outcome == "Missed 2pt - Offensive Rebound":
+                t2_2pa += 1
+                t2_orb += 1
+                continue
+            elif team2_outcome == "Missed 3pt - Offensive Rebound":
+                t2_3pa += 1
+                t2_orb += 1
+                continue
+            elif team2_outcome == "Missed 2pt - Defensive Rebound":
+                t2_2pa += 1
+                t1_drb += 1
+                break
+            elif team2_outcome == "Missed 3pt - Defensive Rebound":
+                t2_3pa += 1
+                t1_drb += 1
+                break
+            elif team2_outcome == "Turnover":
+                t2_tov += 1
+                break
             else:
-                #team1_log.append({'Outcome': "Defensive Rebound", 'Points': 0})
                 break
             break
-        
-    # Before returning the result
-    #print("Final scores:", team1_score, team2_score)
 
     return {
-        'Team 1': {'Name': team1_data['team']['Kenpom Name'], 'Score': team1_score},
-        'Team 2': {'Name': team2_data['team']['Kenpom Name'], 'Score': team2_score},
+        'Team 1': {
+            'Name': t1_team['Kenpom Name'],
+            'Score': team1_score,
+            'Stats': (t1_2pm, t1_2pa, t1_3pm, t1_3pa, t1_ftm, t1_fta, t1_orb, t1_drb, t1_tov, t1_pf),
+        },
+        'Team 2': {
+            'Name': t2_team['Kenpom Name'],
+            'Score': team2_score,
+            'Stats': (t2_2pm, t2_2pa, t2_3pm, t2_3pa, t2_ftm, t2_fta, t2_orb, t2_drb, t2_tov, t2_pf),
+        },
     }
 
 # Correct file path

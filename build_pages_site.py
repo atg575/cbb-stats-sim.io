@@ -1653,7 +1653,10 @@ def extract_simulations_from_json_dir(sims_dir, match_team=None, warren_map=None
                 if has_final_score:
                     games.append({"d": d_sheet, "t1": t1, "t2": t2, "s1": s1, "s2": s2, "m": m_dict})
                 else:
-                    upcoming_games.append({"d": d_sheet, "t1": t1, "t2": t2, "m": m_dict})
+                    entry = {"d": d_sheet, "t1": t1, "t2": t2, "m": m_dict}
+                    if g.get("proj_stats"):
+                        entry["proj_stats"] = g["proj_stats"]
+                    upcoming_games.append(entry)
 
     return games, upcoming_games, {}, date_sheets
 
@@ -1745,6 +1748,8 @@ def main():
     if not os.path.isfile(master_json_path) and not stats_path:
         print("ERROR: Could not locate data/stats_master.json or stats Excel workbook.")
         sys.exit(1)
+
+    prev_json = {}
 
     # Load previously saved data.json first so cached logos/snapshots are available
     if os.path.isfile(args.out):

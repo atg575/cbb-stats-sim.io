@@ -35,6 +35,50 @@ con_avg_scores = []
 reg_win_pcts = []
 reg_avg_scores = []
 
+adj_m_proj_stats = []
+
+def summarize_mc_box_stats(tot1, tot2, pts1_sum, pts2_sum, n_sims, pace):
+    """Convert 25,000-sim integer totals into averaged Basic + Advanced box-score dicts."""
+    def _side(tot, opp_tot, pts_avg, opp_pts_avg):
+        two_pm, two_pa, tpm, tpa, ftm, fta, orb, drb, tov, pf = [v / n_sims for v in tot]
+        opp_drb = opp_tot[7] / n_sims
+        fgm = two_pm + tpm
+        fga = two_pa + tpa
+        trb = orb + drb
+
+        fg_pct = (fgm / fga * 100.0) if fga > 0 else 0.0
+        two_pct = (two_pm / two_pa * 100.0) if two_pa > 0 else 0.0
+        three_pct = (tpm / tpa * 100.0) if tpa > 0 else 0.0
+        ft_pct = (ftm / fta * 100.0) if fta > 0 else 0.0
+        efg_pct = ((fgm + 0.5 * tpm) / fga * 100.0) if fga > 0 else 0.0
+        ts_den = 2.0 * (fga + 0.44 * fta)
+        ts_pct = (pts_avg / ts_den * 100.0) if ts_den > 0 else 0.0
+        tov_den = fga + 0.44 * fta + tov
+        tov_pct = (tov / tov_den * 100.0) if tov_den > 0 else 0.0
+        orb_den = orb + opp_drb
+        orb_pct = (orb / orb_den * 100.0) if orb_den > 0 else 0.0
+        ftr = (fta / fga * 100.0) if fga > 0 else 0.0
+        three_par = (tpa / fga * 100.0) if fga > 0 else 0.0
+        ortg = (pts_avg / pace * 100.0) if pace > 0 else 0.0
+        drtg = (opp_pts_avg / pace * 100.0) if pace > 0 else 0.0
+
+        return {
+            "pts": round(pts_avg, 1),
+            "fgm": round(fgm, 1), "fga": round(fga, 1), "fgPct": round(fg_pct, 1),
+            "twoPm": round(two_pm, 1), "twoPa": round(two_pa, 1), "twoPct": round(two_pct, 1),
+            "tpm": round(tpm, 1), "tpa": round(tpa, 1), "threePct": round(three_pct, 1),
+            "ftm": round(ftm, 1), "fta": round(fta, 1), "ftPct": round(ft_pct, 1),
+            "orb": round(orb, 1), "drb": round(drb, 1), "trb": round(trb, 1),
+            "tov": round(tov, 1), "pf": round(pf, 1),
+            "efgPct": round(efg_pct, 1), "tsPct": round(ts_pct, 1),
+            "tovPct": round(tov_pct, 1), "orbPct": round(orb_pct, 1),
+            "ftr": round(ftr, 1), "threePAr": round(three_par, 1),
+            "ortg": round(ortg, 1), "drtg": round(drtg, 1), "pace": round(float(pace), 1),
+        }
+
+    p1 = pts1_sum / n_sims
+    p2 = pts2_sum / n_sims
+    return [_side(tot1, tot2, p1, p2), _side(tot2, tot1, p2, p1)]
 
 for game in schedule:
     game_num += 1
@@ -385,6 +429,7 @@ for i, game_teams in enumerate(schedule):
         "t2": t2,
         "s1": s1,
         "s2": s2,
+        "proj_stats": adj_m_proj_stats[i],
         "models": {
             "Live Morey Z":      {"wp1": adj_m_win_pcts[i][0], "wp2": adj_m_win_pcts[i][1], "ps1": adj_m_avg_scores[i][0], "ps2": adj_m_avg_scores[i][1]},
             "Consensus Morey Z": {"wp1": con_m_win_pcts[i][0], "wp2": con_m_win_pcts[i][1], "ps1": con_m_avg_scores[i][0], "ps2": con_m_avg_scores[i][1]},

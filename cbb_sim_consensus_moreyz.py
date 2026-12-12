@@ -1,20 +1,26 @@
 import pandas as pd
 import random
 
-def log5(team_rate, opp_allow_rate, league_avg):
+def moreyz(team_rate, opp_allow_rate, league_avg):
     """
-    Calculates the Elo-equivalent Log5 probability of an event occurring.
+    Calculates the Elo-equivalent Morey probability of an event occurring.
     """
     if league_avg == 0 or league_avg == 1: 
         return team_rate # Fallback to prevent division by zero
     
-    a = team_rate
-    b = opp_allow_rate
-    l = league_avg
+    std_dev = math.sqrt(league_avg * (1 - league_avg))
     
-    num = (a * b) / l
-    den = num + (((1 - a) * (1 - b)) / (1 - l))
-    return num / den
+    # 2. Convert raw team deviations into Z-scores
+    z_offense = (team_rate - league_avg) / std_dev
+    z_defense = (opp_allow_rate - league_avg) / std_dev
+    
+    # 3. Aggregate Z-scores and divide by the variance dampener (sqrt(2))
+    z_matchup = (z_offense + z_defense) / math.sqrt(2)
+    
+    # 4. Scale back into the league baseline probability distribution
+    p_matchup = (z_matchup * std_dev) + league_avg
+    
+    return p_matchup
 
 # Calculate league averages
 def calculate_league_averages(df):
@@ -34,7 +40,7 @@ def calculate_league_averages(df):
         'BLK%' : df['BLK%'].mean(),
         'Adj. Net FF' : df['Adj. Net FF'].mean(),
         'PF' : df['PF'].mean(),
-        # --- ADD THESE NEW AVERAGES FOR LOG5 ---
+        # --- ADD THESE NEW AVERAGES FOR moreyz ---
         '2P%': df['2P%'].mean(),
         '3P%': df['3P%'].mean(),
         'TOV%': df['TOV%'].mean(),
@@ -67,30 +73,30 @@ def simulate_possession_with_balanced_probs(team_stats, opponent_stats, league_a
     """
     Simulate a possession incorporating balanced probabilities.
     """
-    two_attemp_prob = (log5(team_stats['2PA'] / team_stats['Possessions'], opponent_stats['Opp 2PA'] / opponent_stats['Opp Possessions'], league_averages['2P%']/league_averages['Possessions']))
+    two_attemp_prob = (moreyz(team_stats['2PA'] / team_stats['Possessions'], opponent_stats['Opp 2PA'] / opponent_stats['Opp Possessions'], league_averages['2P%']/league_averages['Possessions']))
     
     two_attemp_prob *= relative_strengths['Offensive Advantage'] / relative_strengths['Defensive Advantage']#*relative_strengths['Pace Adjustment'] 
 
-    three_attempt_prob = (log5(team_stats['3PA'] / team_stats['Possessions'], opponent_stats['Opp 3PA'] / opponent_stats['Opp Possessions'], league_averages['3P%']/league_averages['Possessions']))
+    three_attempt_prob = (moreyz(team_stats['3PA'] / team_stats['Possessions'], opponent_stats['Opp 3PA'] / opponent_stats['Opp Possessions'], league_averages['3P%']/league_averages['Possessions']))
     
     three_attempt_prob *= relative_strengths['Offensive Advantage'] / relative_strengths['Defensive Advantage']#*relative_strengths['Pace Adjustment'] 
     
-    # --- LOG5 ELO MATCHUP PROBABILITIES ---
-    fg_success_prob = log5(team_stats['2P%'], opponent_stats['Opp 2P%'], league_averages['2P%'])
+    # --- moreyz ELO MATCHUP PROBABILITIES ---
+    fg_success_prob = moreyz(team_stats['2P%'], opponent_stats['Opp 2P%'], league_averages['2P%'])
     fg_success_prob *= relative_strengths['Shooting Advantage'] / relative_strengths['Opponent Shooting Defense']
 
-    three_success_prob = log5(team_stats['3P%'], opponent_stats['Opp 3P%'], league_averages['3P%'])
+    three_success_prob = moreyz(team_stats['3P%'], opponent_stats['Opp 3P%'], league_averages['3P%'])
     three_success_prob *= relative_strengths['Shooting Advantage'] / relative_strengths['Opponent Shooting Defense']
 
-    turnover_prob = log5(team_stats['TOV%'], opponent_stats['Opp TOV%'], league_averages['TOV%'])
+    turnover_prob = moreyz(team_stats['TOV%'], opponent_stats['Opp TOV%'], league_averages['TOV%'])
     
-    offensive_rebound_prob = log5(team_stats['ORB%'], opponent_stats['Opp ORB%'], league_averages['ORB%'])
+    offensive_rebound_prob = moreyz(team_stats['ORB%'], opponent_stats['Opp ORB%'], league_averages['ORB%'])
     offensive_rebound_prob *= relative_strengths['Size Advantage']
 
-    free_throw_prob = log5(team_stats['FTr'], opponent_stats['Opp FTr'], league_averages['FTr'])
+    free_throw_prob = moreyz(team_stats['FTr'], opponent_stats['Opp FTr'], league_averages['FTr'])
     # --------------------------------------
 
-    foul_prob = log5(team_stats['PF']/team_stats['Possessions'], opponent_stats['Opp PF']/(opponent_stats['Opp Possessions']), league_averages['PF']/(league_averages['Possessions']))
+    foul_prob = moreyz(team_stats['PF']/team_stats['Possessions'], opponent_stats['Opp PF']/(opponent_stats['Opp Possessions']), league_averages['PF']/(league_averages['Possessions']))
 
     total_prob = turnover_prob + three_attempt_prob + two_attemp_prob + foul_prob
 
