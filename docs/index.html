@@ -639,14 +639,66 @@
     .uni-tab-inactive:hover { background-color: rgba(24, 21, 18, 0.08); color: #181512; }
 
     
-    /* Floating scroll stage guide pill */
-    #scroll-cue {
+    /* Broadsheet Newsprint Stage Navigation Strip */
+    #uni-sticky-viewport #scroll-cue {
       position: absolute;
       bottom: 16px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 0, 0);
       z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 5px;
+      background-color: var(--paper-bg) !important;
+      background-image: var(--paper-fiber-svg) !important;
+      background-size: 240px 240px;
+      border: 1px solid var(--ink-rule) !important;
+      border-radius: 2px !important;
+      box-shadow:
+        -3px -2px 0 0 var(--paper-layer-1),
+        0 10px 24px -6px rgba(10, 9, 8, 0.44) !important;
+      white-space: nowrap;
       transition: opacity 0.3s ease;
+    }
+    html:not(.dark) #uni-sticky-viewport #scroll-cue {
+      box-shadow:
+        -3px -2px 0 0 var(--paper-layer-1),
+        0 8px 18px -6px rgba(24, 21, 18, 0.24) !important;
+    }
+
+    #uni-sticky-viewport #scroll-cue .stage-pill-sep {
+      color: rgba(31, 27, 23, 0.35) !important;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      user-select: none;
+    }
+
+    #uni-sticky-viewport #scroll-cue .stage-pill-btn {
+      padding: 4px 9px;
+      border-radius: 1px !important;
+      border: 1px solid transparent !important;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: none !important;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    #uni-sticky-viewport #scroll-cue .stage-pill-active {
+      background-color: #9a3412 !important;
+      color: #f3ede0 !important;
+      border-color: #181512 !important;
+    }
+    #uni-sticky-viewport #scroll-cue .stage-pill-inactive {
+      background-color: transparent !important;
+      color: #4a443b !important;
+    }
+    #uni-sticky-viewport #scroll-cue .stage-pill-inactive:hover {
+      background-color: rgba(24, 21, 18, 0.08) !important;
+      color: #181512 !important;
     }
 
     /* Click-or-Scroll to Unfold — Unified Synced Gray Glimmer */
@@ -1093,13 +1145,13 @@
         <span class="unfold-cue-text">Click or scroll to unfold</span>
       </button>
 
-      <!-- Scroll Stage Guide & Quick-Jump Pill -->
-      <div id="scroll-cue" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-900/95 border border-stone-700/80 text-[11px] font-mono text-stone-200 shadow-lg">
-        <button id="stage-dot-0" type="button" onclick="scrollToPaperPhase(0)" class="px-2 py-0.5 rounded-full bg-orange-500 text-white font-bold transition">1. Front Page</button>
-        <span class="text-stone-600">•</span>
-        <button id="stage-dot-1" type="button" onclick="scrollToPaperPhase(0.44)" class="px-2 py-0.5 rounded-full text-stone-300 hover:text-white transition">2. Games &amp; Top 10</button>
-        <span class="text-stone-600">•</span>
-        <button id="stage-dot-2" type="button" onclick="scrollToPaperPhase(0.95)" class="px-2 py-0.5 rounded-full text-stone-300 hover:text-white transition">3. Trending &amp; Bubble Teams</button>
+      <!-- Scroll Stage Guide & Quick-Jump Broadsheet Strip -->
+      <div id="scroll-cue" role="navigation" aria-label="Newspaper Sections">
+        <button id="stage-dot-0" type="button" onclick="scrollToPaperPhase(0)" class="stage-pill-btn stage-pill-active">1. Front Page</button>
+        <span class="stage-pill-sep" aria-hidden="true">•</span>
+        <button id="stage-dot-1" type="button" onclick="scrollToPaperPhase(0.44)" class="stage-pill-btn stage-pill-inactive">2. Games &amp; Top 10</button>
+        <span class="stage-pill-sep" aria-hidden="true">•</span>
+        <button id="stage-dot-2" type="button" onclick="scrollToPaperPhase(0.95)" class="stage-pill-btn stage-pill-inactive">3. Trending &amp; Bubble Teams</button>
       </div>
     </div>
   </main>
@@ -2202,8 +2254,8 @@
           const btn = document.getElementById('stage-dot-' + i);
           if (!btn) return;
           btn.className = i === activeIdx
-            ? 'px-2 py-0.5 rounded-full bg-orange-500 text-white font-bold transition'
-            : 'px-2 py-0.5 rounded-full text-stone-300 hover:text-white transition';
+            ? 'stage-pill-btn stage-pill-active'
+            : 'stage-pill-btn stage-pill-inactive';
         });
       }
       const shouldHideCue = p >= 0.62;
