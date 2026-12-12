@@ -2085,7 +2085,8 @@
       paperStack.style.transformOrigin = `50% ${originY.toFixed(1)}px`;
 
       const topPad = 14;
-      const botPad = 96; // keeps paper cleanly above the unfold arrow & stage pill      const availH = Math.max(320, vh - topPad - botPad);
+      const botPad = 96; // keeps paper cleanly above the unfold arrow & stage pill
+      const availH = Math.max(320, vh - topPad - botPad);
       const availCenterY = topPad + availH / 2;
 
       const rad = 17 * Math.PI / 180;
