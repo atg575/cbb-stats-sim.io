@@ -649,7 +649,7 @@
       transition: opacity 0.3s ease;
     }
 
-    /* Click-or-Scroll to Unfold — Static Transparent Arrow w/ Gray Glimmer */
+    /* Click-or-Scroll to Unfold — Unified Synced Gray Glimmer */
     #uni-sticky-viewport button#unfold-cue {
       --cue-ink: rgba(168, 162, 158, 0.82);
       --cue-glint: #f5f5f4;
@@ -661,7 +661,8 @@
       z-index: 26;
       display: inline-flex;
       flex-direction: column;
-      align-items: center;
+      align-items: stretch;
+      text-align: center;
       gap: 3px;
       padding: 4px 10px;
       background: transparent !important;
@@ -684,19 +685,10 @@
       pointer-events: none;
     }
 
-    .unfold-cue-arrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    /* Shared gradient & single timeline for both arrow and text */
+    .unfold-cue-arrow,
     .unfold-cue-text {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      background: linear-gradient(
+      background-image: linear-gradient(
         110deg,
         var(--cue-ink) 0%,
         var(--cue-ink) 42%,
@@ -707,13 +699,30 @@
       );
       background-size: 300% 100%;
       background-repeat: no-repeat;
+      background-position: 0% 0;
+      animation: unfoldUnifiedGlimmer 6s linear infinite;
+    }
+
+    .unfold-cue-arrow {
+      display: block;
+      width: 100%;
+      height: 28px;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4V20M6.5 14.5L12 20L17.5 14.5' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 28px 28px no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4V20M6.5 14.5L12 20L17.5 14.5' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 28px 28px no-repeat;
+    }
+
+    .unfold-cue-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent !important;
-      animation: unfoldTextGlimmer 6s linear infinite;
     }
 
-    @keyframes unfoldTextGlimmer {
+    @keyframes unfoldUnifiedGlimmer {
       0% {
         background-position: 100% 0;
         animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
@@ -726,7 +735,7 @@
       }
     }
 
-    /* Light stone mode styling (charcoal gray w/ soft silver-gray glimmer) */
+    /* Light stone mode styling */
     html:not(.dark) #uni-sticky-viewport button#unfold-cue {
       --cue-ink: rgba(41, 37, 36, 0.88);
       --cue-glint: #d6d3d1;
@@ -1078,24 +1087,9 @@
       </div>
 
       <!-- Glimmering Click-or-Scroll to Unfold Arrow -->
+      <!-- Glimmering Click-or-Scroll to Unfold Arrow -->
       <button id="unfold-cue" type="button" onclick="scrollToPaperPhase(0.95)" aria-label="Click or scroll to unfold the newspaper">
-        <span class="unfold-cue-arrow" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-            <defs>
-              <linearGradient id="unfoldArrowGlimmer" x1="12" y1="-22" x2="12" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" style="stop-color: var(--cue-ink);" />
-                <stop offset="32%" style="stop-color: var(--cue-ink);" />
-                <stop offset="50%" style="stop-color: var(--cue-glint);" />
-                <stop offset="62%" style="stop-color: var(--cue-accent);" />
-                <stop offset="78%" style="stop-color: var(--cue-ink);" />
-                <stop offset="100%" style="stop-color: var(--cue-ink);" />
-                <animate attributeName="y1" values="-22; 26; 26" keyTimes="0; 0.42; 1" calcMode="spline" keySplines="0.42 0 0.58 1; 0 0 1 1" dur="6s" repeatCount="indefinite" />
-                <animate attributeName="y2" values="0; 48; 48" keyTimes="0; 0.42; 1" calcMode="spline" keySplines="0.42 0 0.58 1; 0 0 1 1" dur="6s" repeatCount="indefinite" />
-              </linearGradient>
-            </defs>
-            <path d="M12 4V20M6.5 14.5L12 20L17.5 14.5" stroke="url(#unfoldArrowGlimmer)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </span>
+        <span class="unfold-cue-arrow" aria-hidden="true"></span>
         <span class="unfold-cue-text">Click or scroll to unfold</span>
       </button>
 
