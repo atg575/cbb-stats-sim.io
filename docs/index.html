@@ -650,66 +650,79 @@
     }
 
     /* Click-or-Scroll to Unfold Glimmering Arrow Cue (compositor-safe, no backdrop flicker) */
+    /* Click-or-Scroll to Unfold — Icon-First Glimmering Arrow (no pill) */
     #unfold-cue {
+      --cue-ink: rgba(243, 237, 224, 0.86);
+      --cue-glint: #fffbeb;
+      --cue-accent: #fb923c;
       position: absolute;
       bottom: 54px;
       left: 50%;
       transform: translate3d(-50%, 0, 0);
       z-index: 26;
-      isolation: isolate;
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 9999px;
-      background: rgba(24, 21, 18, 0.94);
-      border: 1px solid rgba(245, 198, 132, 0.50);
-      color: #f3ede0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      gap: 3px;
+      padding: 4px 10px;
+      background: transparent;
+      border: none;
       cursor: pointer;
-      overflow: hidden;
-      box-shadow: 0 6px 20px -4px rgba(10, 9, 8, 0.55), 0 0 14px rgba(234, 88, 12, 0.22);
-      transition: opacity 0.35s ease, transform 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: opacity 0.35s ease, transform 0.25s ease;
     }
     #unfold-cue:hover {
-      border-color: rgba(249, 115, 22, 0.85);
-      box-shadow: 0 8px 24px -4px rgba(10, 9, 8, 0.65), 0 0 20px rgba(249, 115, 22, 0.38);
-      transform: translate3d(-50%, -1px, 0);
+      transform: translate3d(-50%, 2px, 0);
     }
     #unfold-cue.cue-hidden {
       opacity: 0;
       pointer-events: none;
-      transform: translate3d(-50%, 6px, 0);
-    }
-
-    /* Sweeping light glimmer across the pill */
-    #unfold-cue::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      width: 55%;
-      background: linear-gradient(
-        110deg,
-        transparent 0%,
-        rgba(255, 247, 230, 0.10) 30%,
-        rgba(255, 247, 230, 0.48) 50%,
-        rgba(249, 115, 22, 0.24) 62%,
-        transparent 82%
-      );
-      transform: translate3d(-160%, 0, 0) skewX(-18deg);
-      animation: unfoldGlimmerSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-      pointer-events: none;
+      transform: translate3d(-50%, 8px, 0);
     }
 
     .unfold-cue-arrow {
       display: inline-flex;
       align-items: center;
-      color: #fb923c;
-      animation: unfoldArrowBob 2s ease-in-out infinite;
+      justify-content: center;
+      animation: unfoldArrowBob 2.1s ease-in-out infinite;
+    }
+
+    .unfold-cue-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: linear-gradient(
+        110deg,
+        var(--cue-ink) 0%,
+        var(--cue-ink) 38%,
+        var(--cue-glint) 48%,
+        var(--cue-accent) 54%,
+        var(--cue-ink) 64%,
+        var(--cue-ink) 100%
+      );
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: unfoldTextGlimmer 3.2s ease-in-out infinite;
+    }
+
+    @keyframes unfoldArrowBob {
+      0%, 100% { transform: translate3d(0, -2px, 0); }
+      50%      { transform: translate3d(0, 3px, 0); }
+    }
+    @keyframes unfoldTextGlimmer {
+      0%   { background-position: 120% 0; }
+      55%  { background-position: -120% 0; }
+      100% { background-position: -120% 0; }
+    }
+
+    /* Light stone mode styling */
+    html:not(.dark) #unfold-cue {
+      --cue-ink: rgba(24, 21, 18, 0.85);
+      --cue-glint: #f97316;
+      --cue-accent: #9a3412;
     }
 
     @keyframes unfoldGlimmerSweep {
@@ -754,7 +767,7 @@
       #cloud-opening-veil { display: none; }
       #uni-entrance-wrap { animation: none; }
       .cloud-puff { animation: none; }
-      #unfold-cue::after, .unfold-cue-arrow { animation: none; }
+      .unfold-cue-text, .unfold-cue-arrow { animation: none; }
     }
 
     /* Light Mode Overrides (header & page chrome only — paper & dossier stay crisp newsprint) */
@@ -1075,22 +1088,33 @@
 
       <!-- Glimmering Click-or-Scroll to Unfold Arrow -->
       <button id="unfold-cue" type="button" onclick="scrollToPaperPhase(0.95)" aria-label="Click or scroll to unfold the newspaper">
-        <span>Click or scroll to unfold</span>
         <span class="unfold-cue-arrow" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 7 12 13 18 7"></polyline>
-            <polyline points="6 13 12 19 18 13"></polyline>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="unfoldArrowGlimmer" x1="12" y1="-20" x2="12" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color: var(--cue-ink);" />
+                <stop offset="32%" style="stop-color: var(--cue-ink);" />
+                <stop offset="50%" style="stop-color: var(--cue-glint);" />
+                <stop offset="62%" style="stop-color: var(--cue-accent);" />
+                <stop offset="78%" style="stop-color: var(--cue-ink);" />
+                <stop offset="100%" style="stop-color: var(--cue-ink);" />
+                <animate attributeName="y1" values="-20; 24; 24" keyTimes="0; 0.55; 1" dur="3.2s" repeatCount="indefinite" />
+                <animate attributeName="y2" values="0; 44; 44" keyTimes="0; 0.55; 1" dur="3.2s" repeatCount="indefinite" />
+              </linearGradient>
+            </defs>
+            <path d="M12 4V20M6.5 14.5L12 20L17.5 14.5" stroke="url(#unfoldArrowGlimmer)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </span>
+        <span class="unfold-cue-text">Click or scroll to unfold</span>
       </button>
-      
+
       <!-- Scroll Stage Guide & Quick-Jump Pill -->
       <div id="scroll-cue" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-900/95 border border-stone-700/80 text-[11px] font-mono text-stone-200 shadow-lg">
         <button id="stage-dot-0" type="button" onclick="scrollToPaperPhase(0)" class="px-2 py-0.5 rounded-full bg-orange-500 text-white font-bold transition">1. Front Page</button>
         <span class="text-stone-600">•</span>
         <button id="stage-dot-1" type="button" onclick="scrollToPaperPhase(0.44)" class="px-2 py-0.5 rounded-full text-stone-300 hover:text-white transition">2. Games &amp; Top 10</button>
         <span class="text-stone-600">•</span>
-        <button id="stage-dot-2" type="button" onclick="scrollToPaperPhase(0.95)" class="px-2 py-0.5 rounded-full text-stone-300 hover:text-white transition">3. Unfold Inside ↓</button>
+        <button id="stage-dot-2" type="button" onclick="scrollToPaperPhase(0.95)" class="px-2 py-0.5 rounded-full text-stone-300 hover:text-white transition">3. Trending &amp; Bubble Teams</button>
       </div>
     </div>
   </main>
@@ -2101,7 +2125,7 @@
       paperStack.style.transformOrigin = `50% ${originY.toFixed(1)}px`;
 
       const topPad = 14;
-      const botPad = 96; // keeps paper cleanly above the unfold arrow & stage pill
+      const botPad = 114; // keeps paper cleanly above the arrow icon, label & stage pill
       const availH = Math.max(320, vh - topPad - botPad);
       const availCenterY = topPad + availH / 2;
 
