@@ -649,12 +649,11 @@
       transition: opacity 0.3s ease;
     }
 
-    /* Click-or-Scroll to Unfold Glimmering Arrow Cue (compositor-safe, no backdrop flicker) */
-    /* Click-or-Scroll to Unfold — Icon-First Glimmering Arrow (no pill) */
-    #unfold-cue {
-      --cue-ink: rgba(243, 237, 224, 0.86);
-      --cue-glint: #fffbeb;
-      --cue-accent: #fb923c;
+    /* Click-or-Scroll to Unfold — Static Transparent Arrow w/ Gray Glimmer */
+    #uni-sticky-viewport button#unfold-cue {
+      --cue-ink: rgba(168, 162, 158, 0.82);
+      --cue-glint: #f5f5f4;
+      --cue-accent: #d6d3d1;
       position: absolute;
       bottom: 54px;
       left: 50%;
@@ -665,25 +664,30 @@
       align-items: center;
       gap: 3px;
       padding: 4px 10px;
-      background: transparent;
-      border: none;
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      outline: none;
       cursor: pointer;
-      transition: opacity 0.35s ease, transform 0.25s ease;
+      transition: opacity 0.35s ease;
     }
-    #unfold-cue:hover {
-      transform: translate3d(-50%, 2px, 0);
+    #uni-sticky-viewport button#unfold-cue:hover {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      opacity: 0.78;
     }
-    #unfold-cue.cue-hidden {
+    #uni-sticky-viewport button#unfold-cue.cue-hidden {
       opacity: 0;
       pointer-events: none;
-      transform: translate3d(-50%, 8px, 0);
     }
 
     .unfold-cue-arrow {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      animation: unfoldArrowBob 2.1s ease-in-out infinite;
     }
 
     .unfold-cue-text {
@@ -704,46 +708,25 @@
       background-size: 240% 100%;
       -webkit-background-clip: text;
       background-clip: text;
-      color: transparent;
+      color: transparent !important;
       animation: unfoldTextGlimmer 3.2s ease-in-out infinite;
     }
 
-    @keyframes unfoldArrowBob {
-      0%, 100% { transform: translate3d(0, -2px, 0); }
-      50%      { transform: translate3d(0, 3px, 0); }
-    }
     @keyframes unfoldTextGlimmer {
       0%   { background-position: 120% 0; }
       55%  { background-position: -120% 0; }
       100% { background-position: -120% 0; }
     }
 
-    /* Light stone mode styling */
-    html:not(.dark) #unfold-cue {
-      --cue-ink: rgba(24, 21, 18, 0.85);
-      --cue-glint: #f97316;
-      --cue-accent: #9a3412;
-    }
-
-    @keyframes unfoldGlimmerSweep {
-      0%   { transform: translate3d(-160%, 0, 0) skewX(-18deg); }
-      52%  { transform: translate3d(290%, 0, 0) skewX(-18deg); }
-      100% { transform: translate3d(290%, 0, 0) skewX(-18deg); }
-    }
-    @keyframes unfoldArrowBob {
-      0%, 100% { transform: translate3d(0, -1.5px, 0); opacity: 0.88; }
-      50%      { transform: translate3d(0, 2.5px, 0); opacity: 1; }
-    }
-
-    /* Light stone mode styling */
-    html:not(.dark) #unfold-cue {
-      background: rgba(250, 246, 236, 0.96);
-      border-color: rgba(154, 52, 18, 0.45);
-      color: #181512;
-      box-shadow: 0 6px 18px -4px rgba(24, 21, 18, 0.18), 0 0 12px rgba(154, 52, 18, 0.14);
-    }
-    html:not(.dark) .unfold-cue-arrow {
-      color: #9a3412;
+    /* Light stone mode styling (charcoal gray w/ soft silver-gray glimmer) */
+    html:not(.dark) #uni-sticky-viewport button#unfold-cue {
+      --cue-ink: rgba(41, 37, 36, 0.88);
+      --cue-glint: #d6d3d1;
+      --cue-accent: #78716c;
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
     }
     
     /* Mobile / narrow screens */
