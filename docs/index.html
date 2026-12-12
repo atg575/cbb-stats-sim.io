@@ -699,23 +699,31 @@
       background: linear-gradient(
         110deg,
         var(--cue-ink) 0%,
-        var(--cue-ink) 38%,
-        var(--cue-glint) 48%,
+        var(--cue-ink) 42%,
+        var(--cue-glint) 50%,
         var(--cue-accent) 54%,
-        var(--cue-ink) 64%,
+        var(--cue-ink) 60%,
         var(--cue-ink) 100%
       );
-      background-size: 240% 100%;
+      background-size: 300% 100%;
+      background-repeat: no-repeat;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent !important;
-      animation: unfoldTextGlimmer 3.2s ease-in-out infinite;
+      animation: unfoldTextGlimmer 6s linear infinite;
     }
 
     @keyframes unfoldTextGlimmer {
-      0%   { background-position: 120% 0; }
-      55%  { background-position: -120% 0; }
-      100% { background-position: -120% 0; }
+      0% {
+        background-position: 100% 0;
+        animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+      }
+      42% {
+        background-position: 0% 0;
+      }
+      100% {
+        background-position: 0% 0;
+      }
     }
 
     /* Light stone mode styling (charcoal gray w/ soft silver-gray glimmer) */
@@ -1074,15 +1082,15 @@
         <span class="unfold-cue-arrow" aria-hidden="true">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
             <defs>
-              <linearGradient id="unfoldArrowGlimmer" x1="12" y1="-20" x2="12" y2="0" gradientUnits="userSpaceOnUse">
+              <linearGradient id="unfoldArrowGlimmer" x1="12" y1="-22" x2="12" y2="0" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" style="stop-color: var(--cue-ink);" />
                 <stop offset="32%" style="stop-color: var(--cue-ink);" />
                 <stop offset="50%" style="stop-color: var(--cue-glint);" />
                 <stop offset="62%" style="stop-color: var(--cue-accent);" />
                 <stop offset="78%" style="stop-color: var(--cue-ink);" />
                 <stop offset="100%" style="stop-color: var(--cue-ink);" />
-                <animate attributeName="y1" values="-20; 24; 24" keyTimes="0; 0.55; 1" dur="3.2s" repeatCount="indefinite" />
-                <animate attributeName="y2" values="0; 44; 44" keyTimes="0; 0.55; 1" dur="3.2s" repeatCount="indefinite" />
+                <animate attributeName="y1" values="-22; 26; 26" keyTimes="0; 0.42; 1" calcMode="spline" keySplines="0.42 0 0.58 1; 0 0 1 1" dur="6s" repeatCount="indefinite" />
+                <animate attributeName="y2" values="0; 48; 48" keyTimes="0; 0.42; 1" calcMode="spline" keySplines="0.42 0 0.58 1; 0 0 1 1" dur="6s" repeatCount="indefinite" />
               </linearGradient>
             </defs>
             <path d="M12 4V20M6.5 14.5L12 20L17.5 14.5" stroke="url(#unfoldArrowGlimmer)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
