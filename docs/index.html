@@ -638,6 +638,7 @@
     .uni-tab-inactive { background-color: transparent; color: #4a443b; }
     .uni-tab-inactive:hover { background-color: rgba(24, 21, 18, 0.08); color: #181512; }
 
+    
     /* Floating scroll stage guide pill */
     #scroll-cue {
       position: absolute;
@@ -648,6 +649,93 @@
       transition: opacity 0.3s ease;
     }
 
+    /* Click-or-Scroll to Unfold Glimmering Arrow Cue */
+    #unfold-cue {
+      position: absolute;
+      bottom: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 26;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(24, 21, 18, 0.86);
+      border: 1px solid rgba(245, 198, 132, 0.45);
+      color: #f3ede0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px -4px rgba(10, 9, 8, 0.55), 0 0 14px rgba(234, 88, 12, 0.22);
+      transition: opacity 0.35s ease, transform 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #unfold-cue:hover {
+      border-color: rgba(249, 115, 22, 0.85);
+      box-shadow: 0 8px 24px -4px rgba(10, 9, 8, 0.65), 0 0 20px rgba(249, 115, 22, 0.38);
+      transform: translateX(-50%) translateY(-1px);
+    }
+    #unfold-cue.cue-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(6px);
+    }
+
+    /* Sweeping light glimmer across the pill */
+    #unfold-cue::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 247, 230, 0.10) 30%,
+        rgba(255, 247, 230, 0.52) 50%,
+        rgba(249, 115, 22, 0.26) 62%,
+        transparent 82%
+      );
+      transform: translateX(-160%) skewX(-18deg);
+      animation: unfoldGlimmerSweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+
+    .unfold-cue-arrow {
+      display: inline-flex;
+      align-items: center;
+      color: #fb923c;
+      filter: drop-shadow(0 0 5px rgba(249, 115, 22, 0.65));
+      animation: unfoldArrowBob 1.9s ease-in-out infinite;
+    }
+
+    @keyframes unfoldGlimmerSweep {
+      0%   { transform: translateX(-160%) skewX(-18deg); }
+      52%  { transform: translateX(290%) skewX(-18deg); }
+      100% { transform: translateX(290%) skewX(-18deg); }
+    }
+    @keyframes unfoldArrowBob {
+      0%, 100% { transform: translateY(-1.5px); opacity: 0.88; }
+      50%      { transform: translateY(2.5px); opacity: 1; }
+    }
+
+    /* Light stone mode styling */
+    html:not(.dark) #unfold-cue {
+      background: rgba(250, 246, 236, 0.94);
+      border-color: rgba(154, 52, 18, 0.45);
+      color: #181512;
+      box-shadow: 0 6px 18px -4px rgba(24, 21, 18, 0.18), 0 0 12px rgba(154, 52, 18, 0.14);
+    }
+    html:not(.dark) .unfold-cue-arrow {
+      color: #9a3412;
+      filter: drop-shadow(0 0 4px rgba(154, 52, 18, 0.35));
+    }
+    
     /* Mobile / narrow screens */
     @media (max-width: 900px) {
       #uni-scroll-stage { height: auto; }
@@ -662,13 +750,14 @@
       #uni-bottom-fold-shadow, #uni-bottom-backface, .uni-back-bottom-shade, .uni-back-bottom-reverse { display: none !important; }
       .uni-back-top-page { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
       .uni-back-top-2, .uni-back-top-3, #uni-back-hinge-2, #uni-back-hinge-3 { display: none; }
-      #scroll-cue { display: none; }
+      #scroll-cue, #unfold-cue { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       #cloud-opening-veil { display: none; }
       #uni-entrance-wrap { animation: none; }
       .cloud-puff { animation: none; }
+      #unfold-cue::after, .unfold-cue-arrow { animation: none; }
     }
 
     /* Light Mode Overrides (header & page chrome only — paper & dossier stay crisp newsprint) */
@@ -987,6 +1076,17 @@
         </div>
       </div>
 
+      <!-- Glimmering Click-or-Scroll to Unfold Arrow -->
+      <button id="unfold-cue" type="button" onclick="scrollToPaperPhase(0.95)" aria-label="Click or scroll to unfold the newspaper">
+        <span>Click or scroll to unfold</span>
+        <span class="unfold-cue-arrow" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 7 12 13 18 7"></polyline>
+            <polyline points="6 13 12 19 18 13"></polyline>
+          </svg>
+        </span>
+      </button>
+      
       <!-- Scroll Stage Guide & Quick-Jump Pill -->
       <div id="scroll-cue" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-900/88 border border-stone-700/80 backdrop-blur-md text-[11px] font-mono text-stone-200 shadow-lg">
         <button id="stage-dot-0" type="button" onclick="scrollToPaperPhase(0)" class="px-2 py-0.5 rounded-full bg-orange-500 text-white font-bold transition">1. Front Page</button>
@@ -1985,8 +2085,7 @@
       paperStack.style.transformOrigin = `50% ${originY.toFixed(1)}px`;
 
       const topPad = 14;
-      const botPad = 60; // keeps paper cleanly above the bottom stage pill
-      const availH = Math.max(320, vh - topPad - botPad);
+      const botPad = 96; // keeps paper cleanly above the unfold arrow & stage pill      const availH = Math.max(320, vh - topPad - botPad);
       const availCenterY = topPad + availH / 2;
 
       const rad = 17 * Math.PI / 180;
@@ -2055,6 +2154,8 @@
           ? 'px-2 py-0.5 rounded-full bg-orange-500 text-white font-bold transition'
           : 'px-2 py-0.5 rounded-full text-stone-300 hover:text-white transition';
       });
+      const unfoldCue = document.getElementById('unfold-cue');
+      if (unfoldCue) unfoldCue.classList.toggle('cue-hidden', p >= 0.62);
     }
 
     function tickPaperAnimation() {

@@ -1,5 +1,6 @@
 import pandas as pd
 import random
+import math
 
 def moreyz(team_rate, opp_allow_rate, league_avg):
     """
