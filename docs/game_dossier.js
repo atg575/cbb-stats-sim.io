@@ -25,20 +25,31 @@
     'Base': '#a16207'
   };
 
-  // Unadjusted box-score / Four-Factor metrics that map 1-to-1 between single-game box scores and data.json season averages
+  // Season-backed Four-Factor / box metrics + ESPN single-game scoring splits (PTS & ORtg intentionally excluded)
   const POPPER_SPECS = [
-    { key: 'efg_pct',     family: 'shooting',   label: 'Shooting (eFG%)',         dir: 'desc', unit: '%', weight: 1.35, gameKey: 'efgPct',    gameSpread: 2.2 },
-    { key: 'three_pct',   family: 'shooting',   label: '3-Point Shooting',        dir: 'desc', unit: '%', weight: 1.15, gameKey: 'threePct',  gameSpread: 2.7, minAttKey: 'tpa', minAtt: 8 },
-    { key: 'two_pct',     family: 'shooting',   label: '2-Point Efficiency',      dir: 'desc', unit: '%', weight: 1.10, gameKey: 'twoPct',    gameSpread: 2.3, minAttKey: 'twoPa', minAtt: 10 },
-    { key: 'ft_pct',      family: 'freethrows', label: 'Free Throw %',            dir: 'desc', unit: '%', weight: 0.85, gameKey: 'ftPct',     gameSpread: 2.5, minAttKey: 'fta', minAtt: 8 },
-    { key: 'tov_pct',     family: 'turnovers',  label: 'Ball Security (TOV%)',    dir: 'asc',  unit: '%', weight: 1.25, gameKey: 'tovPct',    gameSpread: 2.5 },
-    { key: 'orb_pct',     family: 'rebounding', label: 'Off. Rebounding %',       dir: 'desc', unit: '%', weight: 1.15, gameKey: 'orbPct',    gameSpread: 2.1 },
-    { key: 'ftr',         family: 'freethrows', label: 'Free Throw Rate (FTr)',   dir: 'desc', unit: '%', weight: 0.95, gameKey: 'ftr',       gameSpread: 2.2 },
-    { key: 'opp_efg_pct', family: 'defense',    label: 'Shot Defense (Opp eFG%)', dir: 'asc',  unit: '%', weight: 1.30, gameKey: 'oppEfgPct', gameSpread: 2.2 },
-    { key: 'opp_tov_pct', family: 'turnovers',  label: 'Forced TOV%',             dir: 'desc', unit: '%', weight: 1.15, gameKey: 'oppTovPct', gameSpread: 2.5 },
-    { key: 'ast',         family: 'playmaking', label: 'Ball Movement (AST)',     dir: 'desc', unit: '',  weight: 0.85, gameKey: 'ast',       gameSpread: 1.9 },
-    { key: 'trb',         family: 'rebounding', label: 'Glass Control (REB)',     dir: 'desc', unit: '',  weight: 0.90, gameKey: 'trb',       gameSpread: 2.0 },
-    { key: 'ppg',         family: 'scoring',    label: 'Scoring Output (PTS)',    dir: 'desc', unit: '',  weight: 0.80, gameKey: 'pts',       gameSpread: 1.7 }
+    { key: 'efg_pct',           family: 'shooting',    label: 'Shooting (eFG%)',               dir: 'desc', unit: '%', weight: 1.35, gameKey: 'efgPct',          gameSpread: 2.2 },
+    { key: 'opp_efg_pct',       family: 'defense',     label: 'Shot Defense (Opp eFG%)',       dir: 'asc',  unit: '%', weight: 1.30, gameKey: 'oppEfgPct',       gameSpread: 2.2 },
+    { key: 'tov_pct',           family: 'turnovers',   label: 'Ball Security (TOV%)',          dir: 'asc',  unit: '%', weight: 1.25, gameKey: 'tovPct',          gameSpread: 2.5 },
+    { key: 'opp_tov_pct',       family: 'turnovers',   label: 'Forced TOV%',                   dir: 'desc', unit: '%', weight: 1.15, gameKey: 'oppTovPct',       gameSpread: 2.5 },
+    { key: 'orb_pct',           family: 'rebounding',  label: 'Off. Rebounding %',             dir: 'desc', unit: '%', weight: 1.15, gameKey: 'orbPct',          gameSpread: 2.1 },
+    { key: 'opp_orb_pct',       family: 'rebounding',  label: 'Def. Glass (Opp ORB%)',         dir: 'asc',  unit: '%', weight: 1.15, gameKey: 'oppOrbPct',       gameSpread: 2.1 },
+    { key: 'second_c_pct',      family: 'rebounding',  label: '2nd-Chance Conv. (2C%)',        dir: 'desc', unit: '%', weight: 1.05, gameKey: 'secondCPct',      gameSpread: 2.1, minAttKey: 'misses', minAtt: 10 },
+    { key: 'poss_edge',         family: 'possessions', label: 'Extra Possessions (ORB − TOV)', dir: 'desc', unit: '',  weight: 1.15, gameKey: 'possEdge',        gameSpread: 2.2, allowNegative: true },
+    { key: 'three_pct',         family: 'shooting',    label: '3-Point Shooting',              dir: 'desc', unit: '%', weight: 1.15, gameKey: 'threePct',        gameSpread: 2.7, minAttKey: 'tpa', minAtt: 8 },
+    { key: 'two_pct',           family: 'shooting',    label: '2-Point Efficiency',            dir: 'desc', unit: '%', weight: 1.10, gameKey: 'twoPct',          gameSpread: 2.3, minAttKey: 'twoPa', minAtt: 10 },
+    { key: 'three_pts',         family: 'shooting',    label: '3-Point Scoring (3PM × 3)',     dir: 'desc', unit: '',  weight: 1.05, gameKey: 'threePts',        gameOnly: true, d1Mean: 23.0, d1Std: 8.5, minDiff: 9 },
+    { key: 'ftr',               family: 'freethrows',  label: 'Free Throw Rate (FTr)',         dir: 'desc', unit: '%', weight: 1.00, gameKey: 'ftr',             gameSpread: 2.2 },
+    { key: 'opp_ftr',           family: 'freethrows',  label: 'Foul Discipline (Opp FTr)',     dir: 'asc',  unit: '%', weight: 0.95, gameKey: 'oppFtr',          gameSpread: 2.2 },
+    { key: 'ft_pct',            family: 'freethrows',  label: 'Free Throw %',                  dir: 'desc', unit: '%', weight: 0.85, gameKey: 'ftPct',           gameSpread: 2.5, minAttKey: 'fta', minAtt: 8 },
+    { key: 'ftm_pts',           family: 'freethrows',  label: 'Free-Throw Margin (FTM)',       dir: 'desc', unit: '',  weight: 1.00, gameKey: 'ftm',             gameOnly: true, d1Mean: 14.3, d1Std: 6.2, minDiff: 6 },
+    { key: 'ast_tov',           family: 'playmaking',  label: 'Assist-to-Turnover (AST/TOV)',  dir: 'desc', unit: '',  weight: 1.00, gameKey: 'astTov',          gameSpread: 2.4, decimals: 2 },
+    { key: 'ast',               family: 'playmaking',  label: 'Ball Movement (AST)',           dir: 'desc', unit: '',  weight: 0.85, gameKey: 'ast',             gameSpread: 1.9 },
+    { key: 'stocks',            family: 'disruption',  label: 'Disruption (STL + BLK)',        dir: 'desc', unit: '',  weight: 0.90, gameKey: 'stocks',          gameSpread: 2.0 },
+    { key: 'paint_pts',         family: 'interior',    label: 'Points in the Paint',           dir: 'desc', unit: '',  weight: 1.05, gameKey: 'paintPts',        gameOnly: true, d1Mean: 32.0, d1Std: 9.5, minDiff: 10 },
+    { key: 'tov_pts',           family: 'turnovers',   label: 'Points off Turnovers',          dir: 'desc', unit: '',  weight: 1.00, gameKey: 'tovPts',          gameOnly: true, d1Mean: 13.0, d1Std: 6.0, minDiff: 7 },
+    { key: 'second_chance_pts', family: 'rebounding',  label: 'Second-Chance Points',          dir: 'desc', unit: '',  weight: 1.00, gameKey: 'secondChancePts', gameOnly: true, d1Mean: 10.5, d1Std: 5.2, minDiff: 6 },
+    { key: 'fast_break_pts',    family: 'transition',  label: 'Fast-Break Points',             dir: 'desc', unit: '',  weight: 0.90, gameKey: 'fastBreakPts',    gameOnly: true, d1Mean: 10.0, d1Std: 5.8, minDiff: 7 },
+    { key: 'bench_pts',         family: 'depth',       label: 'Bench Points',                  dir: 'desc', unit: '',  weight: 0.90, gameKey: 'benchPts',        gameOnly: true, d1Mean: 20.5, d1Std: 9.5, minDiff: 10 },
   ];
 
   const esc = (s) => String(s ?? '')
@@ -251,13 +262,14 @@
         background: rgba(24, 21, 18, 0.06) !important; font-family: 'JetBrains Mono', monospace;
         font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #6f675b !important;
         padding: 4px 8px;
+      }
 
       #cbb-game-card table.gd-linescore {
-      border-collapse: collapse;
-      background: #eae1ce !important;
-      border: 1px solid #1f1b17 !important;
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-variant-numeric: tabular-nums;
+        border-collapse: collapse;
+        background: #eae1ce !important;
+        border: 1px solid #1f1b17 !important;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-variant-numeric: tabular-nums;
       }
       #cbb-game-card table.gd-linescore th {
         padding: 3px 9px;
@@ -281,7 +293,6 @@
         border-left: 1px solid rgba(31, 27, 23, 0.35);
         background: rgba(24, 21, 18, 0.05);
         font-weight: 800;
-      }
       }
     `;
     document.head.appendChild(style);
@@ -338,6 +349,15 @@
       if (typeof t.net_score !== 'number' || isNaN(t.net_score)) {
         t.net_score = Number(((num(t.con_net) + num(t.live_net)) / 2).toFixed(2));
       }
+      if (typeof t.orb_pg === 'number' && typeof t.tov === 'number' && (t.orb_pg > 0 || t.tov > 0)) {
+        t.poss_edge = Number((t.orb_pg - t.tov).toFixed(1));
+      }
+      if (typeof t.ast === 'number' && typeof t.tov === 'number' && t.tov > 0) {
+        t.ast_tov = Number((t.ast / t.tov).toFixed(2));
+      }
+      if (typeof t.stl === 'number' && typeof t.blk === 'number' && (t.stl > 0 || t.blk > 0)) {
+        t.stocks = Number((t.stl + t.blk).toFixed(1));
+      }
     });
     [...teams].sort((a, b) => b.net_score - a.net_score).forEach((t, i) => {
       if (typeof t.av_rk !== 'number' || isNaN(t.av_rk)) t.av_rk = i + 1;
@@ -360,13 +380,16 @@
       STATE.statRanks.set(k, {});
     });
 
-    POPPER_SPECS.forEach(({ key, dir }) => {
-      const valid = teams.filter((t) => typeof t[key] === 'number' && !isNaN(t[key]) && t[key] > 0);
+    POPPER_SPECS.forEach(({ key, dir, allowNegative, gameOnly }) => {
+      if (gameOnly) return;
+      const valid = teams.filter(
+        (t) => typeof t[key] === 'number' && !isNaN(t[key]) && (allowNegative || t[key] > 0)
+      );
       valid.sort((a, b) => (dir === 'desc' ? b[key] - a[key] : a[key] - b[key]));
       const vals = valid.map((t) => t[key]);
       const mean = vals.length ? vals.reduce((s, x) => s + x, 0) / vals.length : 0;
       const variance = vals.length ? vals.reduce((s, x) => s + Math.pow(x - mean, 2), 0) / vals.length : 1;
-      const std = Math.max(0.5, Math.sqrt(variance));
+      const std = Math.max(0.15, Math.sqrt(variance));
 
       STATE.statDist.set(key, { vals, mean, std, n: vals.length, dir });
       valid.forEach((t, idx) => {
@@ -416,10 +439,16 @@
   }
 
   function computeSingleGamePercentile(value, spec) {
-    const dist = STATE.statDist.get(spec.key);
-    if (!dist || typeof value !== 'number' || isNaN(value)) return 50;
-    const gameStd = Math.max(0.75, dist.std * (spec.gameSpread || 2.0));
+    if (typeof value !== 'number' || isNaN(value)) return 50;
     const sign = spec.dir === 'desc' ? 1 : -1;
+    if (spec.gameOnly) {
+      const gameStd = Math.max(0.5, spec.d1Std || 5.0);
+      const z = ((value - (spec.d1Mean || 0)) * sign) / gameStd;
+      return Math.max(1, Math.min(99, Math.round(normCdf(z) * 100)));
+    }
+    const dist = STATE.statDist.get(spec.key);
+    if (!dist) return 50;
+    const gameStd = Math.max(0.25, dist.std * (spec.gameSpread || 2.0));
     const z = ((value - dist.mean) * sign) / gameStd;
     return Math.max(1, Math.min(99, Math.round(normCdf(z) * 100)));
   }
@@ -554,6 +583,14 @@
     return isNaN(v) ? 0 : v;
   }
 
+  function parseOptNum(str) {
+    if (str === null || str === undefined) return null;
+    const cleaned = String(str).replace(/[^0-9.-]/g, '');
+    if (!cleaned || cleaned === '-' || cleaned === '.') return null;
+    const v = parseFloat(cleaned);
+    return isNaN(v) ? null : v;
+  }
+
   function espnTeamMatchesCanonical(espnTeam, canonName) {
     if (!espnTeam || !canonName) return false;
     const obj = findTeamObj(canonName);
@@ -601,15 +638,27 @@
     const threePAr = fga > 0 ? (tpa / fga) * 100 : 0;
     const rawPoss = Math.max(1, fga - orb + tov + 0.475 * fta);
 
+    const misses = Math.max(0, fga - fgm);
+    const secondCPct = misses > 0 ? (orb / misses) * 100 : null;
+    const astTov = ast / Math.max(1, tov);
+
     return {
       pts, fgm, fga, fgPct, twoPm, twoPa, twoPct, tpm, tpa, threePct, ftm, fta, ftPct,
       orb, drb, trb, ast, stl, blk, tov, pf,
-      paintPts: statMap['pointsInPaint'] ?? null,
-      fastBreakPts: statMap['fastBreakPoints'] ?? null,
-      tovPts: statMap['turnoverPoints'] ?? null,
+      misses,
+      possEdge: orb - tov,
+      threePts: tpm * 3,
+      astTov,
+      secondCPct,
+      stocks: stl + blk,
+      paintPts: parseOptNum(statMap['pointsInPaint']),
+      fastBreakPts: parseOptNum(statMap['fastBreakPoints']),
+      tovPts: parseOptNum(statMap['turnoverPoints']),
+      secondChancePts: parseOptNum(statMap['secondChancePoints'] ?? statMap['secondChancePts']),
+      benchPts: parseOptNum(statMap['benchPoints']),
       largestLead: statMap['largestLead'] ?? null,
       efgPct, tsPct, tovPct, ftr, astPct, threePAr, rawPoss,
-      orbPct: 0, oppEfgPct: 0, oppTovPct: 0, ortg: 0, drtg: 0, pace: rawPoss
+      orbPct: 0, oppEfgPct: 0, oppTovPct: 0, oppOrbPct: 0, oppFtr: 0, ortg: 0, drtg: 0, pace: rawPoss
     };
   }
 
@@ -626,6 +675,10 @@
     sB.oppEfgPct = sA.efgPct;
     sA.oppTovPct = sB.tovPct;
     sB.oppTovPct = sA.tovPct;
+    sA.oppOrbPct = sB.orbPct;
+    sB.oppOrbPct = sA.orbPct;
+    sA.oppFtr = sB.ftr;
+    sB.oppFtr = sA.ftr;
     sA.ortg = pace > 0 ? (sA.pts / pace) * 100 : 0;
     sA.drtg = pace > 0 ? (sB.pts / pace) * 100 : 0;
     sB.ortg = pace > 0 ? (sB.pts / pace) * 100 : 0;
@@ -754,8 +807,15 @@
       const ts2 = extractTeamStatsFromEspn(bt2, s2);
       if (ts1.fga > 0 || ts2.fga > 0 || ts1.pts > 0 || ts2.pts > 0) {
         finalizePairedTeamStats(ts1, ts2);
-        teamStats = [ts1, ts2];
         players = [parsePlayerBoxScore(bp1, ts1), parsePlayerBoxScore(bp2, ts2)];
+        // Compute exact Bench Points from player rows whenever ESPN omits benchPoints
+        if (ts1.benchPts === null && players[0].length > 0) {
+          ts1.benchPts = players[0].filter((p) => !p.starter).reduce((s, p) => s + p.pts, 0);
+        }
+        if (ts2.benchPts === null && players[1].length > 0) {
+          ts2.benchPts = players[1].filter((p) => !p.starter).reduce((s, p) => s + p.pts, 0);
+        }
+        teamStats = [ts1, ts2];
       }
     }
 
@@ -784,7 +844,9 @@
   // -------------------------------------------------------------------------
   const MIRROR_PAIRS = [
     { a: 'efg_pct', b: 'opp_efg_pct', title: 'Shooting vs. Shot Defense (eFG%)' },
-    { a: 'tov_pct', b: 'opp_tov_pct', title: 'Turnover Battle (TOV% / Forced TOV%)' }
+    { a: 'tov_pct', b: 'opp_tov_pct', title: 'Turnover Battle (TOV% / Forced TOV%)' },
+    { a: 'orb_pct', b: 'opp_orb_pct', title: 'Glass Battle (ORB% / Opp ORB%)' },
+    { a: 'ftr',     b: 'opp_ftr',     title: 'Foul Line Battle (FTr / Opp FTr)' }
   ];
 
   function getMirrorKey(key) {
@@ -800,6 +862,7 @@
     const teamKey = String(teamObj?.team || '').toLowerCase();
     const ranks = STATE.statRanks.get(teamKey) || {};
     const totalN = STATE.raw?.teams?.length || 365;
+    const clampZ = (z) => Math.max(-3.5, Math.min(3.5, z));
 
     const candidates = [];
     POPPER_SPECS.forEach((spec) => {
@@ -808,23 +871,49 @@
       const oppGameVal = oppStats[spec.gameKey];
       if (typeof gameVal !== 'number' || isNaN(gameVal)) return;
 
-      const dist = STATE.statDist.get(spec.key);
-      if (!dist) return;
-      const gameStd = Math.max(0.75, dist.std * (spec.gameSpread || 2.0));
-      const seasonAvg = (teamObj && typeof teamObj[spec.key] === 'number' && teamObj[spec.key] > 0)
-        ? teamObj[spec.key]
-        : dist.mean;
-      const seasonRk = ranks[spec.key] || null;
+      const sign = spec.dir === 'desc' ? 1 : -1;
+      const orientation = isWinner ? 1 : -1;
       const gamePctile = computeSingleGamePercentile(gameVal, spec);
 
-      const sign = spec.dir === 'desc' ? 1 : -1;
+      if (spec.gameOnly) {
+        if (typeof oppGameVal !== 'number' || isNaN(oppGameVal)) return;
+        const rawDelta = gameVal - oppGameVal;
+        if (spec.minDiff && Math.abs(rawDelta) < spec.minDiff) return;
+
+        const d1Mean = spec.d1Mean || 0;
+        const d1Std = Math.max(0.5, spec.d1Std || 5.0);
+        const oppStd = d1Std * Math.SQRT2;
+        const favorableDelta = rawDelta * sign;
+        const zVsOpp = clampZ(favorableDelta / oppStd);
+        const zVsNat = clampZ(((gameVal - d1Mean) * sign) / d1Std);
+
+        const ownScore = orientation * (0.65 * zVsOpp + 0.35 * zVsNat);
+        let impact = orientation * (0.65 * zVsOpp + 0.35 * zVsNat) * spec.weight;
+        if (ownScore < 0.05) impact -= 1.25;
+
+        candidates.push({
+          spec, gameVal, oppGameVal, seasonAvg: d1Mean, rawDelta, favorableDelta,
+          seasonRk: null, totalN, gamePctile, ownScore, impact, isGameOnly: true
+        });
+        return;
+      }
+
+      const dist = STATE.statDist.get(spec.key);
+      if (!dist) return;
+      const gameStd = Math.max(0.25, dist.std * (spec.gameSpread || 2.0));
+      const hasTeamAvg = teamObj && typeof teamObj[spec.key] === 'number' && !isNaN(teamObj[spec.key])
+        && (spec.allowNegative || teamObj[spec.key] > 0);
+      const seasonAvg = hasTeamAvg ? teamObj[spec.key] : dist.mean;
+      const seasonRk = ranks[spec.key] || null;
+
       const rawDelta = gameVal - seasonAvg;
       const favorableDelta = rawDelta * sign;
-      const zVsSelf = favorableDelta / gameStd;
-      const zVsNat = ((gameVal - dist.mean) * sign) / gameStd;
-      const zVsOpp = (typeof oppGameVal === 'number' ? (gameVal - oppGameVal) * sign : 0) / gameStd;
+      const zVsSelf = clampZ(favorableDelta / gameStd);
+      const zVsNat = clampZ(((gameVal - dist.mean) * sign) / gameStd);
+      const zVsOpp = typeof oppGameVal === 'number' && !isNaN(oppGameVal)
+        ? clampZ(((gameVal - oppGameVal) * sign) / (gameStd * Math.SQRT2))
+        : 0;
 
-      const orientation = isWinner ? 1 : -1;
       const ownScore = orientation * (0.55 * zVsSelf + 0.45 * zVsNat);
       let impact = orientation * (0.45 * zVsSelf + 0.30 * zVsNat + 0.25 * zVsOpp) * spec.weight;
 
@@ -832,8 +921,8 @@
       if (ownScore < 0.05) impact -= 1.25;
 
       candidates.push({
-        spec, gameVal, seasonAvg, rawDelta, favorableDelta,
-        seasonRk, totalN, gamePctile, ownScore, impact
+        spec, gameVal, oppGameVal, seasonAvg, rawDelta, favorableDelta,
+        seasonRk, totalN, gamePctile, ownScore, impact, isGameOnly: false
       });
     });
 
@@ -944,13 +1033,22 @@
 
   function renderSharedPopperCard(sharedItem, name0, name1, winIdx) {
     const renderHalf = (item, teamName, isWinSide) => {
-      const { spec, gameVal, seasonAvg, rawDelta, favorableDelta, seasonRk, totalN, gamePctile } = item;
+      const { spec, gameVal, oppGameVal, seasonAvg, rawDelta, favorableDelta, seasonRk, totalN, gamePctile, isGameOnly } = item;
       const isAbove = rawDelta >= 0;
       const isGood = favorableDelta >= 0;
-      const deltaStr = `${rawDelta >= 0 ? '+' : ''}${rawDelta.toFixed(1)}${spec.unit}`;
-      const dirWord = Math.abs(rawDelta) < 0.05 ? 'ON AVG' : (isAbove ? 'ABOVE AVG' : 'BELOW AVG');
+      const deltaDec = isGameOnly ? 0 : (spec.decimals || 1);
+      const deltaStr = `${rawDelta >= 0 ? '+' : ''}${rawDelta.toFixed(deltaDec)}${spec.unit}`;
+      const dirWord = isGameOnly
+        ? 'VS OPP'
+        : (Math.abs(rawDelta) < 0.05 ? 'ON AVG' : (isAbove ? 'ABOVE AVG' : 'BELOW AVG'));
       const badgeCls = isGood ? 'gd-stamp-green' : 'gd-stamp-red';
       const barCol = gamePctile >= 75 ? '#065f46' : (gamePctile <= 25 ? '#9f1239' : '#9a3412');
+      const vsHtml = isGameOnly
+        ? `vs <strong>${fmtStat(oppGameVal, spec)}</strong> opp`
+        : `vs <strong>${fmtStat(seasonAvg, spec)}</strong> avg`;
+      const rightMetaHtml = isGameOnly
+        ? `D1 Game Avg: ${fmtStat(seasonAvg, { unit: spec.unit, decimals: 1 })}`
+        : `Nat'l Avg: ${seasonRk ? '#' + seasonRk : '—'}<span class="gd-muted font-normal">/${totalN}</span>`;
       return `
         <div class="space-y-1.5">
           <div class="flex items-center justify-between gap-2">
@@ -961,11 +1059,11 @@
           </div>
           <div class="flex items-baseline justify-between gap-2 gd-mono">
             <div class="flex items-baseline gap-2">
-              <span class="text-xl font-extrabold ${isGood ? 'gd-green' : 'gd-red'}">${fmtStat(gameVal, spec.unit)}</span>
-              <span class="text-[10.5px] gd-sub">vs <strong>${fmtStat(seasonAvg, spec.unit)}</strong> avg</span>
+              <span class="text-xl font-extrabold ${isGood ? 'gd-green' : 'gd-red'}">${fmtStat(gameVal, spec)}</span>
+              <span class="text-[10.5px] gd-sub">${vsHtml}</span>
             </div>
             <span class="text-[10.5px] font-bold gd-ink shrink-0">
-              Nat'l Avg: ${seasonRk ? '#' + seasonRk : '—'}<span class="gd-muted font-normal">/${totalN}</span>
+              ${rightMetaHtml}
             </span>
           </div>
           <div class="space-y-1">
@@ -1006,7 +1104,8 @@
     const ranks = STATE.statRanks.get(String(tObj.team || '').toLowerCase()) || {};
     const totalN = STATE.raw?.teams?.length || 365;
     const rows = POPPER_SPECS
-      .filter((spec) => typeof tObj[spec.key] === 'number' && tObj[spec.key] > 0 && ranks[spec.key])
+      .filter((spec) => !spec.gameOnly && typeof tObj[spec.key] === 'number' && !isNaN(tObj[spec.key])
+        && (spec.allowNegative || tObj[spec.key] > 0) && ranks[spec.key])
       .map((spec) => {
         const val = tObj[spec.key];
         const pctile = computeNationalPercentile(val, spec.key);
@@ -1016,20 +1115,36 @@
     return rows.slice(0, 3);
   }
 
-  function fmtStat(val, unit) {
+  function fmtStat(val, specOrUnit) {
     if (typeof val !== 'number' || isNaN(val)) return '—';
-    return unit === '%' ? `${val.toFixed(1)}%` : (Number.isInteger(val) ? `${val}` : val.toFixed(1));
+    const isObj = specOrUnit && typeof specOrUnit === 'object';
+    const unit = isObj ? (specOrUnit.unit || '') : (specOrUnit || '');
+    const signed = isObj ? Boolean(specOrUnit.allowNegative) : false;
+    const dec = isObj && typeof specOrUnit.decimals === 'number' ? specOrUnit.decimals : null;
+    const prefix = signed && val > 0 ? '+' : '';
+    if (unit === '%') return `${prefix}${val.toFixed(dec ?? 1)}%`;
+    if (dec !== null) return `${prefix}${val.toFixed(dec)}`;
+    return `${prefix}${Number.isInteger(val) ? val : val.toFixed(1)}`;
   }
 
   function renderPopperCard(item, isWinnerSide) {
-    const { spec, gameVal, seasonAvg, rawDelta, favorableDelta, seasonRk, totalN, gamePctile } = item;
+    const { spec, gameVal, oppGameVal, seasonAvg, rawDelta, favorableDelta, seasonRk, totalN, gamePctile, isGameOnly } = item;
     const isAbove = rawDelta >= 0;
     const isGood = favorableDelta >= 0;
     const deltaSign = rawDelta >= 0 ? '+' : '';
-    const deltaStr = `${deltaSign}${rawDelta.toFixed(1)}${spec.unit}`;
-    const dirWord = Math.abs(rawDelta) < 0.05 ? 'ON AVG' : (isAbove ? 'ABOVE AVG' : 'BELOW AVG');
+    const deltaDec = isGameOnly ? 0 : (spec.decimals || 1);
+    const deltaStr = `${deltaSign}${rawDelta.toFixed(deltaDec)}${spec.unit}`;
+    const dirWord = isGameOnly
+      ? 'VS OPP'
+      : (Math.abs(rawDelta) < 0.05 ? 'ON AVG' : (isAbove ? 'ABOVE AVG' : 'BELOW AVG'));
     const badgeCls = isGood ? 'gd-stamp-green' : 'gd-stamp-red';
     const barCol = gamePctile >= 75 ? '#065f46' : (gamePctile <= 25 ? '#9f1239' : '#9a3412');
+    const vsHtml = isGameOnly
+      ? `vs <strong>${fmtStat(oppGameVal, spec)}</strong> opp`
+      : `vs <strong>${fmtStat(seasonAvg, spec)}</strong> avg`;
+    const rightMetaHtml = isGameOnly
+      ? `D1 Game Avg: ${fmtStat(seasonAvg, { unit: spec.unit, decimals: 1 })}`
+      : `Nat'l Avg: ${seasonRk ? '#' + seasonRk : '—'}<span class="gd-muted font-normal">/${totalN}</span>`;
 
     return `
       <div class="gd-popper-card ${isWinnerSide ? 'gd-popper-win' : 'gd-popper-loss'} p-2.5 space-y-1.5">
@@ -1040,11 +1155,11 @@
 
         <div class="flex items-baseline justify-between gap-2 gd-mono">
           <div class="flex items-baseline gap-2">
-            <span class="text-xl font-extrabold ${isGood ? 'gd-green' : 'gd-red'}">${fmtStat(gameVal, spec.unit)}</span>
-            <span class="text-[10.5px] gd-sub">vs <strong>${fmtStat(seasonAvg, spec.unit)}</strong> avg</span>
+            <span class="text-xl font-extrabold ${isGood ? 'gd-green' : 'gd-red'}">${fmtStat(gameVal, spec)}</span>
+            <span class="text-[10.5px] gd-sub">${vsHtml}</span>
           </div>
           <span class="text-[10.5px] font-bold gd-ink shrink-0">
-            Nat'l Avg: ${seasonRk ? '#' + seasonRk : '—'}<span class="gd-muted font-normal">/${totalN}</span>
+            ${rightMetaHtml}
           </span>
         </div>
 
@@ -1070,7 +1185,7 @@
 
     // If batch_sim.py exports exact simulated box-score stats into data.json (game.proj_stats), use them directly
     if (game.proj_stats && Array.isArray(game.proj_stats) && game.proj_stats.length === 2) {
-      return { sourceLabel: 'Live Morey Z • 25,000-Sim Averages', stats: game.proj_stats };
+      return { sourceLabel: 'Live Morey Z • 250,000-Sim Averages', stats: game.proj_stats };
     }
 
     // Pull projected score from stored simulation models (prefer Live Morey Z, fallback to average across models)
@@ -1175,7 +1290,6 @@
     const isAdv = STATE.statMode === 'advanced';
     const hasLiveBox = Boolean(parsed && parsed.teamStats);
 
-    // Pre-game fallback: compare season averages from data.json
     // Pre-game: show simulation-projected matchup box score (falls back cleanly if team missing)
     if (!hasLiveBox) {
       const proj = buildProjectedMatchupStats(game, t1Obj, t2Obj);
@@ -1251,9 +1365,11 @@
           ['Blocks', `${a.blk}`, `${b.blk}`, 'desc', a.blk, b.blk],
           ['Turnovers', `${a.tov}`, `${b.tov}`, 'asc', a.tov, b.tov],
           ['Personal Fouls', `${a.pf}`, `${b.pf}`, 'asc', a.pf, b.pf],
-          ...(a.paintPts != null ? [['Points in Paint', `${a.paintPts}`, `${b.paintPts ?? '—'}`, 'desc', parseNumVal(a.paintPts), parseNumVal(b.paintPts)]] : []),
-          ...(a.fastBreakPts != null ? [['Fast Break Points', `${a.fastBreakPts}`, `${b.fastBreakPts ?? '—'}`, 'desc', parseNumVal(a.fastBreakPts), parseNumVal(b.fastBreakPts)]] : []),
-          ...(a.tovPts != null ? [['Points off Turnovers', `${a.tovPts}`, `${b.tovPts ?? '—'}`, 'desc', parseNumVal(a.tovPts), parseNumVal(b.tovPts)]] : [])
+          ...(a.paintPts != null ? [['Points in Paint', `${a.paintPts}`, `${b.paintPts ?? '—'}`, 'desc', a.paintPts, b.paintPts]] : []),
+          ...(a.fastBreakPts != null ? [['Fast Break Points', `${a.fastBreakPts}`, `${b.fastBreakPts ?? '—'}`, 'desc', a.fastBreakPts, b.fastBreakPts]] : []),
+          ...(a.tovPts != null ? [['Points off Turnovers', `${a.tovPts}`, `${b.tovPts ?? '—'}`, 'desc', a.tovPts, b.tovPts]] : []),
+          ...(a.secondChancePts != null ? [['Second-Chance Points', `${a.secondChancePts}`, `${b.secondChancePts ?? '—'}`, 'desc', a.secondChancePts, b.secondChancePts]] : []),
+          ...(a.benchPts != null ? [['Bench Points', `${a.benchPts}`, `${b.benchPts ?? '—'}`, 'desc', a.benchPts, b.benchPts]] : [])
         ];
 
     return buildComparisonTableHtml(game.t1, game.t2, rows, isAdv ? 'Team Advanced Stat Sheet' : 'Team Basic Stat Sheet');
@@ -1647,7 +1763,7 @@
             <span class="gd-stamp gd-stamp-sienna">#${p.rk} in D1</span>
           </div>
           <div class="flex items-baseline justify-between gd-mono">
-            <span class="text-lg font-extrabold gd-ink">${fmtStat(p.val, p.spec.unit)}</span>
+            <span class="text-lg font-extrabold gd-ink">${fmtStat(p.val, p.spec)}</span>
             <span class="text-[10px] gd-green font-bold">${ordinal(p.pctile)} Percentile</span>
           </div>
           <div class="gd-pct-track"><div class="gd-pct-fill" style="width:${p.pctile}%; background:#9a3412;"></div></div>
