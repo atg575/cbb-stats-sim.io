@@ -793,8 +793,10 @@
     const [bt1, bt2] = alignTwo(boxTeams, (b) => b?.team);
     const [bp1, bp2] = alignTwo(boxPlayers, (b) => b?.team);
 
-    const s1 = game.s1 ?? (c1?.score != null ? parseInt(c1.score, 10) : null);
-    const s2 = game.s2 ?? (c2?.score != null ? parseInt(c2.score, 10) : null);
+    // In parseSummaryPayload():
+    const s1 = game.s1 ?? parseOptNum(c1?.score);
+    const s2 = game.s2 ?? parseOptNum(c2?.score);
+
     const stType = comp?.status?.type || {};
     const isFinal = Boolean(game.completed || stType.state === 'post');
     const isLive = stType.state === 'in';
@@ -809,10 +811,10 @@
         finalizePairedTeamStats(ts1, ts2);
         players = [parsePlayerBoxScore(bp1, ts1), parsePlayerBoxScore(bp2, ts2)];
         // Compute exact Bench Points from player rows whenever ESPN omits benchPoints
-        if (ts1.benchPts === null && players[0].length > 0) {
+        if (ts1.benchPts === null && players[0].some((p) => p.starter)) {
           ts1.benchPts = players[0].filter((p) => !p.starter).reduce((s, p) => s + p.pts, 0);
         }
-        if (ts2.benchPts === null && players[1].length > 0) {
+        if (ts2.benchPts === null && players[1].some((p) => p.starter)) {
           ts2.benchPts = players[1].filter((p) => !p.starter).reduce((s, p) => s + p.pts, 0);
         }
         teamStats = [ts1, ts2];
@@ -1103,7 +1105,7 @@
     if (!tObj) return [];
     const ranks = STATE.statRanks.get(String(tObj.team || '').toLowerCase()) || {};
     const totalN = STATE.raw?.teams?.length || 365;
-    const rows = POPPER_SPECS
+    const sorted = POPPER_SPECS
       .filter((spec) => !spec.gameOnly && typeof tObj[spec.key] === 'number' && !isNaN(tObj[spec.key])
         && (spec.allowNegative || tObj[spec.key] > 0) && ranks[spec.key])
       .map((spec) => {
@@ -1112,7 +1114,16 @@
         return { spec, val, rk: ranks[spec.key], totalN, pctile };
       })
       .sort((a, b) => a.rk - b.rk);
-    return rows.slice(0, 3);
+
+    const picked = [];
+    const usedFams = new Set();
+    for (const row of sorted) {
+      if (picked.length >= 3) break;
+      if (usedFams.has(row.spec.family)) continue;
+      picked.push(row);
+      usedFams.add(row.spec.family);
+    }
+    return picked;
   }
 
   function fmtStat(val, specOrUnit) {
@@ -1551,7 +1562,8 @@
 
     const s1 = parsed?.s1 ?? game.s1;
     const s2 = parsed?.s2 ?? game.s2;
-    const hasScores = typeof s1 === 'number' && typeof s2 === 'number' && !(s1 === 0 && s2 === 0);
+    // In renderModalContent():
+    const hasScores = typeof s1 === 'number' && !isNaN(s1) && typeof s2 === 'number' && !isNaN(s2) && !(s1 === 0 && s2 === 0);
     const isFinal = Boolean(parsed?.isFinal || game.completed);
     const isLive = Boolean(parsed?.isLive);
     const t1Won = hasScores && s1 > s2;
