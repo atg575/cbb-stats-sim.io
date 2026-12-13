@@ -97,10 +97,19 @@ def safe_tempo(t1_dict, t2_dict, key, default=68.0):
     return int(round((v1 + v2) / 2.0))
 
 
-def pair_strengths(t1, t2, rating_mode):
+def effective_hca(home_team_dict, is_neutral):
+    if is_neutral:
+        return 0.0
+    d1_hca = float(league_averages.get('HCA', 3.2) or 3.2)
+    raw_hca = home_team_dict.get('HCA', d1_hca)
+    raw_hca = d1_hca if pd.isna(raw_hca) else float(raw_hca)
+    return max(0.0, min(6.0, 0.30 * raw_hca + 0.70 * d1_hca))
+
+
+def pair_strengths(t1, t2, rating_mode, hca_pts=0.0):
     return [
-        calculate_model_strengths(t1['team'], t2['opponent'], league_averages, rating_mode),
-        calculate_model_strengths(t2['team'], t1['opponent'], league_averages, rating_mode),
+        calculate_model_strengths(t1['team'], t2['opponent'], league_averages, rating_mode, hca_pts=hca_pts, is_home=False),
+        calculate_model_strengths(t2['team'], t1['opponent'], league_averages, rating_mode, hca_pts=hca_pts, is_home=True),
     ]
 
 
@@ -109,10 +118,24 @@ skipped = []
 
 for game_num, game in enumerate(schedule, start=1):
     t1_raw, t2_raw = game[0], game[1]
+    is_neutral = bool(game[2]) if len(game) > 2 else False
     key = (str(t1_raw).strip().lower(), str(t2_raw).strip().lower())
     if key in existing_graded:
         slate_games.append(existing_graded[key])
         print(f"[{game_num}/{len(schedule)}] {t1_raw} vs {t2_raw} | Preserved graded result")
+        continue
+
+    try:
+        team1_data = assign_full_team_stats(dataset, t1_raw)
+        team2_data = assign_full_team_stats(dataset, t2_raw)
+        hca_pts = effective_hca(team2_data['team'], is_neutral)
+        live_str = pair_strengths(team1_data, team2_data, "live", hca_pts)
+        con_str = pair_strengths(team1_data, team2_data, "consensus", hca_pts)
+        adj_str = pair_strengths(team1_data, team2_data, "adj_eff", hca_pts)
+        base_str = pair_strengths(team1_data, team2_data, "base", hca_pts)
+    except ValueError as exc:
+        skipped.append((t1_raw, t2_raw, str(exc)))
+        print(f"[{game_num}/{len(schedule)}] SKIP {t1_raw} vs {t2_raw} ({exc})")
         continue
 
     try:
@@ -123,9 +146,10 @@ for game_num, game in enumerate(schedule, start=1):
         print(f"[{game_num}/{len(schedule)}] SKIP {t1_raw} vs {t2_raw} ({exc})")
         continue
 
-    live_str = pair_strengths(team1_data, team2_data, "live")
-    con_str = pair_strengths(team1_data, team2_data, "consensus")
-    adj_str = pair_strengths(team1_data, team2_data, "adj_eff")
+    hca_pts = effective_hca(team2_data['team'], is_neutral)
+    live_str = pair_strengths(team1_data, team2_data, "live", hca_pts)
+    con_str = pair_strengths(team1_data, team2_data, "consensus", hca_pts)
+    adj_str = pair_strengths(team1_data, team2_data, "adj_eff", hca_pts)
     base_str = pair_strengths(team1_data, team2_data, "base")
 
     live_poss = safe_tempo(team1_data['team'], team2_data['team'], 'Live Tempo')

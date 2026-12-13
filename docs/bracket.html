@@ -515,7 +515,17 @@
       </span>`;
     }
     
-    function renderPlayInSlot(seed, slot, rkKey, isBottomRow) {
+    function rankDeltaBadge(team, deltaKey, compact = false) {
+      if (!team || !deltaKey) return '';
+      const d = team[deltaKey];
+      if (typeof d !== 'number' || isNaN(d) || d === 0) return '';
+      const isUp = d > 0;
+      const cls = isUp ? 'text-emerald-400' : 'text-rose-400';
+      const sz = compact ? 'text-[9px]' : 'text-[10px]';
+      return `<span class="${sz} font-mono font-bold ${cls} shrink-0" title="${isUp ? 'Up' : 'Down'} ${Math.abs(d)} spots (7-day)">${isUp ? '▲' : '▼'}${Math.abs(d)}</span>`;
+    }
+
+    function renderPlayInSlot(seed, slot, rkKey, isBottomRow, deltaKey) {
       const isAutoBid = String(slot.bidType || '').startsWith('AQ');
       const tag = isAutoBid ? 'AQ' : 'AL';
       const seedColor = isBottomRow ? 'text-sky-400' : 'text-orange-400';
@@ -529,7 +539,7 @@
             ${bracketLogoHtml(t.team, 'w-4 h-4')}
             <span class="bk-playin-name text-orange-300">${esc(t.team)}</span>
           </div>
-          <span class="text-[9.5px] font-mono text-slate-400 shrink-0">#${t[rkKey]}</span>
+          <span class="inline-flex items-center gap-1 text-[9.5px] font-mono text-slate-400 shrink-0">#${t[rkKey]}${rankDeltaBadge(t, deltaKey, true)}</span>
         </div>
       `;
 
@@ -810,6 +820,7 @@
       const mode = STATE.bracketMode;
       const rkKey = mode === 'net_score' ? 'net_score_rk' : (mode === 'consensus' ? 'con_rk' : 'live_rk');
       const netKey = mode === 'net_score' ? 'net_score' : (mode === 'consensus' ? 'con_net' : 'live_net');
+      const deltaKey = mode === 'net_score' ? 'av_rk_delta' : (mode === 'consensus' ? 'con_rk_delta' : 'live_rk_delta');
 
       const sortedTeams = [...RAW_DATA.teams].sort((a, b) => a[rkKey] - b[rkKey]);
       const confChampsMap = {};
@@ -900,7 +911,7 @@
       });
 
       return {
-        rkKey, netKey, aqList, atLargeAll, lastFourByes, lastTwelveIn, firstFourOut, nextFourOut, nextEightOut,
+        rkKey, deltaKey, netKey, aqList, atLargeAll, lastFourByes, lastTwelveIn, firstFourOut, nextFourOut, nextEightOut,
         atLargeOpeningGames, aqOpeningGames, regions, regionOrder, regionMeta, teamBracketInfo, teamSeedByName,
         confBidCounts: Object.values(confBidCounts).sort((a, b) => b.total - a.total || a.conf.localeCompare(b.conf)),
         all76Teams
@@ -972,7 +983,7 @@
             <span class="text-xs font-bold text-white truncate">${esc(t.team)}</span>
             <span class="text-[10px] text-slate-400 mono-num shrink-0">(${esc(t.conf_short)})</span>
           </div>
-          <span class="text-[11px] font-mono text-slate-300 shrink-0">#${t[b.rkKey]}</span>
+          <span class="inline-flex items-center gap-1 text-[11px] font-mono text-slate-300 shrink-0">#${t[b.rkKey]}${rankDeltaBadge(t, b.deltaKey)}</span>
         </div>`;
 
       document.getElementById('brk-bubble-grid').innerHTML = `
@@ -1008,7 +1019,7 @@
               <span class="font-bold text-white truncate">${esc(g.tA.team)}</span>
               <span class="text-[10px] text-slate-400 mono-num shrink-0">(${esc(g.tA.conf_short)})</span>
             </div>
-            <span class="text-[10px] font-mono text-slate-400 shrink-0">#${g.tA[b.rkKey]}</span>
+            <span class="inline-flex items-center gap-1 text-[10px] font-mono text-slate-400 shrink-0">#${g.tA[b.rkKey]}${rankDeltaBadge(g.tA, b.deltaKey, true)}</span>
           </div>
           <div class="flex items-center justify-between gap-2 text-xs pt-1 border-t border-slate-800/60">
             <div class="flex items-center gap-2 min-w-0">
@@ -1016,7 +1027,7 @@
               <span class="font-bold text-white truncate">${esc(g.tB.team)}</span>
               <span class="text-[10px] text-slate-400 mono-num shrink-0">(${esc(g.tB.conf_short)})</span>
             </div>
-            <span class="text-[10px] font-mono text-slate-400 shrink-0">#${g.tB[b.rkKey]}</span>
+            <span class="inline-flex items-center gap-1 text-[10px] font-mono text-slate-400 shrink-0">#${g.tB[b.rkKey]}${rankDeltaBadge(g.tB, b.deltaKey, true)}</span>
           </div>
         </div>`;
 
@@ -1214,7 +1225,7 @@
               <span class="truncate">${esc(entry.team.team)}</span>
             </span>
           </span>
-          <span class="text-[9px] font-mono text-slate-400 shrink-0 ml-1.5">${esc(entry.team.conf_short)}</span>
+          <span class="inline-flex items-center gap-1 text-[9px] font-mono text-slate-400 shrink-0 ml-1.5">${rankDeltaBadge(entry.team, b.deltaKey, true)}<span>${esc(entry.team.conf_short)}</span></span>
         </div>`;
       };
 
@@ -1370,7 +1381,7 @@
 
       const renderSlotRow = (seed, slot, isBottomRow) => {
         if (slot.isPlayIn) {
-          return renderPlayInSlot(seed, slot, b.rkKey, isBottomRow);
+          return renderPlayInSlot(seed, slot, b.rkKey, isBottomRow, b.deltaKey);
         }
         const seedColor = isBottomRow ? 'text-sky-400' : 'text-orange-400';
         const borderCls = isBottomRow ? 'pt-1.5 border-t border-slate-800/60' : '';
@@ -1383,7 +1394,7 @@
                 <span class="font-bold text-white truncate">${esc(slot.team.team)}</span>
                 <span class="hidden xl:inline text-[10px] text-slate-400 mono-num shrink-0">(${esc(slot.team.conf_short)})</span>
               </div>
-              <span class="text-[10px] font-mono text-slate-400 shrink-0">#${slot.team[b.rkKey]}</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-mono text-slate-400 shrink-0">#${slot.team[b.rkKey]}${rankDeltaBadge(slot.team, b.deltaKey, true)}</span>
             </div>
           </div>
         `;
@@ -1521,7 +1532,7 @@
         const espn = EXTERNAL_BRACKETOLOGY.espn[name]?.seed ?? null;
         const jng = EXTERNAL_BRACKETOLOGY.jngHq[name]?.seed ?? null;
         const delta = (ours !== null && src !== null) ? Number((src - ours).toFixed(1)) : null;
-        return { name, conf: t?.conf_short || '-', ours, src, delta, espn, jng };
+        return { name, conf: t?.conf_short || '-', ours, src, delta, espn, jng, teamObj: t };
       });
 
       if (q) rows = rows.filter(r => r.name.toLowerCase().includes(q) || r.conf.toLowerCase().includes(q));
@@ -1539,13 +1550,13 @@
         const dHtml = r.delta === null
           ? `<span class="text-slate-500">—</span>`
           : (r.delta > 0
-            ? `<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold">📈 +${r.delta}</span>`
+            ? `<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold">+${r.delta}</span>`
             : (r.delta < 0
-              ? `<span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 font-bold">📉 ${r.delta}</span>`
+              ? `<span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 font-bold">${r.delta}</span>`
               : `<span class="text-slate-400">0</span>`));
         return `
           <tr onclick="openTeamModalByName('${escJs(r.name)}')" class="hover:bg-slate-800/70 cursor-pointer transition">
-            <td class="py-2 px-3"><div class="flex items-center gap-2 whitespace-nowrap">${bracketLogoHtml(r.name, 'w-5 h-5')}<span class="font-bold text-white">${esc(r.name)}</span></div></td>
+            <td class="py-2 px-3"><div class="flex items-center gap-2 whitespace-nowrap">${bracketLogoHtml(r.name, 'w-5 h-5')}<span class="font-bold text-white">${esc(r.name)}</span> ${rankDeltaBadge(r.teamObj, b.deltaKey)}</div></td>
             <td class="py-2 px-2.5 text-slate-400 mono-num">${esc(r.conf)}</td>
             <td class="py-2 px-2.5 mono-num font-bold text-orange-300">${r.ours !== null ? '#' + r.ours : 'OUT'}</td>
             <td class="py-2 px-2.5 mono-num font-bold text-sky-300">${r.src !== null ? '#' + r.src : 'OUT'}</td>
@@ -1572,7 +1583,7 @@
             <td class="py-2 px-2.5 mono-num font-bold text-slate-300">#${aqRank}</td>
             <td class="py-2 px-2.5 font-semibold text-slate-200">${esc(t.conf)} <span class="text-[10px] text-slate-500 mono-num">(${esc(t.conf_short)})</span></td>
             <td class="py-2 px-2.5"><div class="flex items-center gap-2 whitespace-nowrap">${bracketLogoHtml(t.team, 'w-5 h-5')}<span class="font-bold text-white">${esc(t.team)}</span> <span class="text-[10px] font-normal text-slate-400 mono-num">(${t.w}-${t.l})</span></div></td>
-            <td class="py-2 px-2.5 mono-num text-slate-200">#${t[b.rkKey]}</td>
+            <td class="py-2 px-2.5 mono-num text-slate-200 whitespace-nowrap">#${t[b.rkKey]} ${rankDeltaBadge(t, b.deltaKey)}</td>
             <td class="py-2 px-2.5 mono-num ${t[b.netKey] >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${t[b.netKey] >= 0 ? '+' : ''}${t[b.netKey].toFixed(2)}</td>
             <td class="py-2 px-2.5 mono-num font-bold text-orange-300">#${info.seedLine} (${info.region})</td>
             <td class="py-2 px-2.5">

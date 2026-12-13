@@ -172,13 +172,16 @@ def calculate_league_averages(df):
         'Consensus ORtg': df['Consensus ORtg'].mean() if 'Consensus ORtg' in df.columns else 0,
         'Consensus DRtg': df['Consensus DRtg'].mean() if 'Consensus DRtg' in df.columns else 0,
         'Consensus Tempo': df['Consensus Tempo'].mean() if 'Consensus Tempo' in df.columns else 0,
+        'HCA': float(df['HCA'].mean()) if 'HCA' in df.columns else 3.2
     }
 
 
-def calculate_model_strengths(team_stats, opponent_stats, league_averages, rating_mode="live"):
+def calculate_model_strengths(
+    team_stats, opponent_stats, league_averages, rating_mode="live", hca_pts=0.0, is_home=False
+):
     """
-    Unified relative-strength calculator for all 6 models using a pure SOS + injury ratio.
-    rating_mode: 'live' | 'consensus' | 'adj_eff' | 'base'
+    Unified relative-strength calculator for all 6 models using a pure SOS + injury ratio
+    and regressed KenPom Home Court Advantage (hca_pts = 0.0 on neutral sites).
     """
     raw_o = _safe_pos(team_stats, 'ORtg', 105.0, 60.0)
     raw_d = _safe_pos(opponent_stats, 'Opp ORtg', 105.0, 60.0)
@@ -190,8 +193,12 @@ def calculate_model_strengths(team_stats, opponent_stats, league_averages, ratin
     if rating_mode == "base":
         srs_t = _safe_num(team_stats, 'SRS', 0.0)
         srs_o = _safe_num(opponent_stats, 'SRS', 0.0)
+        sos_mult = _clamp(1.0 + 0.004 * (srs_t - srs_o), 0.75, 1.35, 1.0)
+        if hca_pts > 0.0:
+            hca_mult = (1.0 + hca_pts / 96.0) if is_home else (1.0 - hca_pts / 96.0)
+            sos_mult = _clamp(sos_mult * hca_mult, 0.65, 1.45, 1.0)
         return {
-            'SOS Mult': _clamp(1.0 + 0.004 * (srs_t - srs_o), 0.75, 1.35, 1.0),
+            'SOS Mult': sos_mult,
             'Pace Adjustment': (pace / la_pace) * max(0.5, 1.0 + 0.001 * (srs_t - srs_o)),
             'Size Advantage': 1.0,
         }
@@ -212,10 +219,13 @@ def calculate_model_strengths(team_stats, opponent_stats, league_averages, ratin
     ht_t = _safe_num(team_stats, 'Eff. Ht', 0.0)
     ht_o = _safe_num(opponent_stats, 'Eff. Ht', 0.0)
 
-    # Pure SOS + injury delta on top of raw box stats (normalized to league avg so D1 avg stays 1.000)
     off_sos = (mod_o / la_mod_o) / (raw_o / la_raw_o)
     def_sos = (mod_d / la_mod_d) / (raw_d / la_raw_d)
     sos_mult = _clamp(off_sos * def_sos, 0.70, 1.40, 1.0)
+
+    if hca_pts > 0.0:
+        hca_mult = (1.0 + hca_pts / 96.0) if is_home else (1.0 - hca_pts / 96.0)
+        sos_mult = _clamp(sos_mult * hca_mult, 0.65, 1.45, 1.0)
 
     return {
         'SOS Mult': sos_mult,
@@ -244,7 +254,7 @@ def precompute_flat_probs(
     l_3pa = _safe_pos(league_averages, '3PA', 23.0, 5.0) / la_poss
     l_pf = _safe_pos(league_averages, 'PF', 17.5, 5.0) / la_poss
 
-    sos_mult = _clamp(rs.get('SOS Mult', 1.0), 0.70, 1.40, 1.0)
+    sos_mult = _clamp(rs.get('SOS Mult', 1.0), 0.65, 1.45, 1.0)
     shoot_adj = sos_mult ** 0.75
     tov_adj = sos_mult ** -0.35
     orb_adj = sos_mult ** 0.20
@@ -671,6 +681,7 @@ def assign_full_team_stats(df, team_name):
         'Adj. DRtg': team_data['Adj. DRtg'],
         'Adj. Net Rtg': team_data['Adj. Net Rtg'],
         'Adj. Tempo': team_data['Adj. Tempo'],
+        'HCA': team_data.get('HCA', 3.2)
     }
     opponent_stats = {
         'Opp PF': team_data['PF'],
@@ -759,6 +770,19 @@ def load_dataset(file_path=None):
         raise KeyError(f"The following columns are missing from the dataset: {missing_columns}")
 
     df_relevant = df[relevant_columns].copy()
+
+    hca_csv = os.path.join("data", "raw", "kenpom_hca.csv")
+    if "HCA" in df.columns:
+        df_relevant["HCA"] = pd.to_numeric(df["HCA"], errors="coerce")
+    elif os.path.isfile(hca_csv):
+        hca_df = pd.read_csv(hca_csv)
+        hca_map = dict(zip(hca_df["Team"].astype(str).str.strip().str.lower(), pd.to_numeric(hca_df["HCA"], errors="coerce")))
+        df_relevant["HCA"] = df_relevant["Kenpom Name"].astype(str).str.strip().str.lower().map(hca_map)
+    else:
+        df_relevant["HCA"] = 3.2
+    d1_hca_mean = float(df_relevant["HCA"].dropna().mean()) if df_relevant["HCA"].notna().any() else 3.2
+    df_relevant["HCA"] = df_relevant["HCA"].fillna(d1_hca_mean)
+
     league_averages = calculate_league_averages(df_relevant)
     return df_relevant, league_averages
 
