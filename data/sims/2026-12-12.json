@@ -10328,8 +10328,8 @@
     {
       "t1": "santa clara",
       "t2": "murray state",
-      "s1": null,
-      "s2": null,
+      "s1": 65,
+      "s2": 83,
       "proj_stats": [
         {
           "pts": 84.8,
@@ -10395,45 +10395,57 @@
           "wp1": 0.2782,
           "wp2": 0.7218,
           "ps1": 84.8,
-          "ps2": 93.3
+          "ps2": 93.3,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.2631,
           "wp2": 0.7369,
           "ps1": 83.6,
-          "ps2": 92.7
+          "ps2": 92.7,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.2198,
           "wp2": 0.7802,
           "ps1": 82.2,
-          "ps2": 93.4
+          "ps2": 93.4,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.2074,
           "wp2": 0.7926,
           "ps1": 81.0,
-          "ps2": 92.9
+          "ps2": 92.9,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.325,
           "wp2": 0.675,
           "ps1": 83.3,
-          "ps2": 89.9
+          "ps2": 89.9,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.2962,
           "wp2": 0.7038,
           "ps1": 86.3,
-          "ps2": 94.2
+          "ps2": 94.2,
+          "acc": "TEAM",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "southeastern louisiana",
       "t2": "hawaii",
-      "s1": null,
-      "s2": null,
+      "s1": 55,
+      "s2": 81,
       "proj_stats": [
         {
           "pts": 61.2,
@@ -10499,37 +10511,49 @@
           "wp1": 0.0074,
           "wp2": 0.9926,
           "ps1": 61.2,
-          "ps2": 93.7
+          "ps2": 93.7,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.0054,
           "wp2": 0.9946,
           "ps1": 60.1,
-          "ps2": 94.0
+          "ps2": 94.0,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.002,
           "wp2": 0.998,
           "ps1": 56.8,
-          "ps2": 95.2
+          "ps2": 95.2,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.0012,
           "wp2": 0.9988,
           "ps1": 55.9,
-          "ps2": 95.7
+          "ps2": 95.7,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.0134,
           "wp2": 0.9866,
           "ps1": 61.0,
-          "ps2": 91.0
+          "ps2": 91.0,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Base": {
           "wp1": 0.0186,
           "wp2": 0.9814,
           "ps1": 62.7,
-          "ps2": 91.2
+          "ps2": 91.2,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         }
       }
     }

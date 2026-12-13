@@ -177,31 +177,22 @@ def calculate_league_averages(df):
 
 def calculate_model_strengths(team_stats, opponent_stats, league_averages, rating_mode="live"):
     """
-    Unified relative-strength calculator for all 6 models with zero/NaN guards.
+    Unified relative-strength calculator for all 6 models using a pure SOS + injury ratio.
     rating_mode: 'live' | 'consensus' | 'adj_eff' | 'base'
     """
-    efg = _safe_pos(team_stats, 'eFG%', 0.51, 0.20)
-    opp_efg = _safe_pos(opponent_stats, 'Opp eFG%', 0.51, 0.20)
-    la_efg = _safe_pos(league_averages, 'eFG%', 0.51, 0.20)
-    la_opp_efg = _safe_pos(league_averages, 'Opp eFG%', 0.51, 0.20)
+    raw_o = _safe_pos(team_stats, 'ORtg', 105.0, 60.0)
+    raw_d = _safe_pos(opponent_stats, 'Opp ORtg', 105.0, 60.0)
+    la_raw_o = _safe_pos(league_averages, 'ORtg', 105.0, 60.0)
+    la_raw_d = _safe_pos(league_averages, 'DRtg', 105.0, 60.0)
     pace = _safe_pos(team_stats, 'Pace', 68.0, 45.0)
     la_pace = _safe_pos(league_averages, 'Pace', 68.0, 45.0)
 
     if rating_mode == "base":
-        ortg = _safe_pos(team_stats, 'ORtg', 105.0, 60.0)
-        opp_ortg = _safe_pos(opponent_stats, 'Opp ORtg', 105.0, 60.0)
-        la_ortg = _safe_pos(league_averages, 'ORtg', 105.0, 60.0)
-        la_drtg = _safe_pos(league_averages, 'DRtg', 105.0, 60.0)
         srs_t = _safe_num(team_stats, 'SRS', 0.0)
         srs_o = _safe_num(opponent_stats, 'SRS', 0.0)
-        srs_off = max(0.5, 1.0 + 0.001 * (srs_t - srs_o))
-        srs_def = max(0.5, 1.0 + 0.001 * (srs_o - srs_t))
         return {
-            'Offensive Advantage': (ortg / la_ortg) * srs_off,
-            'Defensive Advantage': (la_drtg / opp_ortg) / srs_def,
-            'Shooting Advantage': (efg / la_efg) * srs_off,
-            'Opponent Shooting Defense': (la_opp_efg / opp_efg) / srs_def,
-            'Pace Adjustment': (pace / la_pace) * srs_off,
+            'SOS Mult': _clamp(1.0 + 0.004 * (srs_t - srs_o), 0.75, 1.35, 1.0),
+            'Pace Adjustment': (pace / la_pace) * max(0.5, 1.0 + 0.001 * (srs_t - srs_o)),
             'Size Advantage': 1.0,
         }
 
@@ -212,21 +203,22 @@ def calculate_model_strengths(team_stats, opponent_stats, league_averages, ratin
     }
     o_key, d_key, t_key = prefix_map[rating_mode]
 
-    t_ortg = _safe_pos(team_stats, o_key, 105.0, 60.0)
-    o_drtg = _safe_pos(opponent_stats, d_key, 105.0, 60.0)
-    la_ortg = _safe_pos(league_averages, o_key, 105.0, 60.0)
-    la_drtg = _safe_pos(league_averages, d_key, 105.0, 60.0)
+    mod_o = _safe_pos(team_stats, o_key, raw_o, 60.0)
+    mod_d = _safe_pos(opponent_stats, d_key, raw_d, 60.0)
+    la_mod_o = _safe_pos(league_averages, o_key, la_raw_o, 60.0)
+    la_mod_d = _safe_pos(league_averages, d_key, la_raw_d, 60.0)
     t_tempo = _safe_pos(team_stats, t_key, 68.0, 45.0)
     o_tempo = _safe_pos(opponent_stats, t_key, 68.0, 45.0)
     ht_t = _safe_num(team_stats, 'Eff. Ht', 0.0)
     ht_o = _safe_num(opponent_stats, 'Eff. Ht', 0.0)
 
-    avg_eff = (t_ortg + o_drtg) / 2.0
+    # Pure SOS + injury delta on top of raw box stats (normalized to league avg so D1 avg stays 1.000)
+    off_sos = (mod_o / la_mod_o) / (raw_o / la_raw_o)
+    def_sos = (mod_d / la_mod_d) / (raw_d / la_raw_d)
+    sos_mult = _clamp(off_sos * def_sos, 0.70, 1.40, 1.0)
+
     return {
-        'Offensive Advantage': avg_eff / la_ortg,
-        'Defensive Advantage': la_drtg / avg_eff,
-        'Shooting Advantage': ((efg + opp_efg) / (2.0 * la_efg)) * max(0.5, 1.0 + 0.001 * (t_ortg - o_drtg)),
-        'Opponent Shooting Defense': (la_opp_efg / opp_efg) * max(0.5, 1.0 + 0.001 * (o_drtg - t_ortg)),
+        'SOS Mult': sos_mult,
         'Pace Adjustment': (pace / la_pace) * max(0.5, 1.0 - 0.001 * (t_tempo - o_tempo)),
         'Size Advantage': max(0.5, 1.0 + 0.05 * (ht_t - ht_o)),
     }
@@ -248,39 +240,32 @@ def precompute_flat_probs(
     poss = _safe_pos(team_stats, 'Possessions', 70.0, 1.0)
     opp_poss = _safe_pos(opponent_stats, 'Opp Possessions', 70.0, 1.0)
     la_poss = _safe_pos(league_averages, 'Possessions', 70.0, 1.0)
-
     l_2pa = _safe_pos(league_averages, '2PA', 35.5, 5.0) / la_poss
     l_3pa = _safe_pos(league_averages, '3PA', 23.0, 5.0) / la_poss
     l_pf = _safe_pos(league_averages, 'PF', 17.5, 5.0) / la_poss
 
-    off_def_ratio = _clamp(
-        rs['Offensive Advantage'] / max(1e-6, rs['Defensive Advantage']), 0.1, 10.0, 1.0
-    )
-    shoot_ratio = _clamp(
-        rs['Shooting Advantage'] / max(1e-6, rs['Opponent Shooting Defense']), 0.1, 10.0, 1.0
-    )
+    sos_mult = _clamp(rs.get('SOS Mult', 1.0), 0.70, 1.40, 1.0)
+    shoot_adj = sos_mult ** 0.75
+    tov_adj = sos_mult ** -0.35
+    orb_adj = sos_mult ** 0.20
 
     if prob_mode in ("moreyz", "log5"):
         fn = moreyz if prob_mode == "moreyz" else _log5_rate
-        two_p = fn(team_stats['2PA'] / poss, opponent_stats['Opp 2PA'] / opp_poss, l_2pa) * off_def_ratio
-        three_p = fn(team_stats['3PA'] / poss, opponent_stats['Opp 3PA'] / opp_poss, l_3pa) * off_def_ratio
-        fg_s = fn(team_stats['2P%'], opponent_stats['Opp 2P%'], league_averages['2P%']) * shoot_ratio
-        th_s = fn(team_stats['3P%'], opponent_stats['Opp 3P%'], league_averages['3P%']) * shoot_ratio
-        tov_p = fn(team_stats['TOV%'], opponent_stats['Opp TOV%'], league_averages['TOV%'])
-        orb_p = fn(team_stats['ORB%'], opponent_stats['Opp ORB%'], league_averages['ORB%'])
+        two_p = fn(team_stats['2PA'] / poss, opponent_stats['Opp 2PA'] / opp_poss, l_2pa)
+        three_p = fn(team_stats['3PA'] / poss, opponent_stats['Opp 3PA'] / opp_poss, l_3pa)
+        fg_s = fn(team_stats['2P%'], opponent_stats['Opp 2P%'], league_averages['2P%']) * shoot_adj
+        th_s = fn(team_stats['3P%'], opponent_stats['Opp 3P%'], league_averages['3P%']) * shoot_adj
+        tov_p = fn(team_stats['TOV%'], opponent_stats['Opp TOV%'], league_averages['TOV%']) * tov_adj
+        orb_p = fn(team_stats['ORB%'], opponent_stats['Opp ORB%'], league_averages['ORB%']) * orb_adj
         ft_p = fn(team_stats['FTr'], opponent_stats['Opp FTr'], league_averages['FTr'])
-        # ~50% of total personal fouls are non-shooting (floor/off-ball); shooting fouls are modeled below
         fl_p = fn(team_stats['PF'] / poss, opponent_stats['Opp PF'] / opp_poss, l_pf) * 0.50
     else:
         two_p = ((team_stats['2PA'] / poss) + (opponent_stats['Opp 2PA'] / opp_poss)) / 2.0
         three_p = ((team_stats['3PA'] / poss) + (opponent_stats['Opp 3PA'] / opp_poss)) / 2.0
-        pace_mult = _clamp(rs.get('Pace Adjustment', 1.0), 0.5, 2.0, 1.0) if prob_mode == "base" else 1.0
-        two_p *= pace_mult * off_def_ratio
-        three_p *= pace_mult * off_def_ratio
-        fg_s = ((team_stats['2P%'] + opponent_stats['Opp 2P%']) / 2.0) * shoot_ratio
-        th_s = ((team_stats['3P%'] + opponent_stats['Opp 3P%']) / 2.0) * shoot_ratio
-        tov_p = (team_stats['TOV%'] + opponent_stats['Opp TOV%']) / 2.0
-        orb_p = (team_stats['ORB%'] + opponent_stats['Opp ORB%']) / 2.0
+        fg_s = ((team_stats['2P%'] + opponent_stats['Opp 2P%']) / 2.0) * shoot_adj
+        th_s = ((team_stats['3P%'] + opponent_stats['Opp 3P%']) / 2.0) * shoot_adj
+        tov_p = ((team_stats['TOV%'] + opponent_stats['Opp TOV%']) / 2.0) * tov_adj
+        orb_p = ((team_stats['ORB%'] + opponent_stats['Opp ORB%']) / 2.0) * orb_adj
         ft_p = (team_stats['FTr'] + opponent_stats['Opp FTr']) / 2.0
         fl_p = ((team_stats['PF'] + opponent_stats['Opp PF']) / (4.0 * poss)) * 0.50
 
