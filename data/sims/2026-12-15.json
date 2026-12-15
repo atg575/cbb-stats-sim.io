@@ -1,0 +1,3645 @@
+{
+  "date": "2026-12-15",
+  "games": [
+    {
+      "t1": "siena",
+      "t2": "monmouth",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 84.3,
+          "fgm": 27.4,
+          "fga": 64.2,
+          "fgPct": 42.7,
+          "twoPm": 20.0,
+          "twoPa": 37.7,
+          "twoPct": 53.2,
+          "tpm": 7.4,
+          "tpa": 26.5,
+          "threePct": 27.8,
+          "ftm": 22.1,
+          "fta": 30.4,
+          "ftPct": 72.7,
+          "orb": 11.5,
+          "drb": 30.1,
+          "trb": 41.6,
+          "tov": 6.2,
+          "pf": 16.2,
+          "efgPct": 48.5,
+          "tsPct": 54.4,
+          "tovPct": 7.4,
+          "orbPct": 27.6,
+          "ftr": 47.3,
+          "threePAr": 41.3,
+          "ortg": 115.0,
+          "drtg": 115.8,
+          "pace": 73.3
+        },
+        {
+          "pts": 84.9,
+          "fgm": 31.9,
+          "fga": 71.9,
+          "fgPct": 44.4,
+          "twoPm": 23.2,
+          "twoPa": 42.1,
+          "twoPct": 55.2,
+          "tpm": 8.7,
+          "tpa": 29.8,
+          "threePct": 29.2,
+          "ftm": 12.3,
+          "fta": 17.0,
+          "ftPct": 72.2,
+          "orb": 12.9,
+          "drb": 30.3,
+          "trb": 43.2,
+          "tov": 6.3,
+          "pf": 22.9,
+          "efgPct": 50.5,
+          "tsPct": 53.5,
+          "tovPct": 7.3,
+          "orbPct": 30.0,
+          "ftr": 23.6,
+          "threePAr": 41.5,
+          "ortg": 115.8,
+          "drtg": 115.0,
+          "pace": 73.3
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.4831,
+          "wp2": 0.5169,
+          "ps1": 84.3,
+          "ps2": 84.9
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.471,
+          "wp2": 0.529,
+          "ps1": 83.8,
+          "ps2": 84.9
+        },
+        "Live Log5": {
+          "wp1": 0.6248,
+          "wp2": 0.3752,
+          "ps1": 84.3,
+          "ps2": 80.0
+        },
+        "Consensus Log5": {
+          "wp1": 0.6123,
+          "wp2": 0.3877,
+          "ps1": 83.9,
+          "ps2": 80.0
+        },
+        "Adj. Eff.": {
+          "wp1": 0.3548,
+          "wp2": 0.6452,
+          "ps1": 82.8,
+          "ps2": 88.0
+        },
+        "Base": {
+          "wp1": 0.7897,
+          "wp2": 0.2103,
+          "ps1": 90.5,
+          "ps2": 79.1
+        }
+      }
+    },
+    {
+      "t1": "north alabama",
+      "t2": "morehead state",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 79.0,
+          "fgm": 27.6,
+          "fga": 66.6,
+          "fgPct": 41.4,
+          "twoPm": 16.9,
+          "twoPa": 33.3,
+          "twoPct": 50.7,
+          "tpm": 10.7,
+          "tpa": 33.3,
+          "threePct": 32.2,
+          "ftm": 13.1,
+          "fta": 18.3,
+          "ftPct": 71.5,
+          "orb": 11.6,
+          "drb": 27.1,
+          "trb": 38.7,
+          "tov": 4.7,
+          "pf": 17.0,
+          "efgPct": 49.5,
+          "tsPct": 52.9,
+          "tovPct": 5.9,
+          "orbPct": 27.5,
+          "ftr": 27.5,
+          "threePAr": 50.0,
+          "ortg": 115.7,
+          "drtg": 121.2,
+          "pace": 68.2
+        },
+        {
+          "pts": 82.7,
+          "fgm": 29.1,
+          "fga": 64.7,
+          "fgPct": 45.0,
+          "twoPm": 19.7,
+          "twoPa": 38.9,
+          "twoPct": 50.6,
+          "tpm": 9.4,
+          "tpa": 25.8,
+          "threePct": 36.5,
+          "ftm": 15.0,
+          "fta": 19.5,
+          "ftPct": 77.0,
+          "orb": 11.3,
+          "drb": 30.6,
+          "trb": 41.9,
+          "tov": 5.7,
+          "pf": 16.8,
+          "efgPct": 52.3,
+          "tsPct": 56.4,
+          "tovPct": 7.2,
+          "orbPct": 29.5,
+          "ftr": 30.1,
+          "threePAr": 39.8,
+          "ortg": 121.2,
+          "drtg": 115.7,
+          "pace": 68.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.3944,
+          "wp2": 0.6056,
+          "ps1": 79.0,
+          "ps2": 82.7
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.3891,
+          "wp2": 0.6109,
+          "ps1": 78.0,
+          "ps2": 81.9
+        },
+        "Live Log5": {
+          "wp1": 0.3982,
+          "wp2": 0.6018,
+          "ps1": 78.3,
+          "ps2": 81.9
+        },
+        "Consensus Log5": {
+          "wp1": 0.3915,
+          "wp2": 0.6085,
+          "ps1": 77.3,
+          "ps2": 81.1
+        },
+        "Adj. Eff.": {
+          "wp1": 0.4309,
+          "wp2": 0.5691,
+          "ps1": 78.7,
+          "ps2": 81.1
+        },
+        "Base": {
+          "wp1": 0.5605,
+          "wp2": 0.4395,
+          "ps1": 84.5,
+          "ps2": 82.3
+        }
+      }
+    },
+    {
+      "t1": "stony brook",
+      "t2": "ohio state",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 71.1,
+          "fgm": 26.2,
+          "fga": 65.2,
+          "fgPct": 40.2,
+          "twoPm": 18.2,
+          "twoPa": 35.8,
+          "twoPct": 51.0,
+          "tpm": 8.0,
+          "tpa": 29.4,
+          "threePct": 27.2,
+          "ftm": 10.7,
+          "fta": 15.3,
+          "ftPct": 69.4,
+          "orb": 10.0,
+          "drb": 25.3,
+          "trb": 35.3,
+          "tov": 4.8,
+          "pf": 14.2,
+          "efgPct": 46.4,
+          "tsPct": 49.4,
+          "tovPct": 6.2,
+          "orbPct": 23.9,
+          "ftr": 23.5,
+          "threePAr": 45.1,
+          "ortg": 105.9,
+          "drtg": 127.5,
+          "pace": 67.1
+        },
+        {
+          "pts": 85.6,
+          "fgm": 31.4,
+          "fga": 63.0,
+          "fgPct": 49.8,
+          "twoPm": 19.4,
+          "twoPa": 31.6,
+          "twoPct": 61.4,
+          "tpm": 12.0,
+          "tpa": 31.4,
+          "threePct": 38.2,
+          "ftm": 10.9,
+          "fta": 13.9,
+          "ftPct": 78.0,
+          "orb": 8.2,
+          "drb": 31.9,
+          "trb": 40.1,
+          "tov": 6.1,
+          "pf": 14.9,
+          "efgPct": 59.4,
+          "tsPct": 62.0,
+          "tovPct": 8.1,
+          "orbPct": 24.6,
+          "ftr": 22.1,
+          "threePAr": 49.9,
+          "ortg": 127.5,
+          "drtg": 105.9,
+          "pace": 67.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1464,
+          "wp2": 0.8536,
+          "ps1": 71.1,
+          "ps2": 85.6
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.1276,
+          "wp2": 0.8724,
+          "ps1": 70.4,
+          "ps2": 86.1
+        },
+        "Live Log5": {
+          "wp1": 0.1938,
+          "wp2": 0.8062,
+          "ps1": 70.8,
+          "ps2": 82.7
+        },
+        "Consensus Log5": {
+          "wp1": 0.1753,
+          "wp2": 0.8247,
+          "ps1": 70.1,
+          "ps2": 83.0
+        },
+        "Adj. Eff.": {
+          "wp1": 0.0796,
+          "wp2": 0.9204,
+          "ps1": 68.6,
+          "ps2": 87.9
+        },
+        "Base": {
+          "wp1": 0.423,
+          "wp2": 0.577,
+          "ps1": 76.1,
+          "ps2": 78.7
+        }
+      }
+    },
+    {
+      "t1": "youngstown state",
+      "t2": "ole miss",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 71.6,
+          "fgm": 23.3,
+          "fga": 58.5,
+          "fgPct": 39.9,
+          "twoPm": 14.8,
+          "twoPa": 29.9,
+          "twoPct": 49.6,
+          "tpm": 8.5,
+          "tpa": 28.6,
+          "threePct": 29.7,
+          "ftm": 16.5,
+          "fta": 25.7,
+          "ftPct": 64.1,
+          "orb": 9.7,
+          "drb": 26.7,
+          "trb": 36.4,
+          "tov": 9.1,
+          "pf": 20.9,
+          "efgPct": 47.1,
+          "tsPct": 51.3,
+          "tovPct": 11.5,
+          "orbPct": 23.8,
+          "ftr": 43.9,
+          "threePAr": 48.9,
+          "ortg": 102.0,
+          "drtg": 123.3,
+          "pace": 70.2
+        },
+        {
+          "pts": 86.5,
+          "fgm": 30.1,
+          "fga": 64.0,
+          "fgPct": 47.0,
+          "twoPm": 23.2,
+          "twoPa": 42.9,
+          "twoPct": 54.1,
+          "tpm": 6.9,
+          "tpa": 21.1,
+          "threePct": 32.7,
+          "ftm": 19.3,
+          "fta": 26.6,
+          "ftPct": 72.7,
+          "orb": 11.7,
+          "drb": 31.1,
+          "trb": 42.8,
+          "tov": 5.2,
+          "pf": 20.7,
+          "efgPct": 52.4,
+          "tsPct": 57.1,
+          "tovPct": 6.5,
+          "orbPct": 30.5,
+          "ftr": 41.5,
+          "threePAr": 33.0,
+          "ortg": 123.3,
+          "drtg": 102.0,
+          "pace": 70.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1353,
+          "wp2": 0.8647,
+          "ps1": 71.6,
+          "ps2": 86.5
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.1475,
+          "wp2": 0.8525,
+          "ps1": 72.7,
+          "ps2": 86.8
+        },
+        "Live Log5": {
+          "wp1": 0.0782,
+          "wp2": 0.9218,
+          "ps1": 67.3,
+          "ps2": 86.1
+        },
+        "Consensus Log5": {
+          "wp1": 0.0861,
+          "wp2": 0.9139,
+          "ps1": 68.3,
+          "ps2": 86.4
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1922,
+          "wp2": 0.8078,
+          "ps1": 73.5,
+          "ps2": 85.5
+        },
+        "Base": {
+          "wp1": 0.0488,
+          "wp2": 0.9512,
+          "ps1": 67.9,
+          "ps2": 90.9
+        }
+      }
+    },
+    {
+      "t1": "delaware",
+      "t2": "duquesne",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 76.2,
+          "fgm": 28.3,
+          "fga": 63.1,
+          "fgPct": 44.8,
+          "twoPm": 17.8,
+          "twoPa": 37.4,
+          "twoPct": 47.6,
+          "tpm": 10.4,
+          "tpa": 25.7,
+          "threePct": 40.7,
+          "ftm": 9.2,
+          "fta": 13.6,
+          "ftPct": 67.6,
+          "orb": 9.2,
+          "drb": 26.1,
+          "trb": 35.3,
+          "tov": 7.0,
+          "pf": 19.0,
+          "efgPct": 53.1,
+          "tsPct": 55.1,
+          "tovPct": 9.1,
+          "orbPct": 24.5,
+          "ftr": 21.6,
+          "threePAr": 40.7,
+          "ortg": 113.3,
+          "drtg": 118.6,
+          "pace": 67.2
+        },
+        {
+          "pts": 79.7,
+          "fgm": 28.6,
+          "fga": 61.0,
+          "fgPct": 47.0,
+          "twoPm": 22.0,
+          "twoPa": 37.4,
+          "twoPct": 58.9,
+          "tpm": 6.6,
+          "tpa": 23.6,
+          "threePct": 28.1,
+          "ftm": 15.8,
+          "fta": 23.1,
+          "ftPct": 68.4,
+          "orb": 10.8,
+          "drb": 28.4,
+          "trb": 39.2,
+          "tov": 6.2,
+          "pf": 13.9,
+          "efgPct": 52.4,
+          "tsPct": 56.0,
+          "tovPct": 8.0,
+          "orbPct": 29.3,
+          "ftr": 37.8,
+          "threePAr": 38.7,
+          "ortg": 118.6,
+          "drtg": 113.3,
+          "pace": 67.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.3969,
+          "wp2": 0.6031,
+          "ps1": 76.2,
+          "ps2": 79.7
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.3442,
+          "wp2": 0.6558,
+          "ps1": 75.2,
+          "ps2": 80.6
+        },
+        "Live Log5": {
+          "wp1": 0.4119,
+          "wp2": 0.5881,
+          "ps1": 75.0,
+          "ps2": 78.0
+        },
+        "Consensus Log5": {
+          "wp1": 0.3656,
+          "wp2": 0.6344,
+          "ps1": 74.2,
+          "ps2": 78.7
+        },
+        "Adj. Eff.": {
+          "wp1": 0.3391,
+          "wp2": 0.6609,
+          "ps1": 75.3,
+          "ps2": 80.9
+        },
+        "Base": {
+          "wp1": 0.5807,
+          "wp2": 0.4193,
+          "ps1": 78.4,
+          "ps2": 75.7
+        }
+      }
+    },
+    {
+      "t1": "indiana state",
+      "t2": "uic",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 75.7,
+          "fgm": 27.6,
+          "fga": 66.7,
+          "fgPct": 41.5,
+          "twoPm": 17.6,
+          "twoPa": 36.9,
+          "twoPct": 47.8,
+          "tpm": 10.0,
+          "tpa": 29.7,
+          "threePct": 33.7,
+          "ftm": 10.4,
+          "fta": 15.4,
+          "ftPct": 67.3,
+          "orb": 13.4,
+          "drb": 25.3,
+          "trb": 38.7,
+          "tov": 7.6,
+          "pf": 20.6,
+          "efgPct": 49.0,
+          "tsPct": 51.5,
+          "tovPct": 9.4,
+          "orbPct": 31.7,
+          "ftr": 23.1,
+          "threePAr": 44.6,
+          "ortg": 110.9,
+          "drtg": 121.3,
+          "pace": 68.2
+        },
+        {
+          "pts": 82.8,
+          "fgm": 28.9,
+          "fga": 60.3,
+          "fgPct": 47.9,
+          "twoPm": 21.7,
+          "twoPa": 39.7,
+          "twoPct": 54.6,
+          "tpm": 7.2,
+          "tpa": 20.6,
+          "threePct": 35.1,
+          "ftm": 17.7,
+          "fta": 25.8,
+          "ftPct": 68.8,
+          "orb": 11.1,
+          "drb": 28.8,
+          "trb": 39.9,
+          "tov": 6.8,
+          "pf": 15.7,
+          "efgPct": 53.9,
+          "tsPct": 57.7,
+          "tovPct": 8.6,
+          "orbPct": 30.5,
+          "ftr": 42.7,
+          "threePAr": 34.2,
+          "ortg": 121.3,
+          "drtg": 110.9,
+          "pace": 68.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.3005,
+          "wp2": 0.6995,
+          "ps1": 75.7,
+          "ps2": 82.8
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.293,
+          "wp2": 0.707,
+          "ps1": 75.6,
+          "ps2": 83.0
+        },
+        "Live Log5": {
+          "wp1": 0.2574,
+          "wp2": 0.7426,
+          "ps1": 73.0,
+          "ps2": 81.7
+        },
+        "Consensus Log5": {
+          "wp1": 0.2508,
+          "wp2": 0.7492,
+          "ps1": 72.9,
+          "ps2": 82.0
+        },
+        "Adj. Eff.": {
+          "wp1": 0.3298,
+          "wp2": 0.6702,
+          "ps1": 76.0,
+          "ps2": 82.0
+        },
+        "Base": {
+          "wp1": 0.3241,
+          "wp2": 0.6759,
+          "ps1": 76.0,
+          "ps2": 82.3
+        }
+      }
+    },
+    {
+      "t1": "uncg",
+      "t2": "seton hall",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 68.1,
+          "fgm": 22.8,
+          "fga": 62.2,
+          "fgPct": 36.7,
+          "twoPm": 15.0,
+          "twoPa": 34.1,
+          "twoPct": 44.0,
+          "tpm": 7.8,
+          "tpa": 28.1,
+          "threePct": 27.8,
+          "ftm": 14.7,
+          "fta": 19.6,
+          "ftPct": 75.1,
+          "orb": 11.0,
+          "drb": 25.2,
+          "trb": 36.2,
+          "tov": 6.7,
+          "pf": 20.4,
+          "efgPct": 42.9,
+          "tsPct": 48.1,
+          "tovPct": 8.7,
+          "orbPct": 26.0,
+          "ftr": 31.5,
+          "threePAr": 45.1,
+          "ortg": 101.4,
+          "drtg": 124.4,
+          "pace": 67.1
+        },
+        {
+          "pts": 83.5,
+          "fgm": 28.0,
+          "fga": 58.8,
+          "fgPct": 47.6,
+          "twoPm": 19.6,
+          "twoPa": 35.1,
+          "twoPct": 56.0,
+          "tpm": 8.3,
+          "tpa": 23.7,
+          "threePct": 35.1,
+          "ftm": 19.3,
+          "fta": 25.1,
+          "ftPct": 76.8,
+          "orb": 9.3,
+          "drb": 31.4,
+          "trb": 40.6,
+          "tov": 5.8,
+          "pf": 17.3,
+          "efgPct": 54.7,
+          "tsPct": 59.8,
+          "tovPct": 7.7,
+          "orbPct": 26.9,
+          "ftr": 42.7,
+          "threePAr": 40.3,
+          "ortg": 124.4,
+          "drtg": 101.4,
+          "pace": 67.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1258,
+          "wp2": 0.8742,
+          "ps1": 68.1,
+          "ps2": 83.5
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.1211,
+          "wp2": 0.8789,
+          "ps1": 68.2,
+          "ps2": 84.0
+        },
+        "Live Log5": {
+          "wp1": 0.068,
+          "wp2": 0.932,
+          "ps1": 63.0,
+          "ps2": 82.9
+        },
+        "Consensus Log5": {
+          "wp1": 0.065,
+          "wp2": 0.935,
+          "ps1": 63.2,
+          "ps2": 83.4
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1705,
+          "wp2": 0.8295,
+          "ps1": 71.1,
+          "ps2": 84.1
+        },
+        "Base": {
+          "wp1": 0.09,
+          "wp2": 0.91,
+          "ps1": 68.6,
+          "ps2": 87.1
+        }
+      }
+    },
+    {
+      "t1": "delaware state",
+      "t2": "connecticut",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 67.4,
+          "fgm": 24.2,
+          "fga": 62.7,
+          "fgPct": 38.7,
+          "twoPm": 17.1,
+          "twoPa": 41.3,
+          "twoPct": 41.3,
+          "tpm": 7.2,
+          "tpa": 21.4,
+          "threePct": 33.7,
+          "ftm": 11.7,
+          "fta": 17.1,
+          "ftPct": 68.3,
+          "orb": 12.3,
+          "drb": 24.4,
+          "trb": 36.7,
+          "tov": 8.5,
+          "pf": 18.2,
+          "efgPct": 44.4,
+          "tsPct": 48.0,
+          "tovPct": 10.8,
+          "orbPct": 29.4,
+          "ftr": 27.4,
+          "threePAr": 34.1,
+          "ortg": 100.5,
+          "drtg": 132.6,
+          "pace": 67.1
+        },
+        {
+          "pts": 88.9,
+          "fgm": 30.2,
+          "fga": 65.0,
+          "fgPct": 46.4,
+          "twoPm": 18.4,
+          "twoPa": 31.7,
+          "twoPct": 58.1,
+          "tpm": 11.8,
+          "tpa": 33.3,
+          "threePct": 35.4,
+          "ftm": 16.8,
+          "fta": 21.3,
+          "ftPct": 78.9,
+          "orb": 13.2,
+          "drb": 29.5,
+          "trb": 42.7,
+          "tov": 5.5,
+          "pf": 15.7,
+          "efgPct": 55.5,
+          "tsPct": 59.8,
+          "tovPct": 6.8,
+          "orbPct": 35.1,
+          "ftr": 32.8,
+          "threePAr": 51.2,
+          "ortg": 132.6,
+          "drtg": 100.5,
+          "pace": 67.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.0573,
+          "wp2": 0.9427,
+          "ps1": 67.4,
+          "ps2": 88.9
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0394,
+          "wp2": 0.9606,
+          "ps1": 66.5,
+          "ps2": 90.4
+        },
+        "Live Log5": {
+          "wp1": 0.0305,
+          "wp2": 0.9695,
+          "ps1": 63.7,
+          "ps2": 89.3
+        },
+        "Consensus Log5": {
+          "wp1": 0.0204,
+          "wp2": 0.9796,
+          "ps1": 62.8,
+          "ps2": 90.8
+        },
+        "Adj. Eff.": {
+          "wp1": 0.0592,
+          "wp2": 0.9408,
+          "ps1": 66.8,
+          "ps2": 88.2
+        },
+        "Base": {
+          "wp1": 0.055,
+          "wp2": 0.945,
+          "ps1": 69.6,
+          "ps2": 91.9
+        }
+      }
+    },
+    {
+      "t1": "campbell",
+      "t2": "duke",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 70.0,
+          "fgm": 25.8,
+          "fga": 69.4,
+          "fgPct": 37.1,
+          "twoPm": 16.9,
+          "twoPa": 37.0,
+          "twoPct": 45.7,
+          "tpm": 8.9,
+          "tpa": 32.4,
+          "threePct": 27.4,
+          "ftm": 9.6,
+          "fta": 12.9,
+          "ftPct": 74.3,
+          "orb": 12.5,
+          "drb": 24.6,
+          "trb": 37.0,
+          "tov": 6.0,
+          "pf": 20.9,
+          "efgPct": 43.6,
+          "tsPct": 46.6,
+          "tovPct": 7.5,
+          "orbPct": 27.2,
+          "ftr": 18.5,
+          "threePAr": 46.7,
+          "ortg": 101.4,
+          "drtg": 133.4,
+          "pace": 69.1
+        },
+        {
+          "pts": 92.1,
+          "fgm": 30.3,
+          "fga": 63.9,
+          "fgPct": 47.5,
+          "twoPm": 18.2,
+          "twoPa": 32.2,
+          "twoPct": 56.4,
+          "tpm": 12.2,
+          "tpa": 31.7,
+          "threePct": 38.3,
+          "ftm": 19.3,
+          "fta": 26.2,
+          "ftPct": 73.7,
+          "orb": 13.3,
+          "drb": 33.3,
+          "trb": 46.6,
+          "tov": 6.2,
+          "pf": 14.2,
+          "efgPct": 57.0,
+          "tsPct": 61.0,
+          "tovPct": 7.5,
+          "orbPct": 35.2,
+          "ftr": 40.9,
+          "threePAr": 49.6,
+          "ortg": 133.4,
+          "drtg": 101.4,
+          "pace": 69.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.0577,
+          "wp2": 0.9423,
+          "ps1": 70.0,
+          "ps2": 92.1
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0224,
+          "wp2": 0.9776,
+          "ps1": 67.4,
+          "ps2": 95.3
+        },
+        "Live Log5": {
+          "wp1": 0.0189,
+          "wp2": 0.9811,
+          "ps1": 65.1,
+          "ps2": 94.2
+        },
+        "Consensus Log5": {
+          "wp1": 0.0066,
+          "wp2": 0.9934,
+          "ps1": 62.7,
+          "ps2": 97.5
+        },
+        "Adj. Eff.": {
+          "wp1": 0.0478,
+          "wp2": 0.9522,
+          "ps1": 69.3,
+          "ps2": 92.5
+        },
+        "Base": {
+          "wp1": 0.0414,
+          "wp2": 0.9586,
+          "ps1": 68.7,
+          "ps2": 93.2
+        }
+      }
+    },
+    {
+      "t1": "north carolina central",
+      "t2": "high point",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 70.1,
+          "fgm": 26.1,
+          "fga": 65.2,
+          "fgPct": 40.0,
+          "twoPm": 19.2,
+          "twoPa": 42.5,
+          "twoPct": 45.2,
+          "tpm": 6.9,
+          "tpa": 22.8,
+          "threePct": 30.3,
+          "ftm": 11.0,
+          "fta": 16.4,
+          "ftPct": 67.0,
+          "orb": 11.9,
+          "drb": 23.8,
+          "trb": 35.6,
+          "tov": 7.9,
+          "pf": 19.2,
+          "efgPct": 45.3,
+          "tsPct": 48.4,
+          "tovPct": 9.9,
+          "orbPct": 27.9,
+          "ftr": 25.2,
+          "threePAr": 34.9,
+          "ortg": 101.5,
+          "drtg": 129.9,
+          "pace": 69.1
+        },
+        {
+          "pts": 89.7,
+          "fgm": 31.9,
+          "fga": 64.1,
+          "fgPct": 49.7,
+          "twoPm": 23.4,
+          "twoPa": 37.8,
+          "twoPct": 62.0,
+          "tpm": 8.5,
+          "tpa": 26.3,
+          "threePct": 32.1,
+          "ftm": 17.6,
+          "fta": 23.3,
+          "ftPct": 75.6,
+          "orb": 12.1,
+          "drb": 30.6,
+          "trb": 42.7,
+          "tov": 6.2,
+          "pf": 15.2,
+          "efgPct": 56.3,
+          "tsPct": 60.4,
+          "tovPct": 7.7,
+          "orbPct": 33.7,
+          "ftr": 36.3,
+          "threePAr": 41.1,
+          "ortg": 129.9,
+          "drtg": 101.5,
+          "pace": 69.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.0719,
+          "wp2": 0.9281,
+          "ps1": 70.1,
+          "ps2": 89.7
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.1036,
+          "wp2": 0.8964,
+          "ps1": 71.8,
+          "ps2": 88.8
+        },
+        "Live Log5": {
+          "wp1": 0.0288,
+          "wp2": 0.9712,
+          "ps1": 65.1,
+          "ps2": 90.4
+        },
+        "Consensus Log5": {
+          "wp1": 0.0443,
+          "wp2": 0.9557,
+          "ps1": 66.6,
+          "ps2": 89.4
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1815,
+          "wp2": 0.8185,
+          "ps1": 73.0,
+          "ps2": 85.4
+        },
+        "Base": {
+          "wp1": 0.042,
+          "wp2": 0.958,
+          "ps1": 68.3,
+          "ps2": 92.0
+        }
+      }
+    },
+    {
+      "t1": "central connecticut",
+      "t2": "vcu",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 68.3,
+          "fgm": 24.8,
+          "fga": 62.3,
+          "fgPct": 39.8,
+          "twoPm": 16.3,
+          "twoPa": 37.4,
+          "twoPct": 43.5,
+          "tpm": 8.5,
+          "tpa": 24.9,
+          "threePct": 34.3,
+          "ftm": 10.1,
+          "fta": 16.8,
+          "ftPct": 60.1,
+          "orb": 11.3,
+          "drb": 25.2,
+          "trb": 36.6,
+          "tov": 7.1,
+          "pf": 17.7,
+          "efgPct": 46.7,
+          "tsPct": 49.0,
+          "tovPct": 9.2,
+          "orbPct": 27.2,
+          "ftr": 26.9,
+          "threePAr": 39.9,
+          "ortg": 103.3,
+          "drtg": 127.5,
+          "pace": 66.1
+        },
+        {
+          "pts": 84.3,
+          "fgm": 29.8,
+          "fga": 61.2,
+          "fgPct": 48.7,
+          "twoPm": 19.1,
+          "twoPa": 32.3,
+          "twoPct": 59.1,
+          "tpm": 10.8,
+          "tpa": 29.0,
+          "threePct": 37.1,
+          "ftm": 13.9,
+          "fta": 19.6,
+          "ftPct": 71.1,
+          "orb": 9.8,
+          "drb": 30.3,
+          "trb": 40.1,
+          "tov": 5.5,
+          "pf": 15.9,
+          "efgPct": 57.5,
+          "tsPct": 60.3,
+          "tovPct": 7.3,
+          "orbPct": 27.9,
+          "ftr": 32.0,
+          "threePAr": 47.3,
+          "ortg": 127.5,
+          "drtg": 103.3,
+          "pace": 66.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1183,
+          "wp2": 0.8817,
+          "ps1": 68.3,
+          "ps2": 84.3
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0972,
+          "wp2": 0.9028,
+          "ps1": 67.7,
+          "ps2": 85.4
+        },
+        "Live Log5": {
+          "wp1": 0.0894,
+          "wp2": 0.9106,
+          "ps1": 66.2,
+          "ps2": 84.5
+        },
+        "Consensus Log5": {
+          "wp1": 0.0728,
+          "wp2": 0.9272,
+          "ps1": 65.7,
+          "ps2": 85.5
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1043,
+          "wp2": 0.8957,
+          "ps1": 66.9,
+          "ps2": 83.8
+        },
+        "Base": {
+          "wp1": 0.095,
+          "wp2": 0.905,
+          "ps1": 69.9,
+          "ps2": 88.1
+        }
+      }
+    },
+    {
+      "t1": "iona",
+      "t2": "charlotte",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 70.1,
+          "fgm": 23.9,
+          "fga": 63.9,
+          "fgPct": 37.4,
+          "twoPm": 14.4,
+          "twoPa": 33.3,
+          "twoPct": 43.1,
+          "tpm": 9.6,
+          "tpa": 30.6,
+          "threePct": 31.2,
+          "ftm": 12.8,
+          "fta": 17.0,
+          "ftPct": 74.9,
+          "orb": 11.9,
+          "drb": 27.4,
+          "trb": 39.3,
+          "tov": 7.1,
+          "pf": 16.5,
+          "efgPct": 44.9,
+          "tsPct": 49.1,
+          "tovPct": 9.0,
+          "orbPct": 27.8,
+          "ftr": 26.6,
+          "threePAr": 47.9,
+          "ortg": 104.4,
+          "drtg": 121.5,
+          "pace": 67.2
+        },
+        {
+          "pts": 81.6,
+          "fgm": 28.9,
+          "fga": 65.9,
+          "fgPct": 43.9,
+          "twoPm": 17.4,
+          "twoPa": 34.4,
+          "twoPct": 50.4,
+          "tpm": 11.6,
+          "tpa": 31.5,
+          "threePct": 36.7,
+          "ftm": 12.2,
+          "fta": 17.7,
+          "ftPct": 68.9,
+          "orb": 13.1,
+          "drb": 30.8,
+          "trb": 43.9,
+          "tov": 5.9,
+          "pf": 16.2,
+          "efgPct": 52.6,
+          "tsPct": 55.3,
+          "tovPct": 7.4,
+          "orbPct": 32.3,
+          "ftr": 26.9,
+          "threePAr": 47.8,
+          "ortg": 121.5,
+          "drtg": 104.4,
+          "pace": 67.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.2066,
+          "wp2": 0.7934,
+          "ps1": 70.1,
+          "ps2": 81.6
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.1991,
+          "wp2": 0.8009,
+          "ps1": 70.6,
+          "ps2": 82.5
+        },
+        "Live Log5": {
+          "wp1": 0.1239,
+          "wp2": 0.8761,
+          "ps1": 65.4,
+          "ps2": 81.7
+        },
+        "Consensus Log5": {
+          "wp1": 0.1179,
+          "wp2": 0.8821,
+          "ps1": 65.9,
+          "ps2": 82.6
+        },
+        "Adj. Eff.": {
+          "wp1": 0.255,
+          "wp2": 0.745,
+          "ps1": 71.1,
+          "ps2": 80.3
+        },
+        "Base": {
+          "wp1": 0.179,
+          "wp2": 0.821,
+          "ps1": 69.9,
+          "ps2": 82.7
+        }
+      }
+    },
+    {
+      "t1": "north carolina",
+      "t2": "north carolina state",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 80.5,
+          "fgm": 28.8,
+          "fga": 65.4,
+          "fgPct": 44.0,
+          "twoPm": 19.7,
+          "twoPa": 38.7,
+          "twoPct": 50.9,
+          "tpm": 9.1,
+          "tpa": 26.7,
+          "threePct": 34.0,
+          "ftm": 13.8,
+          "fta": 19.3,
+          "ftPct": 71.5,
+          "orb": 10.7,
+          "drb": 28.8,
+          "trb": 39.5,
+          "tov": 5.4,
+          "pf": 15.5,
+          "efgPct": 50.9,
+          "tsPct": 54.4,
+          "tovPct": 6.8,
+          "orbPct": 26.6,
+          "ftr": 29.5,
+          "threePAr": 40.8,
+          "ortg": 116.2,
+          "drtg": 120.7,
+          "pace": 69.3
+        },
+        {
+          "pts": 83.6,
+          "fgm": 29.7,
+          "fga": 71.3,
+          "fgPct": 41.6,
+          "twoPm": 17.7,
+          "twoPa": 38.0,
+          "twoPct": 46.7,
+          "tpm": 11.9,
+          "tpa": 33.3,
+          "threePct": 35.9,
+          "ftm": 12.3,
+          "fta": 15.9,
+          "ftPct": 77.5,
+          "orb": 15.1,
+          "drb": 29.4,
+          "trb": 44.5,
+          "tov": 5.6,
+          "pf": 17.2,
+          "efgPct": 50.0,
+          "tsPct": 53.4,
+          "tovPct": 6.7,
+          "orbPct": 34.4,
+          "ftr": 22.2,
+          "threePAr": 46.7,
+          "ortg": 120.7,
+          "drtg": 116.2,
+          "pace": 69.3
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.4119,
+          "wp2": 0.5881,
+          "ps1": 80.5,
+          "ps2": 83.6
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.5041,
+          "wp2": 0.4959,
+          "ps1": 81.4,
+          "ps2": 81.3
+        },
+        "Live Log5": {
+          "wp1": 0.3496,
+          "wp2": 0.6504,
+          "ps1": 78.4,
+          "ps2": 83.9
+        },
+        "Consensus Log5": {
+          "wp1": 0.4401,
+          "wp2": 0.5599,
+          "ps1": 79.4,
+          "ps2": 81.5
+        },
+        "Adj. Eff.": {
+          "wp1": 0.5578,
+          "wp2": 0.4422,
+          "ps1": 82.2,
+          "ps2": 80.2
+        },
+        "Base": {
+          "wp1": 0.3834,
+          "wp2": 0.6166,
+          "ps1": 80.2,
+          "ps2": 84.4
+        }
+      }
+    },
+    {
+      "t1": "utrgv",
+      "t2": "dayton",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 73.7,
+          "fgm": 24.4,
+          "fga": 62.2,
+          "fgPct": 39.2,
+          "twoPm": 17.4,
+          "twoPa": 38.5,
+          "twoPct": 45.2,
+          "tpm": 6.9,
+          "tpa": 23.6,
+          "threePct": 29.3,
+          "ftm": 18.1,
+          "fta": 27.8,
+          "ftPct": 65.2,
+          "orb": 13.6,
+          "drb": 25.7,
+          "trb": 39.3,
+          "tov": 6.2,
+          "pf": 19.8,
+          "efgPct": 44.7,
+          "tsPct": 49.6,
+          "tovPct": 7.7,
+          "orbPct": 31.1,
+          "ftr": 44.7,
+          "threePAr": 38.0,
+          "ortg": 108.1,
+          "drtg": 123.0,
+          "pace": 68.2
+        },
+        {
+          "pts": 83.8,
+          "fgm": 28.5,
+          "fga": 59.8,
+          "fgPct": 47.6,
+          "twoPm": 18.6,
+          "twoPa": 31.2,
+          "twoPct": 59.4,
+          "tpm": 9.9,
+          "tpa": 28.5,
+          "threePct": 34.7,
+          "ftm": 17.0,
+          "fta": 23.4,
+          "ftPct": 72.8,
+          "orb": 9.6,
+          "drb": 30.1,
+          "trb": 39.7,
+          "tov": 7.0,
+          "pf": 21.5,
+          "efgPct": 55.9,
+          "tsPct": 59.9,
+          "tovPct": 9.1,
+          "orbPct": 27.2,
+          "ftr": 39.1,
+          "threePAr": 47.7,
+          "ortg": 123.0,
+          "drtg": 108.1,
+          "pace": 68.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.2283,
+          "wp2": 0.7717,
+          "ps1": 73.7,
+          "ps2": 83.8
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.188,
+          "wp2": 0.812,
+          "ps1": 72.6,
+          "ps2": 84.6
+        },
+        "Live Log5": {
+          "wp1": 0.2284,
+          "wp2": 0.7716,
+          "ps1": 72.2,
+          "ps2": 82.3
+        },
+        "Consensus Log5": {
+          "wp1": 0.1899,
+          "wp2": 0.8101,
+          "ps1": 71.1,
+          "ps2": 82.9
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1799,
+          "wp2": 0.8201,
+          "ps1": 72.0,
+          "ps2": 84.4
+        },
+        "Base": {
+          "wp1": 0.366,
+          "wp2": 0.634,
+          "ps1": 78.1,
+          "ps2": 82.9
+        }
+      }
+    },
+    {
+      "t1": "northern kentucky",
+      "t2": "east tennessee state",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 76.0,
+          "fgm": 26.2,
+          "fga": 62.4,
+          "fgPct": 42.0,
+          "twoPm": 17.4,
+          "twoPa": 34.1,
+          "twoPct": 50.8,
+          "tpm": 8.9,
+          "tpa": 28.3,
+          "threePct": 31.3,
+          "ftm": 14.7,
+          "fta": 21.1,
+          "ftPct": 69.6,
+          "orb": 11.8,
+          "drb": 28.5,
+          "trb": 40.3,
+          "tov": 7.6,
+          "pf": 15.2,
+          "efgPct": 49.1,
+          "tsPct": 53.0,
+          "tovPct": 9.6,
+          "orbPct": 29.3,
+          "ftr": 33.9,
+          "threePAr": 45.3,
+          "ortg": 111.3,
+          "drtg": 117.5,
+          "pace": 68.2
+        },
+        {
+          "pts": 80.2,
+          "fgm": 29.9,
+          "fga": 68.7,
+          "fgPct": 43.6,
+          "twoPm": 20.5,
+          "twoPa": 38.9,
+          "twoPct": 52.7,
+          "tpm": 9.4,
+          "tpa": 29.8,
+          "threePct": 31.6,
+          "ftm": 10.9,
+          "fta": 15.3,
+          "ftPct": 71.3,
+          "orb": 13.0,
+          "drb": 28.4,
+          "trb": 41.4,
+          "tov": 5.4,
+          "pf": 18.3,
+          "efgPct": 50.4,
+          "tsPct": 53.2,
+          "tovPct": 6.6,
+          "orbPct": 31.3,
+          "ftr": 22.3,
+          "threePAr": 43.4,
+          "ortg": 117.5,
+          "drtg": 111.3,
+          "pace": 68.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.3789,
+          "wp2": 0.6211,
+          "ps1": 76.0,
+          "ps2": 80.2
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.3917,
+          "wp2": 0.6083,
+          "ps1": 76.2,
+          "ps2": 80.0
+        },
+        "Live Log5": {
+          "wp1": 0.3457,
+          "wp2": 0.6543,
+          "ps1": 73.5,
+          "ps2": 78.9
+        },
+        "Consensus Log5": {
+          "wp1": 0.3579,
+          "wp2": 0.6421,
+          "ps1": 73.7,
+          "ps2": 78.7
+        },
+        "Adj. Eff.": {
+          "wp1": 0.3827,
+          "wp2": 0.6173,
+          "ps1": 76.3,
+          "ps2": 80.5
+        },
+        "Base": {
+          "wp1": 0.3109,
+          "wp2": 0.6891,
+          "ps1": 78.3,
+          "ps2": 85.3
+        }
+      }
+    },
+    {
+      "t1": "drexel",
+      "t2": "pittsburgh",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 70.8,
+          "fgm": 25.5,
+          "fga": 63.9,
+          "fgPct": 39.9,
+          "twoPm": 15.2,
+          "twoPa": 31.2,
+          "twoPct": 48.8,
+          "tpm": 10.2,
+          "tpa": 32.6,
+          "threePct": 31.4,
+          "ftm": 9.6,
+          "fta": 13.9,
+          "ftPct": 69.3,
+          "orb": 10.1,
+          "drb": 27.4,
+          "trb": 37.5,
+          "tov": 7.9,
+          "pf": 18.8,
+          "efgPct": 47.9,
+          "tsPct": 50.6,
+          "tovPct": 10.1,
+          "orbPct": 24.6,
+          "ftr": 21.7,
+          "threePAr": 51.1,
+          "ortg": 103.9,
+          "drtg": 121.5,
+          "pace": 68.2
+        },
+        {
+          "pts": 82.8,
+          "fgm": 28.7,
+          "fga": 61.7,
+          "fgPct": 46.6,
+          "twoPm": 19.1,
+          "twoPa": 35.0,
+          "twoPct": 54.6,
+          "tpm": 9.6,
+          "tpa": 26.7,
+          "threePct": 36.0,
+          "ftm": 15.7,
+          "fta": 21.7,
+          "ftPct": 72.4,
+          "orb": 9.3,
+          "drb": 31.0,
+          "trb": 40.3,
+          "tov": 5.5,
+          "pf": 14.4,
+          "efgPct": 54.4,
+          "tsPct": 58.1,
+          "tovPct": 7.2,
+          "orbPct": 25.4,
+          "ftr": 35.2,
+          "threePAr": 43.2,
+          "ortg": 121.5,
+          "drtg": 103.9,
+          "pace": 68.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1931,
+          "wp2": 0.8069,
+          "ps1": 70.8,
+          "ps2": 82.8
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.1984,
+          "wp2": 0.8016,
+          "ps1": 71.5,
+          "ps2": 83.3
+        },
+        "Live Log5": {
+          "wp1": 0.1384,
+          "wp2": 0.8616,
+          "ps1": 67.0,
+          "ps2": 82.1
+        },
+        "Consensus Log5": {
+          "wp1": 0.1438,
+          "wp2": 0.8562,
+          "ps1": 67.7,
+          "ps2": 82.6
+        },
+        "Adj. Eff.": {
+          "wp1": 0.2121,
+          "wp2": 0.7879,
+          "ps1": 71.6,
+          "ps2": 82.7
+        },
+        "Base": {
+          "wp1": 0.1277,
+          "wp2": 0.8723,
+          "ps1": 69.0,
+          "ps2": 84.8
+        }
+      }
+    },
+    {
+      "t1": "incarnate word",
+      "t2": "texas tech",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 68.3,
+          "fgm": 23.6,
+          "fga": 58.3,
+          "fgPct": 40.5,
+          "twoPm": 16.3,
+          "twoPa": 32.7,
+          "twoPct": 49.9,
+          "tpm": 7.3,
+          "tpa": 25.6,
+          "threePct": 28.6,
+          "ftm": 13.8,
+          "fta": 21.8,
+          "ftPct": 63.0,
+          "orb": 9.7,
+          "drb": 26.4,
+          "trb": 36.1,
+          "tov": 9.1,
+          "pf": 19.9,
+          "efgPct": 46.8,
+          "tsPct": 50.3,
+          "tovPct": 11.8,
+          "orbPct": 24.5,
+          "ftr": 37.4,
+          "threePAr": 44.0,
+          "ortg": 100.3,
+          "drtg": 126.4,
+          "pace": 68.1
+        },
+        {
+          "pts": 86.1,
+          "fgm": 29.1,
+          "fga": 61.8,
+          "fgPct": 47.2,
+          "twoPm": 18.7,
+          "twoPa": 31.9,
+          "twoPct": 58.7,
+          "tpm": 10.4,
+          "tpa": 29.9,
+          "threePct": 34.8,
+          "ftm": 17.4,
+          "fta": 24.0,
+          "ftPct": 72.3,
+          "orb": 10.4,
+          "drb": 29.9,
+          "trb": 40.4,
+          "tov": 5.4,
+          "pf": 18.7,
+          "efgPct": 55.6,
+          "tsPct": 59.5,
+          "tovPct": 7.0,
+          "orbPct": 28.3,
+          "ftr": 38.9,
+          "threePAr": 48.3,
+          "ortg": 126.4,
+          "drtg": 100.3,
+          "pace": 68.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.0955,
+          "wp2": 0.9045,
+          "ps1": 68.3,
+          "ps2": 86.1
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0947,
+          "wp2": 0.9053,
+          "ps1": 68.8,
+          "ps2": 86.7
+        },
+        "Live Log5": {
+          "wp1": 0.0392,
+          "wp2": 0.9608,
+          "ps1": 62.2,
+          "ps2": 86.0
+        },
+        "Consensus Log5": {
+          "wp1": 0.0373,
+          "wp2": 0.9627,
+          "ps1": 62.5,
+          "ps2": 86.6
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1837,
+          "wp2": 0.8163,
+          "ps1": 71.6,
+          "ps2": 84.0
+        },
+        "Base": {
+          "wp1": 0.0168,
+          "wp2": 0.9832,
+          "ps1": 62.2,
+          "ps2": 91.6
+        }
+      }
+    },
+    {
+      "t1": "east texas a&m",
+      "t2": "central arkansas",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 75.7,
+          "fgm": 29.2,
+          "fga": 68.0,
+          "fgPct": 43.0,
+          "twoPm": 18.0,
+          "twoPa": 34.1,
+          "twoPct": 52.8,
+          "tpm": 11.2,
+          "tpa": 33.9,
+          "threePct": 33.2,
+          "ftm": 6.0,
+          "fta": 9.3,
+          "ftPct": 64.6,
+          "orb": 11.8,
+          "drb": 26.9,
+          "trb": 38.7,
+          "tov": 7.7,
+          "pf": 16.1,
+          "efgPct": 51.2,
+          "tsPct": 52.5,
+          "tovPct": 9.7,
+          "orbPct": 28.9,
+          "ftr": 13.7,
+          "threePAr": 49.9,
+          "ortg": 110.9,
+          "drtg": 124.0,
+          "pace": 68.2
+        },
+        {
+          "pts": 84.6,
+          "fgm": 30.1,
+          "fga": 66.4,
+          "fgPct": 45.3,
+          "twoPm": 16.8,
+          "twoPa": 31.1,
+          "twoPct": 54.1,
+          "tpm": 13.2,
+          "tpa": 35.3,
+          "threePct": 37.5,
+          "ftm": 11.2,
+          "fta": 16.4,
+          "ftPct": 68.5,
+          "orb": 12.7,
+          "drb": 29.0,
+          "trb": 41.7,
+          "tov": 6.8,
+          "pf": 11.6,
+          "efgPct": 55.2,
+          "tsPct": 57.4,
+          "tovPct": 8.4,
+          "orbPct": 32.0,
+          "ftr": 24.7,
+          "threePAr": 53.2,
+          "ortg": 124.0,
+          "drtg": 110.9,
+          "pace": 68.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.2666,
+          "wp2": 0.7334,
+          "ps1": 75.7,
+          "ps2": 84.6
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.2659,
+          "wp2": 0.7341,
+          "ps1": 75.8,
+          "ps2": 84.7
+        },
+        "Live Log5": {
+          "wp1": 0.15,
+          "wp2": 0.85,
+          "ps1": 72.5,
+          "ps2": 87.3
+        },
+        "Consensus Log5": {
+          "wp1": 0.1506,
+          "wp2": 0.8494,
+          "ps1": 72.6,
+          "ps2": 87.4
+        },
+        "Adj. Eff.": {
+          "wp1": 0.37,
+          "wp2": 0.63,
+          "ps1": 77.7,
+          "ps2": 82.5
+        },
+        "Base": {
+          "wp1": 0.1277,
+          "wp2": 0.8723,
+          "ps1": 76.5,
+          "ps2": 93.1
+        }
+      }
+    },
+    {
+      "t1": "mississippi valley state",
+      "t2": "mississippi state",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 68.3,
+          "fgm": 23.7,
+          "fga": 62.0,
+          "fgPct": 38.2,
+          "twoPm": 15.4,
+          "twoPa": 36.6,
+          "twoPct": 42.0,
+          "tpm": 8.4,
+          "tpa": 25.4,
+          "threePct": 32.9,
+          "ftm": 12.6,
+          "fta": 19.8,
+          "ftPct": 63.6,
+          "orb": 9.7,
+          "drb": 24.9,
+          "trb": 34.6,
+          "tov": 7.3,
+          "pf": 14.6,
+          "efgPct": 45.0,
+          "tsPct": 48.3,
+          "tovPct": 9.4,
+          "orbPct": 22.8,
+          "ftr": 31.9,
+          "threePAr": 41.0,
+          "ortg": 98.9,
+          "drtg": 131.2,
+          "pace": 69.1
+        },
+        {
+          "pts": 90.6,
+          "fgm": 34.7,
+          "fga": 72.7,
+          "fgPct": 47.7,
+          "twoPm": 23.7,
+          "twoPa": 37.6,
+          "twoPct": 62.9,
+          "tpm": 11.0,
+          "tpa": 35.1,
+          "threePct": 31.3,
+          "ftm": 10.3,
+          "fta": 15.2,
+          "ftPct": 68.0,
+          "orb": 16.2,
+          "drb": 33.0,
+          "trb": 49.2,
+          "tov": 5.6,
+          "pf": 17.2,
+          "efgPct": 55.3,
+          "tsPct": 57.1,
+          "tovPct": 6.6,
+          "orbPct": 39.4,
+          "ftr": 20.9,
+          "threePAr": 48.2,
+          "ortg": 131.2,
+          "drtg": 98.9,
+          "pace": 69.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.0531,
+          "wp2": 0.9469,
+          "ps1": 68.3,
+          "ps2": 90.6
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0513,
+          "wp2": 0.9487,
+          "ps1": 68.4,
+          "ps2": 90.9
+        },
+        "Live Log5": {
+          "wp1": 0.0096,
+          "wp2": 0.9904,
+          "ps1": 62.4,
+          "ps2": 94.6
+        },
+        "Consensus Log5": {
+          "wp1": 0.0093,
+          "wp2": 0.9907,
+          "ps1": 62.5,
+          "ps2": 94.8
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1534,
+          "wp2": 0.8466,
+          "ps1": 71.4,
+          "ps2": 85.6
+        },
+        "Base": {
+          "wp1": 0.0169,
+          "wp2": 0.9831,
+          "ps1": 65.9,
+          "ps2": 95.5
+        }
+      }
+    },
+    {
+      "t1": "jackson state",
+      "t2": "tulsa",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 72.2,
+          "fgm": 26.9,
+          "fga": 63.3,
+          "fgPct": 42.4,
+          "twoPm": 18.1,
+          "twoPa": 34.5,
+          "twoPct": 52.4,
+          "tpm": 8.8,
+          "tpa": 28.8,
+          "threePct": 30.5,
+          "ftm": 9.8,
+          "fta": 14.9,
+          "ftPct": 65.4,
+          "orb": 8.2,
+          "drb": 25.3,
+          "trb": 33.5,
+          "tov": 8.0,
+          "pf": 25.7,
+          "efgPct": 49.4,
+          "tsPct": 51.7,
+          "tovPct": 10.3,
+          "orbPct": 20.6,
+          "ftr": 23.6,
+          "threePAr": 45.5,
+          "ortg": 103.0,
+          "drtg": 126.1,
+          "pace": 70.1
+        },
+        {
+          "pts": 88.5,
+          "fgm": 26.4,
+          "fga": 62.0,
+          "fgPct": 42.6,
+          "twoPm": 15.9,
+          "twoPa": 28.6,
+          "twoPct": 55.7,
+          "tpm": 10.4,
+          "tpa": 33.3,
+          "threePct": 31.3,
+          "ftm": 25.3,
+          "fta": 35.8,
+          "ftPct": 70.6,
+          "orb": 16.6,
+          "drb": 31.5,
+          "trb": 48.0,
+          "tov": 7.8,
+          "pf": 15.0,
+          "efgPct": 51.0,
+          "tsPct": 56.9,
+          "tovPct": 9.1,
+          "orbPct": 39.6,
+          "ftr": 57.8,
+          "threePAr": 53.8,
+          "ortg": 126.1,
+          "drtg": 103.0,
+          "pace": 70.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1229,
+          "wp2": 0.8771,
+          "ps1": 72.2,
+          "ps2": 88.5
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0668,
+          "wp2": 0.9332,
+          "ps1": 71.5,
+          "ps2": 92.3
+        },
+        "Live Log5": {
+          "wp1": 0.0192,
+          "wp2": 0.9808,
+          "ps1": 64.1,
+          "ps2": 92.7
+        },
+        "Consensus Log5": {
+          "wp1": 0.0076,
+          "wp2": 0.9924,
+          "ps1": 63.6,
+          "ps2": 97.0
+        },
+        "Adj. Eff.": {
+          "wp1": 0.2222,
+          "wp2": 0.7778,
+          "ps1": 75.7,
+          "ps2": 86.4
+        },
+        "Base": {
+          "wp1": 0.0094,
+          "wp2": 0.9906,
+          "ps1": 64.5,
+          "ps2": 97.5
+        }
+      }
+    },
+    {
+      "t1": "drake",
+      "t2": "evansville",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 79.4,
+          "fgm": 27.4,
+          "fga": 63.5,
+          "fgPct": 43.2,
+          "twoPm": 17.0,
+          "twoPa": 34.5,
+          "twoPct": 49.3,
+          "tpm": 10.4,
+          "tpa": 29.0,
+          "threePct": 36.0,
+          "ftm": 14.2,
+          "fta": 21.0,
+          "ftPct": 67.4,
+          "orb": 11.6,
+          "drb": 27.4,
+          "trb": 39.0,
+          "tov": 6.4,
+          "pf": 19.8,
+          "efgPct": 51.4,
+          "tsPct": 54.6,
+          "tovPct": 8.1,
+          "orbPct": 28.7,
+          "ftr": 33.1,
+          "threePAr": 45.7,
+          "ortg": 116.4,
+          "drtg": 118.4,
+          "pace": 68.2
+        },
+        {
+          "pts": 80.8,
+          "fgm": 26.8,
+          "fga": 59.2,
+          "fgPct": 45.3,
+          "twoPm": 16.3,
+          "twoPa": 30.2,
+          "twoPct": 54.0,
+          "tpm": 10.5,
+          "tpa": 29.0,
+          "threePct": 36.2,
+          "ftm": 16.7,
+          "fta": 23.8,
+          "ftPct": 70.0,
+          "orb": 9.4,
+          "drb": 28.7,
+          "trb": 38.1,
+          "tov": 7.1,
+          "pf": 18.1,
+          "efgPct": 54.2,
+          "tsPct": 58.0,
+          "tovPct": 9.3,
+          "orbPct": 25.5,
+          "ftr": 40.2,
+          "threePAr": 49.0,
+          "ortg": 118.4,
+          "drtg": 116.4,
+          "pace": 68.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.461,
+          "wp2": 0.539,
+          "ps1": 79.4,
+          "ps2": 80.8
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.4244,
+          "wp2": 0.5756,
+          "ps1": 78.7,
+          "ps2": 81.4
+        },
+        "Live Log5": {
+          "wp1": 0.4589,
+          "wp2": 0.5411,
+          "ps1": 79.2,
+          "ps2": 80.6
+        },
+        "Consensus Log5": {
+          "wp1": 0.426,
+          "wp2": 0.574,
+          "ps1": 78.5,
+          "ps2": 81.1
+        },
+        "Adj. Eff.": {
+          "wp1": 0.3972,
+          "wp2": 0.6028,
+          "ps1": 76.8,
+          "ps2": 80.5
+        },
+        "Base": {
+          "wp1": 0.5074,
+          "wp2": 0.4926,
+          "ps1": 81.5,
+          "ps2": 81.3
+        }
+      }
+    },
+    {
+      "t1": "milwaukee",
+      "t2": "little rock",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 81.3,
+          "fgm": 28.3,
+          "fga": 64.6,
+          "fgPct": 43.8,
+          "twoPm": 18.6,
+          "twoPa": 39.1,
+          "twoPct": 47.5,
+          "tpm": 9.7,
+          "tpa": 25.5,
+          "threePct": 38.0,
+          "ftm": 15.0,
+          "fta": 21.1,
+          "ftPct": 71.2,
+          "orb": 12.2,
+          "drb": 27.4,
+          "trb": 39.6,
+          "tov": 5.8,
+          "pf": 20.2,
+          "efgPct": 51.3,
+          "tsPct": 55.0,
+          "tovPct": 7.2,
+          "orbPct": 30.4,
+          "ftr": 32.7,
+          "threePAr": 39.5,
+          "ortg": 119.2,
+          "drtg": 123.1,
+          "pace": 68.2
+        },
+        {
+          "pts": 84.0,
+          "fgm": 28.2,
+          "fga": 64.6,
+          "fgPct": 43.6,
+          "twoPm": 19.0,
+          "twoPa": 39.4,
+          "twoPct": 48.3,
+          "tpm": 9.1,
+          "tpa": 25.2,
+          "threePct": 36.2,
+          "ftm": 18.5,
+          "fta": 25.7,
+          "ftPct": 72.1,
+          "orb": 13.5,
+          "drb": 27.9,
+          "trb": 41.4,
+          "tov": 4.9,
+          "pf": 18.1,
+          "efgPct": 50.6,
+          "tsPct": 55.3,
+          "tovPct": 6.1,
+          "orbPct": 33.0,
+          "ftr": 39.7,
+          "threePAr": 39.0,
+          "ortg": 123.1,
+          "drtg": 119.2,
+          "pace": 68.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.4228,
+          "wp2": 0.5772,
+          "ps1": 81.3,
+          "ps2": 84.0
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.4923,
+          "wp2": 0.5077,
+          "ps1": 81.5,
+          "ps2": 81.7
+        },
+        "Live Log5": {
+          "wp1": 0.3735,
+          "wp2": 0.6265,
+          "ps1": 80.7,
+          "ps2": 85.1
+        },
+        "Consensus Log5": {
+          "wp1": 0.4447,
+          "wp2": 0.5553,
+          "ps1": 80.8,
+          "ps2": 82.7
+        },
+        "Adj. Eff.": {
+          "wp1": 0.5231,
+          "wp2": 0.4769,
+          "ps1": 82.5,
+          "ps2": 81.7
+        },
+        "Base": {
+          "wp1": 0.4473,
+          "wp2": 0.5527,
+          "ps1": 84.7,
+          "ps2": 86.5
+        }
+      }
+    },
+    {
+      "t1": "middle tennessee",
+      "t2": "auburn",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 73.0,
+          "fgm": 26.0,
+          "fga": 68.0,
+          "fgPct": 38.2,
+          "twoPm": 16.0,
+          "twoPa": 38.9,
+          "twoPct": 41.3,
+          "tpm": 9.9,
+          "tpa": 29.1,
+          "threePct": 34.2,
+          "ftm": 11.0,
+          "fta": 15.6,
+          "ftPct": 70.9,
+          "orb": 13.6,
+          "drb": 26.3,
+          "trb": 40.0,
+          "tov": 6.4,
+          "pf": 18.2,
+          "efgPct": 45.5,
+          "tsPct": 48.7,
+          "tovPct": 7.9,
+          "orbPct": 30.4,
+          "ftr": 22.9,
+          "threePAr": 42.8,
+          "ortg": 107.0,
+          "drtg": 125.3,
+          "pace": 68.2
+        },
+        {
+          "pts": 85.4,
+          "fgm": 30.9,
+          "fga": 64.9,
+          "fgPct": 47.6,
+          "twoPm": 20.6,
+          "twoPa": 36.2,
+          "twoPct": 56.8,
+          "tpm": 10.4,
+          "tpa": 28.8,
+          "threePct": 36.0,
+          "ftm": 13.2,
+          "fta": 20.8,
+          "ftPct": 63.4,
+          "orb": 12.5,
+          "drb": 31.2,
+          "trb": 43.7,
+          "tov": 5.8,
+          "pf": 15.3,
+          "efgPct": 55.6,
+          "tsPct": 57.6,
+          "tovPct": 7.3,
+          "orbPct": 32.1,
+          "ftr": 32.0,
+          "threePAr": 44.3,
+          "ortg": 125.3,
+          "drtg": 107.0,
+          "pace": 68.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1851,
+          "wp2": 0.8149,
+          "ps1": 73.0,
+          "ps2": 85.4
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.1493,
+          "wp2": 0.8507,
+          "ps1": 72.3,
+          "ps2": 86.7
+        },
+        "Live Log5": {
+          "wp1": 0.1072,
+          "wp2": 0.8928,
+          "ps1": 69.9,
+          "ps2": 87.1
+        },
+        "Consensus Log5": {
+          "wp1": 0.0828,
+          "wp2": 0.9172,
+          "ps1": 69.2,
+          "ps2": 88.6
+        },
+        "Adj. Eff.": {
+          "wp1": 0.179,
+          "wp2": 0.821,
+          "ps1": 72.2,
+          "ps2": 84.9
+        },
+        "Base": {
+          "wp1": 0.1021,
+          "wp2": 0.8979,
+          "ps1": 72.5,
+          "ps2": 90.3
+        }
+      }
+    },
+    {
+      "t1": "uc san diego",
+      "t2": "saint thomas",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 81.9,
+          "fgm": 29.7,
+          "fga": 66.9,
+          "fgPct": 44.4,
+          "twoPm": 18.6,
+          "twoPa": 34.8,
+          "twoPct": 53.3,
+          "tpm": 11.2,
+          "tpa": 32.1,
+          "threePct": 34.8,
+          "ftm": 11.2,
+          "fta": 17.2,
+          "ftPct": 65.4,
+          "orb": 11.6,
+          "drb": 28.9,
+          "trb": 40.4,
+          "tov": 5.7,
+          "pf": 18.0,
+          "efgPct": 52.8,
+          "tsPct": 55.0,
+          "tovPct": 7.2,
+          "orbPct": 28.2,
+          "ftr": 25.7,
+          "threePAr": 48.0,
+          "ortg": 118.2,
+          "drtg": 123.6,
+          "pace": 69.3
+        },
+        {
+          "pts": 85.6,
+          "fgm": 29.1,
+          "fga": 65.0,
+          "fgPct": 44.7,
+          "twoPm": 16.5,
+          "twoPa": 29.2,
+          "twoPct": 56.6,
+          "tpm": 12.5,
+          "tpa": 35.8,
+          "threePct": 35.0,
+          "ftm": 14.9,
+          "fta": 20.0,
+          "ftPct": 74.8,
+          "orb": 10.3,
+          "drb": 29.4,
+          "trb": 39.7,
+          "tov": 5.1,
+          "pf": 16.3,
+          "efgPct": 54.3,
+          "tsPct": 58.0,
+          "tovPct": 6.5,
+          "orbPct": 26.3,
+          "ftr": 30.7,
+          "threePAr": 55.1,
+          "ortg": 123.6,
+          "drtg": 118.2,
+          "pace": 69.3
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.397,
+          "wp2": 0.603,
+          "ps1": 81.9,
+          "ps2": 85.6
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.4263,
+          "wp2": 0.5737,
+          "ps1": 81.4,
+          "ps2": 84.1
+        },
+        "Live Log5": {
+          "wp1": 0.355,
+          "wp2": 0.645,
+          "ps1": 82.7,
+          "ps2": 88.0
+        },
+        "Consensus Log5": {
+          "wp1": 0.381,
+          "wp2": 0.619,
+          "ps1": 82.2,
+          "ps2": 86.5
+        },
+        "Adj. Eff.": {
+          "wp1": 0.4858,
+          "wp2": 0.5142,
+          "ps1": 82.5,
+          "ps2": 83.0
+        },
+        "Base": {
+          "wp1": 0.3048,
+          "wp2": 0.6952,
+          "ps1": 82.9,
+          "ps2": 90.2
+        }
+      }
+    },
+    {
+      "t1": "morgan state",
+      "t2": "maryland",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 73.1,
+          "fgm": 23.2,
+          "fga": 60.0,
+          "fgPct": 38.7,
+          "twoPm": 16.9,
+          "twoPa": 38.8,
+          "twoPct": 43.6,
+          "tpm": 6.3,
+          "tpa": 21.2,
+          "threePct": 29.7,
+          "ftm": 20.3,
+          "fta": 28.0,
+          "ftPct": 72.6,
+          "orb": 11.1,
+          "drb": 25.7,
+          "trb": 36.8,
+          "tov": 7.8,
+          "pf": 23.4,
+          "efgPct": 43.9,
+          "tsPct": 50.5,
+          "tovPct": 9.7,
+          "orbPct": 26.8,
+          "ftr": 46.7,
+          "threePAr": 35.3,
+          "ortg": 104.2,
+          "drtg": 127.6,
+          "pace": 70.1
+        },
+        {
+          "pts": 89.5,
+          "fgm": 29.2,
+          "fga": 62.8,
+          "fgPct": 46.6,
+          "twoPm": 19.9,
+          "twoPa": 36.5,
+          "twoPct": 54.7,
+          "tpm": 9.3,
+          "tpa": 26.3,
+          "threePct": 35.4,
+          "ftm": 21.7,
+          "fta": 31.0,
+          "ftPct": 69.9,
+          "orb": 13.5,
+          "drb": 30.3,
+          "trb": 43.8,
+          "tov": 6.1,
+          "pf": 21.4,
+          "efgPct": 54.0,
+          "tsPct": 58.6,
+          "tovPct": 7.4,
+          "orbPct": 34.4,
+          "ftr": 49.4,
+          "threePAr": 41.9,
+          "ortg": 127.6,
+          "drtg": 104.2,
+          "pace": 70.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1123,
+          "wp2": 0.8877,
+          "ps1": 73.1,
+          "ps2": 89.5
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.1044,
+          "wp2": 0.8956,
+          "ps1": 72.9,
+          "ps2": 90.0
+        },
+        "Live Log5": {
+          "wp1": 0.093,
+          "wp2": 0.907,
+          "ps1": 70.4,
+          "ps2": 88.1
+        },
+        "Consensus Log5": {
+          "wp1": 0.0849,
+          "wp2": 0.9151,
+          "ps1": 70.2,
+          "ps2": 88.5
+        },
+        "Adj. Eff.": {
+          "wp1": 0.0905,
+          "wp2": 0.9095,
+          "ps1": 71.4,
+          "ps2": 89.7
+        },
+        "Base": {
+          "wp1": 0.1169,
+          "wp2": 0.8831,
+          "ps1": 73.0,
+          "ps2": 89.5
+        }
+      }
+    },
+    {
+      "t1": "florida a&m",
+      "t2": "saint louis",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 68.7,
+          "fgm": 23.7,
+          "fga": 63.5,
+          "fgPct": 37.3,
+          "twoPm": 15.1,
+          "twoPa": 35.8,
+          "twoPct": 42.3,
+          "tpm": 8.6,
+          "tpa": 27.7,
+          "threePct": 30.8,
+          "ftm": 12.8,
+          "fta": 23.9,
+          "ftPct": 53.4,
+          "orb": 11.4,
+          "drb": 26.5,
+          "trb": 37.9,
+          "tov": 8.3,
+          "pf": 17.7,
+          "efgPct": 44.0,
+          "tsPct": 46.4,
+          "tovPct": 10.0,
+          "orbPct": 24.5,
+          "ftr": 37.6,
+          "threePAr": 43.7,
+          "ortg": 95.4,
+          "drtg": 130.8,
+          "pace": 72.1
+        },
+        {
+          "pts": 94.2,
+          "fgm": 33.8,
+          "fga": 68.4,
+          "fgPct": 49.4,
+          "twoPm": 21.2,
+          "twoPa": 35.3,
+          "twoPct": 60.0,
+          "tpm": 12.6,
+          "tpa": 33.1,
+          "threePct": 38.0,
+          "ftm": 14.1,
+          "fta": 19.9,
+          "ftPct": 71.1,
+          "orb": 11.7,
+          "drb": 35.2,
+          "trb": 46.9,
+          "tov": 6.1,
+          "pf": 19.9,
+          "efgPct": 58.5,
+          "tsPct": 61.1,
+          "tovPct": 7.3,
+          "orbPct": 30.7,
+          "ftr": 29.0,
+          "threePAr": 48.3,
+          "ortg": 130.8,
+          "drtg": 95.4,
+          "pace": 72.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.0351,
+          "wp2": 0.9649,
+          "ps1": 68.7,
+          "ps2": 94.2
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0497,
+          "wp2": 0.9503,
+          "ps1": 69.7,
+          "ps2": 93.0
+        },
+        "Live Log5": {
+          "wp1": 0.0065,
+          "wp2": 0.9935,
+          "ps1": 62.9,
+          "ps2": 97.9
+        },
+        "Consensus Log5": {
+          "wp1": 0.0094,
+          "wp2": 0.9906,
+          "ps1": 63.7,
+          "ps2": 96.6
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1249,
+          "wp2": 0.8751,
+          "ps1": 72.6,
+          "ps2": 88.8
+        },
+        "Base": {
+          "wp1": 0.0028,
+          "wp2": 0.9972,
+          "ps1": 64.4,
+          "ps2": 103.7
+        }
+      }
+    },
+    {
+      "t1": "mount saint mary's",
+      "t2": "creighton",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 70.7,
+          "fgm": 25.4,
+          "fga": 66.1,
+          "fgPct": 38.4,
+          "twoPm": 17.8,
+          "twoPa": 39.1,
+          "twoPct": 45.4,
+          "tpm": 7.6,
+          "tpa": 26.9,
+          "threePct": 28.3,
+          "ftm": 12.3,
+          "fta": 19.1,
+          "ftPct": 64.6,
+          "orb": 13.5,
+          "drb": 27.0,
+          "trb": 40.5,
+          "tov": 8.3,
+          "pf": 19.2,
+          "efgPct": 44.2,
+          "tsPct": 47.5,
+          "tovPct": 10.0,
+          "orbPct": 30.0,
+          "ftr": 28.9,
+          "threePAr": 40.7,
+          "ortg": 100.9,
+          "drtg": 129.2,
+          "pace": 70.1
+        },
+        {
+          "pts": 90.6,
+          "fgm": 30.8,
+          "fga": 65.9,
+          "fgPct": 46.7,
+          "twoPm": 17.8,
+          "twoPa": 33.0,
+          "twoPct": 54.1,
+          "tpm": 13.0,
+          "tpa": 32.9,
+          "threePct": 39.4,
+          "ftm": 16.1,
+          "fta": 22.5,
+          "ftPct": 71.5,
+          "orb": 12.1,
+          "drb": 31.4,
+          "trb": 43.5,
+          "tov": 5.7,
+          "pf": 17.4,
+          "efgPct": 56.6,
+          "tsPct": 59.8,
+          "tovPct": 7.0,
+          "orbPct": 30.8,
+          "ftr": 34.1,
+          "threePAr": 50.0,
+          "ortg": 129.2,
+          "drtg": 100.9,
+          "pace": 70.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.0776,
+          "wp2": 0.9224,
+          "ps1": 70.7,
+          "ps2": 90.6
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0758,
+          "wp2": 0.9242,
+          "ps1": 71.1,
+          "ps2": 91.3
+        },
+        "Live Log5": {
+          "wp1": 0.0397,
+          "wp2": 0.9603,
+          "ps1": 66.4,
+          "ps2": 91.0
+        },
+        "Consensus Log5": {
+          "wp1": 0.0369,
+          "wp2": 0.9631,
+          "ps1": 66.6,
+          "ps2": 91.7
+        },
+        "Adj. Eff.": {
+          "wp1": 0.0922,
+          "wp2": 0.9078,
+          "ps1": 71.9,
+          "ps2": 90.7
+        },
+        "Base": {
+          "wp1": 0.0407,
+          "wp2": 0.9593,
+          "ps1": 69.5,
+          "ps2": 94.4
+        }
+      }
+    },
+    {
+      "t1": "pacific",
+      "t2": "new mexico state",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 76.8,
+          "fgm": 25.4,
+          "fga": 65.3,
+          "fgPct": 39.0,
+          "twoPm": 16.4,
+          "twoPa": 37.7,
+          "twoPct": 43.7,
+          "tpm": 9.0,
+          "tpa": 27.6,
+          "threePct": 32.6,
+          "ftm": 17.0,
+          "fta": 23.8,
+          "ftPct": 71.1,
+          "orb": 16.0,
+          "drb": 29.6,
+          "trb": 45.6,
+          "tov": 6.5,
+          "pf": 17.8,
+          "efgPct": 45.9,
+          "tsPct": 50.7,
+          "tovPct": 7.9,
+          "orbPct": 36.2,
+          "ftr": 36.5,
+          "threePAr": 42.3,
+          "ortg": 114.3,
+          "drtg": 111.3,
+          "pace": 67.2
+        },
+        {
+          "pts": 74.9,
+          "fgm": 24.8,
+          "fga": 62.5,
+          "fgPct": 39.6,
+          "twoPm": 15.2,
+          "twoPa": 32.8,
+          "twoPct": 46.3,
+          "tpm": 9.5,
+          "tpa": 29.6,
+          "threePct": 32.2,
+          "ftm": 15.8,
+          "fta": 20.3,
+          "ftPct": 78.0,
+          "orb": 10.9,
+          "drb": 28.1,
+          "trb": 39.0,
+          "tov": 6.1,
+          "pf": 19.6,
+          "efgPct": 47.3,
+          "tsPct": 52.5,
+          "tovPct": 7.9,
+          "orbPct": 26.9,
+          "ftr": 32.4,
+          "threePAr": 47.4,
+          "ortg": 111.3,
+          "drtg": 114.3,
+          "pace": 67.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.5558,
+          "wp2": 0.4442,
+          "ps1": 76.8,
+          "ps2": 74.9
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.5414,
+          "wp2": 0.4586,
+          "ps1": 77.0,
+          "ps2": 75.6
+        },
+        "Live Log5": {
+          "wp1": 0.7361,
+          "wp2": 0.2639,
+          "ps1": 77.3,
+          "ps2": 68.6
+        },
+        "Consensus Log5": {
+          "wp1": 0.7203,
+          "wp2": 0.2797,
+          "ps1": 77.3,
+          "ps2": 69.2
+        },
+        "Adj. Eff.": {
+          "wp1": 0.3566,
+          "wp2": 0.6434,
+          "ps1": 72.8,
+          "ps2": 77.9
+        },
+        "Base": {
+          "wp1": 0.8023,
+          "wp2": 0.1977,
+          "ps1": 81.8,
+          "ps2": 70.1
+        }
+      }
+    },
+    {
+      "t1": "sam houston state",
+      "t2": "omaha",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 82.0,
+          "fgm": 28.6,
+          "fga": 64.9,
+          "fgPct": 44.1,
+          "twoPm": 18.5,
+          "twoPa": 35.5,
+          "twoPct": 52.3,
+          "tpm": 10.1,
+          "tpa": 29.5,
+          "threePct": 34.3,
+          "ftm": 14.7,
+          "fta": 21.5,
+          "ftPct": 68.3,
+          "orb": 11.8,
+          "drb": 30.7,
+          "trb": 42.5,
+          "tov": 7.0,
+          "pf": 18.0,
+          "efgPct": 51.9,
+          "tsPct": 55.2,
+          "tovPct": 8.5,
+          "orbPct": 29.2,
+          "ftr": 33.1,
+          "threePAr": 45.4,
+          "ortg": 116.8,
+          "drtg": 111.1,
+          "pace": 70.3
+        },
+        {
+          "pts": 78.1,
+          "fgm": 26.9,
+          "fga": 65.4,
+          "fgPct": 41.1,
+          "twoPm": 16.8,
+          "twoPa": 34.1,
+          "twoPct": 49.3,
+          "tpm": 10.0,
+          "tpa": 31.3,
+          "threePct": 32.1,
+          "ftm": 14.3,
+          "fta": 20.4,
+          "ftPct": 70.0,
+          "orb": 11.7,
+          "drb": 28.7,
+          "trb": 40.4,
+          "tov": 6.9,
+          "pf": 18.8,
+          "efgPct": 48.7,
+          "tsPct": 52.5,
+          "tovPct": 8.4,
+          "orbPct": 27.7,
+          "ftr": 31.2,
+          "threePAr": 47.8,
+          "ortg": 111.1,
+          "drtg": 116.8,
+          "pace": 70.3
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.6103,
+          "wp2": 0.3897,
+          "ps1": 82.0,
+          "ps2": 78.1
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.6081,
+          "wp2": 0.3919,
+          "ps1": 82.0,
+          "ps2": 78.2
+        },
+        "Live Log5": {
+          "wp1": 0.6702,
+          "wp2": 0.3298,
+          "ps1": 80.9,
+          "ps2": 74.7
+        },
+        "Consensus Log5": {
+          "wp1": 0.6665,
+          "wp2": 0.3335,
+          "ps1": 80.9,
+          "ps2": 74.8
+        },
+        "Adj. Eff.": {
+          "wp1": 0.5818,
+          "wp2": 0.4182,
+          "ps1": 83.2,
+          "ps2": 80.2
+        },
+        "Base": {
+          "wp1": 0.7596,
+          "wp2": 0.2404,
+          "ps1": 87.9,
+          "ps2": 77.8
+        }
+      }
+    },
+    {
+      "t1": "gardner-webb",
+      "t2": "wake forest",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 73.1,
+          "fgm": 24.2,
+          "fga": 63.3,
+          "fgPct": 38.3,
+          "twoPm": 16.1,
+          "twoPa": 35.8,
+          "twoPct": 45.1,
+          "tpm": 8.1,
+          "tpa": 27.4,
+          "threePct": 29.5,
+          "ftm": 16.6,
+          "fta": 25.3,
+          "ftPct": 65.7,
+          "orb": 14.3,
+          "drb": 24.0,
+          "trb": 38.2,
+          "tov": 7.9,
+          "pf": 23.8,
+          "efgPct": 44.7,
+          "tsPct": 49.2,
+          "tovPct": 9.6,
+          "orbPct": 32.2,
+          "ftr": 39.9,
+          "threePAr": 43.4,
+          "ortg": 105.8,
+          "drtg": 130.7,
+          "pace": 69.1
+        },
+        {
+          "pts": 90.3,
+          "fgm": 29.0,
+          "fga": 56.8,
+          "fgPct": 51.2,
+          "twoPm": 20.0,
+          "twoPa": 33.3,
+          "twoPct": 60.1,
+          "tpm": 9.0,
+          "tpa": 23.5,
+          "threePct": 38.4,
+          "ftm": 23.2,
+          "fta": 32.1,
+          "ftPct": 72.5,
+          "orb": 9.1,
+          "drb": 30.1,
+          "trb": 39.2,
+          "tov": 6.4,
+          "pf": 20.6,
+          "efgPct": 59.1,
+          "tsPct": 63.7,
+          "tovPct": 8.3,
+          "orbPct": 27.6,
+          "ftr": 56.5,
+          "threePAr": 41.4,
+          "ortg": 130.7,
+          "drtg": 105.8,
+          "pace": 69.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1019,
+          "wp2": 0.8981,
+          "ps1": 73.1,
+          "ps2": 90.3
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0599,
+          "wp2": 0.9401,
+          "ps1": 70.9,
+          "ps2": 91.9
+        },
+        "Live Log5": {
+          "wp1": 0.0501,
+          "wp2": 0.9499,
+          "ps1": 70.5,
+          "ps2": 92.5
+        },
+        "Consensus Log5": {
+          "wp1": 0.0284,
+          "wp2": 0.9716,
+          "ps1": 68.4,
+          "ps2": 93.9
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1042,
+          "wp2": 0.8958,
+          "ps1": 71.3,
+          "ps2": 88.6
+        },
+        "Base": {
+          "wp1": 0.0565,
+          "wp2": 0.9435,
+          "ps1": 71.1,
+          "ps2": 92.9
+        }
+      }
+    },
+    {
+      "t1": "weber state",
+      "t2": "byu",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 75.7,
+          "fgm": 29.0,
+          "fga": 68.7,
+          "fgPct": 42.3,
+          "twoPm": 19.6,
+          "twoPa": 39.1,
+          "twoPct": 50.1,
+          "tpm": 9.5,
+          "tpa": 29.6,
+          "threePct": 32.0,
+          "ftm": 8.1,
+          "fta": 11.9,
+          "ftPct": 68.0,
+          "orb": 9.1,
+          "drb": 26.8,
+          "trb": 36.0,
+          "tov": 7.0,
+          "pf": 18.0,
+          "efgPct": 49.2,
+          "tsPct": 51.2,
+          "tovPct": 8.6,
+          "orbPct": 21.7,
+          "ftr": 17.3,
+          "threePAr": 43.1,
+          "ortg": 104.9,
+          "drtg": 130.0,
+          "pace": 72.1
+        },
+        {
+          "pts": 93.7,
+          "fgm": 33.5,
+          "fga": 69.6,
+          "fgPct": 48.1,
+          "twoPm": 21.2,
+          "twoPa": 34.1,
+          "twoPct": 62.2,
+          "tpm": 12.3,
+          "tpa": 35.5,
+          "threePct": 34.7,
+          "ftm": 14.4,
+          "fta": 20.1,
+          "ftPct": 71.8,
+          "orb": 12.9,
+          "drb": 32.9,
+          "trb": 45.8,
+          "tov": 6.0,
+          "pf": 13.2,
+          "efgPct": 57.0,
+          "tsPct": 59.8,
+          "tovPct": 7.1,
+          "orbPct": 32.4,
+          "ftr": 28.9,
+          "threePAr": 51.0,
+          "ortg": 130.0,
+          "drtg": 104.9,
+          "pace": 72.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1026,
+          "wp2": 0.8974,
+          "ps1": 75.7,
+          "ps2": 93.7
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0703,
+          "wp2": 0.9297,
+          "ps1": 74.3,
+          "ps2": 95.3
+        },
+        "Live Log5": {
+          "wp1": 0.0486,
+          "wp2": 0.9514,
+          "ps1": 72.7,
+          "ps2": 96.4
+        },
+        "Consensus Log5": {
+          "wp1": 0.0313,
+          "wp2": 0.9687,
+          "ps1": 71.5,
+          "ps2": 98.1
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1153,
+          "wp2": 0.8847,
+          "ps1": 77.9,
+          "ps2": 95.0
+        },
+        "Base": {
+          "wp1": 0.0233,
+          "wp2": 0.9767,
+          "ps1": 74.5,
+          "ps2": 103.5
+        }
+      }
+    },
+    {
+      "t1": "cal poly",
+      "t2": "colorado",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 76.9,
+          "fgm": 27.1,
+          "fga": 63.5,
+          "fgPct": 42.7,
+          "twoPm": 16.8,
+          "twoPa": 32.9,
+          "twoPct": 51.1,
+          "tpm": 10.3,
+          "tpa": 30.6,
+          "threePct": 33.6,
+          "ftm": 12.4,
+          "fta": 19.2,
+          "ftPct": 64.8,
+          "orb": 10.3,
+          "drb": 28.2,
+          "trb": 38.5,
+          "tov": 8.8,
+          "pf": 18.3,
+          "efgPct": 50.8,
+          "tsPct": 53.4,
+          "tovPct": 10.9,
+          "orbPct": 25.3,
+          "ftr": 30.2,
+          "threePAr": 48.2,
+          "ortg": 108.0,
+          "drtg": 124.2,
+          "pace": 71.2
+        },
+        {
+          "pts": 88.4,
+          "fgm": 30.3,
+          "fga": 66.3,
+          "fgPct": 45.8,
+          "twoPm": 18.6,
+          "twoPa": 33.9,
+          "twoPct": 54.8,
+          "tpm": 11.8,
+          "tpa": 32.4,
+          "threePct": 36.3,
+          "ftm": 16.0,
+          "fta": 20.9,
+          "ftPct": 76.3,
+          "orb": 10.8,
+          "drb": 30.4,
+          "trb": 41.2,
+          "tov": 6.0,
+          "pf": 17.7,
+          "efgPct": 54.7,
+          "tsPct": 58.6,
+          "tovPct": 7.3,
+          "orbPct": 27.8,
+          "ftr": 31.6,
+          "threePAr": 48.8,
+          "ortg": 124.2,
+          "drtg": 108.0,
+          "pace": 71.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.2099,
+          "wp2": 0.7901,
+          "ps1": 76.9,
+          "ps2": 88.4
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.2389,
+          "wp2": 0.7611,
+          "ps1": 77.6,
+          "ps2": 87.7
+        },
+        "Live Log5": {
+          "wp1": 0.159,
+          "wp2": 0.841,
+          "ps1": 73.7,
+          "ps2": 88.1
+        },
+        "Consensus Log5": {
+          "wp1": 0.18,
+          "wp2": 0.82,
+          "ps1": 74.3,
+          "ps2": 87.4
+        },
+        "Adj. Eff.": {
+          "wp1": 0.3092,
+          "wp2": 0.6908,
+          "ps1": 78.5,
+          "ps2": 85.6
+        },
+        "Base": {
+          "wp1": 0.1567,
+          "wp2": 0.8433,
+          "ps1": 74.2,
+          "ps2": 88.6
+        }
+      }
+    },
+    {
+      "t1": "clemson",
+      "t2": "south carolina",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 71.4,
+          "fgm": 24.2,
+          "fga": 59.4,
+          "fgPct": 40.6,
+          "twoPm": 16.7,
+          "twoPa": 33.5,
+          "twoPct": 50.0,
+          "tpm": 7.4,
+          "tpa": 25.9,
+          "threePct": 28.6,
+          "ftm": 15.7,
+          "fta": 21.3,
+          "ftPct": 73.8,
+          "orb": 9.4,
+          "drb": 26.1,
+          "trb": 35.5,
+          "tov": 6.0,
+          "pf": 19.2,
+          "efgPct": 46.9,
+          "tsPct": 51.9,
+          "tovPct": 8.1,
+          "orbPct": 24.1,
+          "ftr": 35.8,
+          "threePAr": 43.6,
+          "ortg": 107.8,
+          "drtg": 120.7,
+          "pace": 66.2
+        },
+        {
+          "pts": 79.9,
+          "fgm": 26.1,
+          "fga": 57.8,
+          "fgPct": 45.2,
+          "twoPm": 16.6,
+          "twoPa": 32.6,
+          "twoPct": 50.8,
+          "tpm": 9.5,
+          "tpa": 25.1,
+          "threePct": 38.0,
+          "ftm": 18.1,
+          "fta": 23.4,
+          "ftPct": 77.4,
+          "orb": 8.8,
+          "drb": 29.4,
+          "trb": 38.3,
+          "tov": 6.3,
+          "pf": 18.4,
+          "efgPct": 53.5,
+          "tsPct": 58.7,
+          "tovPct": 8.4,
+          "orbPct": 25.3,
+          "ftr": 40.6,
+          "threePAr": 43.5,
+          "ortg": 120.7,
+          "drtg": 107.8,
+          "pace": 66.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.2647,
+          "wp2": 0.7353,
+          "ps1": 71.4,
+          "ps2": 79.9
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.2596,
+          "wp2": 0.7404,
+          "ps1": 71.5,
+          "ps2": 80.2
+        },
+        "Live Log5": {
+          "wp1": 0.1931,
+          "wp2": 0.8069,
+          "ps1": 67.8,
+          "ps2": 79.4
+        },
+        "Consensus Log5": {
+          "wp1": 0.1915,
+          "wp2": 0.8085,
+          "ps1": 67.9,
+          "ps2": 79.7
+        },
+        "Adj. Eff.": {
+          "wp1": 0.3291,
+          "wp2": 0.6709,
+          "ps1": 73.6,
+          "ps2": 79.7
+        },
+        "Base": {
+          "wp1": 0.2721,
+          "wp2": 0.7279,
+          "ps1": 71.8,
+          "ps2": 80.1
+        }
+      }
+    },
+    {
+      "t1": "mercer",
+      "t2": "new mexico",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 77.4,
+          "fgm": 26.8,
+          "fga": 69.3,
+          "fgPct": 38.7,
+          "twoPm": 17.2,
+          "twoPa": 38.3,
+          "twoPct": 45.0,
+          "tpm": 9.6,
+          "tpa": 31.0,
+          "threePct": 30.8,
+          "ftm": 14.3,
+          "fta": 20.1,
+          "ftPct": 71.0,
+          "orb": 13.9,
+          "drb": 28.0,
+          "trb": 41.9,
+          "tov": 6.3,
+          "pf": 21.1,
+          "efgPct": 45.6,
+          "tsPct": 49.5,
+          "tovPct": 7.5,
+          "orbPct": 30.2,
+          "ftr": 29.0,
+          "threePAr": 44.7,
+          "ortg": 108.7,
+          "drtg": 123.9,
+          "pace": 71.2
+        },
+        {
+          "pts": 88.2,
+          "fgm": 29.6,
+          "fga": 64.9,
+          "fgPct": 45.5,
+          "twoPm": 19.9,
+          "twoPa": 35.1,
+          "twoPct": 56.8,
+          "tpm": 9.7,
+          "tpa": 29.9,
+          "threePct": 32.3,
+          "ftm": 19.4,
+          "fta": 27.0,
+          "ftPct": 72.0,
+          "orb": 12.0,
+          "drb": 32.2,
+          "trb": 44.2,
+          "tov": 5.6,
+          "pf": 17.6,
+          "efgPct": 53.0,
+          "tsPct": 57.4,
+          "tovPct": 6.8,
+          "orbPct": 30.1,
+          "ftr": 41.5,
+          "threePAr": 46.0,
+          "ortg": 123.9,
+          "drtg": 108.7,
+          "pace": 71.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.2199,
+          "wp2": 0.7801,
+          "ps1": 77.4,
+          "ps2": 88.2
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.2018,
+          "wp2": 0.7982,
+          "ps1": 76.7,
+          "ps2": 88.4
+        },
+        "Live Log5": {
+          "wp1": 0.161,
+          "wp2": 0.839,
+          "ps1": 75.0,
+          "ps2": 88.9
+        },
+        "Consensus Log5": {
+          "wp1": 0.1459,
+          "wp2": 0.8541,
+          "ps1": 74.3,
+          "ps2": 89.1
+        },
+        "Adj. Eff.": {
+          "wp1": 0.2376,
+          "wp2": 0.7624,
+          "ps1": 77.6,
+          "ps2": 87.7
+        },
+        "Base": {
+          "wp1": 0.1552,
+          "wp2": 0.8448,
+          "ps1": 79.1,
+          "ps2": 93.6
+        }
+      }
+    },
+    {
+      "t1": "austin peay",
+      "t2": "seattle university",
+      "s1": null,
+      "s2": null,
+      "proj_stats": [
+        {
+          "pts": 72.1,
+          "fgm": 24.5,
+          "fga": 61.0,
+          "fgPct": 40.1,
+          "twoPm": 19.1,
+          "twoPa": 39.2,
+          "twoPct": 48.7,
+          "tpm": 5.4,
+          "tpa": 21.8,
+          "threePct": 24.7,
+          "ftm": 17.8,
+          "fta": 25.2,
+          "ftPct": 70.7,
+          "orb": 10.3,
+          "drb": 26.9,
+          "trb": 37.2,
+          "tov": 7.5,
+          "pf": 21.8,
+          "efgPct": 44.5,
+          "tsPct": 50.0,
+          "tovPct": 9.4,
+          "orbPct": 25.0,
+          "ftr": 41.2,
+          "threePAr": 35.7,
+          "ortg": 102.8,
+          "drtg": 120.2,
+          "pace": 70.2
+        },
+        {
+          "pts": 84.4,
+          "fgm": 27.8,
+          "fga": 63.0,
+          "fgPct": 44.2,
+          "twoPm": 19.2,
+          "twoPa": 36.9,
+          "twoPct": 52.0,
+          "tpm": 8.7,
+          "tpa": 26.2,
+          "threePct": 33.1,
+          "ftm": 20.0,
+          "fta": 28.0,
+          "ftPct": 71.4,
+          "orb": 13.2,
+          "drb": 30.8,
+          "trb": 44.0,
+          "tov": 7.0,
+          "pf": 20.0,
+          "efgPct": 51.1,
+          "tsPct": 56.0,
+          "tovPct": 8.5,
+          "orbPct": 32.8,
+          "ftr": 44.4,
+          "threePAr": 41.5,
+          "ortg": 120.2,
+          "drtg": 102.8,
+          "pace": 70.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1813,
+          "wp2": 0.8187,
+          "ps1": 72.1,
+          "ps2": 84.4
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.1502,
+          "wp2": 0.8498,
+          "ps1": 72.1,
+          "ps2": 85.9
+        },
+        "Live Log5": {
+          "wp1": 0.1219,
+          "wp2": 0.8781,
+          "ps1": 67.2,
+          "ps2": 82.7
+        },
+        "Consensus Log5": {
+          "wp1": 0.0989,
+          "wp2": 0.9011,
+          "ps1": 67.2,
+          "ps2": 84.2
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1967,
+          "wp2": 0.8033,
+          "ps1": 74.0,
+          "ps2": 85.8
+        },
+        "Base": {
+          "wp1": 0.1451,
+          "wp2": 0.8549,
+          "ps1": 73.5,
+          "ps2": 88.4
+        }
+      }
+    }
+  ]
+}
