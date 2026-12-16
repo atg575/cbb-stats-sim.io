@@ -3948,8 +3948,8 @@
     {
       "t1": "austin peay",
       "t2": "seattle university",
-      "s1": null,
-      "s2": null,
+      "s1": 61,
+      "s2": 81,
       "proj_stats": [
         {
           "pts": 72.1,
@@ -4015,37 +4015,49 @@
           "wp1": 0.1813,
           "wp2": 0.8187,
           "ps1": 72.1,
-          "ps2": 84.4
+          "ps2": 84.4,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.1502,
           "wp2": 0.8498,
           "ps1": 72.1,
-          "ps2": 85.9
+          "ps2": 85.9,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.1219,
           "wp2": 0.8781,
           "ps1": 67.2,
-          "ps2": 82.7
+          "ps2": 82.7,
+          "acc": "ALL",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.0989,
           "wp2": 0.9011,
           "ps1": 67.2,
-          "ps2": 84.2
+          "ps2": 84.2,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.1967,
           "wp2": 0.8033,
           "ps1": 74.0,
-          "ps2": 85.8
+          "ps2": 85.8,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.1451,
           "wp2": 0.8549,
           "ps1": 73.5,
-          "ps2": 88.4
+          "ps2": 88.4,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         }
       }
     }
