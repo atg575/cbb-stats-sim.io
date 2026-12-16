@@ -1052,6 +1052,7 @@
             ts: isNaN(ts) ? null : ts,
             timeLabel,
             channel: extractEspnChannels(comp),
+            watchUrl: window.CbbTv ? window.CbbTv.extractWatchUrl(ev, comp) : '',
             statusDetail: detail,
             isLive: state === 'in',
             isFinal: state === 'post',
@@ -1165,7 +1166,8 @@
         completed: g.completed,
         espnEventId: g.timeInfo?.eventId || '',
         timeLabel: g.timeInfo?.timeLabel || '',
-        channel: g.timeInfo?.channel || g.tv || ''
+        channel: g.timeInfo?.channel || g.tv || '',
+        watchUrl: g.timeInfo?.watchUrl || ''
       });
     }
 
@@ -1229,7 +1231,8 @@
             : `<a onclick="event.stopPropagation()" href="${simHref}" class="text-[10.5px] font-mono font-bold text-orange-400 hover:underline">Sim →</a>`;
 
       const tvChannel = g.timeInfo?.channel || g.tv || '';
-      const tvPill = window.CbbTv ? window.CbbTv.renderBadges(tvChannel, { max: 1 }) : '';
+      const tvOpts = { max: 1, eventId: g.timeInfo?.eventId || '', watchUrl: g.timeInfo?.watchUrl || '' };
+      const tvPill = window.CbbTv ? window.CbbTv.renderBadges(tvChannel, tvOpts) : '';
 
       return `
         <article onclick="openScheduleGameDossier('${cardKey}')" class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex flex-col justify-between space-y-2.5 cursor-pointer hover:border-orange-500/60 transition">
@@ -1626,6 +1629,7 @@
               ts: isNaN(ts) ? null : ts,
               timeLabel,
               channel: extractEspnChannels(comp),
+              watchUrl: window.CbbTv ? window.CbbTv.extractWatchUrl(ev, comp) : '',
               statusDetail: st.shortDetail || st.description || '',
               isLive: state === 'in',
               isFinal: state === 'post',
@@ -1722,7 +1726,8 @@
       const projOpp = mPrimary ? (t1IsSelf ? mPrimary[3] : mPrimary[2]) : null;
 
       const tvChannel = g.timeInfo?.channel || g.tv || '';
-      const tvBadge = window.CbbTv ? window.CbbTv.renderBadges(tvChannel, { height: 10 }) : '';
+      const tvOpts = { max: 1, eventId: g.timeInfo?.eventId || '', watchUrl: g.timeInfo?.watchUrl || '' };
+      const tvBadge = window.CbbTv ? window.CbbTv.renderBadges(tvChannel, tvOpts) : '';
 
       let scoreHtml = '';
       if (g.completed && typeof g.selfScore === 'number' && typeof g.oppScore === 'number') {

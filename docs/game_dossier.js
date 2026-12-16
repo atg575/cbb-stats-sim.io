@@ -506,6 +506,7 @@
           ts: isNaN(ts) ? null : ts,
           timeLabel,
           channel: extractEspnChannels(comp),
+          watchUrl: window.CbbTv ? window.CbbTv.extractWatchUrl(ev, comp) : '',
           statusDetail: st.shortDetail || st.description || '',
           isLive: st.state === 'in',
           isFinal: st.state === 'post'
@@ -840,6 +841,7 @@
     return {
       s1, s2, isFinal, isLive,
       channel: extractEspnChannels(comp) || game.channel || game.tv || '',
+      watchUrl: (window.CbbTv ? window.CbbTv.extractWatchUrl(summary.header, comp) : '') || game.watchUrl || '',
       statusDetail: stType.shortDetail || stType.description || '',
       venue: [venue, [city, state].filter(Boolean).join(', ')].filter(Boolean).join(' • '),
       attendance,
@@ -1581,7 +1583,12 @@
     if (metaEl) {
       const statusTxt = isFinal ? 'FINAL' : (isLive ? `● LIVE ${parsed?.statusDetail || ''}` : (game.timeLabel || parsed?.statusDetail || 'SCHEDULED'));
       const tvChannel = parsed?.channel || game.channel || game.tv || '';
-      const tvBadge = (tvChannel && window.CbbTv) ? window.CbbTv.renderBadges(tvChannel, { height: 11 }) : esc(tvChannel);
+      const tvBadge = (tvChannel && window.CbbTv)
+        ? window.CbbTv.renderBadges(tvChannel, {
+            eventId: game.espnEventId || '',
+            watchUrl: parsed?.watchUrl || game.watchUrl || ''
+          })
+        : esc(tvChannel);
       metaEl.innerHTML = `<span class="inline-flex items-center gap-1.5">${esc(formatPrettyDate(game.d))} • ${esc(statusTxt)}${tvBadge ? ` • ${tvBadge}` : ''}</span>`;
     }
 
@@ -1926,7 +1933,9 @@ function extractEspnChannels(comp) {
     renderModalContent();
 
     const espnInfo = await resolveEspnEvent(game);
+    if (espnInfo?.eventId && !game.espnEventId) game.espnEventId = espnInfo.eventId;
     if (espnInfo?.channel && !game.channel) game.channel = espnInfo.channel;
+    if (espnInfo?.watchUrl && !game.watchUrl) game.watchUrl = espnInfo.watchUrl;
     if (espnInfo?.timeLabel && !game.timeLabel) game.timeLabel = espnInfo.timeLabel;
     const summary = espnInfo?.eventId ? await fetchEspnSummary(espnInfo.eventId) : null;
     const parsed = parseSummaryPayload(summary, game);

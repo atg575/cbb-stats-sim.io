@@ -330,11 +330,50 @@ window.addEventListener('resize', syncHeaderHeightVar);
   playArrivalPageTurn();
 })();
 
-// Shared TV / Streaming Channel Extractor & Text Pill Renderer
+// Shared TV / Streaming Channel Extractor & Clickable Badge Renderer
 (() => {
   const esc = (s) => String(s ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  const ESPN_FAMILY = new Set([
+    'espn', 'espn2', 'espnu', 'espnews', 'espn+', 'espn3',
+    'accn', 'acc network', 'accnx', 'secn', 'sec network', 'secn+', 'abc'
+  ]);
+
+  // Verified live / CBB streaming hubs for non-ESPN broadcasters
+  const NETWORK_HUB_URLS = {
+    'fox':                   'https://www.foxsports.com/live',
+    'fs1':                   'https://www.foxsports.com/live',
+    'fs2':                   'https://www.foxsports.com/live',
+    'btn':                   'https://www.foxsports.com/live',
+    'big ten network':       'https://www.foxsports.com/live',
+    'b1g+':                  'https://www.bigtenplus.com/en-int/page/m-basketball',
+    'cbs':                   'https://www.paramountplus.com/shows/ncaa-basketball-on-cbs/',
+    'paramount+':            'https://www.paramountplus.com/shows/ncaa-basketball-on-cbs/',
+    'cbssn':                 'https://www.cbssports.com/cbs-sports-network/',
+    'cbs sports network':    'https://www.cbssports.com/cbs-sports-network/',
+    'nbc':                   'https://www.peacocktv.com/sports/college-basketball',
+    'peacock':               'https://www.peacocktv.com/sports/college-basketball',
+    'usa':                   'https://www.usanetwork.com/live',
+    'usa net':               'https://www.usanetwork.com/live',
+    'tnt':                   'https://www.tntdrama.com/watchtnt',
+    'tbs':                   'https://www.tbs.com/watchtbs',
+    'trutv':                 'https://www.trutv.com/watchtrutv',
+    'the cw':                'https://www.cwtv.com/sports/',
+    'cw':                    'https://www.cwtv.com/sports/',
+    'cw network':            'https://www.cwtv.com/sports/',
+    'summit league network': 'https://sports.midco.com/watch/midco-sports-plus/summit-league-network/',
+    'midco sports plus':     'https://sports.midco.com/watch/midco-sports-plus/',
+    'nec front row':         'https://necfrontrow.com/',
+    'necfrontrow':           'https://necfrontrow.com/',
+    'mwn':                   'https://watch.themw.com/',
+    'mw+':                   'https://watch.themw.com/',
+    'mountain west network': 'https://watch.themw.com/',
+    'flocollege':            'https://www.flocollege.com/',
+    'flohoops':              'https://www.flocollege.com/',
+    'swac tv':               'https://tv.swac.org/program-group/2f251d9f1db65fcd142e6eb860b49a73',
+  };
 
   function extractChannels(comp) {
     const seen = new Set();
@@ -366,6 +405,34 @@ window.addEventListener('resize', syncHeaderHeightVar);
     return [...tv, ...stream].slice(0, 2).join(' / ');
   }
 
+  // Pull exact ESPN Watch stream link when present on the event/competition object
+  function extractWatchUrl(ev, comp) {
+    const allLinks = [...(comp?.links || []), ...(ev?.links || [])];
+    const watchLink = allLinks.find((l) =>
+      l?.href && (
+        (Array.isArray(l.rel) && l.rel.some((r) => /watch|stream/i.test(r))) ||
+        /espn\.com\/watch/i.test(l.href)
+      )
+    );
+    return watchLink?.href || '';
+  }
+
+  function resolveChannelUrl(name, ctx = {}) {
+    const key = String(name || '').trim().toLowerCase();
+    const eventId = ctx.eventId ? String(ctx.eventId).trim() : '';
+    const espnGameUrl = eventId
+      ? `https://www.espn.com/mens-college-basketball/game/_/gameId/${encodeURIComponent(eventId)}`
+      : '';
+
+    if (ESPN_FAMILY.has(key)) {
+      return ctx.watchUrl || espnGameUrl || 'https://www.espn.com/watch/';
+    }
+    if (NETWORK_HUB_URLS[key]) {
+      return NETWORK_HUB_URLS[key];
+    }
+    return espnGameUrl || '';
+  }
+
   function renderBadges(channelStr, opts = {}) {
     if (!channelStr) return '';
     const allParts = String(channelStr).split('/').map((s) => s.trim()).filter(Boolean);
@@ -376,15 +443,20 @@ window.addEventListener('resize', syncHeaderHeightVar);
     const extra = allParts.length - shown.length;
     const fullTip = allParts.join(' / ');
 
-    const items = shown
-      .map((name) => `<span class="cbb-tv-badge" title="Broadcast: ${esc(fullTip)}">${esc(name)}</span>`)
-      .join('');
+    const makeBadge = (label, href, extraCls = '') => {
+      if (href) {
+        return `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="cbb-tv-badge cbb-tv-link ${extraCls}" title="Watch on ${esc(fullTip)}">${esc(label)}</a>`;
+      }
+      return `<span class="cbb-tv-badge ${extraCls}" title="Broadcast: ${esc(fullTip)}">${esc(label)}</span>`;
+    };
+
+    const items = shown.map((name) => makeBadge(name, resolveChannelUrl(name, opts))).join('');
     const morePill = extra > 0
-      ? `<span class="cbb-tv-badge cbb-tv-more" title="Broadcast: ${esc(fullTip)}">+${extra}</span>`
+      ? makeBadge(`+${extra}`, resolveChannelUrl(allParts[maxShow], opts), 'cbb-tv-more')
       : '';
 
     return `<span class="cbb-tv-group">${items}${morePill}</span>`;
   }
 
-  window.CbbTv = { extractChannels, renderBadges };
+  window.CbbTv = { extractChannels, extractWatchUrl, resolveChannelUrl, renderBadges };
 })();

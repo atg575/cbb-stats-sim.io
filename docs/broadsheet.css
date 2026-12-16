@@ -467,6 +467,16 @@ html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) > main {
   max-width: none;
 }
 
+a.cbb-tv-badge {
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+a.cbb-tv-badge:hover {
+  background: #1e4e68 !important;
+  color: #faf6ec !important;
+  border-color: #1e4e68 !important;
+}
 
 /* ========================================================================= */
 /* 4. INTERIOR NEWSPRINT TYPOGRAPHY, SURFACES, INK PALETTE & CONTROLS        */

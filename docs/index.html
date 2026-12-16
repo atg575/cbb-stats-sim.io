@@ -1654,8 +1654,10 @@
           hKeys.forEach(k => scoresByKey.set(k, getScore(homeC)));
 
           const info = {
+            eventId: String(ev.id || comp.id || ''),
             timeLabel,
-            channel: extractEspnChannels(comp),
+            channel: window.CbbTv ? window.CbbTv.extractChannels(comp) : '',
+            watchUrl: window.CbbTv ? window.CbbTv.extractWatchUrl(ev, comp) : '',
             statusDetail: st.shortDetail || st.description || '',
             isLive: state === 'in',
             isFinal: state === 'post',
@@ -1741,7 +1743,9 @@
 
           const espn = lookupHomeEspnGame(g);
        const tvChannel = g.tv || espn?.channel || '';
-       const tvStamp = window.CbbTv ? window.CbbTv.renderBadges(tvChannel, { height: 11 }) : '';
+       const tvStamp = window.CbbTv
+         ? window.CbbTv.renderBadges(tvChannel, { max: 1, eventId: espn?.eventId || '', watchUrl: espn?.watchUrl || '' })
+         : '';
 
        if (g.completed) {
          const t1Won = g.s1 > g.s2;
