@@ -777,14 +777,12 @@ main img,
 #cbb-game-modal img,
 #team-modal img,
 #cbb-dossier-modal img,
-#dot-hover-card img {
-  /* Warm newsprint ink: grayscale + subtle sepia tuned to #f3ede0 paper & #181512 ink */
+.cbb-tv-badge img {
   filter: grayscale(100%) sepia(24%) contrast(1.08) brightness(0.92);
   mix-blend-mode: multiply;
-  transition: filter 0.18s ease, opacity 0.18s ease;
+  transition: filter 0.16s ease;
 }
 
-/* Keep the bright red FloCollege square from flattening into a solid dark block */
 .cbb-tv-badge img[src*="flocollege"] {
   filter: grayscale(100%) sepia(24%) contrast(1.2) brightness(0.95);
 }
