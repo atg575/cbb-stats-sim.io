@@ -1741,9 +1741,7 @@
 
           const espn = lookupHomeEspnGame(g);
        const tvChannel = g.tv || espn?.channel || '';
-       const tvStamp = tvChannel
-         ? `<span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase tracking-wider stamp-tv" title="Broadcast">${esc(tvChannel)}</span>`
-         : '';
+       const tvStamp = window.CbbTv ? window.CbbTv.renderBadges(tvChannel, { height: 11 }) : '';
 
        if (g.completed) {
          const t1Won = g.s1 > g.s2;

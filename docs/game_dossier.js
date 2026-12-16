@@ -1581,7 +1581,8 @@
     if (metaEl) {
       const statusTxt = isFinal ? 'FINAL' : (isLive ? `● LIVE ${parsed?.statusDetail || ''}` : (game.timeLabel || parsed?.statusDetail || 'SCHEDULED'));
       const tvChannel = parsed?.channel || game.channel || game.tv || '';
-      metaEl.textContent = `${formatPrettyDate(game.d)} • ${statusTxt}${tvChannel ? ` • ${tvChannel}` : ''}`;
+      const tvBadge = (tvChannel && window.CbbTv) ? window.CbbTv.renderBadges(tvChannel, { height: 11 }) : esc(tvChannel);
+      metaEl.innerHTML = `<span class="inline-flex items-center gap-1.5">${esc(formatPrettyDate(game.d))} • ${esc(statusTxt)}${tvBadge ? ` • ${tvBadge}` : ''}</span>`;
     }
 
     const logoTag = (obj) => obj && obj.logo
@@ -1928,6 +1929,7 @@ function extractEspnChannels(comp) {
     if (espnInfo?.channel && !game.channel) game.channel = espnInfo.channel;
     if (espnInfo?.timeLabel && !game.timeLabel) game.timeLabel = espnInfo.timeLabel;
     const summary = espnInfo?.eventId ? await fetchEspnSummary(espnInfo.eventId) : null;
+    const parsed = parseSummaryPayload(summary, game);
 
     // Guard against user closing or opening a different game while fetching
     if (STATE.activeContext && STATE.activeContext.game === game) {

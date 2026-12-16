@@ -141,7 +141,7 @@
     /* Team Schedule Row Ledger */
     .ts-row {
       display: grid;
-      grid-template-columns: 78px minmax(0, 1fr) 120px 128px;
+      grid-template-columns: 78px minmax(0, 1fr) 165px 128px;
       align-items: center;
       gap: 10px;
       padding: 9px 12px;
@@ -1229,15 +1229,15 @@
             : `<a onclick="event.stopPropagation()" href="${simHref}" class="text-[10.5px] font-mono font-bold text-orange-400 hover:underline">Sim →</a>`;
 
       const tvChannel = g.timeInfo?.channel || g.tv || '';
-      const tvPill = tvChannel
-        ? `<span class="sched-tv-pill" title="Broadcast">${esc(tvChannel)}</span>`
-        : '';
+      const tvPill = window.CbbTv ? window.CbbTv.renderBadges(tvChannel, { height: 12 }) : '';
 
       return `
         <article onclick="openScheduleGameDossier('${cardKey}')" class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex flex-col justify-between space-y-2.5 cursor-pointer hover:border-orange-500/60 transition">
           <!-- Top Time & Status Strip -->
           <div class="flex items-center justify-between gap-2 text-[10.5px] font-mono pb-1.5 border-b border-slate-800">
-            <div class="flex items-center gap-1.5 min-w-0 truncate">${statusLeft}${tvPill}</div>
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="truncate">${statusLeft}</span>${tvPill}
+            </div>
             <div class="shrink-0">${statusRight}</div>
           </div>
 
@@ -1721,7 +1721,7 @@
       const projOpp = mPrimary ? (t1IsSelf ? mPrimary[3] : mPrimary[2]) : null;
 
       const tvChannel = g.timeInfo?.channel || g.tv || '';
-      const tvMeta = tvChannel ? ` • ${esc(tvChannel)}` : '';
+      const tvBadge = window.CbbTv ? window.CbbTv.renderBadges(tvChannel, { height: 10 }) : '';
 
       let scoreHtml = '';
       if (g.completed && typeof g.selfScore === 'number' && typeof g.oppScore === 'number') {
@@ -1730,15 +1730,21 @@
       } else if (g.timeInfo.isLive && typeof g.selfScore === 'number' && typeof g.oppScore === 'number') {
         scoreHtml = `<div class="text-right mono-num leading-tight">
           <div class="text-xs font-extrabold" style="color:#b91c1c;">● ${g.selfScore}-${g.oppScore}</div>
-          <div class="text-[9.5px]" style="color:#78716c;">${esc(g.timeInfo.statusDetail || 'LIVE')}${tvMeta}</div>
+          <div class="inline-flex items-center justify-end gap-1.5 text-[9.5px] mt-0.5" style="color:#78716c;">
+            <span>${esc(g.timeInfo.statusDetail || 'LIVE')}</span>${tvBadge}
+          </div>
         </div>`;
       } else if (projSelf !== null && projOpp !== null) {
         scoreHtml = `<div class="text-right mono-num leading-tight">
           <div class="text-xs font-semibold" style="color:#78716c;opacity:0.7;">${projSelf}-${projOpp}</div>
-          <div class="text-[9.5px] text-slate-400">${esc(g.timeInfo.timeLabel || 'TBD')}${tvMeta}</div>
+          <div class="inline-flex items-center justify-end gap-1.5 text-[9.5px] text-slate-400 mt-0.5">
+            <span>${esc(g.timeInfo.timeLabel || 'TBD')}</span>${tvBadge}
+          </div>
         </div>`;
       } else {
-        scoreHtml = `<span class="mono-num text-xs text-slate-400">${esc(g.timeInfo.timeLabel || 'TBD')}${tvMeta}</span>`;
+        scoreHtml = `<div class="inline-flex items-center justify-end gap-1.5 mono-num text-xs text-slate-400">
+          <span>${esc(g.timeInfo.timeLabel || 'TBD')}</span>${tvBadge}
+        </div>`;
       }
 
       // Dots / Action column
