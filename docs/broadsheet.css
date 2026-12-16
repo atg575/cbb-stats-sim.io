@@ -458,6 +458,7 @@ html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) > main {
   white-space: nowrap;
 }
 
+
 /* ========================================================================= */
 /* 4. INTERIOR NEWSPRINT TYPOGRAPHY, SURFACES, INK PALETTE & CONTROLS        */
 /* ========================================================================= */
@@ -768,31 +769,4 @@ html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main .bracke
 }
 html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) main .bracket-team-slot.picked span {
   color: #3f6212 !important;
-}
-
-/* ========================================================================= */
-/* 5. NEWSPRINT INK IMAGE TREATMENT (ALL LOGOS, TV BADGES & MODALS)          */
-/* ========================================================================= */
-main img,
-#cbb-game-modal img,
-#team-modal img,
-#cbb-dossier-modal img,
-.cbb-tv-badge img {
-  filter: grayscale(100%) sepia(24%) contrast(1.08) brightness(0.92);
-  mix-blend-mode: multiply;
-  transition: filter 0.16s ease;
-}
-
-.cbb-tv-badge img[src*="flocollege"] {
-  filter: grayscale(100%) sepia(24%) contrast(1.2) brightness(0.95);
-}
-
-.uni-row-hover:hover img,
-table tbody tr:hover img,
-article:hover img,
-.ts-row:hover img,
-.bracket-team-slot:hover img,
-.cbb-tv-badge:hover img {
-  filter: none;
-  mix-blend-mode: normal;
 }
