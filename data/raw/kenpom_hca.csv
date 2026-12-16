@@ -44,8 +44,8 @@ Memphis,Amer,3.5,42,200
 Virginia Tech,ACC,3.5,43,2200
 South Dakota St.,Sum,3.5,44,1600
 Arizona,B12,3.5,45,2400
-Indiana St.,MVC,3.5,46,500
-Grand Canyon,MWC,3.5,47,1100
+Grand Canyon,MWC,3.5,46,1100
+Indiana St.,MVC,3.4,47,500
 Charlotte,Amer,3.4,48,700
 UTEP,MWC,3.4,49,3800
 UCLA,B10,3.4,50,400
@@ -67,8 +67,8 @@ Louisville,ACC,3.3,65,400
 Clemson,ACC,3.3,66,700
 Texas,SEC,3.3,67,500
 Creighton,BE,3.3,68,1000
-Drake,MVC,3.3,69,900
-Villanova,BE,3.3,70,400
+Villanova,BE,3.3,69,400
+Drake,MVC,3.3,70,900
 North Carolina Central,MEAC,3.3,71,400
 Northern Iowa,MVC,3.3,72,900
 Stanford,ACC,3.3,73,100
@@ -207,23 +207,23 @@ Georgia Tech,ACC,2.7,205,900
 South Florida,Amer,2.7,206,100
 Towson,CAA,2.7,207,400
 McNeese,Slnd,2.7,208,0
-Morehead St.,OVC,2.7,209,800
-Utah Tech,BSky,2.7,210,2700
-Sacramento St.,BW,2.7,211,0
-Troy,SB,2.7,212,500
-Miami FL,ACC,2.7,213,0
-Central Arkansas,UAC,2.7,214,300
-Temple,Amer,2.7,215,100
-West Florida,ASun,2.7,216,100
-Florida A&M,SWAC,2.6,217,100
-Loyola Marymount,WCC,2.6,218,100
-Mercer,SC,2.6,219,500
-Detroit Mercy,Horz,2.6,220,600
-Mississippi,SEC,2.6,221,500
-Saint Peter's,MC,2.6,222,100
-Georgetown,BE,2.6,223,0
-Robert Morris,Horz,2.6,224,1200
-Illinois Chicago,MVC,2.6,225,600
+Illinois Chicago,MVC,2.7,209,600
+Morehead St.,OVC,2.7,210,800
+Utah Tech,BSky,2.7,211,2700
+Sacramento St.,BW,2.7,212,0
+Troy,SB,2.7,213,500
+Miami FL,ACC,2.7,214,0
+Central Arkansas,UAC,2.7,215,300
+Temple,Amer,2.7,216,100
+West Florida,ASun,2.7,217,100
+Florida A&M,SWAC,2.6,218,100
+Loyola Marymount,WCC,2.6,219,100
+Mercer,SC,2.6,220,500
+Detroit Mercy,Horz,2.6,221,600
+Mississippi,SEC,2.6,222,500
+Saint Peter's,MC,2.6,223,100
+Georgetown,BE,2.6,224,0
+Robert Morris,Horz,2.6,225,1200
 Campbell,CAA,2.6,226,200
 Furman,SC,2.6,227,1000
 Northwestern,B10,2.6,228,600
