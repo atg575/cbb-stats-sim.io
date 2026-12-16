@@ -440,22 +440,19 @@ html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) > main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 20px;
-  padding: 0 5px;
+  padding: 1.5px 5px;
   border-radius: 2px;
-  background: rgba(250, 246, 236, 0.94);
-  border: 1px solid rgba(31, 27, 23, 0.28);
-  flex-shrink: 0;
-}
-.cbb-tv-badge .tv-fallback-txt {
+  background: rgba(30, 78, 104, 0.10);
+  border: 1px solid rgba(30, 78, 104, 0.38);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 9.5px;
   font-weight: 700;
   color: #1e4e68;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  line-height: 1;
+  line-height: 1.2;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 

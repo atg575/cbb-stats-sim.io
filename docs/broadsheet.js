@@ -330,49 +330,8 @@ window.addEventListener('resize', syncHeaderHeightVar);
   playArrivalPageTurn();
 })();
 
-// Shared TV / Streaming Channel Extractor & Logo Badge Renderer
+// Shared TV / Streaming Channel Extractor & Text Pill Renderer
 (() => {
-  const TV_LOGO_MAP = {
-    'espn': 'espn.svg',
-    'espn2': 'espn2.svg',
-    'espnu': 'espnu.svg',
-    'espnews': 'espnews.svg',
-    'espn+': 'espn-plus.svg',
-    'accn': 'accn.svg',
-    'acc network': 'accn.svg',
-    'accnx': 'accn.svg',
-    'secn': 'secn.svg',
-    'sec network': 'secn.svg',
-    'secn+': 'secn.svg',
-    'abc': 'abc.svg',
-    'fox': 'fox.svg',
-    'fs1': 'fs1.svg',
-    'fs2': 'fs2.svg',
-    'btn': 'btn.svg',
-    'big ten network': 'btn.svg',
-    'b1g+': 'b1g-plus.svg',
-    'cbs': 'cbs.svg',
-    'cbssn': 'cbssn.svg',
-    'cbs sports network': 'cbssn.svg',
-    'paramount+': 'paramount-plus.svg',
-    'nbc': 'nbc.svg',
-    'peacock': 'peacock.svg',
-    'usa': 'usa.svg',
-    'usa net': 'usa.svg',
-    'tnt': 'tnt.svg',
-    'tbs': 'tbs.svg',
-    'trutv': 'trutv.svg',
-    'the cw': 'cw.svg',
-    'cw': 'cw.svg',
-    'cw network': 'cw.svg',
-    'flocollege': 'flocollege.svg',
-    'flohoops': 'flocollege.svg',
-    'mwn': 'mwn.svg',
-    'mountain west network': 'mwn.svg',
-    'nec front row': 'nec-front-row.svg',
-    'necfrontrow': 'nec-front-row.svg',
-  };
-
   const esc = (s) => String(s ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -407,33 +366,17 @@ window.addEventListener('resize', syncHeaderHeightVar);
     return [...tv, ...stream].slice(0, 2).join(' / ');
   }
 
-  function onLogoError(img) {
-    const lbl = img.getAttribute('data-tv-label') || '';
-    const span = document.createElement('span');
-    span.className = 'tv-fallback-txt';
-    span.textContent = lbl;
-    img.replaceWith(span);
-  }
-
-  function renderBadges(channelStr, opts = {}) {
+  function renderBadges(channelStr) {
     if (!channelStr) return '';
-    const heightPx = opts.height || 13;
     const parts = String(channelStr).split('/').map((s) => s.trim()).filter(Boolean).slice(0, 2);
     if (!parts.length) return '';
 
-    const items = parts.map((name) => {
-      const file = TV_LOGO_MAP[name.toLowerCase()];
-      const inner = file
-        ? `<img src="tv-logos/${file}" alt="${esc(name)}" data-tv-label="${esc(name)}" loading="lazy"
-                style="height:${heightPx}px;width:auto;max-width:88px;object-fit:contain;display:block;"
-                onerror="window.CbbTv.onLogoError(this)" />`
-        : `<span class="tv-fallback-txt">${esc(name)}</span>`;
-
-      return `<span class="cbb-tv-badge" title="Broadcast: ${esc(name)}">${inner}</span>`;
-    }).join('');
+    const items = parts
+      .map((name) => `<span class="cbb-tv-badge" title="Broadcast: ${esc(name)}">${esc(name)}</span>`)
+      .join('');
 
     return `<span class="cbb-tv-group">${items}</span>`;
   }
 
-  window.CbbTv = { extractChannels, renderBadges, onLogoError };
+  window.CbbTv = { extractChannels, renderBadges };
 })();
