@@ -597,6 +597,7 @@
     .stamp-wrong { background: #ffe4e6; color: #9f1239; border: 1px solid #e11d48; }
     .stamp-upcoming { background: #e8e0ce; color: #4a443b; border: 1px solid #9c917d; }
     .stamp-sienna { background: #ffedd5; color: #9a3412; border: 1px solid #c2410c; }
+    .stamp-tv { background: #f3ede0; color: #1e4e68; border: 1px solid rgba(30, 78, 104, 0.45); }
 
     /* Smooth glowing "Recording / Live in Progress" indicator (never dims all the way out) */
     @keyframes livePulseGlow {
@@ -1577,6 +1578,43 @@
       };
     }
 
+    function extractEspnChannels(comp) {
+      const seen = new Set();
+      const tv = [];
+      const stream = [];
+
+      (comp?.geoBroadcasts || []).forEach((b) => {
+        const name = (b?.media?.shortName || '').trim();
+        if (!name || seen.has(name)) return;
+        seen.add(name);
+        if ((b?.type?.shortName || '').toUpperCase() === 'TV') tv.push(name);
+        else stream.push(name);
+      });
+
+      if (!tv.length && !stream.length) {
+        (comp?.broadcasts || []).forEach((b) => {
+          const mediaName = (b?.media?.shortName || '').trim();
+          if (mediaName && !seen.has(mediaName)) {
+            seen.add(mediaName);
+            tv.push(mediaName);
+          }
+          (b?.names || []).forEach((raw) => {
+            const name = String(raw || '').trim();
+            if (name && !seen.has(name)) {
+              seen.add(name);
+              tv.push(name);
+            }
+          });
+        });
+      }
+
+      if (!tv.length && !stream.length && comp?.broadcast) {
+    return String(comp.broadcast).trim();
+  }
+
+  return [...tv, ...stream].slice(0, 2).join(' / ');
+}
+
     function gradeStampMeta(acc) {
       const a = String(acc || '').toUpperCase();
       if (a === 'SUPER ALL') return { cls: 'stamp-super-all', label: 'SUPER ALL' };
@@ -1617,6 +1655,7 @@
 
           const info = {
             timeLabel,
+            channel: extractEspnChannels(comp),
             statusDetail: st.shortDetail || st.description || '',
             isLive: state === 'in',
             isFinal: state === 'post',
@@ -1627,6 +1666,7 @@
 
         HOME_ESPN_MAP = map;
         renderUniNewspaper(modelStats, bubble);
+        requestAnimationFrame(() => { measurePaperMetrics(); updateScrollTarget(); });
       } catch {
         // fail silently and keep fallback labels
       }
@@ -1699,79 +1739,86 @@
           const r1Tag = t1Obj ? `<span class="text-[10px] font-mono uni-muted mr-1">#${t1Obj.av_rk}</span>` : '';
           const r2Tag = t2Obj ? `<span class="text-[10px] font-mono uni-muted mr-1">#${t2Obj.av_rk}</span>` : '';
 
-          if (g.completed) {
-            const t1Won = g.s1 > g.s2;
-            const grade = gradeStampMeta(m ? m[4] : '');
-            const modelsRight = MODEL_NAMES.filter(mn => g.m && g.m[mn] && ['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL'].includes(g.m[mn][4])).length;
-            return `
-              <div onclick="window.openGameDossier({ d: '${escJs(g.d)}', t1: '${escJs(g.t1)}', t2: '${escJs(g.t2)}', s1: ${g.s1}, s2: ${g.s2}, completed: true })" class="py-1.5 px-1 uni-row-hover cursor-pointer transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
-                <div class="min-w-0 space-y-0.5">
-                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px]">
-                    <span onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t1)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline ${t1Won ? 'font-extrabold uni-ink' : 'font-medium uni-sub'}">
-                      ${logoHtml(g.t1, 'w-4 h-4', true)}${r1Tag}${esc(g.t1)} <span class="mono-num font-bold">${g.s1}</span>
-                    </span>
-                    <span class="text-[10px] font-mono uni-muted">vs.</span>
-                    <span onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t2)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline ${!t1Won ? 'font-extrabold uni-ink' : 'font-medium uni-sub'}">
-                      ${logoHtml(g.t2, 'w-4 h-4', true)}${r2Tag}${esc(g.t2)} <span class="mono-num font-bold">${g.s2}</span>
-                    </span>
-                  </div>
-                  <div class="text-[10.5px] font-mono uni-muted flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
-                    <span>Proj: <strong class="uni-sub">${esc(spreadStr)}</strong></span>
-                    <span>O/U <strong class="uni-sub">${totalStr}</strong> <span class="opacity-75">(${projScoreStr})</span></span>
-                    <span>• ${modelsRight}/6 Right</span>
-                  </div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase tracking-wider ${grade.cls}">
-                    ${esc(grade.label)}
-                  </span>
-                  <span class="text-[10px] font-mono font-bold uni-muted">FINAL</span>
-                </div>
-              </div>
-            `;
-          } else {
-            const picks = MODEL_NAMES.filter(mn => g.m && g.m[mn]).map(mn => (g.m[mn][0] >= g.m[mn][1] ? g.t1 : g.t2));
-            const favTeam = wp1 >= wp2 ? g.t1 : g.t2;
-            const agreeCount = picks.filter(p => p === favTeam).length;
-            const espn = lookupHomeEspnGame(g);
-            const isLive = Boolean(espn?.isLive);
-            const hasLiveScores = isLive && typeof espn.liveS1 === 'number' && typeof espn.liveS2 === 'number';
+          const espn = lookupHomeEspnGame(g);
+       const tvChannel = g.tv || espn?.channel || '';
+       const tvStamp = tvChannel
+         ? `<span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase tracking-wider stamp-tv" title="Broadcast">${esc(tvChannel)}</span>`
+         : '';
 
-            const statusBadge = isLive
-              ? `<span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-extrabold uppercase tracking-wider stamp-live-rec" title="${esc(espn.statusDetail || 'Live')}">
-                   <span class="stamp-live-dot"></span>LIVE${espn.statusDetail ? ' • ' + esc(espn.statusDetail) : ''}
-                 </span>`
-              : `<span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase tracking-wider stamp-upcoming">
-                   ${esc(espn?.timeLabel || 'TBD')}
-                 </span>`;
+       if (g.completed) {
+         const t1Won = g.s1 > g.s2;
+         const grade = gradeStampMeta(m ? m[4] : '');
+         const modelsRight = MODEL_NAMES.filter(mn => g.m && g.m[mn] && ['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL'].includes(g.m[mn][4])).length;
+         return `
+           <div onclick="window.openGameDossier({ d: '${escJs(g.d)}', t1: '${escJs(g.t1)}', t2: '${escJs(g.t2)}', s1: ${g.s1}, s2: ${g.s2}, completed: true, channel: '${escJs(tvChannel)}' })" class="py-1.5 px-1 uni-row-hover cursor-pointer transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+             <div class="min-w-0 space-y-0.5">
+               <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px]">
+                 <span onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t1)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline ${t1Won ? 'font-extrabold uni-ink' : 'font-medium uni-sub'}">
+                   ${logoHtml(g.t1, 'w-4 h-4', true)}${r1Tag}${esc(g.t1)} <span class="mono-num font-bold">${g.s1}</span>
+                 </span>
+                 <span class="text-[10px] font-mono uni-muted">vs.</span>
+                 <span onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t2)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline ${!t1Won ? 'font-extrabold uni-ink' : 'font-medium uni-sub'}">
+                   ${logoHtml(g.t2, 'w-4 h-4', true)}${r2Tag}${esc(g.t2)} <span class="mono-num font-bold">${g.s2}</span>
+                 </span>
+               </div>
+               <div class="text-[10.5px] font-mono uni-muted flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                 <span>Proj: <strong class="uni-sub">${esc(spreadStr)}</strong></span>
+                 <span>O/U <strong class="uni-sub">${totalStr}</strong> <span class="opacity-75">(${projScoreStr})</span></span>
+                 <span>• ${modelsRight}/6 Right</span>
+                 ${tvChannel ? `<span>• ${esc(tvChannel)}</span>` : ''}
+               </div>
+             </div>
+             <div class="flex items-center gap-1.5 shrink-0">
+               <span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase tracking-wider ${grade.cls}">
+                 ${esc(grade.label)}
+               </span>
+               <span class="text-[10px] font-mono font-bold uni-muted">FINAL</span>
+             </div>
+           </div>
+         `;
+       } else {
+         const picks = MODEL_NAMES.filter(mn => g.m && g.m[mn]).map(mn => (g.m[mn][0] >= g.m[mn][1] ? g.t1 : g.t2));
+         const favTeam = wp1 >= wp2 ? g.t1 : g.t2;
+         const agreeCount = picks.filter(p => p === favTeam).length;
+         const isLive = Boolean(espn?.isLive);
+         const hasLiveScores = isLive && typeof espn.liveS1 === 'number' && typeof espn.liveS2 === 'number';
 
-            return `
-              <div onclick="window.openGameDossier({ d: '${escJs(g.d)}', t1: '${escJs(g.t1)}', t2: '${escJs(g.t2)}', s1: null, s2: null, completed: false })" class="py-1.5 px-1 uni-row-hover cursor-pointer transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
-                <div class="min-w-0 space-y-0.5">
-                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px]">
-                    <span onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t1)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline font-bold uni-ink">
-                      ${logoHtml(g.t1, 'w-4 h-4', true)}${r1Tag}${esc(g.t1)}${hasLiveScores ? ` <span class="mono-num font-extrabold text-[#b91c1c]">${espn.liveS1}</span>` : ''}
-                    </span>
-                    <span class="text-[10px] font-mono uni-muted">vs.</span>
-                    <span onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t2)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline font-bold uni-ink">
-                      ${logoHtml(g.t2, 'w-4 h-4', true)}${r2Tag}${esc(g.t2)}${hasLiveScores ? ` <span class="mono-num font-extrabold text-[#b91c1c]">${espn.liveS2}</span>` : ''}
-                    </span>
-                  </div>
-                  <div class="text-[10.5px] font-mono uni-muted flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
-                    <span>Spread: <strong class="uni-ink">${esc(spreadStr)}</strong></span>
-                    <span>O/U <strong class="uni-ink">${totalStr}</strong> <span class="opacity-75">(${projScoreStr}${cert ? ' • ' + esc(cert) : ''})</span></span>
-                    <span>• ${agreeCount}/${picks.length} Agree</span>
-                  </div>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  ${statusBadge}
-                  <a onclick="event.stopPropagation()" href="simulator.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}" class="text-[10.5px] font-mono font-bold text-[#9a3412] hover:underline">
-                    Sim →
-                  </a>
-                </div>
-              </div>
-            `;
-          }
+         const statusBadge = isLive
+           ? `<span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-extrabold uppercase tracking-wider stamp-live-rec" title="${esc(espn.statusDetail || 'Live')}">
+                <span class="stamp-live-dot"></span>LIVE${espn.statusDetail ? ' • ' + esc(espn.statusDetail) : ''}
+              </span>`
+           : `<span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase tracking-wider stamp-upcoming">
+                ${esc(espn?.timeLabel || 'TBD')}
+              </span>`;
+
+         return `
+           <div onclick="window.openGameDossier({ d: '${escJs(g.d)}', t1: '${escJs(g.t1)}', t2: '${escJs(g.t2)}', s1: null, s2: null, completed: false, channel: '${escJs(tvChannel)}' })" class="py-1.5 px-1 uni-row-hover cursor-pointer transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+             <div class="min-w-0 space-y-0.5">
+               <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px]">
+                 <span onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t1)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline font-bold uni-ink">
+                   ${logoHtml(g.t1, 'w-4 h-4', true)}${r1Tag}${esc(g.t1)}${hasLiveScores ? ` <span class="mono-num font-extrabold text-[#b91c1c]">${espn.liveS1}</span>` : ''}
+                 </span>
+                 <span class="text-[10px] font-mono uni-muted">vs.</span>
+                 <span onclick="event.stopPropagation(); openTeamModalByName('${escJs(g.t2)}')" class="inline-flex items-center gap-1 cursor-pointer hover:underline font-bold uni-ink">
+                   ${logoHtml(g.t2, 'w-4 h-4', true)}${r2Tag}${esc(g.t2)}${hasLiveScores ? ` <span class="mono-num font-extrabold text-[#b91c1c]">${espn.liveS2}</span>` : ''}
+                 </span>
+               </div>
+               <div class="text-[10.5px] font-mono uni-muted flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                 <span>Spread: <strong class="uni-ink">${esc(spreadStr)}</strong></span>
+                 <span>O/U <strong class="uni-ink">${totalStr}</strong> <span class="opacity-75">(${projScoreStr}${cert ? ' • ' + esc(cert) : ''})</span></span>
+                 <span>• ${agreeCount}/${picks.length} Agree</span>
+               </div>
+             </div>
+             <div class="flex items-center gap-1.5 shrink-0">
+               ${tvStamp}
+               ${statusBadge}
+               <a onclick="event.stopPropagation()" href="simulator.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}" class="text-[10.5px] font-mono font-bold text-[#9a3412] hover:underline">
+                 Sim →
+               </a>
+             </div>
+           </div>
+         `;
+       }
         }).join('');
       }
 

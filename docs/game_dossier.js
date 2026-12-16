@@ -505,6 +505,7 @@
           eventId: String(ev.id || comp.id || ''),
           ts: isNaN(ts) ? null : ts,
           timeLabel,
+          channel: extractEspnChannels(comp),
           statusDetail: st.shortDetail || st.description || '',
           isLive: st.state === 'in',
           isFinal: st.state === 'post'
@@ -542,7 +543,13 @@
   }
 
   async function resolveEspnEvent(game) {
-    if (game.espnEventId) return { eventId: String(game.espnEventId), timeLabel: game.timeLabel || '' };
+    if (game.espnEventId) {
+      return {
+        eventId: String(game.espnEventId),
+        timeLabel: game.timeLabel || '',
+        channel: game.channel || game.tv || ''
+      };
+    }
     const dateStr = String(game.d || '').slice(0, 10);
     if (!dateStr) return null;
 
@@ -832,6 +839,7 @@
 
     return {
       s1, s2, isFinal, isLive,
+      channel: extractEspnChannels(comp) || game.channel || game.tv || '',
       statusDetail: stType.shortDetail || stType.description || '',
       venue: [venue, [city, state].filter(Boolean).join(', ')].filter(Boolean).join(' • '),
       attendance,
@@ -1572,7 +1580,8 @@
     const metaEl = document.getElementById('gd-meta-right');
     if (metaEl) {
       const statusTxt = isFinal ? 'FINAL' : (isLive ? `● LIVE ${parsed?.statusDetail || ''}` : (game.timeLabel || parsed?.statusDetail || 'SCHEDULED'));
-      metaEl.textContent = `${formatPrettyDate(game.d)} • ${statusTxt}`;
+      const tvChannel = parsed?.channel || game.channel || game.tv || '';
+      metaEl.textContent = `${formatPrettyDate(game.d)} • ${statusTxt}${tvChannel ? ` • ${tvChannel}` : ''}`;
     }
 
     const logoTag = (obj) => obj && obj.logo
@@ -1848,6 +1857,43 @@
     document.getElementById('gd-content').innerHTML = `${modelsStrip}${poppersHtml}${statsSectionHtml}${footerHtml}`;
   }
 
+function extractEspnChannels(comp) {
+  const seen = new Set();
+  const tv = [];
+  const stream = [];
+
+  (comp?.geoBroadcasts || []).forEach((b) => {
+    const name = (b?.media?.shortName || '').trim();
+    if (!name || seen.has(name)) return;
+    seen.add(name);
+    if ((b?.type?.shortName || '').toUpperCase() === 'TV') tv.push(name);
+    else stream.push(name);
+  });
+
+  if (!tv.length && !stream.length) {
+    (comp?.broadcasts || []).forEach((b) => {
+      const mediaName = (b?.media?.shortName || '').trim();
+      if (mediaName && !seen.has(mediaName)) {
+        seen.add(mediaName);
+        tv.push(mediaName);
+      }
+      (b?.names || []).forEach((raw) => {
+        const name = String(raw || '').trim();
+        if (name && !seen.has(name)) {
+          seen.add(name);
+          tv.push(name);
+        }
+      });
+    });
+  }
+
+  if (!tv.length && !stream.length && comp?.broadcast) {
+    return String(comp.broadcast).trim();
+  }
+
+  return [...tv, ...stream].slice(0, 2).join(' / ');
+}
+
   // -------------------------------------------------------------------------
   // 7. PUBLIC OPEN / CLOSE / TOGGLE API
   // -------------------------------------------------------------------------
@@ -1879,8 +1925,9 @@
     renderModalContent();
 
     const espnInfo = await resolveEspnEvent(game);
+    if (espnInfo?.channel && !game.channel) game.channel = espnInfo.channel;
+    if (espnInfo?.timeLabel && !game.timeLabel) game.timeLabel = espnInfo.timeLabel;
     const summary = espnInfo?.eventId ? await fetchEspnSummary(espnInfo.eventId) : null;
-    const parsed = parseSummaryPayload(summary, game);
 
     // Guard against user closing or opening a different game while fetching
     if (STATE.activeContext && STATE.activeContext.game === game) {
