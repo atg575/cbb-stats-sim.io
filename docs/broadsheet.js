@@ -366,16 +366,24 @@ window.addEventListener('resize', syncHeaderHeightVar);
     return [...tv, ...stream].slice(0, 2).join(' / ');
   }
 
-  function renderBadges(channelStr) {
+  function renderBadges(channelStr, opts = {}) {
     if (!channelStr) return '';
-    const parts = String(channelStr).split('/').map((s) => s.trim()).filter(Boolean).slice(0, 2);
-    if (!parts.length) return '';
+    const allParts = String(channelStr).split('/').map((s) => s.trim()).filter(Boolean);
+    if (!allParts.length) return '';
 
-    const items = parts
-      .map((name) => `<span class="cbb-tv-badge" title="Broadcast: ${esc(name)}">${esc(name)}</span>`)
+    const maxShow = opts.max || 2;
+    const shown = allParts.slice(0, maxShow);
+    const extra = allParts.length - shown.length;
+    const fullTip = allParts.join(' / ');
+
+    const items = shown
+      .map((name) => `<span class="cbb-tv-badge" title="Broadcast: ${esc(fullTip)}">${esc(name)}</span>`)
       .join('');
+    const morePill = extra > 0
+      ? `<span class="cbb-tv-badge cbb-tv-more" title="Broadcast: ${esc(fullTip)}">+${extra}</span>`
+      : '';
 
-    return `<span class="cbb-tv-group">${items}</span>`;
+    return `<span class="cbb-tv-group">${items}${morePill}</span>`;
   }
 
   window.CbbTv = { extractChannels, renderBadges };

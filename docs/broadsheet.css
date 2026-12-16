@@ -434,12 +434,18 @@ html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) > main {
   align-items: center;
   gap: 4px;
   vertical-align: middle;
-  flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+  overflow: hidden;
 }
 .cbb-tv-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  min-width: 0;
+  max-width: 135px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   padding: 1.5px 5px;
   border-radius: 2px;
   background: rgba(30, 78, 104, 0.10);
@@ -451,8 +457,14 @@ html[lang]:is(.dark, :not(.dark)) body:not(:has(#uni-scroll-stage)) > main {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   line-height: 1.2;
-  white-space: nowrap;
+}
+.cbb-tv-badge.cbb-tv-more {
   flex-shrink: 0;
+  max-width: none;
+  padding: 1.5px 4px;
+}
+#cbb-game-modal .cbb-tv-badge {
+  max-width: none;
 }
 
 

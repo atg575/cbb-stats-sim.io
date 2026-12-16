@@ -1229,14 +1229,15 @@
             : `<a onclick="event.stopPropagation()" href="${simHref}" class="text-[10.5px] font-mono font-bold text-orange-400 hover:underline">Sim →</a>`;
 
       const tvChannel = g.timeInfo?.channel || g.tv || '';
-      const tvPill = window.CbbTv ? window.CbbTv.renderBadges(tvChannel, { height: 12 }) : '';
+      const tvPill = window.CbbTv ? window.CbbTv.renderBadges(tvChannel, { max: 1 }) : '';
 
       return `
         <article onclick="openScheduleGameDossier('${cardKey}')" class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex flex-col justify-between space-y-2.5 cursor-pointer hover:border-orange-500/60 transition">
           <!-- Top Time & Status Strip -->
           <div class="flex items-center justify-between gap-2 text-[10.5px] font-mono pb-1.5 border-b border-slate-800">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <span class="truncate">${statusLeft}</span>${tvPill}
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="shrink-0 whitespace-nowrap">${statusLeft}</span>
+              ${tvPill}
             </div>
             <div class="shrink-0">${statusRight}</div>
           </div>
