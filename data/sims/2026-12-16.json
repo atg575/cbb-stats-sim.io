@@ -4992,8 +4992,8 @@
     {
       "t1": "southern",
       "t2": "oregon",
-      "s1": null,
-      "s2": null,
+      "s1": 85,
+      "s2": 100,
       "proj_stats": [
         {
           "pts": 74.8,
@@ -5059,37 +5059,49 @@
           "wp1": 0.0903,
           "wp2": 0.9097,
           "ps1": 74.8,
-          "ps2": 92.9
+          "ps2": 92.9,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.0723,
           "wp2": 0.9277,
           "ps1": 73.8,
-          "ps2": 93.6
+          "ps2": 93.6,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.0284,
           "wp2": 0.9716,
           "ps1": 71.4,
-          "ps2": 96.8
+          "ps2": 96.8,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.0218,
           "wp2": 0.9782,
           "ps1": 70.5,
-          "ps2": 97.6
+          "ps2": 97.6,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.1421,
           "wp2": 0.8579,
           "ps1": 73.8,
-          "ps2": 88.5
+          "ps2": 88.5,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.0357,
           "wp2": 0.9643,
           "ps1": 73.7,
-          "ps2": 98.7
+          "ps2": 98.7,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         }
       }
     }
