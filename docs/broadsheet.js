@@ -376,6 +376,8 @@ window.addEventListener('resize', syncHeaderHeightVar);
     'bet':                   'https://www.bet.com/how-to-watch',
     'bet her':               'https://www.bet.com/how-to-watch',
     'bet+':                  'https://www.bet.plus/',
+    'youtube':               'https://www.youtube.com/live',
+    'youtube tv':            'https://tv.youtube.com/',
   };
 
   function extractChannels(comp) {
@@ -453,6 +455,8 @@ const CHANNEL_DOMAIN_HINTS = {
     'bet':                   ['bet.com', 'bet.plus', 'paramountplus.com'],
     'bet her':               ['bet.com', 'bet.plus', 'paramountplus.com'],
     'bet+':                  ['bet.plus'],
+    'youtube':               ['youtube.com', 'youtu.be'],
+    'youtube tv':            ['tv.youtube.com', 'youtube.com'],
   };
 
   function resolveChannelUrl(name, ctx = {}) {

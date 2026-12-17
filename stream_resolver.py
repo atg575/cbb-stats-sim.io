@@ -73,6 +73,10 @@ STREAM_DOMAINS = (
     "boxcast.tv",
     "bet.com",
     "bet.plus",
+    "youtube.com/watch",
+    "youtube.com/live",
+    "youtu.be/",
+    "tv.youtube.com",
 )
 
 SCHEDULE_PATHS = (
@@ -317,7 +321,7 @@ def _score_stream_url(href: str) -> int:
         score += 10
     # True per-game player/event deep links (UUIDs, event IDs, /player/, /livestream/, watch.html?e=)
     if re.search(
-        r"(/player/|/livestream/|eventcalendarid|gameid=|watch\.html\?|[0-9a-f]{8}-[0-9a-f]{4}-|/\d{5,})",
+        r"(/player/|/livestream/|eventcalendarid|gameid=|watch\.html\?|watch\?v=|youtu\.be/|[0-9a-f]{8}-[0-9a-f]{4}-|/\d{5,})",
         low,
     ):
         score += 40
@@ -325,6 +329,7 @@ def _score_stream_url(href: str) -> int:
         score += 20
     if "espn.com" not in low:
         score += 5
+    
     return score
 
 
