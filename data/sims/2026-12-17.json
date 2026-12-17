@@ -1,0 +1,1475 @@
+{
+  "date": "2026-12-17",
+  "games": [
+    {
+      "t1": "illinois state",
+      "t2": "murray state",
+      "s1": null,
+      "s2": null,
+      "watch_url": "https://www.espn.com/watch/player/_/id/c1123df6-dfe4-4109-95de-7156ec171994",
+      "proj_stats": [
+        {
+          "pts": 82.0,
+          "fgm": 28.2,
+          "fga": 62.9,
+          "fgPct": 44.8,
+          "twoPm": 18.2,
+          "twoPa": 34.2,
+          "twoPct": 53.2,
+          "tpm": 10.0,
+          "tpa": 28.7,
+          "threePct": 34.9,
+          "ftm": 15.6,
+          "fta": 21.3,
+          "ftPct": 73.5,
+          "orb": 11.8,
+          "drb": 27.3,
+          "trb": 39.1,
+          "tov": 9.2,
+          "pf": 20.6,
+          "efgPct": 52.8,
+          "tsPct": 56.8,
+          "tovPct": 11.3,
+          "orbPct": 31.0,
+          "ftr": 33.8,
+          "threePAr": 45.7,
+          "ortg": 116.7,
+          "drtg": 123.0,
+          "pace": 70.3
+        },
+        {
+          "pts": 86.4,
+          "fgm": 28.3,
+          "fga": 64.6,
+          "fgPct": 43.8,
+          "twoPm": 17.1,
+          "twoPa": 33.3,
+          "twoPct": 51.4,
+          "tpm": 11.2,
+          "tpa": 31.3,
+          "threePct": 35.6,
+          "ftm": 18.7,
+          "fta": 25.0,
+          "ftPct": 74.8,
+          "orb": 13.0,
+          "drb": 26.4,
+          "trb": 39.5,
+          "tov": 6.8,
+          "pf": 18.5,
+          "efgPct": 52.4,
+          "tsPct": 57.1,
+          "tovPct": 8.2,
+          "orbPct": 32.4,
+          "ftr": 38.7,
+          "threePAr": 48.5,
+          "ortg": 123.0,
+          "drtg": 116.7,
+          "pace": 70.3
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.3777,
+          "wp2": 0.6223,
+          "ps1": 82.0,
+          "ps2": 86.4
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.3809,
+          "wp2": 0.6191,
+          "ps1": 82.2,
+          "ps2": 86.5
+        },
+        "Live Log5": {
+          "wp1": 0.3921,
+          "wp2": 0.6079,
+          "ps1": 82.7,
+          "ps2": 86.7
+        },
+        "Consensus Log5": {
+          "wp1": 0.3983,
+          "wp2": 0.6017,
+          "ps1": 83.0,
+          "ps2": 86.7
+        },
+        "Adj. Eff.": {
+          "wp1": 0.3662,
+          "wp2": 0.6338,
+          "ps1": 79.7,
+          "ps2": 84.5
+        },
+        "Base": {
+          "wp1": 0.3044,
+          "wp2": 0.6956,
+          "ps1": 82.2,
+          "ps2": 89.5
+        }
+      }
+    },
+    {
+      "t1": "coppin state",
+      "t2": "liberty",
+      "s1": null,
+      "s2": null,
+      "watch_url": "https://www.espn.com/watch/player/_/id/a1f8fa9d-6504-4f96-8876-fc76bca0dbb1",
+      "proj_stats": [
+        {
+          "pts": 67.2,
+          "fgm": 24.7,
+          "fga": 61.8,
+          "fgPct": 40.0,
+          "twoPm": 17.0,
+          "twoPa": 39.5,
+          "twoPct": 42.9,
+          "tpm": 7.7,
+          "tpa": 22.3,
+          "threePct": 34.7,
+          "ftm": 10.0,
+          "fta": 14.7,
+          "ftPct": 68.1,
+          "orb": 9.4,
+          "drb": 25.6,
+          "trb": 35.0,
+          "tov": 6.7,
+          "pf": 16.3,
+          "efgPct": 46.2,
+          "tsPct": 49.2,
+          "tovPct": 8.9,
+          "orbPct": 23.4,
+          "ftr": 23.8,
+          "threePAr": 36.0,
+          "ortg": 101.6,
+          "drtg": 124.2,
+          "pace": 66.1
+        },
+        {
+          "pts": 82.2,
+          "fgm": 29.5,
+          "fga": 65.6,
+          "fgPct": 45.0,
+          "twoPm": 19.6,
+          "twoPa": 36.3,
+          "twoPct": 54.0,
+          "tpm": 9.9,
+          "tpa": 29.3,
+          "threePct": 33.7,
+          "ftm": 13.3,
+          "fta": 17.9,
+          "ftPct": 74.1,
+          "orb": 13.4,
+          "drb": 30.6,
+          "trb": 44.0,
+          "tov": 5.6,
+          "pf": 14.3,
+          "efgPct": 52.5,
+          "tsPct": 55.9,
+          "tovPct": 7.0,
+          "orbPct": 34.3,
+          "ftr": 27.3,
+          "threePAr": 44.7,
+          "ortg": 124.2,
+          "drtg": 101.6,
+          "pace": 66.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1332,
+          "wp2": 0.8668,
+          "ps1": 67.2,
+          "ps2": 82.2
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.1383,
+          "wp2": 0.8617,
+          "ps1": 67.4,
+          "ps2": 82.1
+        },
+        "Live Log5": {
+          "wp1": 0.0534,
+          "wp2": 0.9466,
+          "ps1": 61.7,
+          "ps2": 83.5
+        },
+        "Consensus Log5": {
+          "wp1": 0.0552,
+          "wp2": 0.9448,
+          "ps1": 61.9,
+          "ps2": 83.4
+        },
+        "Adj. Eff.": {
+          "wp1": 0.2395,
+          "wp2": 0.7605,
+          "ps1": 70.3,
+          "ps2": 80.0
+        },
+        "Base": {
+          "wp1": 0.0518,
+          "wp2": 0.9482,
+          "ps1": 67.1,
+          "ps2": 89.5
+        }
+      }
+    },
+    {
+      "t1": "manhattan",
+      "t2": "wagner",
+      "s1": null,
+      "s2": null,
+      "watch_url": "https://necfrontrow.com/watch.html?e=f2f63b25-096e-43e7-bcbd-bb1403df6140",
+      "proj_stats": [
+        {
+          "pts": 74.1,
+          "fgm": 25.8,
+          "fga": 61.5,
+          "fgPct": 42.0,
+          "twoPm": 19.9,
+          "twoPa": 37.4,
+          "twoPct": 53.3,
+          "tpm": 5.9,
+          "tpa": 24.2,
+          "threePct": 24.5,
+          "ftm": 16.5,
+          "fta": 23.9,
+          "ftPct": 69.1,
+          "orb": 11.3,
+          "drb": 25.0,
+          "trb": 36.3,
+          "tov": 6.6,
+          "pf": 15.0,
+          "efgPct": 46.8,
+          "tsPct": 51.4,
+          "tovPct": 8.4,
+          "orbPct": 28.1,
+          "ftr": 38.8,
+          "threePAr": 39.3,
+          "ortg": 108.6,
+          "drtg": 116.8,
+          "pace": 68.2
+        },
+        {
+          "pts": 79.7,
+          "fgm": 29.9,
+          "fga": 66.5,
+          "fgPct": 45.0,
+          "twoPm": 20.3,
+          "twoPa": 37.6,
+          "twoPct": 54.0,
+          "tpm": 9.6,
+          "tpa": 28.9,
+          "threePct": 33.3,
+          "ftm": 10.3,
+          "fta": 14.6,
+          "ftPct": 70.3,
+          "orb": 14.4,
+          "drb": 29.0,
+          "trb": 43.3,
+          "tov": 9.3,
+          "pf": 19.8,
+          "efgPct": 52.2,
+          "tsPct": 54.7,
+          "tovPct": 11.3,
+          "orbPct": 36.5,
+          "ftr": 21.9,
+          "threePAr": 43.5,
+          "ortg": 116.8,
+          "drtg": 108.6,
+          "pace": 68.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.3398,
+          "wp2": 0.6602,
+          "ps1": 74.1,
+          "ps2": 79.7
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.2923,
+          "wp2": 0.7077,
+          "ps1": 74.2,
+          "ps2": 81.5
+        },
+        "Live Log5": {
+          "wp1": 0.3738,
+          "wp2": 0.6262,
+          "ps1": 72.1,
+          "ps2": 76.4
+        },
+        "Consensus Log5": {
+          "wp1": 0.3259,
+          "wp2": 0.6741,
+          "ps1": 72.1,
+          "ps2": 78.2
+        },
+        "Adj. Eff.": {
+          "wp1": 0.2831,
+          "wp2": 0.7169,
+          "ps1": 72.9,
+          "ps2": 80.7
+        },
+        "Base": {
+          "wp1": 0.3273,
+          "wp2": 0.6727,
+          "ps1": 74.1,
+          "ps2": 80.3
+        }
+      }
+    },
+    {
+      "t1": "mount saint mary's",
+      "t2": "nebraska",
+      "s1": null,
+      "s2": null,
+      "watch_url": "",
+      "proj_stats": [
+        {
+          "pts": 67.5,
+          "fgm": 24.9,
+          "fga": 68.2,
+          "fgPct": 36.5,
+          "twoPm": 16.2,
+          "twoPa": 38.6,
+          "twoPct": 41.9,
+          "tpm": 8.7,
+          "tpa": 29.6,
+          "threePct": 29.4,
+          "ftm": 9.0,
+          "fta": 13.9,
+          "ftPct": 64.5,
+          "orb": 13.7,
+          "drb": 25.6,
+          "trb": 39.3,
+          "tov": 7.9,
+          "pf": 19.5,
+          "efgPct": 42.9,
+          "tsPct": 45.4,
+          "tovPct": 9.6,
+          "orbPct": 29.5,
+          "ftr": 20.3,
+          "threePAr": 43.4,
+          "ortg": 97.7,
+          "drtg": 131.8,
+          "pace": 69.1
+        },
+        {
+          "pts": 91.1,
+          "fgm": 31.0,
+          "fga": 63.6,
+          "fgPct": 48.8,
+          "twoPm": 18.5,
+          "twoPa": 30.9,
+          "twoPct": 60.0,
+          "tpm": 12.4,
+          "tpa": 32.7,
+          "threePct": 38.1,
+          "ftm": 16.6,
+          "fta": 22.9,
+          "ftPct": 72.6,
+          "orb": 10.9,
+          "drb": 32.7,
+          "trb": 43.6,
+          "tov": 5.7,
+          "pf": 14.1,
+          "efgPct": 58.5,
+          "tsPct": 61.8,
+          "tovPct": 7.1,
+          "orbPct": 29.9,
+          "ftr": 36.0,
+          "threePAr": 51.4,
+          "ortg": 131.8,
+          "drtg": 97.7,
+          "pace": 69.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.0458,
+          "wp2": 0.9542,
+          "ps1": 67.5,
+          "ps2": 91.1
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0371,
+          "wp2": 0.9629,
+          "ps1": 67.2,
+          "ps2": 92.1
+        },
+        "Live Log5": {
+          "wp1": 0.0111,
+          "wp2": 0.9889,
+          "ps1": 61.7,
+          "ps2": 93.8
+        },
+        "Consensus Log5": {
+          "wp1": 0.0087,
+          "wp2": 0.9913,
+          "ps1": 61.5,
+          "ps2": 94.9
+        },
+        "Adj. Eff.": {
+          "wp1": 0.0704,
+          "wp2": 0.9296,
+          "ps1": 68.4,
+          "ps2": 89.0
+        },
+        "Base": {
+          "wp1": 0.0052,
+          "wp2": 0.9948,
+          "ps1": 62.6,
+          "ps2": 99.1
+        }
+      }
+    },
+    {
+      "t1": "holy cross",
+      "t2": "texas a&m",
+      "s1": null,
+      "s2": null,
+      "watch_url": "https://www.espn.com/watch/player/_/eventCalendarId/401920813?gameId=401920813&sourceLang=en&om-navmethod=espn%3Aglobalsearch%3Aresults",
+      "proj_stats": [
+        {
+          "pts": 71.7,
+          "fgm": 25.3,
+          "fga": 66.9,
+          "fgPct": 37.8,
+          "twoPm": 17.2,
+          "twoPa": 39.6,
+          "twoPct": 43.4,
+          "tpm": 8.1,
+          "tpa": 27.3,
+          "threePct": 29.5,
+          "ftm": 13.1,
+          "fta": 20.8,
+          "ftPct": 62.8,
+          "orb": 12.8,
+          "drb": 27.9,
+          "trb": 40.7,
+          "tov": 9.9,
+          "pf": 18.7,
+          "efgPct": 43.8,
+          "tsPct": 47.1,
+          "tovPct": 11.5,
+          "orbPct": 27.7,
+          "ftr": 31.1,
+          "threePAr": 40.8,
+          "ortg": 96.8,
+          "drtg": 128.1,
+          "pace": 74.1
+        },
+        {
+          "pts": 94.9,
+          "fgm": 34.3,
+          "fga": 68.3,
+          "fgPct": 50.2,
+          "twoPm": 23.4,
+          "twoPa": 39.0,
+          "twoPct": 60.0,
+          "tpm": 10.9,
+          "tpa": 29.3,
+          "threePct": 37.2,
+          "ftm": 15.4,
+          "fta": 22.0,
+          "ftPct": 69.9,
+          "orb": 10.3,
+          "drb": 33.6,
+          "trb": 43.9,
+          "tov": 5.7,
+          "pf": 18.0,
+          "efgPct": 58.2,
+          "tsPct": 60.8,
+          "tovPct": 6.8,
+          "orbPct": 26.9,
+          "ftr": 32.2,
+          "threePAr": 42.9,
+          "ortg": 128.1,
+          "drtg": 96.8,
+          "pace": 74.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.0506,
+          "wp2": 0.9494,
+          "ps1": 71.7,
+          "ps2": 94.9
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0292,
+          "wp2": 0.9708,
+          "ps1": 70.6,
+          "ps2": 97.4
+        },
+        "Live Log5": {
+          "wp1": 0.016,
+          "wp2": 0.984,
+          "ps1": 65.0,
+          "ps2": 94.9
+        },
+        "Consensus Log5": {
+          "wp1": 0.0089,
+          "wp2": 0.9911,
+          "ps1": 64.1,
+          "ps2": 97.3
+        },
+        "Adj. Eff.": {
+          "wp1": 0.0455,
+          "wp2": 0.9545,
+          "ps1": 72.5,
+          "ps2": 96.6
+        },
+        "Base": {
+          "wp1": 0.0045,
+          "wp2": 0.9955,
+          "ps1": 67.1,
+          "ps2": 104.6
+        }
+      }
+    },
+    {
+      "t1": "middle tennessee",
+      "t2": "uab",
+      "s1": null,
+      "s2": null,
+      "watch_url": "https://www.espn.com/watch/player/_/eventCalendarId/401919026?gameId=401919026&sourceLang=en&om-navmethod=espn%3Aglobalsearch%3Aresults",
+      "proj_stats": [
+        {
+          "pts": 78.5,
+          "fgm": 28.6,
+          "fga": 67.8,
+          "fgPct": 42.2,
+          "twoPm": 18.6,
+          "twoPa": 38.2,
+          "twoPct": 48.7,
+          "tpm": 10.0,
+          "tpa": 29.6,
+          "threePct": 33.8,
+          "ftm": 11.3,
+          "fta": 15.9,
+          "ftPct": 70.9,
+          "orb": 12.7,
+          "drb": 26.7,
+          "trb": 39.4,
+          "tov": 5.7,
+          "pf": 19.1,
+          "efgPct": 49.6,
+          "tsPct": 52.5,
+          "tovPct": 7.1,
+          "orbPct": 30.2,
+          "ftr": 23.5,
+          "threePAr": 43.6,
+          "ortg": 115.0,
+          "drtg": 121.8,
+          "pace": 68.2
+        },
+        {
+          "pts": 83.1,
+          "fgm": 28.4,
+          "fga": 63.8,
+          "fgPct": 44.5,
+          "twoPm": 20.4,
+          "twoPa": 40.8,
+          "twoPct": 50.1,
+          "tpm": 7.9,
+          "tpa": 22.9,
+          "threePct": 34.5,
+          "ftm": 18.5,
+          "fta": 23.8,
+          "ftPct": 77.7,
+          "orb": 12.0,
+          "drb": 29.4,
+          "trb": 41.3,
+          "tov": 5.3,
+          "pf": 15.1,
+          "efgPct": 50.7,
+          "tsPct": 56.0,
+          "tovPct": 6.6,
+          "orbPct": 30.9,
+          "ftr": 37.4,
+          "threePAr": 36.0,
+          "ortg": 121.8,
+          "drtg": 115.0,
+          "pace": 68.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.3662,
+          "wp2": 0.6338,
+          "ps1": 78.5,
+          "ps2": 83.1
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.3677,
+          "wp2": 0.6323,
+          "ps1": 78.1,
+          "ps2": 82.7
+        },
+        "Live Log5": {
+          "wp1": 0.3751,
+          "wp2": 0.6249,
+          "ps1": 78.0,
+          "ps2": 82.3
+        },
+        "Consensus Log5": {
+          "wp1": 0.3757,
+          "wp2": 0.6243,
+          "ps1": 77.6,
+          "ps2": 81.9
+        },
+        "Adj. Eff.": {
+          "wp1": 0.3942,
+          "wp2": 0.6058,
+          "ps1": 77.9,
+          "ps2": 81.6
+        },
+        "Base": {
+          "wp1": 0.3992,
+          "wp2": 0.6008,
+          "ps1": 82.2,
+          "ps2": 85.8
+        }
+      }
+    },
+    {
+      "t1": "north carolina a&t",
+      "t2": "howard",
+      "s1": null,
+      "s2": null,
+      "watch_url": "",
+      "proj_stats": [
+        {
+          "pts": 75.8,
+          "fgm": 24.3,
+          "fga": 63.2,
+          "fgPct": 38.4,
+          "twoPm": 16.8,
+          "twoPa": 37.1,
+          "twoPct": 45.2,
+          "tpm": 7.5,
+          "tpa": 26.1,
+          "threePct": 28.8,
+          "ftm": 19.8,
+          "fta": 29.1,
+          "ftPct": 67.9,
+          "orb": 14.4,
+          "drb": 26.8,
+          "trb": 41.2,
+          "tov": 6.4,
+          "pf": 20.5,
+          "efgPct": 44.4,
+          "tsPct": 49.9,
+          "tovPct": 7.8,
+          "orbPct": 32.2,
+          "ftr": 46.1,
+          "threePAr": 41.3,
+          "ortg": 109.5,
+          "drtg": 114.7,
+          "pace": 69.3
+        },
+        {
+          "pts": 79.5,
+          "fgm": 28.1,
+          "fga": 60.5,
+          "fgPct": 46.4,
+          "twoPm": 20.9,
+          "twoPa": 40.8,
+          "twoPct": 51.4,
+          "tpm": 7.1,
+          "tpa": 19.7,
+          "threePct": 36.1,
+          "ftm": 16.2,
+          "fta": 25.5,
+          "ftPct": 63.5,
+          "orb": 11.3,
+          "drb": 30.2,
+          "trb": 41.5,
+          "tov": 7.9,
+          "pf": 22.4,
+          "efgPct": 52.3,
+          "tsPct": 55.4,
+          "tovPct": 9.9,
+          "orbPct": 29.7,
+          "ftr": 42.2,
+          "threePAr": 32.6,
+          "ortg": 114.7,
+          "drtg": 109.5,
+          "pace": 69.3
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.394,
+          "wp2": 0.606,
+          "ps1": 75.8,
+          "ps2": 79.5
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.3755,
+          "wp2": 0.6245,
+          "ps1": 76.0,
+          "ps2": 80.2
+        },
+        "Live Log5": {
+          "wp1": 0.4962,
+          "wp2": 0.5038,
+          "ps1": 74.7,
+          "ps2": 74.8
+        },
+        "Consensus Log5": {
+          "wp1": 0.4794,
+          "wp2": 0.5206,
+          "ps1": 74.8,
+          "ps2": 75.6
+        },
+        "Adj. Eff.": {
+          "wp1": 0.3242,
+          "wp2": 0.6758,
+          "ps1": 75.5,
+          "ps2": 81.7
+        },
+        "Base": {
+          "wp1": 0.5402,
+          "wp2": 0.4598,
+          "ps1": 80.4,
+          "ps2": 79.0
+        }
+      }
+    },
+    {
+      "t1": "grambling state",
+      "t2": "duke",
+      "s1": null,
+      "s2": null,
+      "watch_url": "https://www.espn.com/watch/player/_/id/bff4c3a5-bdfb-4448-b5c8-8d77e1f6893a",
+      "proj_stats": [
+        {
+          "pts": 66.7,
+          "fgm": 24.2,
+          "fga": 68.1,
+          "fgPct": 35.5,
+          "twoPm": 17.1,
+          "twoPa": 38.9,
+          "twoPct": 43.9,
+          "tpm": 7.1,
+          "tpa": 29.3,
+          "threePct": 24.4,
+          "ftm": 11.2,
+          "fta": 17.5,
+          "ftPct": 64.1,
+          "orb": 13.1,
+          "drb": 24.7,
+          "trb": 37.9,
+          "tov": 6.7,
+          "pf": 23.0,
+          "efgPct": 40.8,
+          "tsPct": 44.0,
+          "tovPct": 8.1,
+          "orbPct": 27.5,
+          "ftr": 25.7,
+          "threePAr": 43.0,
+          "ortg": 95.3,
+          "drtg": 128.7,
+          "pace": 70.1
+        },
+        {
+          "pts": 90.2,
+          "fgm": 29.0,
+          "fga": 60.3,
+          "fgPct": 48.2,
+          "twoPm": 19.3,
+          "twoPa": 32.4,
+          "twoPct": 59.7,
+          "tpm": 9.7,
+          "tpa": 27.9,
+          "threePct": 34.8,
+          "ftm": 22.4,
+          "fta": 30.3,
+          "ftPct": 73.9,
+          "orb": 11.4,
+          "drb": 34.7,
+          "trb": 46.1,
+          "tov": 6.9,
+          "pf": 16.4,
+          "efgPct": 56.2,
+          "tsPct": 61.2,
+          "tovPct": 8.6,
+          "orbPct": 31.5,
+          "ftr": 50.3,
+          "threePAr": 46.3,
+          "ortg": 128.7,
+          "drtg": 95.3,
+          "pace": 70.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.0427,
+          "wp2": 0.9573,
+          "ps1": 66.7,
+          "ps2": 90.2
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0165,
+          "wp2": 0.9835,
+          "ps1": 64.8,
+          "ps2": 93.8
+        },
+        "Live Log5": {
+          "wp1": 0.0213,
+          "wp2": 0.9787,
+          "ps1": 62.2,
+          "ps2": 89.6
+        },
+        "Consensus Log5": {
+          "wp1": 0.0076,
+          "wp2": 0.9924,
+          "ps1": 60.4,
+          "ps2": 93.1
+        },
+        "Adj. Eff.": {
+          "wp1": 0.0298,
+          "wp2": 0.9702,
+          "ps1": 66.1,
+          "ps2": 91.9
+        },
+        "Base": {
+          "wp1": 0.0355,
+          "wp2": 0.9645,
+          "ps1": 69.4,
+          "ps2": 94.9
+        }
+      }
+    },
+    {
+      "t1": "green bay",
+      "t2": "north dakota",
+      "s1": null,
+      "s2": null,
+      "watch_url": "https://www.midcosportsplus.com/?sport=3-summit-league",
+      "proj_stats": [
+        {
+          "pts": 80.1,
+          "fgm": 26.9,
+          "fga": 60.9,
+          "fgPct": 44.1,
+          "twoPm": 17.8,
+          "twoPa": 34.4,
+          "twoPct": 51.7,
+          "tpm": 9.1,
+          "tpa": 26.5,
+          "threePct": 34.2,
+          "ftm": 17.2,
+          "fta": 24.1,
+          "ftPct": 71.6,
+          "orb": 10.5,
+          "drb": 28.9,
+          "trb": 39.4,
+          "tov": 7.4,
+          "pf": 21.1,
+          "efgPct": 51.5,
+          "tsPct": 56.0,
+          "tovPct": 9.4,
+          "orbPct": 27.3,
+          "ftr": 39.5,
+          "threePAr": 43.6,
+          "ortg": 115.5,
+          "drtg": 116.7,
+          "pace": 69.3
+        },
+        {
+          "pts": 80.8,
+          "fgm": 25.9,
+          "fga": 61.1,
+          "fgPct": 42.5,
+          "twoPm": 16.1,
+          "twoPa": 32.7,
+          "twoPct": 49.3,
+          "tpm": 9.8,
+          "tpa": 28.4,
+          "threePct": 34.6,
+          "ftm": 19.1,
+          "fta": 27.1,
+          "ftPct": 70.6,
+          "orb": 11.1,
+          "drb": 27.9,
+          "trb": 38.9,
+          "tov": 6.4,
+          "pf": 19.9,
+          "efgPct": 50.5,
+          "tsPct": 55.4,
+          "tovPct": 8.1,
+          "orbPct": 27.7,
+          "ftr": 44.3,
+          "threePAr": 46.5,
+          "ortg": 116.7,
+          "drtg": 115.5,
+          "pace": 69.3
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.4776,
+          "wp2": 0.5224,
+          "ps1": 80.1,
+          "ps2": 80.8
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.5447,
+          "wp2": 0.4553,
+          "ps1": 81.1,
+          "ps2": 79.6
+        },
+        "Live Log5": {
+          "wp1": 0.5002,
+          "wp2": 0.4998,
+          "ps1": 79.2,
+          "ps2": 79.2
+        },
+        "Consensus Log5": {
+          "wp1": 0.5645,
+          "wp2": 0.4355,
+          "ps1": 80.2,
+          "ps2": 78.0
+        },
+        "Adj. Eff.": {
+          "wp1": 0.5471,
+          "wp2": 0.4529,
+          "ps1": 81.5,
+          "ps2": 79.9
+        },
+        "Base": {
+          "wp1": 0.5111,
+          "wp2": 0.4889,
+          "ps1": 81.4,
+          "ps2": 81.0
+        }
+      }
+    },
+    {
+      "t1": "nicholls",
+      "t2": "houston christian",
+      "s1": null,
+      "s2": null,
+      "watch_url": "https://www.espn.com/watch/player/_/id/c2fa6d45-013a-4a48-ad70-d1a599c50667",
+      "proj_stats": [
+        {
+          "pts": 75.9,
+          "fgm": 27.3,
+          "fga": 61.4,
+          "fgPct": 44.4,
+          "twoPm": 17.8,
+          "twoPa": 33.6,
+          "twoPct": 52.8,
+          "tpm": 9.5,
+          "tpa": 27.8,
+          "threePct": 34.2,
+          "ftm": 11.9,
+          "fta": 17.7,
+          "ftPct": 67.3,
+          "orb": 7.9,
+          "drb": 25.3,
+          "trb": 33.2,
+          "tov": 7.4,
+          "pf": 20.9,
+          "efgPct": 52.1,
+          "tsPct": 54.9,
+          "tovPct": 9.6,
+          "orbPct": 21.0,
+          "ftr": 28.8,
+          "threePAr": 45.2,
+          "ortg": 109.7,
+          "drtg": 122.9,
+          "pace": 69.2
+        },
+        {
+          "pts": 85.1,
+          "fgm": 29.1,
+          "fga": 61.7,
+          "fgPct": 47.2,
+          "twoPm": 21.3,
+          "twoPa": 39.0,
+          "twoPct": 54.8,
+          "tpm": 7.8,
+          "tpa": 22.8,
+          "threePct": 34.2,
+          "ftm": 19.0,
+          "fta": 26.7,
+          "ftPct": 71.1,
+          "orb": 12.1,
+          "drb": 29.8,
+          "trb": 41.9,
+          "tov": 7.0,
+          "pf": 16.6,
+          "efgPct": 53.5,
+          "tsPct": 57.9,
+          "tovPct": 8.6,
+          "orbPct": 32.3,
+          "ftr": 43.3,
+          "threePAr": 36.9,
+          "ortg": 122.9,
+          "drtg": 109.7,
+          "pace": 69.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.2513,
+          "wp2": 0.7487,
+          "ps1": 75.9,
+          "ps2": 85.1
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.294,
+          "wp2": 0.706,
+          "ps1": 76.5,
+          "ps2": 83.9
+        },
+        "Live Log5": {
+          "wp1": 0.1507,
+          "wp2": 0.8493,
+          "ps1": 72.5,
+          "ps2": 86.5
+        },
+        "Consensus Log5": {
+          "wp1": 0.1818,
+          "wp2": 0.8182,
+          "ps1": 73.0,
+          "ps2": 85.2
+        },
+        "Adj. Eff.": {
+          "wp1": 0.3913,
+          "wp2": 0.6087,
+          "ps1": 78.1,
+          "ps2": 81.8
+        },
+        "Base": {
+          "wp1": 0.1052,
+          "wp2": 0.8948,
+          "ps1": 73.0,
+          "ps2": 90.2
+        }
+      }
+    },
+    {
+      "t1": "jackson state",
+      "t2": "oklahoma",
+      "s1": null,
+      "s2": null,
+      "watch_url": "https://www.espn.com/watch/player/_/id/6bc26dec-8a0c-4167-8c7b-fa2463fbc226",
+      "proj_stats": [
+        {
+          "pts": 69.7,
+          "fgm": 26.4,
+          "fga": 64.2,
+          "fgPct": 41.2,
+          "twoPm": 18.7,
+          "twoPa": 36.6,
+          "twoPct": 51.0,
+          "tpm": 7.8,
+          "tpa": 27.6,
+          "threePct": 28.2,
+          "ftm": 9.0,
+          "fta": 13.9,
+          "ftPct": 64.7,
+          "orb": 9.7,
+          "drb": 25.3,
+          "trb": 35.0,
+          "tov": 8.1,
+          "pf": 24.2,
+          "efgPct": 47.2,
+          "tsPct": 49.5,
+          "tovPct": 10.3,
+          "orbPct": 23.8,
+          "ftr": 21.6,
+          "threePAr": 43.0,
+          "ortg": 100.8,
+          "drtg": 126.7,
+          "pace": 69.1
+        },
+        {
+          "pts": 87.6,
+          "fgm": 27.2,
+          "fga": 59.9,
+          "fgPct": 45.5,
+          "twoPm": 17.7,
+          "twoPa": 30.2,
+          "twoPct": 58.5,
+          "tpm": 9.5,
+          "tpa": 29.6,
+          "threePct": 32.2,
+          "ftm": 23.6,
+          "fta": 33.2,
+          "ftPct": 71.1,
+          "orb": 13.1,
+          "drb": 31.1,
+          "trb": 44.2,
+          "tov": 6.8,
+          "pf": 14.3,
+          "efgPct": 53.5,
+          "tsPct": 58.8,
+          "tovPct": 8.4,
+          "orbPct": 34.2,
+          "ftr": 55.4,
+          "threePAr": 49.5,
+          "ortg": 126.7,
+          "drtg": 100.8,
+          "pace": 69.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.0933,
+          "wp2": 0.9067,
+          "ps1": 69.7,
+          "ps2": 87.6
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0583,
+          "wp2": 0.9417,
+          "ps1": 69.0,
+          "ps2": 90.3
+        },
+        "Live Log5": {
+          "wp1": 0.024,
+          "wp2": 0.976,
+          "ps1": 63.0,
+          "ps2": 89.6
+        },
+        "Consensus Log5": {
+          "wp1": 0.0133,
+          "wp2": 0.9867,
+          "ps1": 62.5,
+          "ps2": 92.4
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1591,
+          "wp2": 0.8409,
+          "ps1": 72.0,
+          "ps2": 85.7
+        },
+        "Base": {
+          "wp1": 0.0157,
+          "wp2": 0.9843,
+          "ps1": 64.4,
+          "ps2": 94.0
+        }
+      }
+    },
+    {
+      "t1": "idaho state",
+      "t2": "uc davis",
+      "s1": null,
+      "s2": null,
+      "watch_url": "https://watch.themw.com/uc-davis/",
+      "proj_stats": [
+        {
+          "pts": 76.0,
+          "fgm": 23.6,
+          "fga": 61.7,
+          "fgPct": 38.3,
+          "twoPm": 16.4,
+          "twoPa": 34.5,
+          "twoPct": 47.5,
+          "tpm": 7.3,
+          "tpa": 27.2,
+          "threePct": 26.7,
+          "ftm": 21.4,
+          "fta": 29.5,
+          "ftPct": 72.6,
+          "orb": 13.1,
+          "drb": 27.7,
+          "trb": 40.8,
+          "tov": 5.6,
+          "pf": 22.1,
+          "efgPct": 44.2,
+          "tsPct": 50.9,
+          "tovPct": 7.0,
+          "orbPct": 30.5,
+          "ftr": 47.9,
+          "threePAr": 44.1,
+          "ortg": 111.3,
+          "drtg": 117.3,
+          "pace": 68.2
+        },
+        {
+          "pts": 80.1,
+          "fgm": 25.4,
+          "fga": 60.8,
+          "fgPct": 41.7,
+          "twoPm": 16.4,
+          "twoPa": 33.5,
+          "twoPct": 48.9,
+          "tpm": 9.0,
+          "tpa": 27.3,
+          "threePct": 33.0,
+          "ftm": 20.4,
+          "fta": 28.0,
+          "ftPct": 72.6,
+          "orb": 12.4,
+          "drb": 29.8,
+          "trb": 42.2,
+          "tov": 6.5,
+          "pf": 22.3,
+          "efgPct": 49.1,
+          "tsPct": 54.8,
+          "tovPct": 8.1,
+          "orbPct": 30.9,
+          "ftr": 46.2,
+          "threePAr": 44.9,
+          "ortg": 117.3,
+          "drtg": 111.3,
+          "pace": 68.2
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.3817,
+          "wp2": 0.6183,
+          "ps1": 76.0,
+          "ps2": 80.1
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.3967,
+          "wp2": 0.6033,
+          "ps1": 76.2,
+          "ps2": 79.8
+        },
+        "Live Log5": {
+          "wp1": 0.3328,
+          "wp2": 0.6672,
+          "ps1": 73.5,
+          "ps2": 79.4
+        },
+        "Consensus Log5": {
+          "wp1": 0.3469,
+          "wp2": 0.6531,
+          "ps1": 73.9,
+          "ps2": 79.2
+        },
+        "Adj. Eff.": {
+          "wp1": 0.4391,
+          "wp2": 0.5609,
+          "ps1": 77.2,
+          "ps2": 79.3
+        },
+        "Base": {
+          "wp1": 0.3178,
+          "wp2": 0.6822,
+          "ps1": 77.6,
+          "ps2": 84.2
+        }
+      }
+    },
+    {
+      "t1": "bethune-cookman",
+      "t2": "iowa",
+      "s1": null,
+      "s2": null,
+      "watch_url": "",
+      "proj_stats": [
+        {
+          "pts": 71.4,
+          "fgm": 25.3,
+          "fga": 59.8,
+          "fgPct": 42.4,
+          "twoPm": 18.1,
+          "twoPa": 38.2,
+          "twoPct": 47.4,
+          "tpm": 7.2,
+          "tpa": 21.5,
+          "threePct": 33.5,
+          "ftm": 13.4,
+          "fta": 18.4,
+          "ftPct": 72.9,
+          "orb": 9.5,
+          "drb": 24.2,
+          "trb": 33.7,
+          "tov": 7.1,
+          "pf": 21.2,
+          "efgPct": 48.5,
+          "tsPct": 52.6,
+          "tovPct": 9.5,
+          "orbPct": 25.3,
+          "ftr": 30.8,
+          "threePAr": 36.0,
+          "ortg": 107.9,
+          "drtg": 129.2,
+          "pace": 66.1
+        },
+        {
+          "pts": 85.4,
+          "fgm": 28.6,
+          "fga": 60.0,
+          "fgPct": 47.6,
+          "twoPm": 18.1,
+          "twoPa": 30.4,
+          "twoPct": 59.8,
+          "tpm": 10.4,
+          "tpa": 29.6,
+          "threePct": 35.2,
+          "ftm": 17.9,
+          "fta": 25.8,
+          "ftPct": 69.6,
+          "orb": 12.1,
+          "drb": 28.1,
+          "trb": 40.1,
+          "tov": 6.0,
+          "pf": 16.6,
+          "efgPct": 56.3,
+          "tsPct": 59.9,
+          "tovPct": 7.8,
+          "orbPct": 33.3,
+          "ftr": 43.0,
+          "threePAr": 49.4,
+          "ortg": 129.2,
+          "drtg": 107.9,
+          "pace": 66.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1478,
+          "wp2": 0.8522,
+          "ps1": 71.4,
+          "ps2": 85.4
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.1104,
+          "wp2": 0.8896,
+          "ps1": 69.9,
+          "ps2": 86.3
+        },
+        "Live Log5": {
+          "wp1": 0.0504,
+          "wp2": 0.9496,
+          "ps1": 67.0,
+          "ps2": 88.8
+        },
+        "Consensus Log5": {
+          "wp1": 0.0349,
+          "wp2": 0.9651,
+          "ps1": 65.6,
+          "ps2": 89.7
+        },
+        "Adj. Eff.": {
+          "wp1": 0.2096,
+          "wp2": 0.7904,
+          "ps1": 72.7,
+          "ps2": 83.5
+        },
+        "Base": {
+          "wp1": 0.0396,
+          "wp2": 0.9604,
+          "ps1": 68.4,
+          "ps2": 92.3
+        }
+      }
+    },
+    {
+      "t1": "cleveland state",
+      "t2": "oregon state",
+      "s1": null,
+      "s2": null,
+      "watch_url": "",
+      "proj_stats": [
+        {
+          "pts": 75.7,
+          "fgm": 27.1,
+          "fga": 66.7,
+          "fgPct": 40.7,
+          "twoPm": 20.0,
+          "twoPa": 41.3,
+          "twoPct": 48.5,
+          "tpm": 7.1,
+          "tpa": 25.3,
+          "threePct": 28.1,
+          "ftm": 14.3,
+          "fta": 20.0,
+          "ftPct": 71.3,
+          "orb": 13.7,
+          "drb": 25.4,
+          "trb": 39.2,
+          "tov": 6.7,
+          "pf": 19.7,
+          "efgPct": 46.1,
+          "tsPct": 50.1,
+          "tovPct": 8.1,
+          "orbPct": 31.9,
+          "ftr": 30.0,
+          "threePAr": 38.0,
+          "ortg": 109.4,
+          "drtg": 132.3,
+          "pace": 69.1
+        },
+        {
+          "pts": 91.5,
+          "fgm": 30.1,
+          "fga": 62.4,
+          "fgPct": 48.2,
+          "twoPm": 18.0,
+          "twoPa": 31.3,
+          "twoPct": 57.6,
+          "tpm": 12.1,
+          "tpa": 31.2,
+          "threePct": 38.8,
+          "ftm": 19.2,
+          "fta": 23.6,
+          "ftPct": 81.3,
+          "orb": 9.7,
+          "drb": 29.4,
+          "trb": 39.1,
+          "tov": 5.4,
+          "pf": 17.7,
+          "efgPct": 57.9,
+          "tsPct": 62.8,
+          "tovPct": 6.9,
+          "orbPct": 27.6,
+          "ftr": 37.8,
+          "threePAr": 49.9,
+          "ortg": 132.3,
+          "drtg": 109.4,
+          "pace": 69.1
+        }
+      ],
+      "models": {
+        "Live Morey Z": {
+          "wp1": 0.1262,
+          "wp2": 0.8738,
+          "ps1": 75.7,
+          "ps2": 91.5
+        },
+        "Consensus Morey Z": {
+          "wp1": 0.0924,
+          "wp2": 0.9076,
+          "ps1": 73.6,
+          "ps2": 91.8
+        },
+        "Live Log5": {
+          "wp1": 0.0745,
+          "wp2": 0.9255,
+          "ps1": 73.6,
+          "ps2": 93.5
+        },
+        "Consensus Log5": {
+          "wp1": 0.0536,
+          "wp2": 0.9464,
+          "ps1": 71.5,
+          "ps2": 93.7
+        },
+        "Adj. Eff.": {
+          "wp1": 0.1577,
+          "wp2": 0.8423,
+          "ps1": 75.5,
+          "ps2": 89.5
+        },
+        "Base": {
+          "wp1": 0.0411,
+          "wp2": 0.9589,
+          "ps1": 73.9,
+          "ps2": 98.4
+        }
+      }
+    }
+  ]
+}

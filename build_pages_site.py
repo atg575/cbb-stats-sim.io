@@ -534,6 +534,8 @@ def extract_simulations(sim_path, match_team=None):
 
 
 BRACKET_ALIASES = {
+    "boston u.": "Boston University",
+    "boston u": "Boston University",
     "colg": "Colgate",
     "oru": "Oral Roberts",
     "orst": "Oregon St.",
