@@ -711,6 +711,12 @@
         .trim();
     }
 
+    function lookupSavedStreamUrl(isoDate, t1, t2) {
+      const dayMap = RAW_DATA.stream_links?.[String(isoDate || '').slice(0, 10)];
+      if (!dayMap) return '';
+      return dayMap[[normTeamKey(t1), normTeamKey(t2)].sort().join('|')] || '';
+    }
+
     function logoHtml(name, size = 'w-5 h-5') {
       const t = TEAM_MAP.get(String(name || '').toLowerCase());
       if (!t || !t.logo) return '';
@@ -742,7 +748,8 @@
           games: Array.isArray(payload.games) ? payload.games : [],
           upcoming_games: Array.isArray(payload.upcoming_games) ? payload.upcoming_games : [],
           build_date: payload.build_date || new Date().toLocaleDateString('en-CA'),
-          external_rankings: payload.external_rankings || {}
+          external_rankings: payload.external_rankings || {},
+          stream_links: payload.stream_links || {}
         };
         ensureAVPollRanks();
         TEAM_MAP = new Map(RAW_DATA.teams.map(t => [t.team.toLowerCase(), t]));
@@ -1156,6 +1163,7 @@
     function openScheduleGameDossier(cardKey) {
       const g = GAME_RENDER_REGISTRY.get(cardKey);
       if (!g || !window.openGameDossier) return;
+      const watchUrl = g.watch_url || lookupSavedStreamUrl(g.d, g.t1, g.t2) || g.timeInfo?.watchUrl || '';
       window.openGameDossier({
         d: g.d,
         t1: g.t1,
@@ -1167,7 +1175,7 @@
         espnEventId: g.timeInfo?.eventId || '',
         timeLabel: g.timeInfo?.timeLabel || '',
         channel: g.timeInfo?.channel || g.tv || '',
-        watchUrl: g.timeInfo?.watchUrl || ''
+        watchUrl
       });
     }
 
@@ -1183,6 +1191,7 @@
         ? (ps1 >= ps2 ? `${g.t1} -${(ps1 - ps2).toFixed(1)}` : `${g.t2} -${(ps2 - ps1).toFixed(1)}`)
         : '—';
       const totalStr = (typeof ps1 === 'number' && typeof ps2 === 'number') ? (ps1 + ps2).toFixed(1) : '—';
+      const watchUrl = g.watch_url || lookupSavedStreamUrl(g.d, g.t1, g.t2) || g.timeInfo?.watchUrl || '';
 
       // Use shared dot builder so ungraded games get the faded dashed style
       const { html: dotsHtml, rightCount, totalModels } = buildModelDotsHtml(g, cardKey);
@@ -1231,7 +1240,7 @@
             : `<a onclick="event.stopPropagation()" href="${simHref}" class="text-[10.5px] font-mono font-bold text-orange-400 hover:underline">Sim →</a>`;
 
       const tvChannel = g.timeInfo?.channel || g.tv || '';
-      const tvOpts = { max: 1, eventId: g.timeInfo?.eventId || '', watchUrl: g.timeInfo?.watchUrl || '' };
+      const tvOpts = { max: 1, eventId: g.timeInfo?.eventId || '', watchUrl };
       const tvPill = window.CbbTv ? window.CbbTv.renderBadges(tvChannel, tvOpts) : '';
 
       return `
@@ -1703,6 +1712,7 @@
       const oppRk = oppObj ? `<span class="text-[10px] font-mono text-slate-400 shrink-0">#${oppObj.av_rk}</span>` : '';
       const isNonD1 = !oppObj || !TEAM_MAP.get(String(g.selfTeam || '').toLowerCase());
       const simHref = `simulator.html?a=${encodeURIComponent(g.t1)}&b=${encodeURIComponent(g.t2)}`;
+      const watchUrl = g.watch_url || lookupSavedStreamUrl(g.d, g.t1, g.t2) || g.timeInfo?.watchUrl || '';
 
       const dtMatch = String(g.d || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
       const shortDate = dtMatch
@@ -1726,8 +1736,9 @@
       const projOpp = mPrimary ? (t1IsSelf ? mPrimary[3] : mPrimary[2]) : null;
 
       const tvChannel = g.timeInfo?.channel || g.tv || '';
-      const tvOpts = { max: 1, eventId: g.timeInfo?.eventId || '', watchUrl: g.timeInfo?.watchUrl || '' };
+      const tvOpts = { max: 1, eventId: g.timeInfo?.eventId || '', watchUrl };
       const tvBadge = window.CbbTv ? window.CbbTv.renderBadges(tvChannel, tvOpts) : '';
+
 
       let scoreHtml = '';
       if (g.completed && typeof g.selfScore === 'number' && typeof g.oppScore === 'number') {

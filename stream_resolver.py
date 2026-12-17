@@ -23,8 +23,6 @@ from urllib.parse import urlparse
 from bs4 import BeautifulSoup
 import requests
 
-from build_pages_site import build_team_matcher
-
 URLS_CACHE_PATH = os.path.join("data", "school_athletics_urls.json")
 NCAA_DIR_URL = "https://web3.ncaa.org/directory/api/directory/memberList?type=12&division=I"
 
@@ -186,6 +184,7 @@ def load_or_build_athletics_map(force_refresh: bool = False) -> dict:
     if not teams:
         return {}
 
+    from build_pages_site import build_team_matcher
     match_team = build_team_matcher(teams)
     kp_to_aliases = {
         t["team"]: {k.lower() for k in (t["team"], t["warren_name"], t["espn_name"]) if k}

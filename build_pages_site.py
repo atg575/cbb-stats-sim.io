@@ -1726,6 +1726,61 @@ def attach_rank_trends(teams, history_path="docs/rank_history.json", lookback_da
     with open(history_path, "w") as f:
         json.dump(history, f)
 
+def _norm_stream_key(name):
+    s = re.sub(r"\bst\.\b", "state", str(name or "").lower())
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def _pair_stream_key(t1, t2):
+    return "|".join(sorted((_norm_stream_key(t1), _norm_stream_key(t2))))
+
+
+def attach_today_stream_links(upcoming_games, today_iso, match_team, warren_map, prev_links=None):
+    """Resolve today's direct stream URLs during site build (no batch_sim.py required)."""
+    stream_links = dict(prev_links or {})
+    day_links = dict(stream_links.get(today_iso) or {})
+
+    def _canon(raw_name):
+        low = re.sub(r"\s+", " ", str(raw_name or "").strip().lower())
+        return (
+            (warren_map.get(low) if warren_map else None)
+            or (match_team(raw_name) if match_team else None)
+            or str(raw_name or "").strip()
+        )
+
+    today_upcoming = [g for g in upcoming_games if str(g.get("d") or "").startswith(today_iso)]
+    if today_upcoming:
+        slate = [(g["t1"], g["t2"]) for g in today_upcoming if not g.get("watch_url")]
+    else:
+        try:
+            from game_extractor import extract_games
+            raw_slate = extract_games(
+                f"https://www.warrennolan.com/basketball/2027/scores-live?type=All%20Games&date={today_iso}"
+            )
+            slate = [(_canon(g[0]), _canon(g[1])) for g in raw_slate]
+        except Exception as exc:
+            print(f"[Streams] Could not fetch schedule for {today_iso} ({exc}).")
+            slate = []
+
+    if slate and os.environ.get("SKIP_STREAM_RESOLVER") != "1":
+        from stream_resolver import resolve_slate_streams
+        resolved = resolve_slate_streams(slate, today_iso)
+        for (a, b), url in resolved.items():
+            day_links[_pair_stream_key(a, b)] = url
+
+    if day_links:
+        stream_links[today_iso] = day_links
+
+    for g in today_upcoming:
+        if not g.get("watch_url"):
+            url = day_links.get(_pair_stream_key(g["t1"], g["t2"]), "")
+            if url:
+                g["watch_url"] = url
+
+    for old_d in sorted(stream_links.keys())[:-7]:
+        del stream_links[old_d]
+
+    return stream_links
 
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -1822,6 +1877,15 @@ def main():
     ext_rankings = fetch_external_rankings(teams, existing_rankings)
 
     today_iso = get_cbb_slate_date().isoformat()
+    today_iso = get_cbb_slate_date().isoformat()
+    stream_links = attach_today_stream_links(
+        upcoming_games,
+        today_iso,
+        build_team_matcher(teams),
+        warren_map,
+        prev_links=prev_json.get("stream_links"),
+    )
+
     payload = {
         "meta": {
             "updated_label": get_last_git_commit_label(base_dir),
@@ -1835,6 +1899,7 @@ def main():
         "teams": teams,
         "games": games,
         "upcoming_games": upcoming_games,
+        "stream_links": stream_links,
         "sheet_model_daily": sheet_model_daily,
         "external_bracketology": ext_bracket,
         "external_rankings": ext_rankings,
