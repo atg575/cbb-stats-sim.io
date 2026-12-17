@@ -341,13 +341,13 @@ window.addEventListener('resize', syncHeaderHeightVar);
     'accn', 'acc network', 'accnx', 'secn', 'sec network', 'secn+', 'abc'
   ]);
 
-  // Verified live / CBB streaming hubs for non-ESPN broadcasters
+  // Direct linear channel feeds & OTT CBB hubs used when no per-game watch_url is found
   const NETWORK_HUB_URLS = {
-    'fox':                   'https://www.foxsports.com/live',
-    'fs1':                   'https://www.foxsports.com/live',
-    'fs2':                   'https://www.foxsports.com/live',
-    'btn':                   'https://www.foxsports.com/live',
-    'big ten network':       'https://www.foxsports.com/live',
+    'fox':                   'https://www.foxsports.com/live/fox',
+    'fs1':                   'https://www.foxsports.com/live/fs1',
+    'fs2':                   'https://www.foxsports.com/live/fs2',
+    'btn':                   'https://www.foxsports.com/live/btn',
+    'big ten network':       'https://www.foxsports.com/live/btn',
     'b1g+':                  'https://www.bigtenplus.com/en-int/page/m-basketball',
     'cbs':                   'https://www.paramountplus.com/shows/ncaa-basketball-on-cbs/',
     'paramount+':            'https://www.paramountplus.com/shows/ncaa-basketball-on-cbs/',
@@ -405,7 +405,6 @@ window.addEventListener('resize', syncHeaderHeightVar);
     return [...tv, ...stream].slice(0, 2).join(' / ');
   }
 
-  // Pull exact ESPN Watch stream link when present on the event/competition object
   function extractWatchUrl(ev, comp) {
     const allLinks = [...(comp?.links || []), ...(ev?.links || [])];
     const watchLink = allLinks.find((l) =>
@@ -423,14 +422,27 @@ window.addEventListener('resize', syncHeaderHeightVar);
     const espnGameUrl = eventId
       ? `https://www.espn.com/mens-college-basketball/game/_/gameId/${encodeURIComponent(eventId)}`
       : '';
+    const directUrl = ctx.watchUrl ? String(ctx.watchUrl).trim() : '';
+    const isEspnNet = ESPN_FAMILY.has(key);
 
-    if (ESPN_FAMILY.has(key)) {
-      return ctx.watchUrl || espnGameUrl || 'https://www.espn.com/watch/';
+    // 1. Prefer a verified per-game stream URL (from stream_resolver.py or ESPN API)
+    if (directUrl) {
+      const isEspnUrl = /espn\.com/i.test(directUrl);
+      if (isEspnNet === isEspnUrl) return directUrl;
     }
+
+    // 2. ESPN-family fallback -> exact ESPN game page
+    if (isEspnNet) {
+      return espnGameUrl || 'https://www.espn.com/watch/';
+    }
+
+    // 3. Non-ESPN fallback -> dedicated linear channel feed or OTT CBB hub
     if (NETWORK_HUB_URLS[key]) {
       return NETWORK_HUB_URLS[key];
     }
-    return espnGameUrl || '';
+
+    // 4. Catch-all for regional / unmapped networks
+    return directUrl || espnGameUrl || '';
   }
 
   function renderBadges(channelStr, opts = {}) {

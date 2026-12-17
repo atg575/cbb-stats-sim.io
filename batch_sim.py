@@ -14,6 +14,7 @@ from cbb_sim_live_moreyz import (
     simulate_matchup_vectorized,
 )
 from game_extractor import extract_games
+from stream_resolver import resolve_slate_streams
 
 N_SIMS = 250_000  # 250k = ±0.06 pts / ±0.20% (95% CI); 1_000_000 = ±0.03 pts / ±0.10% (95% CI)
 
@@ -112,7 +113,7 @@ def pair_strengths(t1, t2, rating_mode, hca_pts=0.0):
         calculate_model_strengths(t2['team'], t1['opponent'], league_averages, rating_mode, hca_pts=hca_pts, is_home=True),
     ]
 
-
+watch_urls = resolve_slate_streams(schedule, url_date, skip_keys=set(existing_graded.keys()))
 slate_games = []
 skipped = []
 
@@ -150,7 +151,7 @@ for game_num, game in enumerate(schedule, start=1):
     live_str = pair_strengths(team1_data, team2_data, "live", hca_pts)
     con_str = pair_strengths(team1_data, team2_data, "consensus", hca_pts)
     adj_str = pair_strengths(team1_data, team2_data, "adj_eff", hca_pts)
-    base_str = pair_strengths(team1_data, team2_data, "base")
+    base_str = pair_strengths(team1_data, team2_data, "base", hca_pts)
 
     live_poss = safe_tempo(team1_data['team'], team2_data['team'], 'Live Tempo')
     con_poss = safe_tempo(team1_data['team'], team2_data['team'], 'Consensus Tempo')
@@ -193,6 +194,7 @@ for game_num, game in enumerate(schedule, start=1):
         "t2": t2_raw,
         "s1": None,
         "s2": None,
+        "watch_url": watch_urls.get(key, ""),
         "proj_stats": proj_stats,
         "models": {
             "Live Morey Z":      {"wp1": res_adj_m["wp1"], "wp2": res_adj_m["wp2"], "ps1": res_adj_m["ps1"], "ps2": res_adj_m["ps2"]},
