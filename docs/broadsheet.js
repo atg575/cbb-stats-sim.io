@@ -351,8 +351,8 @@ window.addEventListener('resize', syncHeaderHeightVar);
     'b1g+':                  'https://www.bigtenplus.com/en-int/page/m-basketball',
     'cbs':                   'https://www.paramountplus.com/shows/ncaa-basketball-on-cbs/',
     'paramount+':            'https://www.paramountplus.com/shows/ncaa-basketball-on-cbs/',
-    'cbssn':                 'https://www.cbssports.com/cbs-sports-network/',
-    'cbs sports network':    'https://www.cbssports.com/cbs-sports-network/',
+    'cbssn':                 'https://www.cbssports.com/watch/cbs-sports-network',
+    'cbs sports network':    'https://www.cbssports.com/watch/cbs-sports-network',
     'nbc':                   'https://www.peacocktv.com/sports/college-basketball',
     'peacock':               'https://www.peacocktv.com/sports/college-basketball',
     'usa':                   'https://www.usanetwork.com/live',
@@ -373,6 +373,9 @@ window.addEventListener('resize', syncHeaderHeightVar);
     'flocollege':            'https://www.flocollege.com/',
     'flohoops':              'https://www.flocollege.com/',
     'swac tv':               'https://tv.swac.org/program-group/2f251d9f1db65fcd142e6eb860b49a73',
+    'bet':                   'https://www.bet.com/how-to-watch',
+    'bet her':               'https://www.bet.com/how-to-watch',
+    'bet+':                  'https://www.bet.plus/',
   };
 
   function extractChannels(comp) {
@@ -416,32 +419,72 @@ window.addEventListener('resize', syncHeaderHeightVar);
     return watchLink?.href || '';
   }
 
+const CHANNEL_DOMAIN_HINTS = {
+    'fox':                   ['foxsports.com', 'fox.com'],
+    'fs1':                   ['foxsports.com', 'fox.com'],
+    'fs2':                   ['foxsports.com', 'fox.com'],
+    'btn':                   ['foxsports.com', 'fox.com'],
+    'big ten network':       ['foxsports.com', 'fox.com'],
+    'b1g+':                  ['bigtenplus.com'],
+    'cbs':                   ['paramountplus.com', 'cbssports.com'],
+    'paramount+':            ['paramountplus.com'],
+    'cbssn':                 ['cbssports.com'],
+    'cbs sports network':    ['cbssports.com'],
+    'nbc':                   ['peacocktv.com', 'nbcsports.com'],
+    'peacock':               ['peacocktv.com'],
+    'usa':                   ['usanetwork.com', 'nbcsports.com'],
+    'usa net':               ['usanetwork.com', 'nbcsports.com'],
+    'tnt':                   ['tntdrama.com', 'max.com', 'hbomax.com'],
+    'tbs':                   ['tbs.com', 'max.com', 'hbomax.com'],
+    'trutv':                 ['trutv.com', 'max.com', 'hbomax.com'],
+    'the cw':                ['cwtv.com'],
+    'cw':                    ['cwtv.com'],
+    'cw network':            ['cwtv.com'],
+    'summit league network': ['midco'],
+    'midco sports plus':     ['midco'],
+    'nec front row':         ['necfrontrow.com'],
+    'necfrontrow':           ['necfrontrow.com'],
+    'mwn':                   ['themw.com'],
+    'mw+':                   ['themw.com'],
+    'mountain west network': ['themw.com'],
+    'flocollege':            ['flocollege.com', 'flohoops.com'],
+    'flohoops':              ['flocollege.com', 'flohoops.com'],
+    'swac tv':               ['swac.org'],
+    'bet':                   ['bet.com', 'bet.plus', 'paramountplus.com'],
+    'bet her':               ['bet.com', 'bet.plus', 'paramountplus.com'],
+    'bet+':                  ['bet.plus'],
+  };
+
   function resolveChannelUrl(name, ctx = {}) {
     const key = String(name || '').trim().toLowerCase();
     const eventId = ctx.eventId ? String(ctx.eventId).trim() : '';
     const espnGameUrl = eventId
       ? `https://www.espn.com/mens-college-basketball/game/_/gameId/${encodeURIComponent(eventId)}`
       : '';
-    const directUrl = ctx.watchUrl ? String(ctx.watchUrl).trim() : '';
+    const rawDirect = ctx.watchUrl ? String(ctx.watchUrl).trim() : '';
+    const directUrl = /^https?:\/\//i.test(rawDirect) ? rawDirect : '';
     const isEspnNet = ESPN_FAMILY.has(key);
 
-    // 1. Prefer a verified per-game stream URL (from stream_resolver.py or ESPN API)
     if (directUrl) {
-      const isEspnUrl = /espn\.com/i.test(directUrl);
-      if (isEspnNet === isEspnUrl) return directUrl;
+      const lowUrl = directUrl.toLowerCase();
+      if (isEspnNet) {
+        if (lowUrl.includes('espn.com')) return directUrl;
+      } else {
+        const hints = CHANNEL_DOMAIN_HINTS[key];
+        if (hints) {
+          if (hints.some((h) => lowUrl.includes(h))) return directUrl;
+        } else if (!lowUrl.includes('espn.com')) {
+          return directUrl;
+        }
+      }
     }
 
-    // 2. ESPN-family fallback -> exact ESPN game page
     if (isEspnNet) {
       return espnGameUrl || 'https://www.espn.com/watch/';
     }
-
-    // 3. Non-ESPN fallback -> dedicated linear channel feed or OTT CBB hub
     if (NETWORK_HUB_URLS[key]) {
       return NETWORK_HUB_URLS[key];
     }
-
-    // 4. Catch-all for regional / unmapped networks
     return directUrl || espnGameUrl || '';
   }
 
