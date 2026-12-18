@@ -4,8 +4,8 @@
     {
       "t1": "illinois state",
       "t2": "murray state",
-      "s1": null,
-      "s2": null,
+      "s1": 69,
+      "s2": 95,
       "watch_url": "https://www.espn.com/watch/player/_/id/c1123df6-dfe4-4109-95de-7156ec171994",
       "proj_stats": [
         {
@@ -72,37 +72,49 @@
           "wp1": 0.3777,
           "wp2": 0.6223,
           "ps1": 82.0,
-          "ps2": 86.4
+          "ps2": 86.4,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.3809,
           "wp2": 0.6191,
           "ps1": 82.2,
-          "ps2": 86.5
+          "ps2": 86.5,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.3921,
           "wp2": 0.6079,
           "ps1": 82.7,
-          "ps2": 86.7
+          "ps2": 86.7,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.3983,
           "wp2": 0.6017,
           "ps1": 83.0,
-          "ps2": 86.7
+          "ps2": 86.7,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.3662,
           "wp2": 0.6338,
           "ps1": 79.7,
-          "ps2": 84.5
+          "ps2": 84.5,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.3044,
           "wp2": 0.6956,
           "ps1": 82.2,
-          "ps2": 89.5
+          "ps2": 89.5,
+          "acc": "TEAM",
+          "cert": "60%+"
         }
       }
     },
