@@ -4,8 +4,8 @@
     {
       "t1": "charlotte",
       "t2": "uic",
-      "s1": null,
-      "s2": null,
+      "s1": 67,
+      "s2": 63,
       "watch_url": "https://www.espn.com/watch/player/_/id/9bb09ef0-bc75-4c86-9280-d0524fc39c1a",
       "proj_stats": [
         {
@@ -72,45 +72,57 @@
           "wp1": 0.5905,
           "wp2": 0.4095,
           "ps1": 81.8,
-          "ps2": 78.7
+          "ps2": 78.7,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.6649,
           "wp2": 0.3351,
           "ps1": 83.3,
-          "ps2": 77.5
+          "ps2": 77.5,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.6246,
           "wp2": 0.3754,
           "ps1": 81.8,
-          "ps2": 77.4
+          "ps2": 77.4,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.6977,
           "wp2": 0.3023,
           "ps1": 83.4,
-          "ps2": 76.2
+          "ps2": 76.2,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.6673,
           "wp2": 0.3327,
           "ps1": 82.3,
-          "ps2": 76.4
+          "ps2": 76.4,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.5047,
           "wp2": 0.4953,
           "ps1": 80.4,
-          "ps2": 80.2
+          "ps2": 80.2,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         }
       }
     },
     {
       "t1": "fau",
       "t2": "loyola-chicago",
-      "s1": null,
-      "s2": null,
+      "s1": 50,
+      "s2": 72,
       "watch_url": "",
       "proj_stats": [
         {
@@ -177,37 +189,49 @@
           "wp1": 0.5449,
           "wp2": 0.4551,
           "ps1": 82.1,
-          "ps2": 80.6
+          "ps2": 80.6,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.6054,
           "wp2": 0.3946,
           "ps1": 83.2,
-          "ps2": 79.5
+          "ps2": 79.5,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.5042,
           "wp2": 0.4958,
           "ps1": 80.0,
-          "ps2": 79.9
+          "ps2": 79.9,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.5658,
           "wp2": 0.4342,
           "ps1": 81.0,
-          "ps2": 78.8
+          "ps2": 78.8,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Adj. Eff.": {
           "wp1": 0.5803,
           "wp2": 0.4197,
           "ps1": 83.1,
-          "ps2": 80.3
+          "ps2": 80.3,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.4567,
           "wp2": 0.5433,
           "ps1": 81.9,
-          "ps2": 83.5
+          "ps2": 83.5,
+          "acc": "TEAM",
+          "cert": "50%+"
         }
       }
     },
