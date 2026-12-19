@@ -10,7 +10,7 @@ ssl._create_default_https_context = ssl._create_unverified_context
 
 def clean_string_columns(df):
     """Standardizes string columns to prevent em/en-dashes from causing encoding issues."""
-    for col in df.select_dtypes(include=['object']).columns:
+    for col in df.select_dtypes(include=['object', 'str']).columns:
         df[col] = df[col].apply(
             lambda x: str(x).replace('\xa0', ' ').replace('—', '-').replace('–', '-').strip() if pd.notnull(x) else x
         )

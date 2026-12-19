@@ -16,7 +16,10 @@ session.headers.update({
 
 def convert_numeric_columns(df):
     for col in df.columns:
-        df[col] = pd.to_numeric(df[col], errors='ignore')
+        try:
+            df[col] = pd.to_numeric(df[col])
+        except (ValueError, TypeError):
+            pass
     return df
 
 def clean_string_columns(df):
@@ -57,8 +60,9 @@ def scrape_and_save_to_csv(out_school="data/raw/cbbref_school.csv", out_opp="dat
         print("Error parsing tables. They might be empty or malformed.")
         return
 
-    df_a['Date'] = datetime.now().strftime('%Y-%m-%d')
-    df_b['Date'] = datetime.now().strftime('%Y-%m-%d')
+    today_str = datetime.now().strftime('%Y-%m-%d')
+    df_a[('', 'Date') if isinstance(df_a.columns, pd.MultiIndex) else 'Date'] = today_str
+    df_b[('', 'Date') if isinstance(df_b.columns, pd.MultiIndex) else 'Date'] = today_str
 
     if isinstance(df_a.columns, pd.MultiIndex):
         df_a.columns = ['_'.join(col).strip() for col in df_a.columns.values]

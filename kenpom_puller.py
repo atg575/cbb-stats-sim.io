@@ -19,7 +19,7 @@ session.cookies.set("PHPSESSID", os.environ.get("KENPOM_PHPSESSID", "ae7f710eff4
 
 def clean_string_columns(df):
     """Standardizes string columns to prevent em/en-dashes from causing encoding issues."""
-    for col in df.select_dtypes(include=['object']).columns:
+    for col in df.select_dtypes(include=['object', 'str']).columns:
         df[col] = df[col].apply(
             lambda x: str(x).replace('\xa0', ' ').replace('—', '-').replace('–', '-').strip() if pd.notnull(x) else x
         )

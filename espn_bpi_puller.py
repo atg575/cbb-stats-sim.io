@@ -73,7 +73,7 @@ def scrape_espn_bpi(out_path="data/raw/espn_bpi.csv"):
          final_df = final_df[final_df[team_col].astype(str).str.lower() != 'team']
     
     # Clean string columns (replace em/en-dashes and non-breaking spaces)
-    for col in final_df.select_dtypes(include=['object']).columns:
+    for col in final_df.select_dtypes(include=['object', 'str']).columns:
         final_df[col] = final_df[col].apply(
             lambda x: str(x).replace('\xa0', ' ').replace('—', '-').replace('–', '-').strip() if pd.notnull(x) else x
         )
