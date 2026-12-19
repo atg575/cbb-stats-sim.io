@@ -1313,6 +1313,22 @@
     }
 
     function computeRecentModelSummary() {
+      if (window.CbbModels) {
+        const b = window.CbbModels.getBestRecentModel(RAW_DATA.games, 7);
+        return {
+          totalDays: b.totalDays,
+          windowDays: b.windowDays,
+          windowGamesCount: b.windowGamesCount,
+          bestModel: b.name,
+          bestPct: b.pct,
+          bestRight: b.right,
+          bestTot: b.total,
+          unanimousPct: b.unanimousPct,
+          unanimousWins: b.unanimousWins,
+          unanimousTot: b.unanimousTot
+        };
+      }
+      
       const dates = Array.from(new Set(RAW_DATA.games.map(g => g.d))).sort();
       const last7 = new Set(dates.slice(-7));
       const windowGames = RAW_DATA.games.filter(g => last7.has(g.d));
@@ -1439,7 +1455,10 @@
       const upsetCandidates = [];
       slateInfo.slate.forEach(g => {
         if (!g.completed) return;
-        const m = g.m && (g.m['Live Morey Z'] || Object.values(g.m)[0]);
+        const primary = window.CbbModels
+          ? window.CbbModels.getPrimary(g, modelStats.bestModel)
+          : { modelName: modelStats.bestModel, data: g.m && (g.m[modelStats.bestModel] || g.m['Live Morey Z'] || Object.values(g.m)[0]) };
+        const m = primary.data;
         const t1 = TEAM_MAP.get(g.t1.toLowerCase());
         const t2 = TEAM_MAP.get(g.t2.toLowerCase());
         if (!t1 || !t2) return;
@@ -1521,7 +1540,10 @@
 
       if (headliner) {
         const { g, t1, t2, sameConf, isTop25Clash } = headliner;
-        const m = g.m && (g.m['Live Morey Z'] || Object.values(g.m)[0]);
+        const primary = window.CbbModels
+          ? window.CbbModels.getPrimary(g, modelStats.bestModel)
+          : { modelName: modelStats.bestModel, data: g.m && (g.m[modelStats.bestModel] || g.m['Live Morey Z'] || Object.values(g.m)[0]) };
+        const m = primary.data;
         const spreadTxt = m && typeof m[2] === 'number' && typeof m[3] === 'number'
           ? (m[2] >= m[3] ? `${g.t1} -${(m[2] - m[3]).toFixed(1)}` : `${g.t2} -${(m[3] - m[2]).toFixed(1)}`)
           : 'tight projection';
@@ -1551,7 +1573,7 @@
         return {
           kicker,
           headline: `MARQUEE CLASH: NO. ${t1.av_rk} ${g.t1.toUpperCase()} vs. NO. ${t2.av_rk} ${g.t2.toUpperCase()}`,
-          subhead: `Live Morey Z opens at ${spreadTxt}${ouTxt ? ' (' + ouTxt + ')' : ''} in today's headliner, while No. 1 ${av1.team} (+${av1.net_score.toFixed(1)}) sets the national pace.`
+          subhead: `${primary.modelName} opens at ${spreadTxt}${ouTxt ? ' (' + ouTxt + ')' : ''} in today's headliner, while No. 1 ${av1.team} (+${av1.net_score.toFixed(1)}) sets the national pace.`
         };
       }
 
@@ -1722,7 +1744,10 @@
         gamesList.innerHTML = `<div class="py-6 text-center text-xs font-mono uni-muted">No games scheduled or graded yet for this slate.</div>`;
       } else {
         gamesList.innerHTML = topGames.map(g => {
-          const m = (g.m && (g.m['Live Morey Z'] || Object.values(g.m)[0])) || null;
+          const primary = window.CbbModels
+            ? window.CbbModels.getPrimary(g, modelStats.bestModel)
+            : { modelName: modelStats.bestModel, data: (g.m && (g.m[modelStats.bestModel] || g.m['Live Morey Z'] || Object.values(g.m)[0])) || null };
+          const m = primary.data;
           const ps1 = m ? m[2] : null;
           const ps2 = m ? m[3] : null;
           const wp1 = m ? m[0] : 50;
@@ -1784,6 +1809,10 @@
          const agreeCount = picks.filter(p => p === favTeam).length;
          const isLive = Boolean(espn?.isLive);
          const hasLiveScores = isLive && typeof espn.liveS1 === 'number' && typeof espn.liveS2 === 'number';
+         const lockInfo = window.CbbModels ? window.CbbModels.getConsensusLock(g) : null;
+        const agreeHtml = lockInfo?.isLock
+          ? `<span class="inline-flex items-center gap-1 font-bold uni-ink" title="All 6 models pick ${esc(lockInfo.pickTeam)} (${lockInfo.avgWp.toFixed(1)}% avg)"><span class="w-3.5 h-3.5 rounded-full inline-flex items-center justify-center" style="background:#181512;color:#f3ede0;"><svg viewBox="0 0 16 16" fill="currentColor" class="w-2 h-2"><path d="M5 7V5a3 3 0 1 1 6 0v2h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></span>6/6 Lock</span>`
+          : `<span>• ${agreeCount}/${picks.length} Agree</span>`;
 
          const statusBadge = isLive
            ? `<span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-extrabold uppercase tracking-wider stamp-live-rec" title="${esc(espn.statusDetail || 'Live')}">
@@ -1808,7 +1837,7 @@
                <div class="text-[10.5px] font-mono uni-muted flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
                  <span>Spread: <strong class="uni-ink">${esc(spreadStr)}</strong></span>
                  <span>O/U <strong class="uni-ink">${totalStr}</strong> <span class="opacity-75">(${projScoreStr}${cert ? ' • ' + esc(cert) : ''})</span></span>
-                 <span>• ${agreeCount}/${picks.length} Agree</span>
+                  ${agreeHtml}
                </div>
              </div>
              <div class="flex items-center gap-1.5 shrink-0">

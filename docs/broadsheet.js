@@ -518,4 +518,122 @@ const CHANNEL_DOMAIN_HINTS = {
   }
 
   window.CbbTv = { extractChannels, extractWatchUrl, resolveChannelUrl, renderBadges };
+
+  // Shared 7-Day Model Accuracy Leader & 6/6 Unanimous Lock Helper
+(() => {
+  const MODEL_NAMES = [
+    'Live Morey Z',
+    'Consensus Morey Z',
+    'Live Log5',
+    'Consensus Log5',
+    'Adj. Eff.',
+    'Base'
+  ];
+  const CORRECT_GRADES = new Set(['TEAM', 'TEAM AND DIFF', 'ALL', 'SUPER ALL']);
+  const EXACT_GRADES = new Set(['ALL', 'SUPER ALL']);
+
+  let cachedGamesRef = null;
+  let cachedSummary = null;
+
+  function getBestRecentModel(games, windowSlates = 7) {
+    const arr = Array.isArray(games) ? games : [];
+    if (arr === cachedGamesRef && cachedSummary && cachedSummary._window === windowSlates) {
+      return cachedSummary;
+    }
+
+    const dates = Array.from(new Set(arr.map((g) => g.d).filter(Boolean))).sort();
+    const lastDates = new Set(dates.slice(-windowSlates));
+    const windowGames = arr.filter((g) => lastDates.has(g.d));
+
+    let best = {
+      name: 'Live Morey Z',
+      pct: 0,
+      exactPct: -1,
+      right: 0,
+      total: 0,
+      totalDays: dates.length,
+      windowDays: Math.min(windowSlates, dates.length),
+      windowGamesCount: windowGames.length,
+      _window: windowSlates
+    };
+
+    MODEL_NAMES.forEach((mName) => {
+      const valid = windowGames.filter((g) => g.m && g.m[mName]);
+      if (!valid.length) return;
+      const right = valid.filter((g) => CORRECT_GRADES.has(String(g.m[mName][4] || '').toUpperCase())).length;
+      const exact = valid.filter((g) => EXACT_GRADES.has(String(g.m[mName][4] || '').toUpperCase())).length;
+      const pct = (right / valid.length) * 100;
+      const exactPct = (exact / valid.length) * 100;
+
+      // Primary: highest 7-slate straight-up winner %; tie-breaker: ALL + SUPER ALL rate
+      if (pct > best.pct + 1e-9 || (Math.abs(pct - best.pct) <= 1e-9 && exactPct > best.exactPct)) {
+        best = { ...best, name: mName, pct, exactPct, right, total: valid.length };
+      }
+    });
+
+    let agreeTot = 0;
+    let agreeWins = 0;
+    windowGames.forEach((g) => {
+      if (!g.m || !MODEL_NAMES.every((mn) => g.m[mn])) return;
+      const picks = MODEL_NAMES.map((mn) => (g.m[mn][0] >= g.m[mn][1] ? 1 : 2));
+      if (!picks.every((p) => p === picks[0])) return;
+      agreeTot++;
+      if ((picks[0] === 1 && g.s1 > g.s2) || (picks[0] === 2 && g.s2 > g.s1)) agreeWins++;
+    });
+
+    best.unanimousPct = agreeTot ? (agreeWins / agreeTot) * 100 : 0;
+    best.unanimousWins = agreeWins;
+    best.unanimousTot = agreeTot;
+
+    cachedGamesRef = arr;
+    cachedSummary = best;
+    return best;
+  }
+
+  function getPrimary(game, gamesOrModelName) {
+    if (!game || !game.m) return { modelName: 'Live Morey Z', data: null };
+    const preferred = typeof gamesOrModelName === 'string'
+      ? gamesOrModelName
+      : getBestRecentModel(gamesOrModelName).name;
+
+    if (game.m[preferred]) return { modelName: preferred, data: game.m[preferred] };
+    if (game.m['Live Morey Z']) return { modelName: 'Live Morey Z', data: game.m['Live Morey Z'] };
+    const firstKey = Object.keys(game.m)[0];
+    return { modelName: firstKey || preferred, data: firstKey ? game.m[firstKey] : null };
+  }
+
+  function getConsensusLock(game) {
+    if (!game || !game.m) {
+      return { isLock: false, agreeCount: 0, totalModels: 0, pickIsT1: true, pickTeam: '', avgWp: 0, minWp: 0, maxWp: 0 };
+    }
+    const entries = MODEL_NAMES.map((mn) => game.m[mn]).filter((md) => Array.isArray(md));
+    if (entries.length === 0) {
+      return { isLock: false, agreeCount: 0, totalModels: 0, pickIsT1: true, pickTeam: '', avgWp: 0, minWp: 0, maxWp: 0 };
+    }
+    const picks = entries.map((md) => md[0] >= md[1]);
+    const t1Count = picks.filter(Boolean).length;
+    const pickIsT1 = t1Count >= entries.length - t1Count;
+    const agreeCount = pickIsT1 ? t1Count : (entries.length - t1Count);
+    const isLock = entries.length === MODEL_NAMES.length && agreeCount === MODEL_NAMES.length;
+    const wps = entries.map((md) => (pickIsT1 ? md[0] : md[1]));
+
+    return {
+      isLock,
+      agreeCount,
+      totalModels: entries.length,
+      pickIsT1,
+      pickTeam: pickIsT1 ? game.t1 : game.t2,
+      avgWp: wps.reduce((s, v) => s + v, 0) / wps.length,
+      minWp: Math.min(...wps),
+      maxWp: Math.max(...wps)
+    };
+  }
+
+  window.CbbModels = {
+    MODEL_NAMES,
+    getBestRecentModel,
+    getPrimary,
+    getConsensusLock
+  };
+})();
 })();

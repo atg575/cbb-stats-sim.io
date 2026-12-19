@@ -1439,10 +1439,13 @@
             <div class="text-xs font-bold uppercase text-slate-300">Graded Simulation History (${teamGames.length} Games)</div>
             <div class="space-y-1.5">
               ${teamGames.map(g => {
-                const m = g.m && g.m['Live Morey Z'];
+                const primary = window.CbbModels
+                  ? window.CbbModels.getPrimary(g, RAW_DATA.games)
+                  : { modelName: 'Live Morey Z', data: g.m && g.m['Live Morey Z'] };
+                const m = primary.data;
                 return `<div class="flex flex-wrap items-center justify-between text-xs mono-num py-1 border-b border-slate-800/60">
                   <span class="text-slate-400">${esc(g.d)}: <strong class="text-white capitalize">${esc(g.t1)} ${g.s1}</strong> vs <strong class="text-white capitalize">${esc(g.t2)} ${g.s2}</strong></span>
-                  ${m ? `<span class="text-slate-300">Live Morey: ${m[2]}-${m[3]} (${esc(m[5])}) • <strong class="text-orange-400">${esc(m[4])}</strong></span>` : ''}
+                  ${m ? `<span class="text-slate-300">${esc(primary.modelName)}: ${m[2]}-${m[3]} (${esc(m[5])}) • <strong class="text-orange-400">${esc(m[4])}</strong></span>` : ''}
                 </div>`;
               }).join('')}
             </div>

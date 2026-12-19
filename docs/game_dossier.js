@@ -1202,30 +1202,28 @@
   // -------------------------------------------------------------------------
 
   function buildProjectedMatchupStats(game, t1Obj, t2Obj) {
-    if (!t1Obj || !t2Obj) return null;
+  if (!t1Obj || !t2Obj) return null;
 
-    // If batch_sim.py exports exact simulated box-score stats into data.json (game.proj_stats), use them directly
-    if (game.proj_stats && Array.isArray(game.proj_stats) && game.proj_stats.length === 2) {
-      return { sourceLabel: 'Live Morey Z • 250,000-Sim Averages', stats: game.proj_stats };
-    }
+  const leadModel = window.CbbModels
+    ? window.CbbModels.getBestRecentModel(STATE.raw?.games || []).name
+    : 'Live Morey Z';
 
-    // Pull projected score from stored simulation models (prefer Live Morey Z, fallback to average across models)
-    let ps1 = null, ps2 = null, modelLabel = 'Matchup Model';
-    if (game.m && Object.keys(game.m).length > 0) {
-      const lmz = game.m['Live Morey Z'];
-      if (lmz && typeof lmz[2] === 'number' && typeof lmz[3] === 'number') {
-        ps1 = lmz[2];
-        ps2 = lmz[3];
-        modelLabel = 'Live Morey Z';
-      } else {
-        const valid = Object.values(game.m).filter((arr) => typeof arr?.[2] === 'number' && typeof arr?.[3] === 'number');
-        if (valid.length) {
-          ps1 = Math.round(valid.reduce((s, a) => s + a[2], 0) / valid.length);
-          ps2 = Math.round(valid.reduce((s, a) => s + a[3], 0) / valid.length);
-          modelLabel = `${valid.length}-Model Blend`;
-        }
-      }
+  // Exact 250k-sim box averages are tracked for Live Morey Z in batch_sim.py
+  if (leadModel === 'Live Morey Z' && game.proj_stats && Array.isArray(game.proj_stats) && game.proj_stats.length === 2) {
+    return { sourceLabel: 'Live Morey Z (7d Lead) • 250,000-Sim Averages', stats: game.proj_stats };
+  }
+
+  let ps1 = null, ps2 = null, modelLabel = 'Matchup Model';
+  if (game.m && Object.keys(game.m).length > 0) {
+    const primary = window.CbbModels
+      ? window.CbbModels.getPrimary(game, leadModel)
+      : { modelName: 'Live Morey Z', data: game.m['Live Morey Z'] };
+    if (primary.data && typeof primary.data[2] === 'number' && typeof primary.data[3] === 'number') {
+      ps1 = primary.data[2];
+      ps2 = primary.data[3];
+      modelLabel = `${primary.modelName} (7d Lead)`;
     }
+  }
 
     const pace = Number((((num(t1Obj.live_tempo, 68.5) + num(t2Obj.live_tempo, 68.5)) / 2)).toFixed(1));
     if (ps1 === null || ps2 === null) {
@@ -1569,7 +1567,8 @@
     const ctx = STATE.activeContext;
     if (!ctx) return;
     const { game, parsed, t1Obj, t2Obj, loadingEspn } = ctx;
-
+    const leadModel = window.CbbModels ? window.CbbModels.getBestRecentModel(STATE.raw?.games || []).name : 'Live Morey Z';
+    const lock = window.CbbModels ? window.CbbModels.getConsensusLock(game) : null;
     const s1 = parsed?.s1 ?? game.s1;
     const s2 = parsed?.s2 ?? game.s2;
     // In renderModalContent():
@@ -1686,9 +1685,12 @@
     // 6-Model Predictions Strip (if present in data.json)
     const modelsStrip = game.m && Object.keys(game.m).length > 0 ? `
       <section class="space-y-2 gd-rule-b pb-4">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-[10px] gd-mono font-extrabold uppercase tracking-[0.14em] gd-sienna">The Consensus • 6-Model Projection Ledger</span>
-          <span class="text-[10px] gd-mono gd-muted">Pre-Tip Win Probabilities &amp; Grades</span>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] gd-mono gd-muted">Pre-Tip Win Probabilities &amp; Grades</span>
+            ${lock?.isLock ? `<span class="gd-stamp" style="background:#181512;color:#f3ede0;border:1px solid #181512;">🔒 6/6 Lock: ${esc(lock.pickTeam)}</span>` : ''}
+          </div>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
           ${MODEL_NAMES.map((mName) => {
@@ -1704,6 +1706,7 @@
                   <span class="inline-flex items-center gap-1 text-[9.5px] gd-mono font-bold gd-ink truncate">
                     <span class="w-2 h-2 rounded-full shrink-0" style="background:${col};"></span>${esc(mName)}
                   </span>
+                  ${mName === leadModel ? `<span class="gd-stamp gd-stamp-sienna" style="padding:0 4px;font-size:8.5px;" title="7-day accuracy leader">★ 7d</span>` : ''}
                 </div>
                 <div class="text-xs font-extrabold gd-ink truncate" title="${esc(pickTeam)}">${esc(pickTeam)}</div>
                 <div class="text-[10px] gd-mono gd-sub">${ps1}-${ps2} • <strong>${pickWp.toFixed(1)}%</strong></div>

@@ -73,6 +73,63 @@
       filter: saturate(1);
     }
 
+    /* 6/6 Unanimous Agreement Lock (mirrors .pred-dot Hit / Miss / Pending states) */
+    .pred-lock-sep {
+      width: 1px;
+      height: 11px;
+      background: rgba(31, 27, 23, 0.28);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+    .pred-lock {
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    .pred-lock svg {
+      width: 9px;
+      height: 9px;
+      display: block;
+    }
+    .pred-lock:hover,
+    .pred-lock:focus-visible {
+      transform: scale(1.34);
+      outline: none;
+      box-shadow: 0 0 0 2px #f3ede0, 0 0 0 3.5px #181512;
+    }
+    .pred-lock-hit {
+      background-color: #181512;
+      color: #f3ede0;
+      border: 1px solid rgba(24, 21, 18, 0.35);
+    }
+    .pred-lock-miss {
+      background-color: transparent !important;
+      color: #181512;
+      border: 2px solid #181512;
+      opacity: 0.48;
+    }
+    .pred-lock-miss:hover,
+    .pred-lock-miss:focus-visible {
+      opacity: 1;
+    }
+    .pred-lock-pending {
+      background-color: rgba(24, 21, 18, 0.12);
+      color: #181512;
+      border: 1.5px dashed rgba(24, 21, 18, 0.72);
+      opacity: 0.72;
+    }
+    .pred-lock-pending:hover,
+    .pred-lock-pending:focus-visible {
+      opacity: 1;
+    }
+
     /* Searchable Broadsheet Dropdown (Conference & Team Pickers) */
     .cf-dd-wrap { position: relative; }
     .cf-dd-trigger {
@@ -141,7 +198,7 @@
     /* Team Schedule Row Ledger */
     .ts-row {
       display: grid;
-      grid-template-columns: 78px minmax(0, 1fr) 165px 128px;
+      grid-template-columns: 78px minmax(0, 1fr) 165px 150px;
       align-items: center;
       gap: 10px;
       padding: 9px 12px;
@@ -461,6 +518,12 @@
           <span class="inline-flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#9a3412;opacity:0.34;filter:saturate(0.45);border:1.5px dashed rgba(24,21,18,0.75);"></span> Ungraded
           </span>
+          <span class="opacity-40">|</span>
+          <span class="inline-flex items-center gap-1.5" title="All 6 models agree on the winner">
+            <span class="w-3.5 h-3.5 rounded-full inline-flex items-center justify-center" style="background:#181512;color:#f3ede0;">
+              <svg viewBox="0 0 16 16" fill="currentColor" class="w-2 h-2" aria-hidden="true"><path d="M5 7V5a3 3 0 1 1 6 0v2h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg>
+            </span> Lock
+          </span>
         </div>
       </div>
     </section>
@@ -538,6 +601,7 @@
     const ESPN_DAY_EVENTS = new Map(); // dateStr -> [{ t1, t2, timeInfo }]
     let ESPN_TEAM_INDEX = new Map();
     let GAME_RENDER_REGISTRY = new Map();
+    let ACTIVE_LEAD_MODEL = 'Live Morey Z';
 
     const MODEL_NAMES = ['Live Morey Z', 'Consensus Morey Z', 'Live Log5', 'Consensus Log5', 'Adj. Eff.', 'Base'];
     const MODEL_COLORS = {
@@ -753,6 +817,9 @@
         };
         ensureAVPollRanks();
         TEAM_MAP = new Map(RAW_DATA.teams.map(t => [t.team.toLowerCase(), t]));
+        ACTIVE_LEAD_MODEL = window.CbbModels
+          ? window.CbbModels.getBestRecentModel(RAW_DATA.games).name
+          : 'Live Morey Z';
         ESPN_TEAM_INDEX = new Map();
         RAW_DATA.teams.forEach(t => {
           [t.espn_name, t.team, t.warren_name].forEach(alias => {
@@ -1151,10 +1218,13 @@
         const valid = completedGames.filter(g => g.m && g.m[mName]);
         const hits = valid.filter(g => isModelCorrect(g.m[mName][4])).length;
         const stat = valid.length > 0 ? ` <span class="text-slate-400">(${hits}/${valid.length})</span>` : '';
+        const leadTag = mName === ACTIVE_LEAD_MODEL
+          ? ` <span class="px-1 py-0.5 rounded-[2px] text-[9px] font-mono font-bold uppercase" style="background:rgba(154,52,18,0.14);color:#9a3412;border:1px solid rgba(154,52,18,0.35);" title="Displayed score projections come from this 7-day accuracy leader">★ 7d</span>`
+          : '';
         return `
           <span class="inline-flex items-center gap-1.5">
             <span class="w-3 h-3 rounded-full inline-block border border-[#181512]/30" style="background-color:${col};"></span>
-            <span class="font-bold text-white">${esc(mName)}</span>${stat}
+            <span class="font-bold text-white">${esc(mName)}</span>${stat}${leadTag}
           </span>
         `;
       }).join('');
@@ -1184,7 +1254,11 @@
       const t2Obj = TEAM_MAP.get(String(g.t2 || '').toLowerCase());
       const r1 = t1Obj ? `#${t1Obj.av_rk}` : '';
       const r2 = t2Obj ? `#${t2Obj.av_rk}` : '';
-      const mPrimary = (g.m && (g.m['Live Morey Z'] || Object.values(g.m)[0])) || null;
+      const primary = window.CbbModels
+        ? window.CbbModels.getPrimary(g, ACTIVE_LEAD_MODEL)
+        : { modelName: 'Live Morey Z', data: (g.m && (g.m['Live Morey Z'] || Object.values(g.m)[0])) || null };
+      const mPrimary = primary.data;
+      const primaryModelName = primary.modelName;
       const ps1 = mPrimary ? mPrimary[2] : null;
       const ps2 = mPrimary ? mPrimary[3] : null;
       const spreadStr = (typeof ps1 === 'number' && typeof ps2 === 'number')
@@ -1684,10 +1758,13 @@
       }).sort((a, b) => a.ts - b.ts);
     }
 
+    const LOCK_SVG = `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 7V5a3 3 0 1 1 6 0v2h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg>`;
+
     function buildModelDotsHtml(g, cardKey) {
       let rightCount = 0, totalModels = 0;
       const isGraded = g.graded !== undefined ? g.graded : (g.completed && !g.unsimmed);
-      const html = MODEL_NAMES.map((mName, idx) => {
+
+      const dotsHtml = MODEL_NAMES.map((mName, idx) => {
         const md = g.m && g.m[mName];
         if (!md) return '';
         totalModels++;
@@ -1704,7 +1781,22 @@
           onmouseleave="hideDotHover()" onblur="hideDotHover()"
           onclick="event.stopPropagation(); showDotHover(event, '${cardKey}', ${idx})"></button>`;
       }).join('');
-      return { html, rightCount, totalModels };
+
+      let lockHtml = '';
+      const lock = window.CbbModels ? window.CbbModels.getConsensusLock(g) : null;
+      if (lock && lock.isLock) {
+        let lockCls = 'pred-lock-pending';
+        if (isGraded && typeof g.s1 === 'number' && typeof g.s2 === 'number') {
+          const lockHit = (lock.pickIsT1 && g.s1 > g.s2) || (!lock.pickIsT1 && g.s2 > g.s1);
+          lockCls = lockHit ? 'pred-lock-hit' : 'pred-lock-miss';
+        }
+        lockHtml = `<button type="button" class="pred-lock ${lockCls}" aria-label="All 6 models agree on ${esc(lock.pickTeam)}"
+          onmouseenter="showLockHover(event, '${cardKey}')" onfocus="showLockHover(event, '${cardKey}')"
+          onmouseleave="hideDotHover()" onblur="hideDotHover()"
+          onclick="event.stopPropagation(); showLockHover(event, '${cardKey}')">${LOCK_SVG}</button><span class="pred-lock-sep" aria-hidden="true"></span>`;
+      }
+
+      return { html: `${lockHtml}${dotsHtml}`, rightCount, totalModels };
     }
 
     function renderTeamScheduleRow(g, cardKey) {
@@ -1730,7 +1822,10 @@
         : '';
 
       // Score / Result column
-      const mPrimary = (g.m && (g.m['Live Morey Z'] || Object.values(g.m)[0])) || null;
+      const primary = window.CbbModels
+        ? window.CbbModels.getPrimary(g, ACTIVE_LEAD_MODEL)
+        : { modelName: 'Live Morey Z', data: (g.m && (g.m['Live Morey Z'] || Object.values(g.m)[0])) || null };
+      const mPrimary = primary.data;
       const t1IsSelf = normTeamKey(g.t1) === normTeamKey(g.selfTeam);
       const projSelf = mPrimary ? (t1IsSelf ? mPrimary[2] : mPrimary[3]) : null;
       const projOpp = mPrimary ? (t1IsSelf ? mPrimary[3] : mPrimary[2]) : null;
@@ -1927,6 +2022,74 @@
       card.setAttribute('aria-hidden', 'false');
     }
 
+    function showLockHover(evt, cardKey) {
+      const card = document.getElementById('dot-hover-card');
+      const g = GAME_RENDER_REGISTRY.get(cardKey);
+      const lock = window.CbbModels ? window.CbbModels.getConsensusLock(g) : null;
+      if (!card || !g || !lock || !lock.isLock) return;
+
+      const isGraded = g.graded !== undefined ? g.graded : (g.completed && !g.unsimmed);
+      const pickObj = TEAM_MAP.get(lock.pickTeam.toLowerCase());
+      const primary = window.CbbModels.getPrimary(g, ACTIVE_LEAD_MODEL);
+      const mLead = primary.data;
+      const ps1 = mLead ? mLead[2] : null;
+      const ps2 = mLead ? mLead[3] : null;
+      const spreadStr = (typeof ps1 === 'number' && typeof ps2 === 'number')
+        ? (ps1 >= ps2 ? `${g.t1} -${(ps1 - ps2).toFixed(1)}` : `${g.t2} -${(ps2 - ps1).toFixed(1)}`)
+        : '—';
+      const totalStr = (typeof ps1 === 'number' && typeof ps2 === 'number') ? (ps1 + ps2).toFixed(1) : '—';
+
+      document.getElementById('dh-model-dot').style.backgroundColor = '#181512';
+      document.getElementById('dh-model-name').textContent = '6/6 Consensus Lock';
+
+      const stampEl = document.getElementById('dh-grade-stamp');
+      const lockHit = isGraded && typeof g.s1 === 'number' && typeof g.s2 === 'number'
+        ? ((lock.pickIsT1 && g.s1 > g.s2) || (!lock.pickIsT1 && g.s2 > g.s1))
+        : null;
+      stampEl.className = `px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase shrink-0 ${
+        lockHit === true ? 'dh-stamp-all' : (lockHit === false ? 'dh-stamp-wrong' : 'dh-stamp-pending')
+      }`;
+      stampEl.textContent = lockHit === true ? 'LOCK HIT' : (lockHit === false ? 'UPSET' : '6/6 AGREE');
+
+      const logoWrap = document.getElementById('dh-logo-wrap');
+      const logoImg = document.getElementById('dh-logo-img');
+      if (pickObj && pickObj.logo) {
+        logoImg.src = pickObj.logo;
+        logoImg.alt = lock.pickTeam;
+        logoWrap.classList.remove('hidden');
+      } else {
+        logoWrap.classList.add('hidden');
+      }
+
+      document.getElementById('dh-pick-line').textContent = `Unanimous: ${pickObj ? '#' + pickObj.av_rk + ' ' : ''}${lock.pickTeam}`;
+      document.getElementById('dh-prob-line').textContent = `Avg Win Prob: ${lock.avgWp.toFixed(1)}% (${lock.minWp.toFixed(0)}–${lock.maxWp.toFixed(0)}%)`;
+      document.getElementById('dh-proj-line').textContent = `${primary.modelName}: ${ps1}-${ps2} (${spreadStr} • O/U ${totalStr})`;
+
+      const outcomeRow = document.getElementById('dh-outcome-row');
+      if (isGraded && typeof g.s1 === 'number' && typeof g.s2 === 'number') {
+        outcomeRow.innerHTML = `
+          <span class="truncate">Final: <strong>${esc(g.t1)} ${g.s1}</strong> – <strong>${esc(g.t2)} ${g.s2}</strong></span>
+          <span class="font-extrabold shrink-0 ${lockHit ? 'text-[#065f46]' : 'text-[#9f1239]'}">${lockHit ? '✓ HIT' : '✕ MISS'}</span>
+        `;
+      } else {
+        outcomeRow.innerHTML = `
+          <span>Tipoff: <strong>${esc(g.timeInfo.timeLabel || 'TBD')}</strong></span>
+          <span class="text-[#6f675b]">${esc(g.d)}</span>
+        `;
+      }
+
+      const rect = evt.currentTarget.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const clampedX = Math.max(156, Math.min(window.innerWidth - 156, centerX));
+      const flipBelow = rect.top < 175;
+
+      card.style.left = `${clampedX}px`;
+      card.style.top = `${flipBelow ? rect.bottom : rect.top}px`;
+      card.classList.toggle('flip-below', flipBelow);
+      card.classList.add('visible');
+      card.setAttribute('aria-hidden', 'false');
+    }
+
     function hideDotHover() {
       const card = document.getElementById('dot-hover-card');
       if (!card) return;
@@ -1949,7 +2112,7 @@
       });
 
       document.addEventListener('click', (e) => {
-        if (!e.target.closest('.pred-dot')) hideDotHover();
+        if (!e.target.closest('.pred-dot, .pred-lock')) hideDotHover();
 
         const dateWrap = document.getElementById('sched-date-picker-wrap');
         if (dateWrap && !dateWrap.contains(e.target) && !e.target.closest('#sched-date-pretty') && !e.target.closest('#sched-date-counts')) {
