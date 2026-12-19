@@ -1408,8 +1408,8 @@
     {
       "t1": "eastern michigan",
       "t2": "louisville",
-      "s1": null,
-      "s2": null,
+      "s1": 55,
+      "s2": 61,
       "watch_url": "https://www.espn.com/watch/player/_/eventCalendarId/401918954?gameId=401918954&sourceLang=en&om-navmethod=espn:globalsearch:results",
       "proj_stats": [
         {
@@ -1476,45 +1476,57 @@
           "wp1": 0.1654,
           "wp2": 0.8346,
           "ps1": 70.6,
-          "ps2": 83.7
+          "ps2": 83.7,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.1389,
           "wp2": 0.8611,
           "ps1": 70.3,
-          "ps2": 84.8
+          "ps2": 84.8,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.1591,
           "wp2": 0.8409,
           "ps1": 69.2,
-          "ps2": 82.4
+          "ps2": 82.4,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.1344,
           "wp2": 0.8656,
           "ps1": 68.9,
-          "ps2": 83.6
+          "ps2": 83.6,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.1401,
           "wp2": 0.8599,
           "ps1": 70.4,
-          "ps2": 85.0
+          "ps2": 85.0,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.2037,
           "wp2": 0.7963,
           "ps1": 74.2,
-          "ps2": 85.7
+          "ps2": 85.7,
+          "acc": "TEAM",
+          "cert": "75%+"
         }
       }
     },
     {
       "t1": "tarleton state",
       "t2": "fgcu",
-      "s1": null,
-      "s2": null,
+      "s1": 68,
+      "s2": 99,
       "watch_url": "https://www.espn.com/watch/player/_/eventCalendarId/401922215",
       "proj_stats": [
         {
@@ -1581,45 +1593,57 @@
           "wp1": 0.3768,
           "wp2": 0.6232,
           "ps1": 76.6,
-          "ps2": 80.9
+          "ps2": 80.9,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.3542,
           "wp2": 0.6458,
           "ps1": 76.2,
-          "ps2": 81.4
+          "ps2": 81.4,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.4296,
           "wp2": 0.5704,
           "ps1": 75.7,
-          "ps2": 78.1
+          "ps2": 78.1,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.4071,
           "wp2": 0.5929,
           "ps1": 75.3,
-          "ps2": 78.6
+          "ps2": 78.6,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Adj. Eff.": {
           "wp1": 0.3606,
           "wp2": 0.6394,
           "ps1": 76.3,
-          "ps2": 81.3
+          "ps2": 81.3,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.365,
           "wp2": 0.635,
           "ps1": 80.3,
-          "ps2": 85.2
+          "ps2": 85.2,
+          "acc": "TEAM",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "wright state",
       "t2": "temple",
-      "s1": null,
-      "s2": null,
+      "s1": 78,
+      "s2": 85,
       "watch_url": "https://www.espn.com/watch/player/_/id/a8fef2a8-a40c-41ef-a3ff-75c0240b5dff",
       "proj_stats": [
         {
@@ -1686,45 +1710,57 @@
           "wp1": 0.6034,
           "wp2": 0.3966,
           "ps1": 83.6,
-          "ps2": 80.0
+          "ps2": 80.0,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.6366,
           "wp2": 0.3634,
           "ps1": 83.6,
-          "ps2": 78.8
+          "ps2": 78.8,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.6946,
           "wp2": 0.3054,
           "ps1": 85.1,
-          "ps2": 78.3
+          "ps2": 78.3,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.7214,
           "wp2": 0.2786,
           "ps1": 85.1,
-          "ps2": 77.1
+          "ps2": 77.1,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.5747,
           "wp2": 0.4253,
           "ps1": 81.3,
-          "ps2": 78.7
+          "ps2": 78.7,
+          "acc": "TOTAL",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.714,
           "wp2": 0.286,
           "ps1": 88.3,
-          "ps2": 80.5
+          "ps2": 80.5,
+          "acc": "TOTAL",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "maryland eastern shore",
       "t2": "hampton",
-      "s1": null,
-      "s2": null,
+      "s1": 49,
+      "s2": 58,
       "watch_url": "https://go.flocollege.com/teams/caa-hampton?utm_medium=partner&utm_source=multiple&utm_content=school-landing-page&utm_term=hampton",
       "proj_stats": [
         {
@@ -1791,45 +1827,57 @@
           "wp1": 0.2295,
           "wp2": 0.7705,
           "ps1": 67.8,
-          "ps2": 77.5
+          "ps2": 77.5,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.2394,
           "wp2": 0.7606,
           "ps1": 68.8,
-          "ps2": 78.1
+          "ps2": 78.1,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.1599,
           "wp2": 0.8401,
           "ps1": 63.1,
-          "ps2": 76.0
+          "ps2": 76.0,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.1654,
           "wp2": 0.8346,
           "ps1": 64.0,
-          "ps2": 76.6
+          "ps2": 76.6,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.3297,
           "wp2": 0.6703,
           "ps1": 69.5,
-          "ps2": 75.3
+          "ps2": 75.3,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.2033,
           "wp2": 0.7967,
           "ps1": 67.7,
-          "ps2": 78.8
+          "ps2": 78.8,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         }
       }
     },
     {
       "t1": "bowling green",
       "t2": "akron",
-      "s1": null,
-      "s2": null,
+      "s1": 77,
+      "s2": 91,
       "watch_url": "https://www.espn.com/watch/player/_/id/41b11915-05c0-446b-bb03-3556f176bdd1",
       "proj_stats": [
         {
@@ -1896,45 +1944,57 @@
           "wp1": 0.3451,
           "wp2": 0.6549,
           "ps1": 77.5,
-          "ps2": 83.1
+          "ps2": 83.1,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.3817,
           "wp2": 0.6183,
           "ps1": 77.8,
-          "ps2": 82.0
+          "ps2": 82.0,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.2562,
           "wp2": 0.7438,
           "ps1": 76.2,
-          "ps2": 85.3
+          "ps2": 85.3,
+          "acc": "ALL",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.2884,
           "wp2": 0.7116,
           "ps1": 76.4,
-          "ps2": 84.1
+          "ps2": 84.1,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.5127,
           "wp2": 0.4873,
           "ps1": 78.6,
-          "ps2": 78.1
+          "ps2": 78.1,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.1752,
           "wp2": 0.8248,
           "ps1": 75.3,
-          "ps2": 88.3
+          "ps2": 88.3,
+          "acc": "ALL",
+          "cert": "75%+"
         }
       }
     },
     {
       "t1": "mercer",
       "t2": "chattanooga",
-      "s1": null,
-      "s2": null,
+      "s1": 79,
+      "s2": 73,
       "watch_url": "https://www.espn.com/watch/player/_/id/93fd545a-946c-4105-827b-6ae005a15643",
       "proj_stats": [
         {
@@ -2001,45 +2061,57 @@
           "wp1": 0.3817,
           "wp2": 0.6183,
           "ps1": 80.0,
-          "ps2": 84.3
+          "ps2": 84.3,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.3555,
           "wp2": 0.6445,
           "ps1": 78.9,
-          "ps2": 84.1
+          "ps2": 84.1,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.239,
           "wp2": 0.761,
           "ps1": 76.1,
-          "ps2": 86.2
+          "ps2": 86.2,
+          "acc": "WRONG",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.2179,
           "wp2": 0.7821,
           "ps1": 75.0,
-          "ps2": 86.0
+          "ps2": 86.0,
+          "acc": "TOTAL",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.4415,
           "wp2": 0.5585,
           "ps1": 81.7,
-          "ps2": 83.8
+          "ps2": 83.8,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.1877,
           "wp2": 0.8123,
           "ps1": 78.4,
-          "ps2": 91.1
+          "ps2": 91.1,
+          "acc": "WRONG",
+          "cert": "75%+"
         }
       }
     },
     {
       "t1": "radford",
       "t2": "uncw",
-      "s1": null,
-      "s2": null,
+      "s1": 64,
+      "s2": 92,
       "watch_url": "https://go.flocollege.com/teams/caa-uncw?utm_medium=partner&utm_source=multiple&utm_content=school-landing-page&utm_term=unc-wilmington",
       "proj_stats": [
         {
@@ -2106,45 +2178,57 @@
           "wp1": 0.2472,
           "wp2": 0.7528,
           "ps1": 74.5,
-          "ps2": 84.1
+          "ps2": 84.1,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.1924,
           "wp2": 0.8076,
           "ps1": 73.0,
-          "ps2": 85.2
+          "ps2": 85.2,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.2153,
           "wp2": 0.7847,
           "ps1": 72.7,
-          "ps2": 83.8
+          "ps2": 83.8,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.165,
           "wp2": 0.835,
           "ps1": 71.2,
-          "ps2": 84.9
+          "ps2": 84.9,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.2359,
           "wp2": 0.7641,
           "ps1": 74.5,
-          "ps2": 84.7
+          "ps2": 84.7,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.2447,
           "wp2": 0.7553,
           "ps1": 79.1,
-          "ps2": 89.2
+          "ps2": 89.2,
+          "acc": "TEAM",
+          "cert": "75%+"
         }
       }
     },
     {
       "t1": "presbyterian college",
       "t2": "navy",
-      "s1": null,
-      "s2": null,
+      "s1": 71,
+      "s2": 60,
       "watch_url": "https://www.espn.com/watch/player/_/id/5c2f1aaf-b2ac-432d-8214-cb2a68cb442f",
       "proj_stats": [
         {
@@ -2211,45 +2295,57 @@
           "wp1": 0.5807,
           "wp2": 0.4193,
           "ps1": 78.6,
-          "ps2": 75.9
+          "ps2": 75.9,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.6095,
           "wp2": 0.3905,
           "ps1": 78.9,
-          "ps2": 75.2
+          "ps2": 75.2,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.6223,
           "wp2": 0.3777,
           "ps1": 78.5,
-          "ps2": 74.4
+          "ps2": 74.4,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.6482,
           "wp2": 0.3518,
           "ps1": 78.7,
-          "ps2": 73.7
+          "ps2": 73.7,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.6389,
           "wp2": 0.3611,
           "ps1": 79.6,
-          "ps2": 74.8
+          "ps2": 74.8,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.6427,
           "wp2": 0.3573,
           "ps1": 82.7,
-          "ps2": 77.7
+          "ps2": 77.7,
+          "acc": "TEAM",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "abilene christian",
       "t2": "stetson",
-      "s1": null,
-      "s2": null,
+      "s1": 84,
+      "s2": 87,
       "watch_url": "https://www.espn.com/watch/player/_/eventCalendarId/401917973?gameId=401917973&sourceLang=en&om-navmethod=espn:globalsearch:results",
       "proj_stats": [
         {
@@ -2316,45 +2412,57 @@
           "wp1": 0.5018,
           "wp2": 0.4982,
           "ps1": 82.2,
-          "ps2": 82.2
+          "ps2": 82.2,
+          "acc": "TOTAL",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.464,
           "wp2": 0.536,
           "ps1": 80.8,
-          "ps2": 82.0
+          "ps2": 82.0,
+          "acc": "ALL",
+          "cert": "50%+"
         },
         "Live Log5": {
           "wp1": 0.5937,
           "wp2": 0.4063,
           "ps1": 84.0,
-          "ps2": 80.8
+          "ps2": 80.8,
+          "acc": "TOTAL",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.5604,
           "wp2": 0.4396,
           "ps1": 82.6,
-          "ps2": 80.5
+          "ps2": 80.5,
+          "acc": "TOTAL",
+          "cert": "50%+"
         },
         "Adj. Eff.": {
           "wp1": 0.3914,
           "wp2": 0.6086,
           "ps1": 79.0,
-          "ps2": 82.8
+          "ps2": 82.8,
+          "acc": "ALL",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.6859,
           "wp2": 0.3141,
           "ps1": 87.5,
-          "ps2": 80.7
+          "ps2": 80.7,
+          "acc": "TOTAL",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "coppin state",
       "t2": "saint joseph's",
-      "s1": null,
-      "s2": null,
+      "s1": 56,
+      "s2": 72,
       "watch_url": "https://www.espn.com/watch/player/_/id/b0a6da35-5470-4493-9b4a-89b411153fda",
       "proj_stats": [
         {
@@ -2421,45 +2529,57 @@
           "wp1": 0.2323,
           "wp2": 0.7677,
           "ps1": 71.3,
-          "ps2": 81.1
+          "ps2": 81.1,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.1788,
           "wp2": 0.8212,
           "ps1": 71.2,
-          "ps2": 83.6
+          "ps2": 83.6,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.1287,
           "wp2": 0.8713,
           "ps1": 65.3,
-          "ps2": 80.5
+          "ps2": 80.5,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.0944,
           "wp2": 0.9056,
           "ps1": 65.2,
-          "ps2": 82.8
+          "ps2": 82.8,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.2476,
           "wp2": 0.7524,
           "ps1": 72.7,
-          "ps2": 82.0
+          "ps2": 82.0,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.089,
           "wp2": 0.911,
           "ps1": 68.3,
-          "ps2": 86.9
+          "ps2": 86.9,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         }
       }
     },
     {
       "t1": "buffalo",
       "t2": "ohio",
-      "s1": null,
-      "s2": null,
+      "s1": 73,
+      "s2": 79,
       "watch_url": "https://www.espn.com/watch/player/_/id/558a6e79-fd47-42d7-8a8c-d9fabefe6ab6",
       "proj_stats": [
         {
@@ -2526,45 +2646,57 @@
           "wp1": 0.2605,
           "wp2": 0.7395,
           "ps1": 78.0,
-          "ps2": 86.9
+          "ps2": 86.9,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.2373,
           "wp2": 0.7627,
           "ps1": 76.9,
-          "ps2": 86.8
+          "ps2": 86.8,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.2225,
           "wp2": 0.7775,
           "ps1": 75.8,
-          "ps2": 86.3
+          "ps2": 86.3,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.2004,
           "wp2": 0.7996,
           "ps1": 74.7,
-          "ps2": 86.3
+          "ps2": 86.3,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.3216,
           "wp2": 0.6784,
           "ps1": 78.7,
-          "ps2": 85.1
+          "ps2": 85.1,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.2935,
           "wp2": 0.7065,
           "ps1": 78.1,
-          "ps2": 85.6
+          "ps2": 85.6,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "kennesaw state",
       "t2": "south florida",
-      "s1": null,
-      "s2": null,
+      "s1": 90,
+      "s2": 82,
       "watch_url": "https://www.espn.com/watch/player/_/id/8bdc21c8-1f4f-4738-9b50-d13409caf383#bucketId=2",
       "proj_stats": [
         {
@@ -2631,45 +2763,57 @@
           "wp1": 0.308,
           "wp2": 0.692,
           "ps1": 80.5,
-          "ps2": 87.5
+          "ps2": 87.5,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.3034,
           "wp2": 0.6966,
           "ps1": 80.4,
-          "ps2": 87.7
+          "ps2": 87.7,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.361,
           "wp2": 0.639,
           "ps1": 80.1,
-          "ps2": 85.0
+          "ps2": 85.0,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.3553,
           "wp2": 0.6447,
           "ps1": 80.0,
-          "ps2": 85.2
+          "ps2": 85.2,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.2751,
           "wp2": 0.7249,
           "ps1": 78.8,
-          "ps2": 87.2
+          "ps2": 87.2,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.3578,
           "wp2": 0.6422,
           "ps1": 84.5,
-          "ps2": 89.7
+          "ps2": 89.7,
+          "acc": "TOTAL",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "west florida",
       "t2": "west georgia",
-      "s1": null,
-      "s2": null,
+      "s1": 66,
+      "s2": 74,
       "watch_url": "https://www.espn.com/watch/player/_/id/0a0a3127-f023-480a-8bb4-f14b26949489?om-navmethod=espn%3Aglobalsearch%3Aresults",
       "proj_stats": [
         {
@@ -2736,45 +2880,57 @@
           "wp1": 0.3765,
           "wp2": 0.6235,
           "ps1": 79.9,
-          "ps2": 84.3
+          "ps2": 84.3,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.2937,
           "wp2": 0.7063,
           "ps1": 78.1,
-          "ps2": 85.5
+          "ps2": 85.5,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.4687,
           "wp2": 0.5313,
           "ps1": 80.0,
-          "ps2": 81.1
+          "ps2": 81.1,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.3783,
           "wp2": 0.6217,
           "ps1": 78.2,
-          "ps2": 82.5
+          "ps2": 82.5,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.2629,
           "wp2": 0.7371,
           "ps1": 76.5,
-          "ps2": 85.3
+          "ps2": 85.3,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.6048,
           "wp2": 0.3952,
           "ps1": 85.4,
-          "ps2": 81.6
+          "ps2": 81.6,
+          "acc": "WRONG",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "north carolina",
       "t2": "kentucky",
-      "s1": null,
-      "s2": null,
+      "s1": 74,
+      "s2": 105,
       "watch_url": "http://www.cbssports.com/collegebasketball/cbs-sports-classic",
       "proj_stats": [
         {
@@ -2841,45 +2997,57 @@
           "wp1": 0.4313,
           "wp2": 0.5687,
           "ps1": 77.6,
-          "ps2": 80.0
+          "ps2": 80.0,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.4369,
           "wp2": 0.5631,
           "ps1": 77.7,
-          "ps2": 80.0
+          "ps2": 80.0,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Live Log5": {
           "wp1": 0.4317,
           "wp2": 0.5683,
           "ps1": 75.9,
-          "ps2": 78.4
+          "ps2": 78.4,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.4367,
           "wp2": 0.5633,
           "ps1": 76.2,
-          "ps2": 78.4
+          "ps2": 78.4,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Adj. Eff.": {
           "wp1": 0.4345,
           "wp2": 0.5655,
           "ps1": 79.0,
-          "ps2": 81.3
+          "ps2": 81.3,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.5056,
           "wp2": 0.4944,
           "ps1": 82.1,
-          "ps2": 81.9
+          "ps2": 81.9,
+          "acc": "WRONG",
+          "cert": "50%+"
         }
       }
     },
     {
       "t1": "texas southern",
       "t2": "texas state",
-      "s1": null,
-      "s2": null,
+      "s1": 55,
+      "s2": 102,
       "watch_url": "https://www.usanetwork.com/game/texas-southern--texas-state-1797264382604",
       "proj_stats": [
         {
@@ -2946,45 +3114,57 @@
           "wp1": 0.075,
           "wp2": 0.925,
           "ps1": 71.3,
-          "ps2": 90.6
+          "ps2": 90.6,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.0591,
           "wp2": 0.9409,
           "ps1": 70.9,
-          "ps2": 91.7
+          "ps2": 91.7,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.0145,
           "wp2": 0.9855,
           "ps1": 65.2,
-          "ps2": 93.9
+          "ps2": 93.9,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.0106,
           "wp2": 0.9894,
           "ps1": 64.8,
-          "ps2": 95.0
+          "ps2": 95.0,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.173,
           "wp2": 0.827,
           "ps1": 73.5,
-          "ps2": 86.3
+          "ps2": 86.3,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.0111,
           "wp2": 0.9889,
           "ps1": 68.2,
-          "ps2": 99.5
+          "ps2": 99.5,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         }
       }
     },
     {
       "t1": "lafayette",
       "t2": "penn state",
-      "s1": null,
-      "s2": null,
+      "s1": 45,
+      "s2": 68,
       "watch_url": "https://www.peacocktv.com/sports",
       "proj_stats": [
         {
@@ -3051,45 +3231,57 @@
           "wp1": 0.1724,
           "wp2": 0.8276,
           "ps1": 74.5,
-          "ps2": 87.7
+          "ps2": 87.7,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.1328,
           "wp2": 0.8672,
           "ps1": 73.3,
-          "ps2": 88.9
+          "ps2": 88.9,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.1651,
           "wp2": 0.8349,
           "ps1": 73.7,
-          "ps2": 87.3
+          "ps2": 87.3,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.1265,
           "wp2": 0.8735,
           "ps1": 72.5,
-          "ps2": 88.5
+          "ps2": 88.5,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.1547,
           "wp2": 0.8453,
           "ps1": 72.8,
-          "ps2": 87.0
+          "ps2": 87.0,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.2043,
           "wp2": 0.7957,
           "ps1": 77.0,
-          "ps2": 88.7
+          "ps2": 88.7,
+          "acc": "TEAM",
+          "cert": "75%+"
         }
       }
     },
     {
       "t1": "eastern illinois",
       "t2": "northern illinois",
-      "s1": null,
-      "s2": null,
+      "s1": 54,
+      "s2": 73,
       "watch_url": "https://www.espn.com/watch/player/_/eventCalendarId/401920919?gameId=401920919&sourceLang=en&om-navmethod=espn:globalsearch:results",
       "proj_stats": [
         {
@@ -3156,45 +3348,57 @@
           "wp1": 0.1892,
           "wp2": 0.8108,
           "ps1": 73.6,
-          "ps2": 85.7
+          "ps2": 85.7,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.2395,
           "wp2": 0.7605,
           "ps1": 73.6,
-          "ps2": 83.3
+          "ps2": 83.3,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.1044,
           "wp2": 0.8956,
           "ps1": 71.9,
-          "ps2": 89.1
+          "ps2": 89.1,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.1415,
           "wp2": 0.8585,
           "ps1": 71.9,
-          "ps2": 86.6
+          "ps2": 86.6,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.303,
           "wp2": 0.697,
           "ps1": 73.6,
-          "ps2": 80.6
+          "ps2": 80.6,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.0971,
           "wp2": 0.9029,
           "ps1": 70.4,
-          "ps2": 88.2
+          "ps2": 88.2,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         }
       }
     },
     {
       "t1": "bellarmine",
       "t2": "austin peay",
-      "s1": null,
-      "s2": null,
+      "s1": 72,
+      "s2": 65,
       "watch_url": "",
       "proj_stats": [
         {
@@ -3261,45 +3465,57 @@
           "wp1": 0.5,
           "wp2": 0.5,
           "ps1": 78.2,
-          "ps2": 78.3
+          "ps2": 78.3,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.5404,
           "wp2": 0.4596,
           "ps1": 78.5,
-          "ps2": 77.2
+          "ps2": 77.2,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Live Log5": {
           "wp1": 0.5117,
           "wp2": 0.4883,
           "ps1": 76.3,
-          "ps2": 75.9
+          "ps2": 75.9,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.5504,
           "wp2": 0.4496,
           "ps1": 76.5,
-          "ps2": 74.9
+          "ps2": 74.9,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Adj. Eff.": {
           "wp1": 0.5423,
           "wp2": 0.4577,
           "ps1": 77.6,
-          "ps2": 76.2
+          "ps2": 76.2,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.4571,
           "wp2": 0.5429,
           "ps1": 79.4,
-          "ps2": 80.9
+          "ps2": 80.9,
+          "acc": "WRONG",
+          "cert": "50%+"
         }
       }
     },
     {
       "t1": "rice",
       "t2": "denver",
-      "s1": null,
-      "s2": null,
+      "s1": 81,
+      "s2": 83,
       "watch_url": "https://www.espn.com/watch/player/_/id/da78ce16-298a-4f78-8411-0549461fa685",
       "proj_stats": [
         {
@@ -3366,45 +3582,57 @@
           "wp1": 0.4972,
           "wp2": 0.5028,
           "ps1": 77.9,
-          "ps2": 78.0
+          "ps2": 78.0,
+          "acc": "ALL",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.5096,
           "wp2": 0.4904,
           "ps1": 77.7,
-          "ps2": 77.4
+          "ps2": 77.4,
+          "acc": "TOTAL",
+          "cert": "50%+"
         },
         "Live Log5": {
           "wp1": 0.5548,
           "wp2": 0.4452,
           "ps1": 76.9,
-          "ps2": 75.0
+          "ps2": 75.0,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.5669,
           "wp2": 0.4331,
           "ps1": 76.7,
-          "ps2": 74.4
+          "ps2": 74.4,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Adj. Eff.": {
           "wp1": 0.4301,
           "wp2": 0.5699,
           "ps1": 76.4,
-          "ps2": 78.8
+          "ps2": 78.8,
+          "acc": "ALL",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.5907,
           "wp2": 0.4093,
           "ps1": 82.8,
-          "ps2": 79.6
+          "ps2": 79.6,
+          "acc": "TOTAL",
+          "cert": "50%+"
         }
       }
     },
     {
       "t1": "morgan state",
       "t2": "longwood",
-      "s1": null,
-      "s2": null,
+      "s1": 68,
+      "s2": 90,
       "watch_url": "https://www.espn.com/watch/player/_/id/b8291f11-ccc3-48a8-9f19-2bf6c75724f5",
       "proj_stats": [
         {
@@ -3471,45 +3699,57 @@
           "wp1": 0.2577,
           "wp2": 0.7423,
           "ps1": 77.5,
-          "ps2": 86.6
+          "ps2": 86.6,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.2774,
           "wp2": 0.7226,
           "ps1": 77.6,
-          "ps2": 85.8
+          "ps2": 85.8,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.1891,
           "wp2": 0.8109,
           "ps1": 73.8,
-          "ps2": 86.0
+          "ps2": 86.0,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.2086,
           "wp2": 0.7914,
           "ps1": 73.9,
-          "ps2": 85.1
+          "ps2": 85.1,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.2701,
           "wp2": 0.7299,
           "ps1": 78.9,
-          "ps2": 87.6
+          "ps2": 87.6,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.1598,
           "wp2": 0.8402,
           "ps1": 76.9,
-          "ps2": 91.2
+          "ps2": 91.2,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         }
       }
     },
     {
       "t1": "james madison",
       "t2": "southern miss",
-      "s1": null,
-      "s2": null,
+      "s1": 83,
+      "s2": 55,
       "watch_url": "https://www.espn.com/watch/player/_/eventCalendarId/401911954?gameId=401911954&sourceLang=en&om-navmethod=espn:globalsearch:results",
       "proj_stats": [
         {
@@ -3576,37 +3816,49 @@
           "wp1": 0.6448,
           "wp2": 0.3552,
           "ps1": 84.9,
-          "ps2": 79.7
+          "ps2": 79.7,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.6734,
           "wp2": 0.3266,
           "ps1": 85.1,
-          "ps2": 78.9
+          "ps2": 78.9,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.7417,
           "wp2": 0.2583,
           "ps1": 85.9,
-          "ps2": 76.8
+          "ps2": 76.8,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.7656,
           "wp2": 0.2344,
           "ps1": 86.1,
-          "ps2": 76.0
+          "ps2": 76.0,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.5987,
           "wp2": 0.4013,
           "ps1": 83.4,
-          "ps2": 79.9
+          "ps2": 79.9,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.735,
           "wp2": 0.265,
           "ps1": 88.7,
-          "ps2": 79.8
+          "ps2": 79.8,
+          "acc": "TEAM",
+          "cert": "60%+"
         }
       }
     },
@@ -3928,8 +4180,8 @@
     {
       "t1": "georgia southern",
       "t2": "arkansas state",
-      "s1": null,
-      "s2": null,
+      "s1": 69,
+      "s2": 93,
       "watch_url": "https://www.espn.com/watch/player/_/id/ba7a3d29-8889-4cc3-a141-ac7ce45a5040",
       "proj_stats": [
         {
@@ -3996,37 +4248,49 @@
           "wp1": 0.2902,
           "wp2": 0.7098,
           "ps1": 82.0,
-          "ps2": 90.0
+          "ps2": 90.0,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.2411,
           "wp2": 0.7589,
           "ps1": 80.8,
-          "ps2": 90.9
+          "ps2": 90.9,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.2253,
           "wp2": 0.7747,
           "ps1": 80.1,
-          "ps2": 91.0
+          "ps2": 91.0,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.181,
           "wp2": 0.819,
           "ps1": 78.8,
-          "ps2": 92.0
+          "ps2": 92.0,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.2903,
           "wp2": 0.7097,
           "ps1": 81.8,
-          "ps2": 89.9
+          "ps2": 89.9,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.1926,
           "wp2": 0.8074,
           "ps1": 84.4,
-          "ps2": 97.3
+          "ps2": 97.3,
+          "acc": "TEAM",
+          "cert": "75%+"
         }
       }
     },
