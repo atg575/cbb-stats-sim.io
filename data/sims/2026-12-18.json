@@ -238,8 +238,8 @@
     {
       "t1": "colorado state",
       "t2": "nevada",
-      "s1": null,
-      "s2": null,
+      "s1": 83,
+      "s2": 96,
       "watch_url": "https://www.cbssports.com/watch/cbs-sports-network",
       "proj_stats": [
         {
@@ -306,45 +306,57 @@
           "wp1": 0.4592,
           "wp2": 0.5408,
           "ps1": 79.2,
-          "ps2": 80.6
+          "ps2": 80.6,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.4437,
           "wp2": 0.5563,
           "ps1": 79.0,
-          "ps2": 81.0
+          "ps2": 81.0,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Live Log5": {
           "wp1": 0.4036,
           "wp2": 0.5964,
           "ps1": 76.9,
-          "ps2": 80.2
+          "ps2": 80.2,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.3899,
           "wp2": 0.6101,
           "ps1": 76.8,
-          "ps2": 80.6
+          "ps2": 80.6,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.4968,
           "wp2": 0.5032,
           "ps1": 79.9,
-          "ps2": 80.0
+          "ps2": 80.0,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.3297,
           "wp2": 0.6703,
           "ps1": 79.1,
-          "ps2": 85.4
+          "ps2": 85.4,
+          "acc": "TEAM",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "southern indiana",
       "t2": "vanderbilt",
-      "s1": null,
-      "s2": null,
+      "s1": 66,
+      "s2": 93,
       "watch_url": "https://www.espn.com/watch/player/_/id/968f55b7-9f9e-4a46-8621-ca758a085f40",
       "proj_stats": [
         {
@@ -411,45 +423,57 @@
           "wp1": 0.0262,
           "wp2": 0.9738,
           "ps1": 65.2,
-          "ps2": 91.4
+          "ps2": 91.4,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.0164,
           "wp2": 0.9836,
           "ps1": 64.8,
-          "ps2": 93.6
+          "ps2": 93.6,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.0049,
           "wp2": 0.9951,
           "ps1": 59.8,
-          "ps2": 94.1
+          "ps2": 94.1,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.0029,
           "wp2": 0.9971,
           "ps1": 59.4,
-          "ps2": 96.3
+          "ps2": 96.3,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.0436,
           "wp2": 0.9564,
           "ps1": 66.1,
-          "ps2": 89.3
+          "ps2": 89.3,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Base": {
           "wp1": 0.0034,
           "wp2": 0.9966,
           "ps1": 62.5,
-          "ps2": 99.7
+          "ps2": 99.7,
+          "acc": "ALL",
+          "cert": "90%+"
         }
       }
     },
     {
       "t1": "missouri",
       "t2": "indiana",
-      "s1": null,
-      "s2": null,
+      "s1": 57,
+      "s2": 92,
       "watch_url": "",
       "proj_stats": [
         {
@@ -516,37 +540,49 @@
           "wp1": 0.2375,
           "wp2": 0.7625,
           "ps1": 78.3,
-          "ps2": 88.0
+          "ps2": 88.0,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.2269,
           "wp2": 0.7731,
           "ps1": 77.9,
-          "ps2": 88.1
+          "ps2": 88.1,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.2185,
           "wp2": 0.7815,
           "ps1": 78.3,
-          "ps2": 88.8
+          "ps2": 88.8,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.2063,
           "wp2": 0.7937,
           "ps1": 77.9,
-          "ps2": 89.0
+          "ps2": 89.0,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.2519,
           "wp2": 0.7481,
           "ps1": 78.4,
-          "ps2": 87.7
+          "ps2": 87.7,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.2745,
           "wp2": 0.7255,
           "ps1": 80.4,
-          "ps2": 88.7
+          "ps2": 88.7,
+          "acc": "TEAM",
+          "cert": "60%+"
         }
       }
     },
