@@ -3,9 +3,9 @@ West Virginia,B12,4.6,1,1000
 Utah,B12,4.5,2,4800
 Texas Tech,B12,4.3,3,3200
 Wake Forest,ACC,4.2,4,1000
-Bradley,MVC,4.1,5,500
-TCU,B12,4.1,6,600
-Utah St.,P12,4.1,7,4800
+TCU,B12,4.1,5,600
+Utah St.,P12,4.1,6,4800
+Bradley,MVC,4.1,7,500
 Oklahoma St.,B12,4.0,8,900
 Nevada,MWC,4.0,9,4600
 BYU,B12,4.0,10,4700
@@ -167,10 +167,10 @@ Gonzaga,P12,2.9,165,1900
 Michigan,B10,2.9,166,900
 East Carolina,Amer,2.9,167,100
 Washington,B10,2.9,168,100
-Pittsburgh,ACC,2.9,169,1100
-Abilene Christian,UAC,2.9,170,1700
-Youngstown St.,Horz,2.8,171,1000
-Southern Illinois,MVC,2.8,172,400
+Southern Illinois,MVC,2.9,169,400
+Pittsburgh,ACC,2.9,170,1100
+Abilene Christian,UAC,2.9,171,1700
+Youngstown St.,Horz,2.8,172,1000
 South Carolina St.,MEAC,2.8,173,300
 Wright St.,Horz,2.8,174,900
 Monmouth,CAA,2.8,175,0
@@ -187,21 +187,21 @@ Austin Peay,UAC,2.8,185,500
 Alcorn St.,SWAC,2.8,186,300
 Northern Arizona,BSky,2.8,187,6900
 Montana,BSky,2.8,188,3200
-SIUE,OVC,2.7,189,500
-Duquesne,A10,2.7,190,800
-Green Bay,Horz,2.7,191,600
-Cal Poly,BW,2.7,192,300
-Bowling Green,MAC,2.7,193,700
-Stephen F. Austin,Slnd,2.7,194,300
-Liberty,CUSA,2.7,195,900
-Florida Gulf Coast,ASun,2.7,196,0
-Northern Colorado,BSky,2.7,197,4800
-High Point,BSth,2.7,198,900
-Fresno St.,P12,2.7,199,300
-Kansas City,Sum,2.7,200,900
-Ball St.,MAC,2.7,201,900
-Queens,ASun,2.7,202,600
-Belmont,MVC,2.7,203,600
+Belmont,MVC,2.7,189,600
+SIUE,OVC,2.7,190,500
+Duquesne,A10,2.7,191,800
+Green Bay,Horz,2.7,192,600
+Cal Poly,BW,2.7,193,300
+Bowling Green,MAC,2.7,194,700
+Stephen F. Austin,Slnd,2.7,195,300
+Liberty,CUSA,2.7,196,900
+Florida Gulf Coast,ASun,2.7,197,0
+Northern Colorado,BSky,2.7,198,4800
+High Point,BSth,2.7,199,900
+Fresno St.,P12,2.7,200,300
+Kansas City,Sum,2.7,201,900
+Ball St.,MAC,2.7,202,900
+Queens,ASun,2.7,203,600
 Texas Southern,SWAC,2.7,204,0
 Georgia Tech,ACC,2.7,205,900
 South Florida,Amer,2.7,206,100
