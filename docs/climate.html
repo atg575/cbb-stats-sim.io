@@ -93,38 +93,15 @@
     })();
   </script>
 
-  <!-- MAIN CONTENT: UNIFIED NATIONAL CLIMATE BOARD + CONFERENCE POWER -->
+  <<!-- MAIN CONTENT: UNIFIED NATIONAL CLIMATE BOARD + CONFERENCE POWER -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
     <div id="data-load-banner" class="hidden rounded-xl px-4 py-3 border border-amber-500/40 bg-amber-500/10 text-xs text-amber-200 mono-num">
       Loading 2026-27 CBB dataset (data.json)...
     </div>
 
-    <!-- HERO BANNER & QUICK JUMP STRIP -->
-    <section class="bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-800 space-y-3">
-      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-            2026-27 National Landscape &amp; Momentum
-          </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-2">
-            College Basketball Climate
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300 max-w-3xl mt-1">
-            Rank movers, roster injury hits, active win/loss streaks, recent over- &amp; underperformers vs. model projections, and conference bid strength.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono shrink-0">
-          <a href="simulator.html" class="px-2.5 py-1.5 rounded bg-orange-500 text-white font-bold">Matchup Lab</a>
-          <a href="#climate-board-section" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Climate Board</a>
-          <a href="#conference-section" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Conferences</a>
-        </div>
-      </div>
-    </section>
-
     <!-- UNIFIED NATIONAL CLIMATE BOARD -->
     <section id="climate-board-section" class="bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-800 space-y-5">
-      <!-- Board Header + Global Top 100 Filter -->
+      <!-- Board Header + Quick Jump & Global Top 100 Filter -->
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-slate-800 pb-3.5">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-orange-400">National Climate Board • Single-View Pulse</span>
@@ -134,6 +111,9 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="#conference-section" class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+            Conferences ↓
+          </a>
           <button id="climate-top100-btn" type="button" onclick="toggleBoardTop100()" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-orange-500 text-white border border-orange-400 transition">
             ✓ Top 100 Only
           </button>
@@ -141,7 +121,7 @@
       </div>
 
       <!-- TOP CONFERENCE & PROJECTED BIDS STRIP -->
-      <div id="top-conference-strip" class="rounded-xl bg-slate-950/75 border border-slate-800 p-4"></div>
+      <div id="top-conference-strip" class="rounded-xl bg-slate-950/70 border border-slate-800 p-4"></div>
 
       <!-- ROW 1: TOP MOVERS | BIGGEST INJURY IMPACT -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 border-t border-slate-800 pt-5">
@@ -646,8 +626,8 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
-            ${c2 ? `<a href="ratings.html?conf=${encodeURIComponent(c2.conf)}" class="px-2.5 py-1.5 rounded bg-slate-900 border border-slate-800 hover:border-orange-500/60 transition"><span class="text-slate-400">#2</span> <strong class="text-white">${esc(c2.conf)}</strong> • <span class="text-orange-400 font-bold">${c2.bids} Bids</span></a>` : ''}
-            ${c3 ? `<a href="ratings.html?conf=${encodeURIComponent(c3.conf)}" class="px-2.5 py-1.5 rounded bg-slate-900 border border-slate-800 hover:border-orange-500/60 transition"><span class="text-slate-400">#3</span> <strong class="text-white">${esc(c3.conf)}</strong> • <span class="text-orange-400 font-bold">${c3.bids} Bids</span></a>` : ''}
+            ${c2 ? `<a href="ratings.html?conf=${encodeURIComponent(c2.conf)}" class="px-2.5 py-1.5 rounded bg-slate-800 border border-slate-700 hover:border-orange-500/60 transition"><span class="text-slate-400">#2</span> <strong class="text-white">${esc(c2.conf)}</strong> • <span class="text-orange-400 font-bold">${c2.bids} Bids</span></a>` : ''}
+            ${c3 ? `<a href="ratings.html?conf=${encodeURIComponent(c3.conf)}" class="px-2.5 py-1.5 rounded bg-slate-800 border border-slate-700 hover:border-orange-500/60 transition"><span class="text-slate-400">#3</span> <strong class="text-white">${esc(c3.conf)}</strong> • <span class="text-orange-400 font-bold">${c3.bids} Bids</span></a>` : ''}
             <a href="bracket.html" class="text-orange-400 hover:underline font-bold">Bracket →</a>
           </div>
         </div>
