@@ -1259,6 +1259,8 @@
         : { modelName: 'Live Morey Z', data: (g.m && (g.m['Live Morey Z'] || Object.values(g.m)[0])) || null };
       const mPrimary = primary.data;
       const primaryModelName = primary.modelName;
+      const wp1 = mPrimary ? mPrimary[0] : 50;
+      const wp2 = mPrimary ? mPrimary[1] : 50;
       const ps1 = mPrimary ? mPrimary[2] : null;
       const ps2 = mPrimary ? mPrimary[3] : null;
       const diff = (typeof ps1 === 'number' && typeof ps2 === 'number') ? (ps1 - ps2) : null;
@@ -2038,6 +2040,8 @@
       const pickObj = TEAM_MAP.get(lock.pickTeam.toLowerCase());
       const primary = window.CbbModels.getPrimary(g, ACTIVE_LEAD_MODEL);
       const mLead = primary.data;
+      const wp1 = mLead ? mLead[0] : 50;
+      const wp2 = mLead ? mLead[1] : 50;
       const ps1 = mLead ? mLead[2] : null;
       const ps2 = mLead ? mLead[3] : null;
       const diff = (typeof ps1 === 'number' && typeof ps2 === 'number') ? (ps1 - ps2) : null;
