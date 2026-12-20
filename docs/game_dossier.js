@@ -808,7 +808,7 @@
       }
     });
 
-    rows.sort((a, b) => (b.starter - a.starter) || (b.min - a.min) || (b.pts - a.pts));
+    rows.sort((a, b) => (b.starter - a.starter) || (b.gmSc - a.gmSc) || (b.pts - a.pts) || (b.min - a.min));
     return rows;
   }
 
@@ -1229,7 +1229,6 @@
     const side1 = qualified.find((x) => x.side === 1);
     if (side0 && side1) {
       picked.push(side0, side1);
-      picked.sort((a, b) => b.score - a.score);
     } else {
       picked.push(...qualified.slice(0, 2));
     }
@@ -1888,7 +1887,7 @@
           <span class="text-[10px] gd-mono font-extrabold uppercase tracking-[0.14em] gd-sienna">The Consensus • 6-Model Projection Ledger</span>
           <div class="flex items-center gap-2">
             <span class="text-[10px] gd-mono gd-muted">Pre-Tip Win Probabilities &amp; Grades</span>
-            ${lock?.isLock ? `<span class="gd-stamp" style="background:#181512;color:#f3ede0;border:1px solid #181512;">🔒 6/6 Lock: ${esc(lock.pickTeam)}</span>` : ''}
+            ${lock?.isLock ? `<span class="gd-stamp" style="background:#181512;color:#f3ede0;border:1px solid #181512;">6/6 Lock: ${esc(lock.pickTeam)}</span>` : ''}
           </div>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
