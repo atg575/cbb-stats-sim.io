@@ -1261,9 +1261,12 @@
       const primaryModelName = primary.modelName;
       const ps1 = mPrimary ? mPrimary[2] : null;
       const ps2 = mPrimary ? mPrimary[3] : null;
-      const spreadStr = (typeof ps1 === 'number' && typeof ps2 === 'number')
-        ? (ps1 >= ps2 ? `${g.t1} -${(ps1 - ps2).toFixed(1)}` : `${g.t2} -${(ps2 - ps1).toFixed(1)}`)
-        : '—';
+      const diff = (typeof ps1 === 'number' && typeof ps2 === 'number') ? (ps1 - ps2) : null;
+      const spreadStr = diff === null
+        ? '—'
+        : (Math.abs(diff) < 0.05
+          ? `PK (${wp1 >= wp2 ? g.t1 : g.t2})`
+          : (diff > 0 ? `${g.t1} -${diff.toFixed(1)}` : `${g.t2} -${Math.abs(diff).toFixed(1)}`));
       const totalStr = (typeof ps1 === 'number' && typeof ps2 === 'number') ? (ps1 + ps2).toFixed(1) : '—';
       const watchUrl = g.watch_url || lookupSavedStreamUrl(g.d, g.t1, g.t2) || g.timeInfo?.watchUrl || '';
 
@@ -1964,9 +1967,12 @@
       const pickWp = Math.max(wp1, wp2);
       const pickObj = TEAM_MAP.get(pickTeam.toLowerCase());
 
-      const spreadStr = (typeof ps1 === 'number' && typeof ps2 === 'number')
-        ? (ps1 >= ps2 ? `${g.t1} -${(ps1 - ps2).toFixed(1)}` : `${g.t2} -${(ps2 - ps1).toFixed(1)}`)
-        : '—';
+      const diff = (typeof ps1 === 'number' && typeof ps2 === 'number') ? (ps1 - ps2) : null;
+      const spreadStr = diff === null
+        ? '—'
+        : (Math.abs(diff) < 0.05
+          ? `PK (${wp1 >= wp2 ? g.t1 : g.t2})`
+          : (diff > 0 ? `${g.t1} -${diff.toFixed(1)}` : `${g.t2} -${Math.abs(diff).toFixed(1)}`));
       const totalStr = (typeof ps1 === 'number' && typeof ps2 === 'number') ? (ps1 + ps2).toFixed(1) : '—';
 
       document.getElementById('dh-model-dot').style.backgroundColor = col;
@@ -2034,9 +2040,12 @@
       const mLead = primary.data;
       const ps1 = mLead ? mLead[2] : null;
       const ps2 = mLead ? mLead[3] : null;
-      const spreadStr = (typeof ps1 === 'number' && typeof ps2 === 'number')
-        ? (ps1 >= ps2 ? `${g.t1} -${(ps1 - ps2).toFixed(1)}` : `${g.t2} -${(ps2 - ps1).toFixed(1)}`)
-        : '—';
+      const diff = (typeof ps1 === 'number' && typeof ps2 === 'number') ? (ps1 - ps2) : null;
+      const spreadStr = diff === null
+        ? '—'
+        : (Math.abs(diff) < 0.05
+          ? `PK (${wp1 >= wp2 ? g.t1 : g.t2})`
+          : (diff > 0 ? `${g.t1} -${diff.toFixed(1)}` : `${g.t2} -${Math.abs(diff).toFixed(1)}`));
       const totalStr = (typeof ps1 === 'number' && typeof ps2 === 'number') ? (ps1 + ps2).toFixed(1) : '—';
 
       document.getElementById('dh-model-dot').style.backgroundColor = '#181512';

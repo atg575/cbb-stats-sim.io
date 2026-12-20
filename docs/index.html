@@ -1049,7 +1049,6 @@
                   <div id="uni-games-list" class="divide-y divide-[#1f1b17]/20">
                     <div class="py-6 text-center text-xs font-mono uni-muted">Loading today's biggest matchups...</div>
                   </div>
-                  <div id="uni-player-spotlight" class="hidden mt-2.5 pt-2.5 border-t border-[#1f1b17]"></div>
                 </div>
 
                 <!-- Right Column: Current Top 10 Teams -->
@@ -1078,6 +1077,8 @@
                   </div>
                 </div>
               </div>
+
+              <div id="uni-player-spotlight" class="hidden mt-3 pt-2.5 border-t border-[#1f1b17]"></div>
 
               <div id="uni-top-fold-curve" aria-hidden="true"></div>
             </article>
@@ -1570,9 +1571,12 @@
           ? window.CbbModels.getPrimary(g, modelStats.bestModel)
           : { modelName: modelStats.bestModel, data: g.m && (g.m[modelStats.bestModel] || g.m['Live Morey Z'] || Object.values(g.m)[0]) };
         const m = primary.data;
-        const spreadTxt = m && typeof m[2] === 'number' && typeof m[3] === 'number'
-          ? (m[2] >= m[3] ? `${g.t1} -${(m[2] - m[3]).toFixed(1)}` : `${g.t2} -${(m[3] - m[2]).toFixed(1)}`)
-          : 'tight projection';
+        const diff = (typeof ps1 === 'number' && typeof ps2 === 'number') ? (ps1 - ps2) : null;
+        const spreadTxt = diff === null
+          ? '—'
+          : (Math.abs(diff) < 0.05
+            ? `PK (${wp1 >= wp2 ? g.t1 : g.t2})`
+            : (diff > 0 ? `${g.t1} -${diff.toFixed(1)}` : `${g.t2} -${Math.abs(diff).toFixed(1)}`));
         const ouTxt = m && typeof m[2] === 'number' && typeof m[3] === 'number' ? `O/U ${(m[2] + m[3]).toFixed(1)}` : '';
 
         if (g.completed) {
@@ -2060,9 +2064,12 @@
           const wp1 = m ? m[0] : 50;
           const wp2 = m ? m[1] : 50;
           const cert = m ? m[5] : '';
-          const spreadStr = (typeof ps1 === 'number' && typeof ps2 === 'number')
-            ? (ps1 >= ps2 ? `${g.t1} -${(ps1 - ps2).toFixed(1)}` : `${g.t2} -${(ps2 - ps1).toFixed(1)}`)
-            : '—';
+          const diff = (typeof ps1 === 'number' && typeof ps2 === 'number') ? (ps1 - ps2) : null;
+          const spreadStr = diff === null
+            ? '—'
+            : (Math.abs(diff) < 0.05
+              ? `PK (${wp1 >= wp2 ? g.t1 : g.t2})`
+              : (diff > 0 ? `${g.t1} -${diff.toFixed(1)}` : `${g.t2} -${Math.abs(diff).toFixed(1)}`));
           const totalStr = (typeof ps1 === 'number' && typeof ps2 === 'number')
             ? (ps1 + ps2).toFixed(1)
             : '—';
