@@ -7609,8 +7609,8 @@
     {
       "t1": "southeastern louisiana",
       "t2": "east texas a&m",
-      "s1": null,
-      "s2": null,
+      "s1": 96,
+      "s2": 79,
       "watch_url": "https://www.espn.com/watch/player/_/eventCalendarId/401920822",
       "proj_stats": [
         {
@@ -7677,37 +7677,49 @@
           "wp1": 0.3742,
           "wp2": 0.6258,
           "ps1": 77.4,
-          "ps2": 81.9
+          "ps2": 81.9,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.3798,
           "wp2": 0.6202,
           "ps1": 77.4,
-          "ps2": 81.7
+          "ps2": 81.7,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.2997,
           "wp2": 0.7003,
           "ps1": 75.6,
-          "ps2": 83.0
+          "ps2": 83.0,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.3078,
           "wp2": 0.6922,
           "ps1": 75.6,
-          "ps2": 82.7
+          "ps2": 82.7,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.388,
           "wp2": 0.612,
           "ps1": 76.8,
-          "ps2": 80.8
+          "ps2": 80.8,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.2817,
           "wp2": 0.7183,
           "ps1": 78.4,
-          "ps2": 86.6
+          "ps2": 86.6,
+          "acc": "TOTAL",
+          "cert": "60%+"
         }
       }
     },
@@ -7831,8 +7843,8 @@
     {
       "t1": "north florida",
       "t2": "uta",
-      "s1": null,
-      "s2": null,
+      "s1": 100,
+      "s2": 79,
       "watch_url": "https://www.espn.com/watch/player?eventCalendarId=401922228",
       "proj_stats": [
         {
@@ -7899,37 +7911,49 @@
           "wp1": 0.3451,
           "wp2": 0.6549,
           "ps1": 82.0,
-          "ps2": 87.6
+          "ps2": 87.6,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.2395,
           "wp2": 0.7605,
           "ps1": 79.6,
-          "ps2": 89.6
+          "ps2": 89.6,
+          "acc": "TOTAL",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.2749,
           "wp2": 0.7251,
           "ps1": 79.0,
-          "ps2": 87.5
+          "ps2": 87.5,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.1813,
           "wp2": 0.8187,
           "ps1": 76.8,
-          "ps2": 89.6
+          "ps2": 89.6,
+          "acc": "WRONG",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.2708,
           "wp2": 0.7292,
           "ps1": 81.2,
-          "ps2": 89.9
+          "ps2": 89.9,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.2936,
           "wp2": 0.7064,
           "ps1": 84.0,
-          "ps2": 91.9
+          "ps2": 91.9,
+          "acc": "TOTAL",
+          "cert": "60%+"
         }
       }
     },
