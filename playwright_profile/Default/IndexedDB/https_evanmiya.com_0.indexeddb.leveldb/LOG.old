@@ -1,14 +1,14 @@
-2026/12/19-09:16:19.440 675109 Reusing MANIFEST /Users/alexvazquez/Coding/cbb_stats/playwright_profile/Default/IndexedDB/https_evanmiya.com_0.indexeddb.leveldb/MANIFEST-000001
-2026/12/19-09:16:19.441 675109 Recovering log #242
-2026/12/19-09:16:19.441 675109 Reusing old log /Users/alexvazquez/Coding/cbb_stats/playwright_profile/Default/IndexedDB/https_evanmiya.com_0.indexeddb.leveldb/000242.log 
-2026/12/19-09:16:19.441 675109 Delete type=2 #240
-2026/12/19-09:16:19.452 675111 Level-0 table #247: started
-2026/12/19-09:16:19.453 675111 Level-0 table #247: 1868 bytes OK
-2026/12/19-09:16:19.454 675111 Delete type=0 #242
-2026/12/19-09:16:19.455 67510d Manual compaction at level-0 from '\x00B\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00C\x00\x00\x00' @ 0 : 0; will stop at '\x00B\x00\x00\x05' @ 4338 : 1
-2026/12/19-09:16:19.455 67510d Compacting 1@0 + 1@1 files
-2026/12/19-09:16:19.456 67510d Generated table #248@0: 88 keys, 1918 bytes
-2026/12/19-09:16:19.456 67510d Compacted 1@0 + 1@1 files => 1918 bytes
-2026/12/19-09:16:19.457 67510d compacted to: files[ 0 1 1 0 0 0 0 ]
-2026/12/19-09:16:19.457 67510d Delete type=2 #247
-2026/12/19-09:16:19.457 67510d Manual compaction at level-0 from '\x00B\x00\x00\x05' @ 4338 : 1 .. '\x00C\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/12/20-07:11:21.850 7bf570 Reusing MANIFEST /Users/alexvazquez/Coding/cbb_stats/playwright_profile/Default/IndexedDB/https_evanmiya.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/12/20-07:11:21.851 7bf570 Recovering log #246
+2026/12/20-07:11:21.851 7bf570 Reusing old log /Users/alexvazquez/Coding/cbb_stats/playwright_profile/Default/IndexedDB/https_evanmiya.com_0.indexeddb.leveldb/000246.log 
+2026/12/20-07:11:21.851 7bf570 Delete type=2 #244
+2026/12/20-07:11:21.867 7bf574 Level-0 table #251: started
+2026/12/20-07:11:21.868 7bf574 Level-0 table #251: 1915 bytes OK
+2026/12/20-07:11:21.869 7bf574 Delete type=0 #246
+2026/12/20-07:11:21.870 7bf56c Manual compaction at level-0 from '\x00C\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00D\x00\x00\x00' @ 0 : 0; will stop at '\x00C\x00\x00\x05' @ 4383 : 1
+2026/12/20-07:11:21.870 7bf56c Compacting 1@0 + 1@1 files
+2026/12/20-07:11:21.871 7bf56c Generated table #252@0: 89 keys, 1905 bytes
+2026/12/20-07:11:21.871 7bf56c Compacted 1@0 + 1@1 files => 1905 bytes
+2026/12/20-07:11:21.872 7bf56c compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/12/20-07:11:21.872 7bf56c Delete type=2 #251
+2026/12/20-07:11:21.872 7bf56c Manual compaction at level-0 from '\x00C\x00\x00\x05' @ 4383 : 1 .. '\x00D\x00\x00\x00' @ 0 : 0; will stop at (end)
