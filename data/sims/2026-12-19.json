@@ -9481,8 +9481,8 @@
     {
       "t1": "byu",
       "t2": "san diego state",
-      "s1": null,
-      "s2": null,
+      "s1": 69,
+      "s2": 70,
       "watch_url": "https://www.usanetwork.com/live",
       "proj_stats": [
         {
@@ -9549,45 +9549,57 @@
           "wp1": 0.4767,
           "wp2": 0.5233,
           "ps1": 84.3,
-          "ps2": 85.1
+          "ps2": 85.1,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.5618,
           "wp2": 0.4382,
           "ps1": 86.1,
-          "ps2": 83.9
+          "ps2": 83.9,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Live Log5": {
           "wp1": 0.5142,
           "wp2": 0.4858,
           "ps1": 84.3,
-          "ps2": 83.8
+          "ps2": 83.8,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.594,
           "wp2": 0.406,
           "ps1": 86.2,
-          "ps2": 82.8
+          "ps2": 82.8,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Adj. Eff.": {
           "wp1": 0.5453,
           "wp2": 0.4547,
           "ps1": 85.5,
-          "ps2": 83.9
+          "ps2": 83.9,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.5762,
           "wp2": 0.4238,
           "ps1": 87.6,
-          "ps2": 84.8
+          "ps2": 84.8,
+          "acc": "WRONG",
+          "cert": "50%+"
         }
       }
     },
     {
       "t1": "baylor",
       "t2": "washington",
-      "s1": null,
-      "s2": null,
+      "s1": 79,
+      "s2": 70,
       "watch_url": "https://www.foxsports.com/live/fs1",
       "proj_stats": [
         {
@@ -9654,37 +9666,49 @@
           "wp1": 0.506,
           "wp2": 0.494,
           "ps1": 81.5,
-          "ps2": 81.3
+          "ps2": 81.3,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.4573,
           "wp2": 0.5427,
           "ps1": 80.5,
-          "ps2": 82.0
+          "ps2": 82.0,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Live Log5": {
           "wp1": 0.5581,
           "wp2": 0.4419,
           "ps1": 81.6,
-          "ps2": 79.6
+          "ps2": 79.6,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.507,
           "wp2": 0.493,
           "ps1": 80.6,
-          "ps2": 80.3
+          "ps2": 80.3,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Adj. Eff.": {
           "wp1": 0.4232,
           "wp2": 0.5768,
           "ps1": 78.7,
-          "ps2": 81.4
+          "ps2": 81.4,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.658,
           "wp2": 0.342,
           "ps1": 84.5,
-          "ps2": 78.8
+          "ps2": 78.8,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         }
       }
     }
