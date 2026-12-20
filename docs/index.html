@@ -639,7 +639,32 @@
     .uni-tab-inactive { background-color: transparent; color: #4a443b; }
     .uni-tab-inactive:hover { background-color: rgba(24, 21, 18, 0.08); color: #181512; }
 
-    
+    /* Front Page Single-Player Spotlight Portrait */
+    .uni-spotlight-portrait {
+      width: 52px;
+      height: 52px;
+      border: 1px solid rgba(31, 27, 23, 0.42);
+      background: linear-gradient(to bottom, #faf6ec 0%, #eae1ce 100%);
+      border-radius: 2px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .uni-spotlight-portrait img.uni-sp-headshot {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .uni-spotlight-portrait img.uni-sp-logo {
+      width: 72%;
+      height: 72%;
+      object-fit: contain;
+      opacity: 0.85;
+    }
+
     /* Broadsheet Newsprint Stage Navigation Strip */
     #uni-sticky-viewport #scroll-cue {
       position: absolute;
@@ -1024,6 +1049,7 @@
                   <div id="uni-games-list" class="divide-y divide-[#1f1b17]/20">
                     <div class="py-6 text-center text-xs font-mono uni-muted">Loading today's biggest matchups...</div>
                   </div>
+                  <div id="uni-player-spotlight" class="hidden mt-2.5 pt-2.5 border-t border-[#1f1b17]"></div>
                 </div>
 
                 <!-- Right Column: Current Top 10 Teams -->
@@ -1710,6 +1736,287 @@
         }
       }
       return null;
+    }
+
+    function resolveHomeTeamFromEspn(espnTeam) {
+      if (!espnTeam) return null;
+      const cands = [espnTeam.displayName, espnTeam.location, espnTeam.shortDisplayName].filter(Boolean);
+      for (const c of cands) {
+        const direct = TEAM_MAP.get(String(c).trim().toLowerCase());
+        if (direct) return direct;
+        const nk = normTeamKey(c);
+        for (const t of RAW_DATA.teams) {
+          if (normTeamKey(t.team) === nk || (t.espn_name && normTeamKey(t.espn_name) === nk)) return t;
+        }
+      }
+      return null;
+    }
+
+    function parseSummaryPlayerPoppers(summary, meta) {
+      const boxPlayers = summary?.boxscore?.players || [];
+      const boxTeams = summary?.boxscore?.teams || [];
+      const comp = summary?.header?.competitions?.[0];
+      const comps = comp?.competitors || [];
+      if (boxPlayers.length < 2 || comps.length < 2) return [];
+
+      const awayC = comps.find(c => c.homeAway === 'away') || comps[0];
+      const homeC = comps.find(c => c.homeAway === 'home') || comps[1];
+      const awayId = String(awayC?.team?.id || '');
+      const homeId = String(homeC?.team?.id || '');
+      const s1 = Number(awayC?.score ?? 0);
+      const s2 = Number(homeC?.score ?? 0);
+      const winId = s1 >= s2 ? awayId : homeId;
+
+      const t1Obj = resolveHomeTeamFromEspn(awayC?.team);
+      const t2Obj = resolveHomeTeamFromEspn(homeC?.team);
+      const t1Name = t1Obj?.team || awayC?.team?.shortDisplayName || awayC?.team?.location || 'Away';
+      const t2Name = t2Obj?.team || homeC?.team?.shortDisplayName || homeC?.team?.location || 'Home';
+      const r1 = t1Obj?.av_rk ?? 365;
+      const r2 = t2Obj?.av_rk ?? 365;
+      const isBigGame = Math.min(r1, r2) <= 50 || (r1 <= 100 && r2 <= 100);
+
+      const parseMA = (str) => {
+        const m = String(str || '').match(/(\d+)\s*[-–/]\s*(\d+)/);
+        return m ? [parseInt(m[1], 10), parseInt(m[2], 10)] : [0, 0];
+      };
+      const pNum = (v) => { const n = parseFloat(String(v ?? '').replace(/[^0-9.-]/g, '')); return isNaN(n) ? 0 : n; };
+
+      const out = [];
+      boxPlayers.forEach(bp => {
+        const tid = String(bp?.team?.id || '');
+        const isAway = tid === awayId;
+        const teamPts = Math.max(1, isAway ? s1 : s2);
+        const oppPts = isAway ? s2 : s1;
+        const isWin = tid === winId;
+        const teamName = isAway ? t1Name : t2Name;
+        const oppName = isAway ? t2Name : t1Name;
+        const teamObj = isAway ? t1Obj : t2Obj;
+
+        const grp = bp?.statistics?.[0];
+        if (!grp || !Array.isArray(grp.athletes)) return;
+        const labels = (grp.labels || grp.names || []).map(l => String(l).toUpperCase());
+        const idx = (...ks) => ks.map(k => labels.indexOf(k)).find(i => i !== -1) ?? -1;
+        const iMin = idx('MIN'), iFg = idx('FG'), i3 = idx('3PT', '3PM-A'), iFt = idx('FT');
+        const iOrb = idx('OREB', 'OR'), iDrb = idx('DREB', 'DR'), iReb = idx('REB');
+        const iAst = idx('AST'), iStl = idx('STL'), iBlk = idx('BLK'), iTo = idx('TO', 'TOV'), iPf = idx('PF'), iPts = idx('PTS');
+
+        const parsed = [];
+        grp.athletes.forEach(a => {
+          if (a.didNotPlay || !Array.isArray(a.stats) || !a.stats.length) return;
+          const st = a.stats;
+          const min = iMin >= 0 ? pNum(st[iMin]) : 0;
+          if (min < 12) return;
+          const fgStr = iFg >= 0 ? st[iFg] : '0-0';
+          const tpStr = i3 >= 0 ? st[i3] : '0-0';
+          const ftStr = iFt >= 0 ? st[iFt] : '0-0';
+          const [fgm, fga] = parseMA(fgStr);
+          const [tpm, tpa] = parseMA(tpStr);
+          const [ftm, fta] = parseMA(ftStr);
+          const oreb = iOrb >= 0 ? pNum(st[iOrb]) : 0;
+          const dreb = iDrb >= 0 ? pNum(st[iDrb]) : 0;
+          const reb = iReb >= 0 ? pNum(st[iReb]) : (oreb + dreb);
+          const ast = iAst >= 0 ? pNum(st[iAst]) : 0;
+          const stl = iStl >= 0 ? pNum(st[iStl]) : 0;
+          const blk = iBlk >= 0 ? pNum(st[iBlk]) : 0;
+          const tov = iTo >= 0 ? pNum(st[iTo]) : 0;
+          const pf = iPf >= 0 ? pNum(st[iPf]) : 0;
+          const pts = iPts >= 0 ? pNum(st[iPts]) : (2 * (fgm - tpm) + 3 * tpm + ftm);
+          const tsDen = 2 * (fga + 0.44 * fta);
+          const tsPct = tsDen > 0 ? (pts / tsDen) * 100 : null;
+          const gmSc = pts + 0.4 * fgm - 0.7 * fga - 0.4 * (fta - ftm) + 0.7 * oreb + 0.3 * dreb + stl + 0.7 * ast + 0.7 * blk - 0.4 * pf - tov;
+          const aid = a.athlete?.id ? String(a.athlete.id) : '';
+          const rawHs = typeof a.athlete?.headshot === 'string' ? a.athlete.headshot : (a.athlete?.headshot?.href || '');
+          const headshot = rawHs || (aid ? `https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/${encodeURIComponent(aid)}.png` : '');
+
+          parsed.push({
+            fullName: a.athlete?.displayName || a.athlete?.shortName || 'Player',
+            jersey: a.athlete?.jersey || '',
+            pos: a.athlete?.position?.abbreviation || '',
+            headshot, min, pts, reb, ast, stl, blk, fgStr, tpStr, ftStr, tpa, fta, tsPct, gmSc
+          });
+        });
+
+        parsed.sort((a, b) => b.gmSc - a.gmSc);
+        const secondGmSc = parsed.length > 1 ? parsed[1].gmSc : 0;
+
+        parsed.forEach(p => {
+          const ptsShare = p.pts / teamPts;
+          const offShare = (p.pts + p.ast * 2.1) / teamPts;
+          const ddCats = [p.pts, p.reb, p.ast, p.stl, p.blk].filter(v => v >= 10).length;
+          const isTripleDouble = ddCats >= 3;
+
+          const isOutrageous =
+            isTripleDouble ||
+            p.gmSc >= 26 ||
+            (p.pts >= 33 && (p.tsPct ?? 0) >= 54) ||
+            (p.pts >= 28 && ptsShare >= 0.38 && p.gmSc >= 22);
+
+          const isBigGameTakeover = isBigGame && (
+            p.gmSc >= 21 ||
+            (p.pts >= 25 && (p.tsPct ?? 0) >= 52) ||
+            (p.pts >= 20 && ptsShare >= 0.34 && p.gmSc >= 16) ||
+            (p.pts >= 18 && offShare >= 0.48 && p.gmSc >= 16) ||
+            (p.gmSc >= 18.5 && (p.gmSc - secondGmSc) >= 8.5)
+          );
+
+          if (!isOutrageous && !isBigGameTakeover) return;
+
+          let tag = isBigGame ? '★ Big-Game Takeover' : '★ Nuclear Night';
+          let tagCls = isWin ? 'stamp-all' : 'stamp-sienna';
+          if (isTripleDouble) { tag = '★ Triple-Double'; tagCls = 'stamp-super-all'; }
+          else if (p.gmSc >= 30 || p.pts >= 35) { tag = '★ Outrageous Night'; tagCls = 'stamp-super-all'; }
+          else if (ptsShare >= 0.36) { tag = isWin ? '★ Carry Job' : '★ Solo Carry'; }
+
+          const marqueeBonus = Math.min(r1, r2) <= 25 ? 8 : (isBigGame ? 4.5 : 0);
+          const score = p.gmSc + marqueeBonus + (isTripleDouble ? 10 : 0) + (ptsShare >= 0.35 ? 3 : 0) + (isWin ? 2 : 0);
+
+          out.push({
+            ...p,
+            dateIso: meta.dateIso,
+            eventId: meta.eventId,
+            t1Name, t2Name, s1, s2,
+            teamName, oppName, teamObj, isWin,
+            resultLine: `${isWin ? 'W' : 'L'} ${isAway ? s1 : s2}-${oppPts} vs. ${oppName}`,
+            ptsShare, tag, tagCls, score
+          });
+        });
+      });
+
+      return out;
+    }
+
+    async function fetchFrontPagePlayerSpotlight(slateDateIso) {
+      const slot = document.getElementById('uni-player-spotlight');
+      if (!slot) return;
+
+      const latestGradedDate = Array.from(new Set(RAW_DATA.games.map(g => g.d).filter(Boolean))).sort().pop() || '';
+      const datesToTry = [slateDateIso, latestGradedDate].filter((d, i, arr) => d && arr.indexOf(d) === i);
+
+      for (const dateIso of datesToTry) {
+        try {
+          const url = `https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=${dateIso.replace(/-/g, '')}&groups=50&limit=400`;
+          const resp = await fetch(url);
+          if (!resp.ok) continue;
+          const data = await resp.json();
+
+          const finished = [];
+          (data.events || []).forEach(ev => {
+            const comp = ev.competitions?.[0];
+            if (!comp || comp.status?.type?.state !== 'post') return;
+            const comps = comp.competitors || [];
+            if (comps.length < 2) return;
+
+            const tA = resolveHomeTeamFromEspn(comps[0]?.team);
+            const tB = resolveHomeTeamFromEspn(comps[1]?.team);
+            if (!tA && !tB) return;
+
+            const rA = tA?.av_rk ?? 365;
+            const rB = tB?.av_rk ?? 365;
+            const isMarquee = Math.min(rA, rB) <= 50 || (rA <= 100 && rB <= 100);
+
+            // Inspect scoreboard leaders to flag outrageous lines across all 365 teams with zero extra calls
+            let maxPts = 0, maxReb = 0, maxAst = 0;
+            const collectLeaders = (arr) => {
+              (arr || []).forEach(cat => {
+                const nm = String(cat?.name || '').toLowerCase();
+                const val = Number(cat?.leaders?.[0]?.value || 0);
+                if (nm === 'points') maxPts = Math.max(maxPts, val);
+                else if (nm === 'rebounds') maxReb = Math.max(maxReb, val);
+                else if (nm === 'assists') maxAst = Math.max(maxAst, val);
+              });
+            };
+            collectLeaders(comp.leaders);
+            comps.forEach(c => collectLeaders(c.leaders));
+
+            const hasHugeLeader = maxPts >= 28 || maxReb >= 15 || maxAst >= 10 || (isMarquee && maxPts >= 21);
+            if (!isMarquee && !hasHugeLeader) return;
+
+            const priority = (maxPts >= 32 ? 40 : maxPts) + (maxReb >= 15 ? 12 : 0) + (maxAst >= 10 ? 14 : 0) + (isMarquee ? 20 - Math.min(rA, rB) * 0.2 : 0);
+            finished.push({ eventId: String(ev.id || comp.id || ''), dateIso, priority });
+          });
+
+          if (!finished.length) continue;
+
+          finished.sort((a, b) => b.priority - a.priority);
+          const shortlist = finished.slice(0, 6);
+
+          const summaries = await Promise.all(
+            shortlist.map(item =>
+              fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=${encodeURIComponent(item.eventId)}`)
+                .then(r => (r.ok ? r.json() : null))
+                .catch(() => null)
+            )
+          );
+
+          const candidates = [];
+          summaries.forEach((sum, idx) => {
+            if (!sum) return;
+            candidates.push(...parseSummaryPlayerPoppers(sum, shortlist[idx]));
+          });
+
+          if (!candidates.length) continue;
+          candidates.sort((a, b) => b.score - a.score);
+          const star = candidates[0];
+
+          const isToday = dateIso === RAW_DATA.build_date;
+          const kicker = isToday ? '★ Tonight’s Paper Popper' : `★ Last Slate’s Paper Popper • ${dateIso}`;
+          const pctPts = Math.round(star.ptsShare * 100);
+          const fbLogo = star.teamObj?.logo ? esc(star.teamObj.logo) : '';
+          const jFb = star.jersey ? `#${esc(star.jersey)}` : esc(star.fullName.slice(0, 2).toUpperCase());
+          const onErr = fbLogo
+            ? `onerror="if(!this.dataset.fb){this.dataset.fb='1';this.className='uni-sp-logo';this.src='${fbLogo}';}else{this.outerHTML='<span class=\\'font-mono font-extrabold text-xs uni-muted\\'>${jFb}</span>';}"`
+            : `onerror="this.outerHTML='<span class=\\'font-mono font-extrabold text-xs uni-muted\\'>${jFb}</span>'"`;
+
+          const portrait = star.headshot
+            ? `<img src="${esc(star.headshot)}" alt="${esc(star.fullName)}" loading="lazy" class="uni-sp-headshot" ${onErr} />`
+            : (fbLogo ? `<img src="${fbLogo}" alt="${esc(star.teamName)}" class="uni-sp-logo" />` : `<span class="font-mono font-extrabold text-xs uni-muted">${jFb}</span>`);
+
+          const statLine = [
+            `<strong>${star.pts}</strong> PTS`,
+            `<strong>${star.reb}</strong> REB`,
+            `<strong>${star.ast}</strong> AST`,
+            ...(star.stl >= 2 ? [`<strong>${star.stl}</strong> STL`] : []),
+            ...(star.blk >= 2 ? [`<strong>${star.blk}</strong> BLK`] : [])
+          ].join(' • ');
+
+          const splits = [
+            `${esc(star.fgStr)} FG`,
+            star.tpa > 0 ? `${esc(star.tpStr)} 3PT` : '',
+            star.fta > 0 ? `${esc(star.ftStr)} FT` : '',
+            `${pctPts}% of Team PTS`,
+            `GmSc ${star.gmSc.toFixed(1)}`
+          ].filter(Boolean).join(' • ');
+
+          slot.innerHTML = `
+            <div onclick="window.openGameDossier({ d: '${escJs(star.dateIso)}', t1: '${escJs(star.t1Name)}', t2: '${escJs(star.t2Name)}', s1: ${star.s1}, s2: ${star.s2}, completed: true, espnEventId: '${escJs(star.eventId)}' })"
+                 class="p-2 uni-row-hover cursor-pointer transition flex items-center gap-3 border border-[#1f1b17]/30 bg-[#faf6ec]/70 rounded-[2px]"
+                 style="border-left: 3px solid ${star.isWin ? '#065f46' : '#9a3412'};">
+              <div class="uni-spotlight-portrait">${portrait}</div>
+              <div class="flex-1 min-w-0 space-y-0.5">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <span class="text-[9.5px] font-mono font-extrabold uppercase tracking-[0.12em] text-[#9a3412]">${esc(kicker)}</span>
+                  <span class="px-1.5 py-0.5 rounded-[2px] text-[9px] font-mono font-bold uppercase ${star.tagCls}">${esc(star.tag)}</span>
+                </div>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                  <div class="font-headline font-black text-sm sm:text-[15px] uni-ink truncate">
+                    ${esc(star.fullName)} <span class="font-mono text-[10px] font-bold uni-muted">${esc(star.teamName)}${star.pos ? ' • ' + esc(star.pos) : ''}</span>
+                  </div>
+                  <div class="text-[11px] font-mono uni-ink shrink-0">${statLine}</div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[10px] font-mono uni-muted">
+                  <span class="truncate">${splits}</span>
+                  <span class="font-bold uni-sub shrink-0">${esc(star.resultLine)} →</span>
+                </div>
+              </div>
+            </div>
+          `;
+          slot.classList.remove('hidden');
+          requestAnimationFrame(() => { measurePaperMetrics(); updateScrollTarget(); });
+          return;
+        } catch {
+          continue;
+        }
+      }
     }
 
     function renderUniNewspaper(modelStats, bubble) {
@@ -2465,6 +2772,10 @@
       if (!slateMeta.isFallbackDate) {
         enrichHomeSlateWithEspn(slateMeta.slateDateLabel, modelStats, bubble);
       }
+      if (!slateMeta.isFallbackDate) {
+        enrichHomeSlateWithEspn(slateMeta.slateDateLabel, modelStats, bubble);
+      }
+      fetchFrontPagePlayerSpotlight(slateMeta.slateDateLabel);
       renderHomeStockWatch();
       renderHomeBubblePulse(bubble);
       renderHomeDirectory(modelStats, bubble);

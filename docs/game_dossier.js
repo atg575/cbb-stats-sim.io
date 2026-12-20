@@ -198,6 +198,32 @@
       #cbb-game-card .gd-popper-loss { border-left: 3px solid var(--gd-red) !important; }
       #cbb-game-card .gd-popper-watch { border-left: 3px solid var(--gd-sienna) !important; }
 
+      #cbb-game-card .gd-player-portrait {
+        position: relative;
+        width: 66px;
+        height: 66px;
+        border: 1px solid rgba(31, 27, 23, 0.42);
+        background: linear-gradient(to bottom, #faf6ec 0%, #eae1ce 100%);
+        border-radius: 2px;
+        overflow: hidden;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #cbb-game-card .gd-player-portrait img.gd-headshot-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+      }
+      #cbb-game-card .gd-player-portrait img.gd-logo-fallback {
+        width: 72%;
+        height: 72%;
+        object-fit: contain;
+        opacity: 0.85;
+      }
+
       #cbb-game-card .gd-pct-track {
         width: 100%; height: 5px; background: rgba(31, 27, 23, 0.14); border-radius: 1px; overflow: hidden;
       }
@@ -753,8 +779,18 @@
       const threePAr = fga > 0 ? (tpa / fga) * 100 : null;
       const gmSc = pts + 0.4 * fgm - 0.7 * fga - 0.4 * (fta - ftm) + 0.7 * oreb + 0.3 * dreb + stl + 0.7 * ast + 0.7 * blk - 0.4 * pf - tov;
 
+      const athleteId = a.athlete?.id ? String(a.athlete.id) : '';
+      const rawHeadshot = typeof a.athlete?.headshot === 'string'
+        ? a.athlete.headshot
+        : (a.athlete?.headshot?.href || '');
+      const headshot = rawHeadshot || (athleteId
+        ? `https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/${encodeURIComponent(athleteId)}.png`
+        : '');
+
       rows.push({
         name: a.athlete?.shortName || a.athlete?.displayName || 'Player',
+        fullName: a.athlete?.displayName || a.athlete?.shortName || 'Player',
+        headshot,
         jersey: a.athlete?.jersey || '',
         pos: a.athlete?.position?.abbreviation || '',
         starter: Boolean(a.starter),
@@ -1106,6 +1142,169 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:divide-x md:divide-[#1f1b17]/20">
           <div>${renderHalf(sharedItem.leftItem, name0, winIdx === 0)}</div>
           <div class="md:pl-4">${renderHalf(sharedItem.rightItem, name1, winIdx === 1)}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildPlayerPaperPoppers(players, teamStats, teamNames, teamObjs, winIdx) {
+    if (!Array.isArray(players) || !Array.isArray(teamStats)) return [];
+    const qualified = [];
+
+    [0, 1].forEach((side) => {
+      const roster = players[side] || [];
+      const tStats = teamStats[side];
+      if (!roster.length || !tStats) return;
+
+      const teamPts = Math.max(1, tStats.pts || 0);
+      const sortedByGmSc = [...roster].sort((a, b) => (b.gmSc || 0) - (a.gmSc || 0));
+      const secondGmSc = sortedByGmSc.length > 1 ? (sortedByGmSc[1].gmSc || 0) : 0;
+      const isWinSide = side === winIdx;
+
+      roster.forEach((p) => {
+        if ((p.min || 0) < 12) return;
+        const ptsShare = p.pts / teamPts;
+        const offenseShare = (p.pts + p.ast * 2.1) / teamPts;
+        const gmSc = p.gmSc || 0;
+        const gmScGap = gmSc - secondGmSc;
+        const ddCats = [p.pts, p.reb, p.ast, p.stl, p.blk].filter((v) => v >= 10).length;
+        const stocks = (p.stl || 0) + (p.blk || 0);
+
+        const isTripleDouble = ddCats >= 3;
+        const isMonster =
+          gmSc >= 22 ||
+          (p.pts >= 28 && (p.tsPct ?? 0) >= 52) ||
+          isTripleDouble ||
+          (ddCats >= 2 && gmSc >= 19 && (p.reb >= 12 || p.ast >= 10)) ||
+          ((p.ast >= 11 || p.reb >= 16 || stocks >= 7) && gmSc >= 16);
+
+        const isCarry =
+          (p.pts >= 20 && ptsShare >= 0.34 && gmSc >= 15) ||
+          (p.pts >= 18 && ptsShare >= 0.30 && offenseShare >= 0.48 && gmSc >= 16) ||
+          (gmSc >= 18.5 && gmScGap >= 8.5);
+
+        if (!isMonster && !isCarry) return;
+
+        let badgeLabel = isWinSide ? '★ Monster Night' : '★ Valiant Carry';
+        let badgeCls = isWinSide ? 'gd-stamp-green' : 'gd-stamp-sienna';
+        if (isTripleDouble) {
+          badgeLabel = '★ Triple-Double';
+          badgeCls = 'gd-stamp-purple';
+        } else if (isCarry && isMonster) {
+          badgeLabel = isWinSide ? '★ Carry Job • MVP' : '★ Solo Carry (In Loss)';
+          badgeCls = isWinSide ? 'gd-stamp-green' : 'gd-stamp-sienna';
+        } else if (isCarry) {
+          badgeLabel = isWinSide ? '★ Carried the Load' : '★ Lone Bright Spot';
+          badgeCls = isWinSide ? 'gd-stamp-blue' : 'gd-stamp-sienna';
+        } else if (gmSc >= 27 || p.pts >= 32) {
+          badgeLabel = '★ Nuclear Performance';
+          badgeCls = 'gd-stamp-purple';
+        }
+
+        const gmScPctile = Math.max(1, Math.min(99, Math.round(normCdf((gmSc - 8.0) / 5.8) * 100)));
+        const score = gmSc + (isCarry ? ptsShare * 18 : 0) + (isTripleDouble ? 8 : 0) + (isWinSide ? 2 : 0);
+
+        qualified.push({
+          side,
+          player: p,
+          teamName: teamNames[side],
+          teamObj: teamObjs[side],
+          isWinSide,
+          ptsShare,
+          offenseShare,
+          gmSc,
+          gmScPctile,
+          badgeLabel,
+          badgeCls,
+          score
+        });
+      });
+    });
+
+    qualified.sort((a, b) => b.score - a.score);
+
+    // Show up to 2 player poppers (preferring top performer from each side if both teams had one)
+    const picked = [];
+    const side0 = qualified.find((x) => x.side === 0);
+    const side1 = qualified.find((x) => x.side === 1);
+    if (side0 && side1) {
+      picked.push(side0, side1);
+      picked.sort((a, b) => b.score - a.score);
+    } else {
+      picked.push(...qualified.slice(0, 2));
+    }
+    return picked;
+  }
+
+  function renderPlayerPopperCard(entry) {
+    const { player: p, teamName, teamObj, isWinSide, ptsShare, gmSc, gmScPctile, badgeLabel, badgeCls } = entry;
+    const pctPts = Math.round(ptsShare * 100);
+    const barCol = isWinSide ? '#065f46' : '#9a3412';
+    const fallbackLogo = teamObj?.logo ? esc(teamObj.logo) : '';
+    const jerseyFallback = p.jersey ? `#${esc(p.jersey)}` : esc(String(p.fullName || p.name).slice(0, 2).toUpperCase());
+
+    // Gracefully fall back from ESPN headshot -> team logo -> jersey badge on 404
+    const onErrAttr = fallbackLogo
+      ? `onerror="if(!this.dataset.fb){this.dataset.fb='1';this.className='gd-logo-fallback';this.src='${fallbackLogo}';}else{this.outerHTML='<span class=\\'gd-mono font-extrabold text-sm gd-muted\\'>${jerseyFallback}</span>';}"`
+      : `onerror="this.outerHTML='<span class=\\'gd-mono font-extrabold text-sm gd-muted\\'>${jerseyFallback}</span>'"`;
+
+    const portraitHtml = p.headshot
+      ? `<img src="${esc(p.headshot)}" alt="${esc(p.fullName || p.name)}" loading="lazy" class="gd-headshot-img" ${onErrAttr} />`
+      : (fallbackLogo
+        ? `<img src="${fallbackLogo}" alt="${esc(teamName)}" class="gd-logo-fallback" />`
+        : `<span class="gd-mono font-extrabold text-sm gd-muted">${jerseyFallback}</span>`);
+
+    const statBits = [
+      `<strong>${p.pts}</strong> PTS`,
+      `<strong>${p.reb}</strong> REB`,
+      `<strong>${p.ast}</strong> AST`
+    ];
+    if (p.stl >= 2) statBits.push(`<strong>${p.stl}</strong> STL`);
+    if (p.blk >= 2) statBits.push(`<strong>${p.blk}</strong> BLK`);
+
+    const splits = [
+      `${esc(p.fgStr)} FG`,
+      p.tpa > 0 ? `${esc(p.tpStr)} 3PT` : '',
+      p.fta > 0 ? `${esc(p.ftStr)} FT` : '',
+      p.tsPct != null ? `${p.tsPct.toFixed(1)}% TS` : ''
+    ].filter(Boolean).join(' • ');
+
+    return `
+      <div class="gd-popper-card ${isWinSide ? 'gd-popper-win' : 'gd-popper-watch'} p-3 flex items-start gap-3">
+        <div class="gd-player-portrait">${portraitHtml}</div>
+
+        <div class="flex-1 min-w-0 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="min-w-0">
+              <div class="gd-headline font-black text-base leading-tight gd-ink truncate">
+                ${esc(p.fullName || p.name)}
+                ${p.jersey || p.pos ? `<span class="text-[10px] gd-mono font-bold gd-muted ml-1">${[p.pos, p.jersey ? '#' + p.jersey : ''].filter(Boolean).join(' ')}</span>` : ''}
+              </div>
+              <div class="text-[10px] gd-mono gd-muted uppercase tracking-wider">
+                ${esc(teamName)} • ${p.min} MIN${p.usgPct != null ? ` • ${p.usgPct.toFixed(0)}% USG` : ''}
+              </div>
+            </div>
+            <span class="gd-stamp ${badgeCls}">${esc(badgeLabel)}</span>
+          </div>
+
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 gd-mono">
+            <div class="text-xs sm:text-[13px] gd-ink">${statBits.join(' <span class="gd-muted">•</span> ')}</div>
+            <div class="text-[10.5px] font-bold ${isWinSide ? 'gd-green' : 'gd-sienna'} shrink-0">
+              ${pctPts}% of Team PTS • GmSc ${gmSc.toFixed(1)}
+            </div>
+          </div>
+
+          <div class="text-[10px] gd-mono gd-sub">${splits}</div>
+
+          <div class="space-y-0.5 pt-0.5">
+            <div class="flex items-center justify-between text-[9.5px] gd-mono">
+              <span class="gd-muted">Single-Game Dominance (Hollinger GmSc)</span>
+              <span class="font-extrabold" style="color:${barCol};">${ordinal(gmScPctile)} Percentile</span>
+            </div>
+            <div class="gd-pct-track">
+              <div class="gd-pct-fill" style="width:${gmScPctile}%; background-color:${barCol};"></div>
+            </div>
+          </div>
         </div>
       </div>
     `;
@@ -1737,6 +1936,9 @@
       const { mainShared, leftSide, rightSide } = buildPairedPaperPoppers(
         parsed.teamStats[0], parsed.teamStats[1], t1Obj, t2Obj, winIdx
       );
+      const playerPoppers = buildPlayerPaperPoppers(
+        parsed.players, parsed.teamStats, [game.t1, game.t2], [t1Obj, t2Obj], winIdx
+      );
 
       const leftIsWin = winIdx === 0;
       const rightIsWin = winIdx === 1;
@@ -1756,6 +1958,12 @@
             </div>
             <span class="text-[10px] gd-mono gd-muted">Season Ranks &amp; Single-Game Percentiles vs. ${STATE.raw?.teams?.length || 365} D1 Teams</span>
           </div>
+
+          ${playerPoppers.length ? `
+            <div class="grid grid-cols-1 ${playerPoppers.length > 1 ? 'md:grid-cols-2' : ''} gap-3">
+              ${playerPoppers.map(renderPlayerPopperCard).join('')}
+            </div>
+          ` : ''}
 
           ${mainShared.length ? `
             <div class="space-y-2.5">
