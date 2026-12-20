@@ -1049,6 +1049,7 @@
                   <div id="uni-games-list" class="divide-y divide-[#1f1b17]/20">
                     <div class="py-6 text-center text-xs font-mono uni-muted">Loading today's biggest matchups...</div>
                   </div>
+                  <div id="uni-player-spotlight" class="hidden mt-2.5 pt-2.5 border-t border-[#1f1b17]"></div>
                 </div>
 
                 <!-- Right Column: Current Top 10 Teams -->
@@ -1069,6 +1070,9 @@
                     <ol id="uni-top10-list" class="divide-y divide-[#1f1b17]/20">
                       <li class="py-6 text-center text-xs font-mono uni-muted">Loading Top 10...</li>
                     </ol>
+
+                    <!-- Recent Form: Most Overperforming & Underperforming (Top 100) -->
+                    <div id="uni-form-spotlight" class="hidden mt-2.5 pt-2 border-t border-[#1f1b17]"></div>
                   </div>
 
                   <div class="uni-rule-t mt-2 pt-1.5 flex items-center justify-between text-[10px] font-mono uni-muted">
@@ -1077,8 +1081,6 @@
                   </div>
                 </div>
               </div>
-
-              <div id="uni-player-spotlight" class="hidden mt-3 pt-2.5 border-t border-[#1f1b17]"></div>
 
               <div id="uni-top-fold-curve" aria-hidden="true"></div>
             </article>
@@ -2192,6 +2194,119 @@
       }).join('');
     }
 
+    function computeFrontPageFormExtremes(modelStats, windowSlates = 14) {
+      const dates = Array.from(new Set(RAW_DATA.games.map(g => g.d).filter(Boolean))).sort();
+      const recentDates = new Set(dates.slice(-windowSlates));
+      const leadModel = modelStats?.bestModel || 'Live Morey Z';
+
+      const top100Keys = new Set(
+        RAW_DATA.teams.filter(t => typeof t.av_rk === 'number' && t.av_rk <= 100).map(t => t.team.toLowerCase())
+      );
+
+      const scan = (allowedKeys) => {
+        const acc = new Map();
+        const record = (key, actualMargin, projMargin, won) => {
+          if (allowedKeys && !allowedKeys.has(key)) return;
+          if (!acc.has(key)) acc.set(key, { n: 0, wins: 0, losses: 0, diffSum: 0 });
+          const s = acc.get(key);
+          s.n++;
+          if (won) s.wins++;
+          else s.losses++;
+          s.diffSum += (actualMargin - projMargin);
+        };
+
+        RAW_DATA.games.forEach(g => {
+          if (!recentDates.has(g.d)) return;
+          if (typeof g.s1 !== 'number' || typeof g.s2 !== 'number') return;
+          const primary = window.CbbModels
+            ? window.CbbModels.getPrimary(g, leadModel)
+            : { modelName: leadModel, data: g.m && (g.m[leadModel] || g.m['Live Morey Z'] || Object.values(g.m)[0]) };
+          const md = primary?.data;
+          if (!md || typeof md[2] !== 'number' || typeof md[3] !== 'number') return;
+
+          const actualM1 = g.s1 - g.s2;
+          const projM1 = md[2] - md[3];
+          record(String(g.t1 || '').toLowerCase(), actualM1, projM1, g.s1 > g.s2);
+          record(String(g.t2 || '').toLowerCase(), -actualM1, -projM1, g.s2 > g.s1);
+        });
+
+        const build = (minG) => {
+          const out = [];
+          acc.forEach((s, key) => {
+            if (s.n < minG) return;
+            const t = TEAM_MAP.get(key);
+            if (!t) return;
+            out.push({ t, n: s.n, wins: s.wins, losses: s.losses, avgDiff: s.diffSum / s.n });
+          });
+          return out;
+        };
+
+        let rows = build(3);
+        if (rows.length < 10) rows = build(2);
+        return rows;
+      };
+
+      let rows = scan(top100Keys);
+      if (rows.length < 2) rows = scan(null);
+
+      const over = rows.filter(r => r.avgDiff > 0).sort((a, b) => b.avgDiff - a.avgDiff)[0] || null;
+      const under = rows.filter(r => r.avgDiff < 0).sort((a, b) => a.avgDiff - b.avgDiff)[0] || null;
+      return { over, under, leadModel, windowDays: Math.min(windowSlates, dates.length) };
+    }
+
+    function renderFrontPageFormSpotlight(modelStats) {
+      const slot = document.getElementById('uni-form-spotlight');
+      if (!slot) return;
+
+      const { over, under, leadModel, windowDays } = computeFrontPageFormExtremes(modelStats, 14);
+      if (!over && !under) {
+        slot.classList.add('hidden');
+        return;
+      }
+
+      const formRow = (item, isOver) => {
+        if (!item) return '';
+        const accent = isOver ? '#065f46' : '#9f1239';
+        const badgeCls = isOver ? 'stamp-all' : 'stamp-wrong';
+        const diffStr = `${item.avgDiff >= 0 ? '+' : ''}${item.avgDiff.toFixed(1)}/g`;
+        return `
+          <div onclick="event.stopPropagation(); openTeamModalByName('${escJs(item.t.team)}')"
+               class="py-1 px-1.5 uni-row-hover cursor-pointer transition flex items-center justify-between gap-1.5"
+               title="${esc(item.t.team)}: ${item.wins}-${item.losses} over last ${item.n}G (${diffStr} vs ${esc(leadModel)})">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-[9px] font-mono font-extrabold uppercase shrink-0" style="color:${accent};">${isOver ? '▲ HOT' : '▼ COLD'}</span>
+              ${logoHtml(item.t.team, 'w-3.5 h-3.5', true)}
+              <span class="text-[11.5px] font-bold uni-ink truncate">${esc(item.t.team)}</span>
+              <span class="text-[9.5px] font-mono uni-muted shrink-0">#${item.t.av_rk}</span>
+            </div>
+            <span class="px-1 py-0.5 rounded-[2px] text-[9.5px] font-mono font-extrabold shrink-0 ${badgeCls}">
+              ${diffStr}
+            </span>
+          </div>
+        `;
+      };
+
+      slot.innerHTML = `
+        <div onclick="if (!event.target.closest('a')) { const lk = this.querySelector('a[data-climate-link]'); if (lk) lk.click(); else window.location.href = 'climate.html#performance-section'; }"
+             class="cursor-pointer space-y-1">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="text-[9.5px] font-mono font-extrabold uppercase tracking-[0.12em] text-[#9a3412]">
+              Recent Form • ${windowDays}d vs Proj
+            </span>
+            <a data-climate-link href="climate.html#performance-section"
+               class="text-[10px] font-mono font-semibold uni-sub hover:text-[#9a3412] underline underline-offset-2 shrink-0">
+              Climate →
+            </a>
+          </div>
+          <div class="border border-[#1f1b17]/30 bg-[#faf6ec]/70 rounded-[2px] divide-y divide-[#1f1b17]/20">
+            ${formRow(over, true)}
+            ${formRow(under, false)}
+          </div>
+        </div>
+      `;
+      slot.classList.remove('hidden');
+    }
+
     // -----------------------------------------------------------------------
     // UNFOLDED LOWER HALF: STOCK WATCH, BUBBLE PULSE & 4-SECTION DIRECTORY
     // -----------------------------------------------------------------------
@@ -2775,6 +2890,7 @@
       const modelStats = computeRecentModelSummary();
       const bubble = computeQuickBubble76();
       renderUniNewspaper(modelStats, bubble);
+      renderFrontPageFormSpotlight(modelStats);
       const slateMeta = getTodayCombinedSlate();
       if (!slateMeta.isFallbackDate) {
         enrichHomeSlateWithEspn(slateMeta.slateDateLabel, modelStats, bubble);
