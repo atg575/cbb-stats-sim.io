@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logo Picker • The Consensus CBB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #0f172a;
+      --border: #1f2937;
+      --border-hi: #334155;
+      --text: #f1f5f9;
+      --sub: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --green: #10b981;
+      --blue: #38bdf8;
+      --purple: #a855f7;
+      --red: #f43f5e;
+      --paper: #f3ede0;
+      --paper-ink: #181512;
+      --paper-sub: #4a443b;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .headline { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Top Header */
+    .topbar {
+      height: 58px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f97316, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand .status-line {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-hi);
+      background: #1e293b;
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #334155; border-color: #475569; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: #ea580c;
+      border-color: #f97316;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #c2410c; border-color: #ea580c; }
+    .btn-green {
+      background: #065f46;
+      border-color: #10b981;
+      color: #ecfdf5;
+    }
+    .btn-green:hover { background: #047857; }
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 5px;
+    }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+    }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.25); }
+
+    /* Main Split Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      height: calc(100vh - 58px);
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background: var(--panel-2);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .sidebar-controls {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-hi);
+      background: #0b1120;
+      color: var(--text);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .pill {
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border-hi);
+      background: #1e293b;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .sidebar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .team-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px;
+    }
+    .team-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      margin-bottom: 2px;
+      transition: background 0.12s ease;
+    }
+    .team-row:hover { background: rgba(51, 65, 85, 0.45); }
+    .team-row.active {
+      background: rgba(249, 115, 22, 0.16);
+      border-color: rgba(249, 115, 22, 0.55);
+    }
+    .team-row-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .team-rk {
+      width: 28px;
+      font-size: 10.5px;
+      color: var(--muted);
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .team-mini-logo {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .team-row-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .team-dots {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #1e293b;
+      color: #475569;
+      border: 1px solid #334155;
+    }
+    .dot.on-s { background: rgba(16, 185, 129, 0.2); color: #34d399; border-color: rgba(16, 185, 129, 0.5); }
+    .dot.on-m { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.5); }
+    .dot.on-a { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.5); }
+    .dot-mod {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-left: 2px;
+    }
+
+    /* Right Editor Pane */
+    .main-pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 16px 20px 36px;
+      gap: 16px;
+    }
+
+    .empty-state {
+      max-width: 660px;
+      margin: 40px auto;
+      background: var(--panel);
+      border: 1px solid var(--border-hi);
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+    }
+    .empty-state h2 { margin: 0 0 8px; font-size: 20px; }
+    .empty-state p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+    .empty-state code {
+      background: #0b1120;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-hi);
+      color: #fdba74;
+    }
+
+    /* Team Header + Live Dossier Preview */
+    .team-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .team-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .team-title-group h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .team-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Live Broadsheet Preview Banner */
+    .dossier-preview {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--paper-ink);
+      border: 1px solid #c9bca2;
+      border-radius: 4px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 98px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+    .dossier-preview-watermark {
+      position: absolute;
+      right: 12px;
+      top: -12px;
+      width: 148px;
+      height: 148px;
+      object-fit: contain;
+      opacity: 0.13;
+      mix-blend-mode: multiply;
+      filter: grayscale(15%);
+      pointer-events: none;
+    }
+    .dossier-preview-left {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .dossier-preview-logo {
+      width: 54px;
+      height: 54px;
+      padding: 5px;
+      background: #faf6ec;
+      border: 1px solid rgba(31, 27, 23, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .dossier-preview-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .dossier-preview-script {
+      display: block;
+      max-height: 28px;
+      max-width: 280px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      margin-bottom: 3px;
+    }
+    .dossier-preview-name {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--paper-ink);
+    }
+    .dossier-preview-sub {
+      font-size: 11px;
+      color: var(--paper-sub);
+      margin-top: 3px;
+    }
+    .dossier-preview-tag {
+      position: relative;
+      z-index: 1;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9a3412;
+      background: rgba(250, 246, 236, 0.85);
+      border: 1px solid rgba(154, 52, 18, 0.35);
+      padding: 3px 7px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* 3 Active Slot Cards */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .slot-card {
+      background: var(--panel);
+      border: 2px solid var(--border-hi);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .slot-card:hover { border-color: #64748b; }
+    .slot-card.target-script { border-color: var(--green); box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22); }
+    .slot-card.target-mascot { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22); }
+    .slot-card.target-alt    { border-color: var(--purple); box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.22); }
+
+    .slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .slot-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: #0b1120;
+      border: 1px solid #334155;
+      font-size: 10px;
+      color: var(--sub);
+    }
+    .slot-preview {
+      height: 76px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .slot-preview img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .slot-empty {
+      font-size: 11px;
+      color: #64748b;
+      font-style: italic;
+    }
+    .slot-url-input {
+      width: 100%;
+      padding: 4px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: #0b1120;
+      color: var(--muted);
+      font-size: 10px;
+      outline: none;
+    }
+    .slot-url-input:focus { border-color: var(--accent); color: var(--text); }
+
+    /* Tile Backdrop Modes */
+    .tile-bg-newsprint { background-color: #f3ede0; }
+    .tile-bg-white     { background-color: #ffffff; }
+    .tile-bg-dark      { background-color: #0b1120; }
+    .tile-bg-checker   {
+      background-color: #e2e8f0;
+      background-image:
+        linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+        linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+    }
+
+    /* Candidate Filter Toolbar */
+    .cand-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .cand-toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--sub);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-check input { accent-color: var(--accent); cursor: pointer; }
+
+    /* Candidate Sections & Cards */
+    .bucket-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bucket-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+    }
+    .bucket-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sub);
+    }
+    .bucket-count {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .cand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 10px;
+    }
+    .cand-card {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.12s ease, transform 0.1s ease;
+      position: relative;
+    }
+    .cand-card:hover {
+      border-color: #64748b;
+      transform: translateY(-1px);
+    }
+    .cand-card.sel-script { border-color: var(--green); }
+    .cand-card.sel-mascot { border-color: var(--blue); }
+    .cand-card.sel-alt    { border-color: var(--purple); }
+
+    .cand-img-box {
+      height: 110px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .cand-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .cand-badges {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      right: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 3px;
+      pointer-events: none;
+    }
+    .c-badge {
+      padding: 1.5px 5px;
+      border-radius: 3px;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .c-badge-cur    { background: rgba(16, 185, 129, 0.9); color: #022c22; }
+    .c-badge-bad    { background: rgba(244, 63, 94, 0.9); color: #fff; }
+    .c-badge-script { background: #10b981; color: #022c22; }
+    .c-badge-mascot { background: #38bdf8; color: #082f49; }
+    .c-badge-alt    { background: #a855f7; color: #faf5ff; }
+
+    .cand-body {
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid var(--border);
+      flex: 1;
+      justify-content: space-between;
+    }
+    .cand-meta {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .cand-assign-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .assign-btn {
+      padding: 3px 0;
+      border-radius: 4px;
+      border: 1px solid var(--border-hi);
+      background: #0f172a;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .assign-btn:hover { color: #fff; border-color: #64748b; }
+    .assign-btn.active-s { background: #065f46; border-color: #10b981; color: #ecfdf5; }
+    .assign-btn.active-m { background: #075985; border-color: #38bdf8; color: #f0f9ff; }
+    .assign-btn.active-a { background: #581c87; border-color: #a855f7; color: #faf5ff; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 99;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-left: 4px solid var(--green);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b1120; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 240px 1fr; }
+      .slots-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">LP</div>
+      <div style="min-width:0;">
+        <h1>The Consensus • Visual Logo Picker</h1>
+        <div id="global-status" class="status-line mono">Loading data/team_marks_candidates.json...</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <label class="btn btn-sm" title="Load data/team_marks_candidates.json manually (for file:// mode)">
+        📂 Candidates
+        <input id="file-candidates" type="file" accept=".json" hidden />
+      </label>
+      <label class="btn btn-sm" title="Load existing data/team_marks.json manually">
+        📂 Existing Marks
+        <input id="file-marks" type="file" accept=".json" hidden />
+      </label>
+      <button id="btn-copy-sync" type="button" class="btn btn-sm" title="Copy terminal command to clear modified PNGs and re-run download + site build">
+        📋 Copy Sync Cmd
+      </button>
+      <button id="btn-export" type="button" class="btn btn-primary" title="Save/Export straight to data/team_marks.json (Shortcut: S)">
+        💾 Export team_marks.json
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- LEFT SIDEBAR: TEAM LIST -->
+    <aside class="sidebar">
+      <div class="sidebar-controls">
+        <input id="team-search" type="text" class="search-input" placeholder="Search team or conf... (/)" autocomplete="off" />
+        <div class="filter-pills" id="sidebar-filters">
+          <button type="button" class="pill active" data-filter="all">All</button>
+          <button type="button" class="pill" data-filter="top50">Top 50</button>
+          <button type="button" class="pill" data-filter="top100">Top 100</button>
+          <button type="button" class="pill" data-filter="no-mascot">No Mascot</button>
+          <button type="button" class="pill" data-filter="no-script">No Script</button>
+          <button type="button" class="pill" data-filter="missing">Any Missing</button>
+          <button type="button" class="pill" data-filter="modified">Modified</button>
+        </div>
+        <div class="sidebar-meta mono">
+          <span id="sidebar-count">0 teams</span>
+          <span>Keys: J/K nav • 1/2/3 slot</span>
+        </div>
+      </div>
+      <div id="team-list" class="team-list"></div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE: ACTIVE TEAM PICKER -->
+    <main id="main-pane" class="main-pane">
+      <div class="empty-state">
+        <h2>Loading Team Candidates...</h2>
+        <p>
+          Run <code>python3 -m http.server 8000</code> from your repo root and open
+          <code>http://localhost:8000/logo_picker.html</code> for automatic loading,
+          or click <strong>📂 Candidates</strong> above to load <code>data/team_marks_candidates.json</code> directly.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'cbb_logo_picker_draft_v1';
+      const BUCKET_ORDER = ['wordmark', 'mascot', 'alternate', 'secondary', 'primary'];
+      const BUCKET_LABELS = {
+        wordmark: 'Wordmarks & Scripts',
+        mascot: 'Mascot Marks',
+        alternate: 'Alternate Logos',
+        secondary: 'Secondary Logos',
+        primary: 'Primary Logos (Check here for Mascot Heads!)'
+      };
+
+      const BAD_MARK_RE = /\b(?:lady|women'?s?|wbb|softball|football|baseball|hockey|soccer|lacrosse|volleyball|tennis|golf|swimming|rowing|track|wrestling|gymnastics|champ(?:ion(?:s|ship)?)?|final\s*four|sweet\s*16|elite\s*8|tournament|bowl|anniversary|centennial|years?|memorial|stadium|arena|classic|invitational|patch|commemorative|throwback|retro|vintage|helmet|jersey|court)\b/i;
+
+      const STATE = {
+        candidates: {},       // teamName -> { source_url, buckets: { ... } }
+        originalMarks: {},    // snapshot of loaded data/team_marks.json for diff tracking
+        marks: {},            // current working data/team_marks.json
+        teamInfo: new Map(),  // teamName -> { av_rk, conf_short, espn_name, logo, w, l }
+        teamOrder: [],        // sorted team names
+        activeTeam: '',
+        activeSlot: 'script', // 'script' | 'mascot' | 'alt'
+        sidebarFilter: 'all',
+        searchQuery: '',
+        bucketFilter: 'all',  // 'all' | bucket key
+        cleanOnly: true,
+        activeOnly: false,
+        tileBg: 'newsprint',  // 'newsprint' | 'white' | 'checker' | 'dark'
+        fileHandle: null      // File System Access API handle for repeat saves
+      };
+
+      const esc = (s) => String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      const slugify = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+
+      let toastTimer = null;
+      function showToast(msg, isError = false) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.borderLeftColor = isError ? '#f43f5e' : '#10b981';
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function ensureMarkEntry(team) {
+        if (!STATE.marks[team]) {
+          STATE.marks[team] = {
+            script_logo: '', script_view: '',
+            mascot_logo: '', mascot_view: '',
+            alt_logo: '', alt_view: ''
+          };
+        }
+        return STATE.marks[team];
+      }
+
+      function isSlotModified(team, slot) {
+        const field = `${slot}_logo`;
+        const cur = STATE.marks[team]?.[field] || '';
+        const orig = STATE.originalMarks[team]?.[field] || '';
+        return cur !== orig;
+      }
+
+      function isTeamModified(team) {
+        return isSlotModified(team, 'script') || isSlotModified(team, 'mascot') || isSlotModified(team, 'alt');
+      }
+
+      function getModifiedEntries() {
+        const list = [];
+        for (const team of Object.keys(STATE.marks)) {
+          for (const slot of ['script', 'mascot', 'alt']) {
+            if (isSlotModified(team, slot)) {
+              list.push({ team, slot, url: STATE.marks[team][`${slot}_logo`] || '' });
+            }
+          }
+        }
+        return list;
+      }
+
+      function saveDraftToLocalStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE.marks));
+        } catch { /* ignore quota */ }
+      }
+
+      function rebuildTeamOrder() {
+        const names = Object.keys(STATE.candidates);
+        names.sort((a, b) => {
+          const ra = STATE.teamInfo.get(a)?.av_rk ?? 9999;
+          const rb = STATE.teamInfo.get(b)?.av_rk ?? 9999;
+          if (ra !== rb) return ra - rb;
+          return a.localeCompare(b);
+        });
+        STATE.teamOrder = names;
+        if (!STATE.activeTeam || !STATE.candidates[STATE.activeTeam]) {
+          STATE.activeTeam = names[0] || '';
+        }
+      }
+
+      function getFilteredTeams() {
+        const q = STATE.searchQuery.trim().toLowerCase();
+        return STATE.teamOrder.filter((name) => {
+          const info = STATE.teamInfo.get(name);
+          if (q) {
+            const hay = `${name} ${info?.espn_name || ''} ${info?.conf_short || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          const m = STATE.marks[name] || {};
+          const rk = info?.av_rk ?? 9999;
+          switch (STATE.sidebarFilter) {
+            case 'top50': return rk <= 50;
+            case 'top100': return rk <= 100;
+            case 'no-mascot': return !m.mascot_logo;
+            case 'no-script': return !m.script_logo;
+            case 'missing': return !m.script_logo || !m.mascot_logo || !m.alt_logo;
+            case 'modified': return isTeamModified(name);
+            default: return true;
+          }
+        });
+      }
+
+      function updateGlobalStatus() {
+        const total = STATE.teamOrder.length;
+        let sCount = 0, mCount = 0, aCount = 0, modCount = 0;
+        for (const name of STATE.teamOrder) {
+          const m = STATE.marks[name] || {};
+          if (m.script_logo) sCount++;
+          if (m.mascot_logo) mCount++;
+          if (m.alt_logo) aCount++;
+          if (isTeamModified(name)) modCount++;
+        }
+        const el = document.getElementById('global-status');
+        if (!el) return;
+        if (!total) {
+          el.textContent = 'No candidates loaded yet — serve repo root or click 📂 Candidates';
+          return;
+        }
+        el.textContent = `${total} Teams • Script ${sCount}/${total} • Mascot ${mCount}/${total} • Alt ${aCount}/${total}${modCount ? ` • ${modCount} Modified` : ''}`;
+      }
+
+      function renderSidebar() {
+        const listEl = document.getElementById('team-list');
+        const countEl = document.getElementById('sidebar-count');
+        const filtered = getFilteredTeams();
+        countEl.textContent = `${filtered.length} / ${STATE.teamOrder.length} teams`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div style="padding:18px;text-align:center;color:#64748b;font-size:12px;">No matching teams.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((name) => {
+          const info = STATE.teamInfo.get(name);
+          const m = STATE.marks[name] || {};
+          const isAct = name === STATE.activeTeam;
+          const mod = isTeamModified(name);
+          const rkTxt = info?.av_rk ? `#${info.av_rk}` : '—';
+          const logoImg = info?.logo
+            ? `<img src="${esc(info.logo)}" alt="" loading="lazy" class="team-mini-logo" onerror="this.style.display='none'" />`
+            : '';
+
+          return `
+            <div class="team-row ${isAct ? 'active' : ''}" data-team="${esc(name)}">
+              <div class="team-row-left">
+                <span class="team-rk mono">${rkTxt}</span>
+                ${logoImg}
+                <span class="team-row-name" title="${esc(name)}">${esc(name)}</span>
+              </div>
+              <div class="team-dots mono">
+                <span class="dot ${m.script_logo ? 'on-s' : ''}" title="Script">S</span>
+                <span class="dot ${m.mascot_logo ? 'on-m' : ''}" title="Mascot">M</span>
+                <span class="dot ${m.alt_logo ? 'on-a' : ''}" title="Alt">A</span>
+                ${mod ? '<span class="dot-mod" title="Modified in this session"></span>' : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Keep active row visible when navigating with keyboard
+        const activeRow = listEl.querySelector('.team-row.active');
+        if (activeRow) activeRow.scrollIntoView({ block: 'nearest' });
+      }
+
+      function isBadMark(item) {
+        const blob = `${item.alt || ''} ${item.meta || ''} ${item.url || ''}`;
+        return BAD_MARK_RE.test(blob);
+      }
+
+      function renderMainPane() {
+        const pane = document.getElementById('main-pane');
+        const team = STATE.activeTeam;
+        if (!team || !STATE.candidates[team]) {
+          pane.innerHTML = `
+            <div class="empty-state">
+              <h2>No Candidate File Loaded</h2>
+              <p>
+                From your repo root run <code>python3 -m http.server 8000</code> and visit
+                <code>http://localhost:8000/logo_picker.html</code> to auto-load
+                <code>data/team_marks_candidates.json</code>, <code>data/team_marks.json</code>, and <code>docs/data.json</code>.
+                <br /><br />
+                Or use the <strong>📂 Candidates</strong> &amp; <strong>📂 Existing Marks</strong> buttons in the top bar.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        const cand = STATE.candidates[team];
+        const buckets = cand.buckets || {};
+        const entry = ensureMarkEntry(team);
+        const info = STATE.teamInfo.get(team) || {};
+        const filtered = getFilteredTeams();
+        const curIdx = filtered.indexOf(team);
+        const tileBgCls = `tile-bg-${STATE.tileBg}`;
+
+        const slotMeta = [
+          { key: 'script', num: '1', label: 'Script / Wordmark', color: '#34d399', cls: 'target-script', field: 'script_logo' },
+          { key: 'mascot', num: '2', label: 'Mascot Head / Bg', color: '#7dd3fc', cls: 'target-mascot', field: 'mascot_logo' },
+          { key: 'alt',    num: '3', label: 'Alternate Logo',   color: '#d8b4fe', cls: 'target-alt',    field: 'alt_logo' }
+        ];
+
+        const slotsHtml = slotMeta.map((s) => {
+          const url = entry[s.field] || '';
+          const isTarget = STATE.activeSlot === s.key;
+          const mod = isSlotModified(team, s.key);
+          return `
+            <div class="slot-card ${isTarget ? s.cls : ''}" data-select-slot="${s.key}">
+              <div class="slot-top">
+                <span class="slot-label" style="color:${s.color};">
+                  <span class="kbd mono">${s.num}</span>
+                  ${s.label}
+                  ${mod ? '<span style="color:#f97316;font-size:10px;">●</span>' : ''}
+                </span>
+                ${url ? `<button type="button" class="btn btn-sm btn-danger" data-clear-slot="${s.key}">Clear</button>` : '<span class="mono" style="font-size:10px;color:#64748b;">Empty</span>'}
+              </div>
+              <div class="slot-preview ${tileBgCls}">
+                ${url
+                  ? `<img src="${esc(url)}" alt="${esc(s.label)}" referrerpolicy="no-referrer" />`
+                  : `<span class="slot-empty">Click any logo below to set ${s.key}</span>`}
+              </div>
+              <input type="text" class="slot-url-input mono" data-manual-slot="${s.key}" value="${esc(url)}" placeholder="Paste custom image URL (optional)..." />
+            </div>
+          `;
+        }).join('');
+
+        // Bucket filter buttons with counts
+        const bucketPills = [
+          { key: 'all', label: 'All Buckets', count: BUCKET_ORDER.reduce((sum, b) => sum + (buckets[b]?.length || 0), 0) },
+          ...BUCKET_ORDER.map((b) => ({ key: b, label: b.charAt(0).toUpperCase() + b.slice(1), count: buckets[b]?.length || 0 }))
+        ];
+
+        const sectionsHtml = BUCKET_ORDER
+          .filter((b) => STATE.bucketFilter === 'all' || STATE.bucketFilter === b)
+          .map((b) => {
+            const rawItems = buckets[b] || [];
+            if (!rawItems.length) return '';
+            const items = rawItems.filter((it) => {
+              if (STATE.activeOnly && !it.is_current) return false;
+              if (STATE.cleanOnly && isBadMark(it)) return false;
+              return true;
+            });
+
+            if (!items.length) {
+              return `
+                <section class="bucket-section">
+                  <div class="bucket-header">
+                    <span class="bucket-title">${esc(BUCKET_LABELS[b] || b)}</span>
+                    <span class="bucket-count mono">0 shown (${rawItems.length} hidden by filter)</span>
+                  </div>
+                </section>
+              `;
+            }
+
+            const cardsHtml = items.map((it) => {
+              const u = it.url || '';
+              const vu = it.view_url || '';
+              const isS = u && entry.script_logo === u;
+              const isM = u && entry.mascot_logo === u;
+              const isA = u && entry.alt_logo === u;
+              const bad = isBadMark(it);
+              const selCls = isS ? 'sel-script' : (isM ? 'sel-mascot' : (isA ? 'sel-alt' : ''));
+              const desc = [it.meta, it.alt].filter(Boolean).join(' • ') || 'No metadata';
+
+              return `
+                <div class="cand-card ${selCls}" data-cand-url="${esc(u)}" data-cand-view="${esc(vu)}">
+                  <div class="cand-img-box ${tileBgCls}">
+                    <div class="cand-badges mono">
+                      <div style="display:flex;gap:3px;flex-wrap:wrap;">
+                        ${it.is_current ? '<span class="c-badge c-badge-cur">Cur</span>' : ''}
+                        ${bad ? '<span class="c-badge c-badge-bad">Filtered</span>' : ''}
+                      </div>
+                      <div style="display:flex;gap:3px;flex-wrap:wrap;">
+                        ${isS ? '<span class="c-badge c-badge-script">Script</span>' : ''}
+                        ${isM ? '<span class="c-badge c-badge-mascot">Mascot</span>' : ''}
+                        ${isA ? '<span class="c-badge c-badge-alt">Alt</span>' : ''}
+                      </div>
+                    </div>
+                    <img src="${esc(u)}" alt="${esc(it.alt || team)}" loading="lazy" referrerpolicy="no-referrer" />
+                  </div>
+                  <div class="cand-body">
+                    <div class="cand-meta mono" title="${esc(desc)}">${esc(desc)}</div>
+                    <div class="cand-assign-row mono">
+                      <button type="button" class="assign-btn ${isS ? 'active-s' : ''}" data-assign="script" data-url="${esc(u)}" data-view="${esc(vu)}">Script</button>
+                      <button type="button" class="assign-btn ${isM ? 'active-m' : ''}" data-assign="mascot" data-url="${esc(u)}" data-view="${esc(vu)}">Mascot</button>
+                      <button type="button" class="assign-btn ${isA ? 'active-a' : ''}" data-assign="alt" data-url="${esc(u)}" data-view="${esc(vu)}">Alt</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            return `
+              <section class="bucket-section">
+                <div class="bucket-header">
+                  <span class="bucket-title">${esc(BUCKET_LABELS[b] || b)}</span>
+                  <span class="bucket-count mono">${items.length} of ${rawItems.length}</span>
+                </div>
+                <div class="cand-grid">${cardsHtml}</div>
+              </section>
+            `;
+          }).join('');
+
+        pane.innerHTML = `
+          <!-- TEAM TITLE & PREV/NEXT -->
+          <div class="team-header-row">
+            <div class="team-title-group">
+              <h2>${info.av_rk ? `<span class="mono" style="color:#f97316;font-size:16px;margin-right:6px;">#${info.av_rk}</span>` : ''}${esc(team)}</h2>
+              ${info.conf_short ? `<span class="pill mono" style="cursor:default;">${esc(info.conf_short)}${info.w != null ? ` • ${info.w}-${info.l}` : ''}</span>` : ''}
+              ${cand.source_url ? `<a href="${esc(cand.source_url)}" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;">SportsLogos ↗</a>` : ''}
+            </div>
+            <div class="team-nav-group">
+              <button type="button" class="btn btn-sm" id="btn-prev-team" ${curIdx <= 0 ? 'disabled style="opacity:0.45;"' : ''}>← Prev (K)</button>
+              <span class="mono" style="font-size:11px;color:#94a3b8;">${curIdx >= 0 ? `${curIdx + 1} / ${filtered.length}` : ''}</span>
+              <button type="button" class="btn btn-sm" id="btn-next-team" ${curIdx < 0 || curIdx >= filtered.length - 1 ? 'disabled style="opacity:0.45;"' : ''}>Next (J) →</button>
+            </div>
+          </div>
+
+          <!-- LIVE DOSSIER NEWSPRINT PREVIEW -->
+          <div class="dossier-preview">
+            ${entry.mascot_logo ? `<img src="${esc(entry.mascot_logo)}" alt="" referrerpolicy="no-referrer" class="dossier-preview-watermark" />` : ''}
+            <div class="dossier-preview-left">
+              <div class="dossier-preview-logo">
+                ${info.logo
+                  ? `<img src="${esc(info.logo)}" alt="${esc(team)}" />`
+                  : `<span class="mono" style="font-size:10px;color:#6f675b;">ESPN</span>`}
+              </div>
+              <div style="min-width:0;">
+                ${entry.script_logo ? `<img src="${esc(entry.script_logo)}" alt="${esc(team)}" referrerpolicy="no-referrer" class="dossier-preview-script" />` : ''}
+                <h3 class="dossier-preview-name headline">${esc(info.espn_name || team)}</h3>
+                <div class="dossier-preview-sub mono">
+                  Live Team Dossier Preview • Script above name + Mascot watermark on right
+                </div>
+              </div>
+            </div>
+            <span class="dossier-preview-tag mono">Dossier Preview</span>
+          </div>
+
+          <!-- 3 ACTIVE SLOTS -->
+          <div class="slots-grid">${slotsHtml}</div>
+
+          <!-- CANDIDATE FILTER TOOLBAR -->
+          <div class="cand-toolbar">
+            <div class="cand-toolbar-group">
+              ${bucketPills.map((p) => `
+                <button type="button" class="pill ${STATE.bucketFilter === p.key ? 'active' : ''}" data-bucket-filter="${p.key}">
+                  ${esc(p.label)} (${p.count})
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="cand-toolbar-group">
+              <label class="toggle-check">
+                <input id="cb-clean-only" type="checkbox" ${STATE.cleanOnly ? 'checked' : ''} />
+                <span>Hide Women's / Champs / Other Sports</span>
+              </label>
+              <label class="toggle-check">
+                <input id="cb-active-only" type="checkbox" ${STATE.activeOnly ? 'checked' : ''} />
+                <span>Current Only</span>
+              </label>
+              <div style="display:inline-flex;gap:3px;align-items:center;margin-left:4px;">
+                <span class="mono" style="font-size:10px;color:#94a3b8;">BG:</span>
+                ${['newsprint', 'white', 'checker', 'dark'].map((bg) => `
+                  <button type="button" class="pill ${STATE.tileBg === bg ? 'active' : ''}" data-tile-bg="${bg}">
+                    ${bg.charAt(0).toUpperCase() + bg.slice(1)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- CANDIDATE GRIDS -->
+          ${sectionsHtml || '<div style="padding:24px;text-align:center;color:#94a3b8;">No candidates in this bucket.</div>'}
+        `;
+      }
+
+      function assignSlot(slot, url, viewUrl) {
+        const team = STATE.activeTeam;
+        if (!team) return;
+        const entry = ensureMarkEntry(team);
+        const logoKey = `${slot}_logo`;
+        const viewKey = `${slot}_view`;
+
+        // Clicking an already-selected card for that slot toggles it off
+        if (entry[logoKey] === url && url !== '') {
+          entry[logoKey] = '';
+          entry[viewKey] = '';
+          showToast(`Cleared ${slot} for ${team}`);
+        } else {
+          entry[logoKey] = url;
+          entry[viewKey] = viewUrl || '';
+          showToast(`Set ${slot.toUpperCase()} for ${team}`);
+        }
+
+        saveDraftToLocalStorage();
+        updateGlobalStatus();
+        renderSidebar();
+        renderMainPane();
+      }
+
+      function stepTeam(delta) {
+        const filtered = getFilteredTeams();
+        if (!filtered.length) return;
+        const idx = filtered.indexOf(STATE.activeTeam);
+        const nextIdx = Math.max(0, Math.min(filtered.length - 1, (idx === -1 ? 0 : idx) + delta));
+        STATE.activeTeam = filtered[nextIdx];
+        renderSidebar();
+        renderMainPane();
+        document.getElementById('main-pane').scrollTop = 0;
+      }
+
+      async function exportMarksJson() {
+        if (!Object.keys(STATE.marks).length) {
+          showToast('Nothing to export yet.', true);
+          return;
+        }
+        const jsonText = JSON.stringify(STATE.marks, null, 2) + '\n';
+
+        // Prefer File System Access API so user can overwrite data/team_marks.json in place
+        if (window.showSaveFilePicker) {
+          try {
+            if (!STATE.fileHandle) {
+              STATE.fileHandle = await window.showSaveFilePicker({
+                suggestedName: 'team_marks.json',
+                types: [{ description: 'JSON file', accept: { 'application/json': ['.json'] } }]
+              });
+            }
+            const writable = await STATE.fileHandle.createWritable();
+            await writable.write(jsonText);
+            await writable.close();
+            showToast('Saved directly to team_marks.json!');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            STATE.fileHandle = null;
+          }
+        }
+
+        // Fallback browser download
+        const blob = new Blob([jsonText], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'team_marks.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        showToast('Downloaded team_marks.json — move into data/team_marks.json');
+      }
+
+      async function copySyncCommand() {
+        const mods = getModifiedEntries();
+        let cmd = '';
+        if (!mods.length) {
+          cmd = 'python3 pull_team_marks.py --download && python3 build_pages_site.py';
+        } else {
+          // Base64-encode modified [team, slot] pairs so apostrophes (St. John's, Saint Mary's) & ampersands (Texas A&M) never break shell quoting
+          const pairsJson = JSON.stringify(mods.map((m) => [m.team, m.slot]));
+          const b64 = btoa(unescape(encodeURIComponent(pairsJson)));
+          cmd = `python3 -c 'import base64, json, re; from pathlib import Path; mods=json.loads(base64.b64decode("${b64}")); d=Path("docs/assets/marks"); lp=Path("data/team_marks_local.json"); lm=json.loads(lp.read_text()) if lp.exists() else {}; [p.unlink(missing_ok=True) for t,s in mods for p in d.glob(re.sub(r"[^a-z0-9]+","_",t.lower()).strip("_")+"_"+s+".*")]; [lm.get(t,{}).pop(s+"_logo",None) for t,s in mods]; lp.write_text(json.dumps(lm,indent=2)) if lp.exists() else None; print(f"Cleared {len(mods)} modified slots.")' && python3 pull_team_marks.py --download && python3 build_pages_site.py`;
+        }
+        try {
+          await navigator.clipboard.writeText(cmd);
+          showToast(mods.length
+            ? `Copied sync command for ${mods.length} changed slot${mods.length === 1 ? '' : 's'}!`
+            : 'Copied download + build command!');
+        } catch {
+          prompt('Copy this terminal command:', cmd);
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // EVENT DELEGATION & KEYBOARD SHORTCUTS
+      // -------------------------------------------------------------------
+      document.getElementById('team-search').addEventListener('input', (e) => {
+        STATE.searchQuery = e.target.value;
+        renderSidebar();
+      });
+
+      document.getElementById('sidebar-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        STATE.sidebarFilter = btn.dataset.filter;
+        document.querySelectorAll('#sidebar-filters .pill').forEach((p) => {
+          p.classList.toggle('active', p === btn);
+        });
+        const filtered = getFilteredTeams();
+        if (filtered.length && !filtered.includes(STATE.activeTeam)) {
+          STATE.activeTeam = filtered[0];
+          renderMainPane();
+        }
+        renderSidebar();
+      });
+
+      document.getElementById('team-list').addEventListener('click', (e) => {
+        const row = e.target.closest('.team-row');
+        if (!row) return;
+        STATE.activeTeam = row.dataset.team;
+        renderSidebar();
+        renderMainPane();
+        document.getElementById('main-pane').scrollTop = 0;
+      });
+
+      document.getElementById('main-pane').addEventListener('click', (e) => {
+        const clearBtn = e.target.closest('[data-clear-slot]');
+        if (clearBtn) {
+          e.stopPropagation();
+          assignSlot(clearBtn.dataset.clearSlot, '', '');
+          return;
+        }
+
+        const assignBtn = e.target.closest('[data-assign]');
+        if (assignBtn) {
+          e.stopPropagation();
+          STATE.activeSlot = assignBtn.dataset.assign;
+          assignSlot(assignBtn.dataset.assign, assignBtn.dataset.url, assignBtn.dataset.view);
+          return;
+        }
+
+        const slotCard = e.target.closest('[data-select-slot]');
+        if (slotCard && !e.target.closest('input')) {
+          STATE.activeSlot = slotCard.dataset.selectSlot;
+          renderMainPane();
+          return;
+        }
+
+        const candCard = e.target.closest('.cand-card');
+        if (candCard) {
+          assignSlot(STATE.activeSlot, candCard.dataset.candUrl, candCard.dataset.candView);
+          return;
+        }
+
+        const bucketBtn = e.target.closest('[data-bucket-filter]');
+        if (bucketBtn) {
+          STATE.bucketFilter = bucketBtn.dataset.bucketFilter;
+          renderMainPane();
+          return;
+        }
+
+        const bgBtn = e.target.closest('[data-tile-bg]');
+        if (bgBtn) {
+          STATE.tileBg = bgBtn.dataset.tileBg;
+          renderMainPane();
+          return;
+        }
+
+        if (e.target.closest('#btn-prev-team')) stepTeam(-1);
+        if (e.target.closest('#btn-next-team')) stepTeam(1);
+      });
+
+      document.getElementById('main-pane').addEventListener('change', (e) => {
+        if (e.target.id === 'cb-clean-only') {
+          STATE.cleanOnly = e.target.checked;
+          renderMainPane();
+          return;
+        }
+        if (e.target.id === 'cb-active-only') {
+          STATE.activeOnly = e.target.checked;
+          renderMainPane();
+          return;
+        }
+        const manualInput = e.target.closest('[data-manual-slot]');
+        if (manualInput) {
+          const slot = manualInput.dataset.manualSlot;
+          const val = manualInput.value.trim();
+          const entry = ensureMarkEntry(STATE.activeTeam);
+          entry[`${slot}_logo`] = val;
+          entry[`${slot}_view`] = '';
+          saveDraftToLocalStorage();
+          updateGlobalStatus();
+          renderSidebar();
+          renderMainPane();
+          showToast(`Updated ${slot} URL for ${STATE.activeTeam}`);
+        }
+      });
+
+      document.getElementById('btn-export').addEventListener('click', exportMarksJson);
+      document.getElementById('btn-copy-sync').addEventListener('click', copySyncCommand);
+
+      document.getElementById('file-candidates').addEventListener('change', async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        try {
+          STATE.candidates = JSON.parse(await f.text());
+          rebuildTeamOrder();
+          updateGlobalStatus();
+          renderSidebar();
+          renderMainPane();
+          showToast(`Loaded ${Object.keys(STATE.candidates).length} teams from ${f.name}`);
+        } catch (err) {
+          showToast(`Invalid JSON: ${err.message}`, true);
+        }
+      });
+
+      document.getElementById('file-marks').addEventListener('change', async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        try {
+          const parsed = JSON.parse(await f.text());
+          STATE.originalMarks = JSON.parse(JSON.stringify(parsed));
+          STATE.marks = parsed;
+          saveDraftToLocalStorage();
+          updateGlobalStatus();
+          renderSidebar();
+          renderMainPane();
+          showToast(`Loaded existing picks from ${f.name}`);
+        } catch (err) {
+          showToast(`Invalid JSON: ${err.message}`, true);
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+        if (typing) {
+          if (e.key === 'Escape') document.activeElement.blur();
+          return;
+        }
+        if (e.key === '/') {
+          e.preventDefault();
+          document.getElementById('team-search')?.focus();
+        } else if (e.key === 'j' || e.key === 'ArrowDown' || e.key === ']') {
+          e.preventDefault();
+          stepTeam(1);
+        } else if (e.key === 'k' || e.key === 'ArrowUp' || e.key === '[') {
+          e.preventDefault();
+          stepTeam(-1);
+        } else if (e.key === '1') {
+          STATE.activeSlot = 'script';
+          renderMainPane();
+        } else if (e.key === '2') {
+          STATE.activeSlot = 'mascot';
+          renderMainPane();
+        } else if (e.key === '3') {
+          STATE.activeSlot = 'alt';
+          renderMainPane();
+        } else if (e.key === '0' || e.key === 'Backspace') {
+          e.preventDefault();
+          assignSlot(STATE.activeSlot, '', '');
+        } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          exportMarksJson();
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // AUTO-BOOT FROM LOCAL SERVER
+      // -------------------------------------------------------------------
+      async function fetchJsonSafe(path) {
+        try {
+          const r = await fetch(`${path}?v=${Date.now()}`, { cache: 'no-store' });
+          if (!r.ok) return null;
+          return await r.json();
+        } catch {
+          return null;
+        }
+      }
+
+      async function boot() {
+        const [candData, marksData, siteData] = await Promise.all([
+          fetchJsonSafe('data/team_marks_candidates.json'),
+          fetchJsonSafe('data/team_marks.json'),
+          fetchJsonSafe('docs/data.json')
+        ]);
+
+        if (siteData && Array.isArray(siteData.teams)) {
+          siteData.teams.forEach((t) => {
+            if (t.team) STATE.teamInfo.set(t.team, t);
+          });
+        }
+
+        if (marksData && typeof marksData === 'object') {
+          STATE.originalMarks = JSON.parse(JSON.stringify(marksData));
+          STATE.marks = marksData;
+        }
+
+        if (candData && typeof candData === 'object') {
+          STATE.candidates = candData;
+          rebuildTeamOrder();
+          updateGlobalStatus();
+          renderSidebar();
+          renderMainPane();
+          showToast(`Loaded ${STATE.teamOrder.length} teams automatically`);
+        } else {
+          updateGlobalStatus();
+          renderMainPane();
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
