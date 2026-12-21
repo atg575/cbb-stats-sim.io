@@ -3631,8 +3631,8 @@
     {
       "t1": "howard",
       "t2": "utep",
-      "s1": null,
-      "s2": null,
+      "s1": 67,
+      "s2": 80,
       "watch_url": "https://watch.themw.com/utep/basketball-mens",
       "proj_stats": [
         {
@@ -3699,45 +3699,57 @@
           "wp1": 0.3299,
           "wp2": 0.6701,
           "ps1": 75.6,
-          "ps2": 81.6
+          "ps2": 81.6,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.3069,
           "wp2": 0.6931,
           "ps1": 75.9,
-          "ps2": 82.6
+          "ps2": 82.6,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.2897,
           "wp2": 0.7103,
           "ps1": 73.1,
-          "ps2": 80.5
+          "ps2": 80.5,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.2703,
           "wp2": 0.7297,
           "ps1": 73.4,
-          "ps2": 81.6
+          "ps2": 81.6,
+          "acc": "ALL",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.2786,
           "wp2": 0.7214,
           "ps1": 74.1,
-          "ps2": 82.1
+          "ps2": 82.1,
+          "acc": "ALL",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.2251,
           "wp2": 0.7749,
           "ps1": 73.1,
-          "ps2": 83.5
+          "ps2": 83.5,
+          "acc": "ALL",
+          "cert": "75%+"
         }
       }
     },
     {
       "t1": "uc irvine",
       "t2": "hawaii",
-      "s1": null,
-      "s2": null,
+      "s1": 72,
+      "s2": 70,
       "watch_url": "https://watch.themw.com/hawaii",
       "proj_stats": [
         {
@@ -3804,37 +3816,49 @@
           "wp1": 0.507,
           "wp2": 0.493,
           "ps1": 77.2,
-          "ps2": 77.0
+          "ps2": 77.0,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.5533,
           "wp2": 0.4467,
           "ps1": 78.8,
-          "ps2": 76.9
+          "ps2": 76.9,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         },
         "Live Log5": {
           "wp1": 0.4985,
           "wp2": 0.5015,
           "ps1": 73.6,
-          "ps2": 73.7
+          "ps2": 73.7,
+          "acc": "TOTAL",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.5388,
           "wp2": 0.4612,
           "ps1": 75.0,
-          "ps2": 73.7
+          "ps2": 73.7,
+          "acc": "ALL",
+          "cert": "50%+"
         },
         "Adj. Eff.": {
           "wp1": 0.5823,
           "wp2": 0.4177,
           "ps1": 78.5,
-          "ps2": 75.6
+          "ps2": 75.6,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.5009,
           "wp2": 0.4991,
           "ps1": 80.1,
-          "ps2": 80.1
+          "ps2": 80.1,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         }
       }
     }
