@@ -71,6 +71,15 @@ ALIASES = {
     "st marys": ["saint marys gaels", "st marys gaels"],
 }
 
+BAD_MARK_RE = re.compile(
+    r"\b(?:lady|women'?s?|wbb|softball|football|baseball|hockey|soccer|lacrosse|"
+    r"volleyball|tennis|golf|swimming|rowing|track|wrestling|gymnastics|"
+    r"champ(?:ion(?:s|ship)?)?|final\s*four|sweet\s*16|elite\s*8|tournament|"
+    r"bowl|anniversary|centennial|years?|memorial|stadium|arena|classic|"
+    r"invitational|patch|commemorative|throwback|retro|vintage|helmet|jersey|court)\b",
+    re.I,
+)
+
 DATA_JSON = Path("docs/data.json")
 CANDIDATES_OUT = Path("data/team_marks_candidates.json")
 MARKS_OUT = Path("data/team_marks.json")
@@ -225,29 +234,54 @@ def extract_team_page_marks(page, url: str) -> tuple[dict, dict]:
                 continue
             seen.add(u)
             cleaned.append(item)
-        # Keep active ("Pres") items first, preserving newest-last order within each group
+        # Keep active ("Pres") items in original page order (main mark first)
         active = [x for x in cleaned if x["is_current"]]
         hist = [x for x in cleaned if not x["is_current"]]
-        raw[k] = list(reversed(active)) + list(reversed(hist))
+        raw[k] = active + list(reversed(hist))
     return raw, res["diag"]
 
 
+def _is_clean_mark(item: dict) -> bool:
+    blob = " ".join([
+        str(item.get("alt") or ""),
+        str(item.get("meta") or ""),
+        str(item.get("url") or ""),
+    ])
+    return not BAD_MARK_RE.search(blob)
+
+
 def auto_pick_marks(buckets: dict) -> dict:
-    def pick_from(arr):
-        if not arr:
+    def clean_pool(arr):
+        cur = [x for x in arr if x.get("is_current") and _is_clean_mark(x)]
+        if cur:
+            return cur
+        return [x for x in arr if _is_clean_mark(x)]
+
+    def pick_wordmark(arr):
+        pool = clean_pool(arr)
+        if not pool:
             return None
-        cur = [x for x in arr if x.get("is_current")]
-        return cur[0] if cur else arr[0]
+        def score(x):
+            txt = f"{x.get('alt', '')} {x.get('meta', '')}".lower()
+            s = 0
+            if x.get("is_current"):
+                s += 10
+            if "script" in txt:
+                s += 6
+            if "basketball" in txt:
+                s += 5
+            if "university" in txt or "institutional" in txt:
+                s -= 5
+            return s
+        return max(pool, key=score)
 
-    wordmarks = buckets.get("wordmark", [])
-    script_pref = [
-        x for x in wordmarks
-        if x.get("is_current") and "script" in (x.get("alt", "") + " " + x.get("meta", "")).lower()
-    ]
-    w_pick = script_pref[0] if script_pref else pick_from(wordmarks)
+    def pick_first(arr):
+        pool = clean_pool(arr)
+        return pool[0] if pool else None
 
-    m_pick = pick_from(buckets.get("mascot", []))
-    a_pick = pick_from(buckets.get("alternate", [])) or pick_from(buckets.get("secondary", []))
+    w_pick = pick_wordmark(buckets.get("wordmark", []))
+    m_pick = pick_first(buckets.get("mascot", []))
+    a_pick = pick_first(buckets.get("alternate", [])) or pick_first(buckets.get("secondary", []))
 
     return {
         "script_logo": w_pick["url"] if w_pick else "",
@@ -426,14 +460,46 @@ def run_download():
     LOCAL_OUT.write_text(json.dumps(local_map, indent=2), encoding="utf-8")
     print(f"[Done] Cached marks for {len(local_map)} teams -> {LOCAL_OUT}")
 
+def run_reselect():
+    if not CANDIDATES_OUT.exists():
+        raise SystemExit(f"Missing {CANDIDATES_OUT}. Run --crawl first.")
+    candidates = json.loads(CANDIDATES_OUT.read_text(encoding="utf-8"))
+    old_picks = json.loads(MARKS_OUT.read_text(encoding="utf-8")) if MARKS_OUT.exists() else {}
+    local_map = json.loads(LOCAL_OUT.read_text(encoding="utf-8")) if LOCAL_OUT.exists() else {}
+
+    new_picks = {}
+    changed = 0
+    for team_name, data in candidates.items():
+        buckets = data.get("buckets", {})
+        # Restore active order if previously reversed by older crawl
+        pick = auto_pick_marks(buckets)
+        new_picks[team_name] = pick
+        prev = old_picks.get(team_name, {})
+        slug = slugify(team_name)
+
+        for field, suffix in (("script_logo", "script"), ("mascot_logo", "mascot"), ("alt_logo", "alt")):
+            if prev.get(field) != pick.get(field):
+                changed += 1
+                for stale in ASSETS_DIR.glob(f"{slug}_{suffix}.*"):
+                    stale.unlink(missing_ok=True)
+                if team_name in local_map:
+                    local_map[team_name].pop(field, None)
+
+    MARKS_OUT.write_text(json.dumps(new_picks, indent=2), encoding="utf-8")
+    if LOCAL_OUT.exists():
+        LOCAL_OUT.write_text(json.dumps(local_map, indent=2), encoding="utf-8")
+    print(f"[Reselect] Updated {len(new_picks)} teams ({changed} slot changes cleared for re-download).")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--crawl", action="store_true")
     ap.add_argument("--download", action="store_true")
     ap.add_argument("--top", type=int, default=None, help="Limit crawl to Top N AV Poll teams")
+    ap.add_argument("--reselect", action="store_true")
     args = ap.parse_args()
     if args.crawl:
         run_crawl(args.top)
+    if args.reselect:
+        run_reselect()
     if args.download:
         run_download()

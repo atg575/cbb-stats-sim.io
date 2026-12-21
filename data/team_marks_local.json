@@ -37,8 +37,8 @@
     "alt_logo": "assets/marks/lsu_alt.png"
   },
   "Indiana": {
-    "script_logo": "assets/marks/indiana_script.png",
-    "alt_logo": "assets/marks/indiana_alt.png"
+    "alt_logo": "assets/marks/indiana_alt.png",
+    "script_logo": "assets/marks/indiana_script.png"
   },
   "Gonzaga": {
     "script_logo": "assets/marks/gonzaga_script.png",
@@ -202,9 +202,9 @@
     "alt_logo": "assets/marks/byu_alt.png"
   },
   "Iowa St.": {
-    "script_logo": "assets/marks/iowa_st_script.png",
     "mascot_logo": "assets/marks/iowa_st_mascot.png",
-    "alt_logo": "assets/marks/iowa_st_alt.png"
+    "alt_logo": "assets/marks/iowa_st_alt.png",
+    "script_logo": "assets/marks/iowa_st_script.png"
   },
   "Oklahoma St.": {
     "script_logo": "assets/marks/oklahoma_st_script.png",
