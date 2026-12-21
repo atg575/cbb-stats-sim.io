@@ -1789,8 +1789,9 @@
       metaEl.innerHTML = `<span class="inline-flex items-center gap-1.5">${esc(formatPrettyDate(game.d))} • ${esc(statusTxt)}${tvBadge ? ` • ${tvBadge}` : ''}</span>`;
     }
 
-    const logoTag = (obj) => obj && obj.logo
-      ? `<span class="w-10 h-10 p-1 border border-[#1f1b17]/25 bg-[#faf6ec] inline-flex items-center justify-center shrink-0"><img src="${esc(obj.logo)}" alt="" class="w-full h-full object-contain" /></span>`
+    const logoUrl = (obj) => (window.CbbMarks ? window.CbbMarks.getLogo(obj) : obj?.logo) || '';
+    const logoTag = (obj) => logoUrl(obj)
+      ? `<span class="w-10 h-10 p-1 border border-[#1f1b17]/25 bg-[#faf6ec] inline-flex items-center justify-center shrink-0"><img src="${esc(logoUrl(obj))}" alt="" class="w-full h-full object-contain" /></span>`
       : '';
 
     const openTeam = (name) => `window.CbbGameDossier.close(); if (window.openTeamModalByName) window.openTeamModalByName('${escJs(name)}');`;
@@ -1808,6 +1809,7 @@
             ${logoTag(t1Obj)}
             <div class="min-w-0">
               <div class="text-[10px] gd-mono gd-muted">${t1Obj ? `AV #${t1Obj.av_rk} • ${esc(t1Obj.conf_short)} (${t1Obj.w}-${t1Obj.l})` : 'Away'}</div>
+              ${window.CbbMarks ? window.CbbMarks.renderScriptHtml(t1Obj, { height: 22, align: 'left', extraClass: 'my-0.5' }) : ''}
               <div class="gd-headline font-black text-lg sm:text-xl leading-tight truncate ${t1Won ? 'gd-ink' : (t2Won ? 'gd-sub' : 'gd-ink')}">${esc(game.t1)}</div>
             </div>
           </div>
@@ -1828,6 +1830,7 @@
             ${logoTag(t2Obj)}
             <div class="min-w-0">
               <div class="text-[10px] gd-mono gd-muted">${t2Obj ? `AV #${t2Obj.av_rk} • ${esc(t2Obj.conf_short)} (${t2Obj.w}-${t2Obj.l})` : 'Home'}</div>
+              ${window.CbbMarks ? window.CbbMarks.renderScriptHtml(t2Obj, { height: 22, align: 'right', extraClass: 'my-0.5' }) : ''}
               <div class="gd-headline font-black text-lg sm:text-xl leading-tight truncate ${t2Won ? 'gd-ink' : (t1Won ? 'gd-sub' : 'gd-ink')}">${esc(game.t2)}</div>
             </div>
           </div>
@@ -1856,7 +1859,7 @@
                   <tr>
                     <td class="${t1Won ? 'font-extrabold gd-ink' : 'gd-sub'} whitespace-nowrap">
                       <span class="inline-flex items-center gap-1.5">
-                        ${t1Obj?.logo ? `<img src="${esc(t1Obj.logo)}" alt="" class="w-3.5 h-3.5 object-contain shrink-0" />` : ''}
+                        ${logoUrl(t1Obj) ? `<img src="${esc(t1Obj.logo)}" alt="" class="w-3.5 h-3.5 object-contain shrink-0" />` : ''}
                         <span>${esc(game.t1)}</span>
                       </span>
                     </td>
@@ -1866,7 +1869,7 @@
                   <tr>
                     <td class="${t2Won ? 'font-extrabold gd-ink' : 'gd-sub'} whitespace-nowrap">
                       <span class="inline-flex items-center gap-1.5">
-                        ${t2Obj?.logo ? `<img src="${esc(t2Obj.logo)}" alt="" class="w-3.5 h-3.5 object-contain shrink-0" />` : ''}
+                        ${logoUrl(t2Obj) ? `<img src="${esc(t2Obj.logo)}" alt="" class="w-3.5 h-3.5 object-contain shrink-0" />` : ''}
                         <span>${esc(game.t2)}</span>
                       </span>
                     </td>
@@ -2178,6 +2181,11 @@ function extractEspnChannels(comp) {
     STATE.activeBoxSide = sideIdx === 1 ? 1 : 0;
     renderModalContent();
   }
+
+  window.addEventListener('cbb:markschange', () => {
+  const modal = document.getElementById('cbb-game-modal');
+  if (modal && !modal.classList.contains('hidden')) renderModalContent();
+  });
 
   window.CbbGameDossier = {
     init: indexData,

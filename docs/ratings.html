@@ -487,10 +487,11 @@
     const escJs = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
     function teamCellHtml(t, boldClass = 'font-semibold') {
-      const logo = t && t.logo
+      const src = (window.CbbMarks ? window.CbbMarks.getLogo(t) : t?.logo) || '';
+      const logo = src
         ? `<span class="w-5 h-5 rounded bg-white/95 p-0.5 inline-flex items-center justify-center shrink-0 shadow-sm">
-             <img src="${esc(t.logo)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-full object-contain" />
-           </span>`
+            <img src="${esc(src)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-full object-contain" />
+          </span>`
         : `<span class="w-5 h-5 rounded bg-slate-800/80 inline-flex items-center justify-center shrink-0 text-[10px] text-slate-500">🏀</span>`;
       return `<div class="flex items-center gap-2 whitespace-nowrap">
         ${logo}
@@ -853,7 +854,8 @@
       // Uses Consensus ORtg/DRtg for Consensus Ratings, Live ORtg/DRtg for Live Ratings, AV ORtg/DRtg for AV Poll
       const pts = topTeams.map(t => {
         const m = getTeamModeMetrics(t);
-        return { x: m.ortg, y: m.drtg, team: t.team, rk: m.rk, net: m.net, conf: t.conf_short, logo: t.logo || '' };
+        const logo = (window.CbbMarks ? window.CbbMarks.getLogo(t) : t.logo) || '';
+        return { x: m.ortg, y: m.drtg, team: t.team, rk: m.rk, net: m.net, conf: t.conf_short, logo };
       });
 
       const ctx = document.getElementById('efficiencyScatterChart').getContext('2d');
@@ -1474,6 +1476,17 @@
       if (!ok) return;
 
       ensureAVPollRanks();
+
+      if (window.CbbDossier) window.CbbDossier.init(RAW_DATA);
+      if (window.CbbGameDossier) window.CbbGameDossier.init(RAW_DATA);
+
+      window.addEventListener('cbb:markschange', () => {
+        if (!RAW_DATA.teams.length) return;
+        if (STATE.activeSubTab === 'ratings') renderRankingsPage();
+        else if (STATE.activeSubTab === 'net') renderNetComparisonTab();
+        else if (STATE.activeSubTab === 'polls') renderPollsComparisonTab();
+      });
+
       populateConferenceDropdown();
 
       const params = new URLSearchParams(window.location.search);
@@ -1490,8 +1503,8 @@
     });
   </script>
 
-  <script src="dossier.js"></script>
   <script src="broadsheet.js"></script>
+  <script src="dossier.js"></script>
   <script src="game_dossier.js"></script>
 
 </body>

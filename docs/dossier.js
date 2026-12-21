@@ -3,11 +3,12 @@
   'use strict';
 
   const STATE = {
-    raw: null,
-    teamMap: new Map(),
-    idMap: new Map(),
-    statRanks: new Map(),
-    loadingPromise: null
+  raw: null,
+  teamMap: new Map(),
+  idMap: new Map(),
+  statRanks: new Map(),
+  loadingPromise: null,
+  activeTeam: null
   };
 
   const esc = (s) => String(s ?? '')
@@ -62,8 +63,37 @@
       }
       #cbb-dossier-modal.hidden { display: none !important; }
       #cbb-dossier-modal.flex { display: flex !important; }
+        
+      #cbb-dossier-card > *:not(#d-mascot-bg) {
+        position: relative;
+        z-index: 1;
+      }
+      #cbb-dossier-card #d-mascot-bg {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        user-select: none;
+        z-index: 0;
+      }
+      #cbb-dossier-card #d-mascot-bg img {
+        position: absolute;
+        right: -18px;
+        top: 26px;
+        width: 290px;
+        height: 290px;
+        object-fit: contain;
+        opacity: 0.09;
+        mix-blend-mode: multiply;
+        filter: grayscale(15%);
+      }
+      #cbb-dossier-card .cbb-script-mark {
+        mix-blend-mode: multiply;
+      }
 
-      #cbb-dossier-card {
+       #cbb-dossier-card {
+        position: relative;
+        overflow-x: hidden;
         width: 100%;
         max-width: 56rem;
         max-height: 90vh;
@@ -177,6 +207,8 @@
     modal.setAttribute('aria-modal', 'true');
     modal.innerHTML = `
       <div id="cbb-dossier-card" class="space-y-4">
+        <div id="d-mascot-bg" aria-hidden="true"></div>
+
         <div class="d-rule-b pb-1.5 flex items-center justify-between text-[10px] d-mono uppercase tracking-[0.14em] d-muted">
           <span class="font-bold d-sienna">● The Consensus • Team Scouting Dossier</span>
           <span>2026-27 Division I File</span>
@@ -189,6 +221,7 @@
             </div>
             <div class="min-w-0">
               <div id="d-badges" class="flex flex-wrap items-center gap-1.5"></div>
+              <div id="d-script-wrap" class="hidden mt-1.5 mb-0.5"></div>
               <h2 id="d-name" class="d-headline font-black text-2xl sm:text-3xl mt-1 leading-tight">Team Name</h2>
               <p id="d-sub" class="text-xs d-sub d-mono mt-0.5">Conference • Record</p>
             </div>
@@ -309,9 +342,10 @@
   // -------------------------------------------------------------------------
   function logoHtml(name, size = 'w-4 h-4') {
     const t = STATE.teamMap.get(String(name || '').toLowerCase());
-    if (!t || !t.logo) return '';
+    const src = (window.CbbMarks ? window.CbbMarks.getLogo(t) : t?.logo) || '';
+    if (!src) return '';
     return `<span class="${size} inline-flex items-center justify-center shrink-0">
-      <img src="${esc(t.logo)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-full object-contain" />
+      <img src="${esc(src)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-full object-contain" />
     </span>`;
   }
 
@@ -457,14 +491,34 @@
     const t = resolveTeam(teamInput);
     if (!t) return;
 
+    STATE.activeTeam = t;
+
     const logoWrap = document.getElementById('d-logo-wrap');
     const logoImg = document.getElementById('d-logo-img');
-    if (t.logo && logoWrap && logoImg) {
-      logoImg.src = t.logo;
+    const activeLogo = (window.CbbMarks ? window.CbbMarks.getLogo(t) : t.logo) || '';
+    if (activeLogo && logoWrap && logoImg) {
+      logoImg.src = activeLogo;
       logoImg.alt = `${t.team} logo`;
       logoWrap.classList.remove('hidden');
     } else if (logoWrap) {
       logoWrap.classList.add('hidden');
+    }
+
+    const mascotBg = document.getElementById('d-mascot-bg');
+    if (mascotBg) {
+      const wmUrl = window.CbbMarks ? window.CbbMarks.getMascotWatermark(t) : '';
+      mascotBg.innerHTML = wmUrl
+        ? `<img src="${esc(wmUrl)}" alt="" loading="lazy" onerror="this.remove()" />`
+        : '';
+    }
+
+    const scriptWrap = document.getElementById('d-script-wrap');
+    if (scriptWrap) {
+      const scriptMarkup = window.CbbMarks
+        ? window.CbbMarks.renderScriptHtml(t, { height: 26, align: 'left' })
+        : '';
+      scriptWrap.innerHTML = scriptMarkup;
+      scriptWrap.classList.toggle('hidden', !scriptMarkup);
     }
 
     const ext = STATE.raw.external_rankings || {};
@@ -675,6 +729,13 @@
       legacy.classList.remove('flex');
     }
   }
+
+  window.addEventListener('cbb:markschange', () => {
+  const modal = document.getElementById('cbb-dossier-modal');
+  if (modal && !modal.classList.contains('hidden') && STATE.activeTeam) {
+    openDossier(STATE.activeTeam);
+  }
+  });
 
   // Expose public API & override legacy modal handlers
   window.CbbDossier = {

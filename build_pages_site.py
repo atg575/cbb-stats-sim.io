@@ -1457,7 +1457,30 @@ def attach_team_logos(teams, prev_teams=None):
     except Exception as exc:
         print(f"[Logos Sync] Skipped ({exc}); keeping cached logos.")
         
+def attach_team_marks(teams, base_dir):
+    """Attach optional script, mascot, and alternate logos from data/team_marks_local.json."""
+    marks_path = os.path.join(base_dir, "data", "team_marks_local.json")
+    if not os.path.isfile(marks_path):
+        marks_path = os.path.join(base_dir, "data", "team_marks.json")
+    if not os.path.isfile(marks_path):
+        return
 
+    with open(marks_path, "r", encoding="utf-8") as f:
+        marks_map = json.load(f)
+
+    attached = 0
+    for t in teams:
+        m = marks_map.get(t["team"])
+        if not m:
+            continue
+        found = False
+        for key in ("script_logo", "mascot_logo", "alt_logo"):
+            if m.get(key):
+                t[key] = m[key]
+                found = True
+        if found:
+            attached += 1
+    print(f"[Marks Sync] Attached script/mascot/alt marks to {attached}/{len(teams)} teams.")
 
 def extract_teams_from_json(master_json_path):
     with open(master_json_path, "r", encoding="utf-8") as f:
@@ -1850,6 +1873,7 @@ def main():
         print(f"[Build] Reading stats: {os.path.basename(stats_path)}")
         teams = extract_teams(stats_path)
     attach_team_logos(teams, prev_json.get("teams"))
+    attach_team_marks(teams, base_dir)
     attach_rank_trends(teams, history_path=os.path.join(base_dir, "docs", "rank_history.json"))
 
     warren_map = build_warren_exact_matcher(teams)

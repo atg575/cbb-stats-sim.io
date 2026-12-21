@@ -635,5 +635,238 @@ const CHANNEL_DOMAIN_HINTS = {
     getPrimary,
     getConsensusLock
   };
+  
+  // Shared Logo Mode (Primary / Mascot / Alt) + Optional Script Wordmarks & Mascot Watermarks
+(() => {
+  const KEY_MODE = 'cbb_logo_mode';          // 'primary' | 'mascot' | 'alt'
+  const KEY_SCRIPTS = 'cbb_show_scripts';    // '1' | '0'
+  const KEY_MASCOT_BG = 'cbb_show_mascot_bg';// '1' | '0'
+
+  const esc = (s) => String(s ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  const getMode = () => {
+    const v = localStorage.getItem(KEY_MODE);
+    return (v === 'mascot' || v === 'alt') ? v : 'primary';
+  };
+  const showScripts = () => localStorage.getItem(KEY_SCRIPTS) !== '0';
+  const showMascotBg = () => localStorage.getItem(KEY_MASCOT_BG) !== '0';
+
+  function emitChange() {
+    syncControlUI();
+    window.dispatchEvent(new CustomEvent('cbb:markschange', {
+      detail: { mode: getMode(), scripts: showScripts(), mascotBg: showMascotBg() }
+    }));
+  }
+
+  function setMode(mode) {
+    const next = (mode === 'mascot' || mode === 'alt') ? mode : 'primary';
+    localStorage.setItem(KEY_MODE, next);
+    emitChange();
+  }
+  function setShowScripts(on) {
+    localStorage.setItem(KEY_SCRIPTS, on ? '1' : '0');
+    emitChange();
+  }
+  function setShowMascotBg(on) {
+    localStorage.setItem(KEY_MASCOT_BG, on ? '1' : '0');
+    emitChange();
+  }
+
+  // Returns the active logo URL for any team object with clean fallbacks
+  function getLogo(teamObj) {
+    if (!teamObj) return '';
+    const mode = getMode();
+    if (mode === 'mascot') return teamObj.mascot_logo || teamObj.alt_logo || teamObj.logo || '';
+    if (mode === 'alt') return teamObj.alt_logo || teamObj.mascot_logo || teamObj.logo || '';
+    return teamObj.logo || '';
+  }
+
+  // Optional script/wordmark logo above team names
+  function renderScriptHtml(teamObj, opts = {}) {
+    if (!showScripts() || !teamObj || !teamObj.script_logo) return '';
+    const h = opts.height || 18;
+    const alignCls = opts.align === 'right'
+      ? 'ml-auto'
+      : (opts.align === 'center' ? 'mx-auto' : '');
+    const extra = opts.extraClass || '';
+    return `<img src="${esc(teamObj.script_logo)}" alt="${esc(teamObj.team || '')}" loading="lazy"
+      onerror="this.style.display='none'"
+      class="cbb-script-mark ${alignCls} ${extra}"
+      style="height:${h}px;max-width:${opts.maxWidth || 180}px;" />`;
+  }
+
+  // Optional faded mascot watermark URL for Team Dossier backgrounds
+  function getMascotWatermark(teamObj) {
+    if (!showMascotBg() || !teamObj) return '';
+    return teamObj.mascot_logo || '';
+  }
+
+  function injectStyles() {
+    if (document.getElementById('cbb-marks-styles')) return;
+    const st = document.createElement('style');
+    st.id = 'cbb-marks-styles';
+    st.textContent = `
+      .cbb-script-mark {
+        display: block;
+        width: auto;
+        object-fit: contain;
+        object-position: left center;
+        pointer-events: none;
+        user-select: none;
+      }
+      .cbb-script-mark.ml-auto { object-position: right center; }
+      .cbb-script-mark.mx-auto { object-position: center; }
+
+      .cbb-mascot-watermark-host { position: relative; overflow: hidden; }
+      .cbb-mascot-watermark {
+        position: absolute;
+        right: -18px;
+        top: 10px;
+        width: 260px;
+        height: 260px;
+        object-fit: contain;
+        opacity: 0.085;
+        mix-blend-mode: multiply;
+        filter: grayscale(15%);
+        pointer-events: none;
+        user-select: none;
+        z-index: 0;
+      }
+      .cbb-mascot-watermark-host > *:not(.cbb-mascot-watermark) {
+        position: relative;
+        z-index: 1;
+      }
+
+      .cbb-marks-wrap { position: relative; }
+      .cbb-marks-btn {
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 4px 8px; border-radius: 6px;
+        font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        background: rgba(30, 41, 59, 0.9); color: #e2e8f0;
+        cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease;
+        white-space: nowrap;
+      }
+      .cbb-marks-btn:hover { border-color: #f97316; color: #ffffff; }
+      html:not(.dark) .cbb-marks-btn {
+        background: #e7e5e0; color: #181512; border-color: #b8b2a6;
+      }
+      .cbb-marks-popover {
+        position: absolute; top: calc(100% + 6px); right: 0; z-index: 80;
+        width: 248px; padding: 10px 11px;
+        background: #faf6ec !important; color: #181512 !important;
+        border: 1px solid #1f1b17 !important; border-radius: 2px;
+        box-shadow: -3px -3px 0 0 #eae1ce, 0 16px 36px -8px rgba(10, 9, 8, 0.5);
+        font-family: 'JetBrains Mono', monospace;
+      }
+      .cbb-marks-popover.hidden { display: none !important; }
+      .cbb-marks-label {
+        font-size: 9.5px; font-weight: 800; text-transform: uppercase;
+        letter-spacing: 0.1em; color: #6f675b !important; margin-bottom: 5px;
+      }
+      .cbb-marks-seg {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px;
+        background: rgba(24, 21, 18, 0.07); border: 1px solid rgba(31, 27, 23, 0.32); border-radius: 2px;
+      }
+      .cbb-marks-seg button {
+        padding: 4px 5px; font-size: 10.5px; font-weight: 700; border: none; border-radius: 1px;
+        cursor: pointer; background: transparent; color: #4a443b !important;
+      }
+      .cbb-marks-seg button.active {
+        background: #181512 !important; color: #f3ede0 !important;
+      }
+      .cbb-marks-check {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 600;
+        color: #181512 !important; padding: 5px 2px; cursor: pointer;
+      }
+      .cbb-marks-check input { accent-color: #9a3412; width: 14px; height: 14px; cursor: pointer; }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function syncControlUI() {
+    const mode = getMode();
+    const badge = document.getElementById('cbb-marks-btn-label');
+    if (badge) {
+      badge.textContent = mode === 'mascot' ? 'Marks: Mascot' : (mode === 'alt' ? 'Marks: Alt' : 'Marks');
+    }
+    ['primary', 'mascot', 'alt'].forEach((m) => {
+      const btn = document.getElementById(`cbb-marks-mode-${m}`);
+      if (btn) btn.classList.toggle('active', m === mode);
+    });
+    const cbScript = document.getElementById('cbb-marks-cb-scripts');
+    const cbBg = document.getElementById('cbb-marks-cb-bg');
+    if (cbScript) cbScript.checked = showScripts();
+    if (cbBg) cbBg.checked = showMascotBg();
+  }
+
+  function mountHeaderControl() {
+    const themeBtn = document.getElementById('theme-btn-auto');
+    const host = themeBtn?.closest('div.ml-auto') || themeBtn?.parentElement?.parentElement;
+    if (!host || document.getElementById('cbb-marks-wrap')) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'cbb-marks-wrap';
+    wrap.className = 'cbb-marks-wrap';
+    wrap.innerHTML = `
+      <button id="cbb-marks-trigger" type="button" class="cbb-marks-btn" aria-haspopup="true" aria-expanded="false" title="Switch Logo Mode (Primary / Mascot / Alternate) & Script Wordmarks">
+        <span id="cbb-marks-btn-label">Marks</span><span aria-hidden="true">▾</span>
+      </button>
+      <div id="cbb-marks-popover" class="cbb-marks-popover hidden" role="menu">
+        <div class="cbb-marks-label">Logo Style</div>
+        <div class="cbb-marks-seg" role="group" aria-label="Logo Style">
+          <button id="cbb-marks-mode-primary" type="button">Primary</button>
+          <button id="cbb-marks-mode-mascot" type="button">Mascot</button>
+          <button id="cbb-marks-mode-alt" type="button">Alt</button>
+        </div>
+        <div style="margin-top:9px;padding-top:8px;border-top:1px solid rgba(31,27,23,0.2);">
+          <div class="cbb-marks-label">Optional Displays</div>
+          <label class="cbb-marks-check">
+            <span>Script Wordmarks</span>
+            <input id="cbb-marks-cb-scripts" type="checkbox" />
+          </label>
+          <label class="cbb-marks-check">
+            <span>Mascot Dossier Bg</span>
+            <input id="cbb-marks-cb-bg" type="checkbox" />
+          </label>
+        </div>
+      </div>
+    `;
+    host.prepend(wrap);
+
+    const trigger = document.getElementById('cbb-marks-trigger');
+    const pop = document.getElementById('cbb-marks-popover');
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = pop.classList.toggle('hidden');
+      trigger.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) {
+        pop.classList.add('hidden');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    ['primary', 'mascot', 'alt'].forEach((m) => {
+      document.getElementById(`cbb-marks-mode-${m}`)?.addEventListener('click', () => setMode(m));
+    });
+    document.getElementById('cbb-marks-cb-scripts')?.addEventListener('change', (e) => setShowScripts(e.target.checked));
+    document.getElementById('cbb-marks-cb-bg')?.addEventListener('change', (e) => setShowMascotBg(e.target.checked));
+
+    syncControlUI();
+  }
+
+  injectStyles();
+  mountHeaderControl();
+
+  window.CbbMarks = {
+    getMode, setMode, showScripts, setShowScripts, showMascotBg, setShowMascotBg,
+    getLogo, renderScriptHtml, getMascotWatermark
+  };
+})();
 })();
 })();
