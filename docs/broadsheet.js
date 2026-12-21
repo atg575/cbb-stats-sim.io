@@ -650,7 +650,7 @@ const CHANNEL_DOMAIN_HINTS = {
     const v = localStorage.getItem(KEY_MODE);
     return (v === 'mascot' || v === 'alt') ? v : 'primary';
   };
-  const showScripts = () => localStorage.getItem(KEY_SCRIPTS) !== '0';
+  const showScripts = () => localStorage.getItem(KEY_SCRIPTS) === '1';
   const showMascotBg = () => localStorage.getItem(KEY_MASCOT_BG) !== '0';
 
   function emitChange() {
