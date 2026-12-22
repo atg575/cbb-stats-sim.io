@@ -5269,8 +5269,8 @@
     {
       "t1": "northern illinois",
       "t2": "arizona",
-      "s1": null,
-      "s2": null,
+      "s1": 60,
+      "s2": 91,
       "watch_url": "https://www.cbssports.com/watch/live",
       "proj_stats": [
         {
@@ -5337,45 +5337,57 @@
           "wp1": 0.0995,
           "wp2": 0.9005,
           "ps1": 72.2,
-          "ps2": 89.9
+          "ps2": 89.9,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.0382,
           "wp2": 0.9618,
           "ps1": 68.0,
-          "ps2": 92.3
+          "ps2": 92.3,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Live Log5": {
           "wp1": 0.0733,
           "wp2": 0.9267,
           "ps1": 71.3,
-          "ps2": 91.3
+          "ps2": 91.3,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.0274,
           "wp2": 0.9726,
           "ps1": 67.1,
-          "ps2": 93.4
+          "ps2": 93.4,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.0542,
           "wp2": 0.9458,
           "ps1": 69.3,
-          "ps2": 91.5
+          "ps2": 91.5,
+          "acc": "ALL",
+          "cert": "90%+"
         },
         "Base": {
           "wp1": 0.0843,
           "wp2": 0.9157,
           "ps1": 74.0,
-          "ps2": 93.2
+          "ps2": 93.2,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         }
       }
     },
     {
       "t1": "kent state",
       "t2": "utep",
-      "s1": null,
-      "s2": null,
+      "s1": 65,
+      "s2": 61,
       "watch_url": "https://watch.themw.com/utep/basketball-mens",
       "proj_stats": [
         {
@@ -5442,45 +5454,57 @@
           "wp1": 0.4012,
           "wp2": 0.5988,
           "ps1": 77.4,
-          "ps2": 80.8
+          "ps2": 80.8,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.3752,
           "wp2": 0.6248,
           "ps1": 77.3,
-          "ps2": 81.7
+          "ps2": 81.7,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.4021,
           "wp2": 0.5979,
           "ps1": 76.1,
-          "ps2": 79.4
+          "ps2": 79.4,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.3771,
           "wp2": 0.6229,
           "ps1": 75.9,
-          "ps2": 80.2
+          "ps2": 80.2,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.3112,
           "wp2": 0.6888,
           "ps1": 74.6,
-          "ps2": 81.4
+          "ps2": 81.4,
+          "acc": "WRONG",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.3698,
           "wp2": 0.6302,
           "ps1": 75.8,
-          "ps2": 80.4
+          "ps2": 80.4,
+          "acc": "WRONG",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "belmont",
       "t2": "illinois state",
-      "s1": null,
-      "s2": null,
+      "s1": 67,
+      "s2": 75,
       "watch_url": "https://www.espn.com/watch/player/_/id/577b07f4-8930-4f65-a9db-61540c401da2",
       "proj_stats": [
         {
@@ -5547,37 +5571,49 @@
           "wp1": 0.3242,
           "wp2": 0.6758,
           "ps1": 76.1,
-          "ps2": 82.3
+          "ps2": 82.3,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.3674,
           "wp2": 0.6326,
           "ps1": 76.7,
-          "ps2": 81.3
+          "ps2": 81.3,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.3024,
           "wp2": 0.6976,
           "ps1": 75.5,
-          "ps2": 82.5
+          "ps2": 82.5,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.3434,
           "wp2": 0.6566,
           "ps1": 75.9,
-          "ps2": 81.4
+          "ps2": 81.4,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.3584,
           "wp2": 0.6416,
           "ps1": 75.5,
-          "ps2": 80.4
+          "ps2": 80.4,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.2784,
           "wp2": 0.7216,
           "ps1": 75.9,
-          "ps2": 83.9
+          "ps2": 83.9,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         }
       }
     }
