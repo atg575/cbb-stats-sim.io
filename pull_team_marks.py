@@ -12,6 +12,7 @@ import re
 import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+import difflib
 
 LEAGUE_URLS = [
     "https://www.sportslogos.net/teams/list_by_league/30/NCAA-Division-I-a-c-Logos/NCAA-a-c-Logos/",
@@ -24,6 +25,29 @@ LEAGUE_URLS = [
 
 # Explicit overrides where KenPom/ESPN canonical names differ from SportsLogos.net titles
 ALIASES = {
+    "uc irvine": ["california irvine anteaters", "uc irvine anteaters"],
+    "uc davis": ["california davis aggies", "uc davis aggies"],
+    "charleston": ["college of charleston cougars"],
+    "william mary": ["william and mary tribe"],
+    "texas am corpus chris": ["texas am corpus christi islanders", "am corpus christi islanders", "texas am cc islanders"],
+    "cal st bakersfield": ["csu bakersfield roadrunners", "cal state bakersfield roadrunners"],
+    "east tennessee state": ["etsu buccaneers", "east tennessee state buccaneers"],
+    "ut rio grande valley": ["utrgv vaqueros", "texas pan american broncs"],
+    "ut arlington": ["texas arlington mavericks", "ut arlington mavericks"],
+    "tarleton state": ["tarleton texans", "tarleton state texans"],
+    "charleston southern": ["charleston southern buccaneers", "csu buccaneers"],
+    "green bay": ["wisconsin green bay phoenix", "green bay phoenix"],
+    "milwaukee": ["wisconsin milwaukee panthers", "milwaukee panthers"],
+    "unc greensboro": ["nc greensboro spartans", "north carolina greensboro spartans", "uncg spartans"],
+    "unc asheville": ["north carolina asheville bulldogs", "nc asheville bulldogs", "unca bulldogs"],    "iu indy": ["iupui jaguars", "iu indy jaguars"],
+    "southeast missouri": ["se missouri state redhawks", "southeast missouri state redhawks"],
+    "east texas am": ["am commerce lions", "texas am commerce lions", "east texas am lions"],
+    "lsu new orleans": ["new orleans privateers"],
+    "utsa": ["texas sa roadrunners", "texas san antonio roadrunners", "ut san antonio roadrunners", "utsa roadrunners"],
+    "north carolina central": ["nccu eagles", "nc central eagles", "north carolina central eagles"],
+    "arkansas pine bluff": ["arkansas pb golden lions", "uapb golden lions", "arkansas pine bluff golden lions"],    "west georgia": ["west georgia wolves"],
+    "new haven": ["new haven chargers"],
+    "west florida": ["west florida argonauts"],
     "connecticut": ["uconn huskies", "uconn"],
     "miami fl": ["miami hurricanes", "miami fl hurricanes"],
     "miami oh": ["miami redhawks", "miami ohio redhawks"],
@@ -42,7 +66,6 @@ ALIASES = {
     "unlv": ["unlv rebels"],
     "uab": ["uab blazers"],
     "utep": ["utep miners"],
-    "utsa": ["utsa roadrunners"],
     "umass": ["umass minutemen", "massachusetts minutemen"],
     "pittsburgh": ["pitt panthers", "pittsburgh panthers"],
     "penn": ["penn quakers", "pennsylvania quakers"],
@@ -53,11 +76,7 @@ ALIASES = {
     "fau": ["fau owls", "florida atlantic owls"],
     "fiu": ["fiu panthers", "florida international panthers"],
     "unc wilmington": ["uncw seahawks", "unc wilmington seahawks"],
-    "unc greensboro": ["uncg spartans", "unc greensboro spartans"],
-    "unc asheville": ["unc asheville bulldogs"],
     "uc santa barbara": ["ucsb gauchos", "uc santa barbara gauchos"],
-    "uc irvine": ["uc irvine anteaters"],
-    "uc davis": ["uc davis aggies"],
     "uc san diego": ["uc san diego tritons"],
     "uc riverside": ["uc riverside highlanders"],
     "appalachian state": ["app state mountaineers", "appalachian state mountaineers"],
@@ -66,7 +85,6 @@ ALIASES = {
     "north florida": ["unf ospreys", "north florida ospreys"],
     "siu edwardsville": ["siue cougars", "siu edwardsville cougars"],
     "ut martin": ["ut martin skyhawks"],
-    "ut arlington": ["ut arlington mavericks"],
     "liu": ["liu sharks", "long island sharks"],
     "st marys": ["saint marys gaels", "st marys gaels"],
 }
@@ -293,10 +311,13 @@ def auto_pick_marks(buckets: dict) -> dict:
     }
 
 
-def run_crawl(top_n: int | None):
+def run_crawl(top_n: int | None, missing_only: bool = False):
     teams = load_canonical_teams(top_n)
     existing_picks = json.loads(MARKS_OUT.read_text()) if MARKS_OUT.exists() else {}
     candidates = json.loads(CANDIDATES_OUT.read_text()) if CANDIDATES_OUT.exists() else {}
+    if missing_only:
+        teams = [t for t in teams if t["team"] not in candidates]
+        print(f"[Crawl] --missing-only active: {len(teams)} teams to check.")
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -341,6 +362,8 @@ def run_crawl(top_n: int | None):
                 sl_index.append({**lk, "norm": norm(lk["name"])})
 
         print(f"[Index] Discovered {len(sl_index)} active team pages.")
+        
+        
 
         matched = 0
         printed_diag = False
@@ -348,7 +371,8 @@ def run_crawl(top_n: int | None):
             name = t["team"]
             hit = match_sportslogos_team(t, sl_index)
             if not hit:
-                print(f"  [{idx}/{len(teams)}] UNMATCHED: {name} (norm='{norm(name)}')")
+                close = difflib.get_close_matches(norm(name), [x["norm"] for x in sl_index], n=3, cutoff=0.55)
+                print(f"  [{idx}/{len(teams)}] UNMATCHED: {name} (norm='{norm(name)}') closest={close}")
                 continue
             matched += 1
             try:
@@ -493,12 +517,13 @@ def run_reselect():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--crawl", action="store_true")
-    ap.add_argument("--download", action="store_true")
-    ap.add_argument("--top", type=int, default=None, help="Limit crawl to Top N AV Poll teams")
     ap.add_argument("--reselect", action="store_true")
+    ap.add_argument("--download", action="store_true")
+    ap.add_argument("--missing-only", action="store_true", help="Only crawl teams absent from team_marks_candidates.json")
+    ap.add_argument("--top", type=int, default=None, help="Limit crawl to Top N AV Poll teams")
     args = ap.parse_args()
     if args.crawl:
-        run_crawl(args.top)
+        run_crawl(args.top, missing_only=args.missing_only)
     if args.reselect:
         run_reselect()
     if args.download:
