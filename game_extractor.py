@@ -9,6 +9,13 @@ from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 import requests
 
+def clean_team_name(raw: str) -> str:
+    s = str(raw or "").strip()
+    # 1. Strip record/split parentheticals like "(8-2, 4-0 home)" while preserving "miami (oh)" / "miami (fl)"
+    s = re.sub(r"\s*\(\s*\d+\s*-\s*\d+[^)]*\)", "", s)
+    # 2. Strip leading Top-25 rank numbers glued to the name (e.g. "25kentucky", "19ole miss", "4lsu")
+    s = re.sub(r"^\s*#?\d{1,2}\s*(?=[A-Za-z])", "", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 def _load_espn_to_warren_map():
     espn_to_warren = {}
@@ -106,12 +113,16 @@ def extract_games(url):
     for table in tables:
         links = table.find_all("a")
         current_game_teams = []
+        raw_texts = []
 
         for link in links:
             href = link.get("href", "")
             if "/schedule/" in href:
-                team_name = link.get_text(strip=True).lower()
-                current_game_teams.append(team_name)
+                raw_txt = link.get_text(" ", strip=True).lower()
+                team_name = clean_team_name(raw_txt)
+                if team_name:
+                    current_game_teams.append(team_name)
+                    raw_texts.append(raw_txt)
 
         if len(current_game_teams) == 2:
             t1, t2 = current_game_teams[0], current_game_teams[1]
@@ -121,6 +132,7 @@ def extract_games(url):
                 frozenset((t1, t2)) in neutral_pairs
                 or "neutral site" in box_txt
                 or "(n)" in box_txt
+                or any(re.search(r"\bneutral\)", r) for r in raw_texts)
             )
             games.append((t1, t2, is_neutral))
 
