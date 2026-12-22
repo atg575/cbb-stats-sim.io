@@ -17,8 +17,8 @@ Oklahoma,SEC,3.9,15,1100
 Rutgers,B10,3.9,16,0
 Evansville,MVC,3.8,17,400
 Iowa St.,B12,3.8,18,900
-North Carolina,ACC,3.8,19,400
-Illinois St.,MVC,3.7,20,800
+Illinois St.,MVC,3.8,19,800
+North Carolina,ACC,3.8,20,400
 St. Bonaventure,A10,3.7,21,1400
 Kansas,B12,3.7,22,900
 Middle Tennessee,CUSA,3.7,23,600
@@ -66,10 +66,10 @@ Missouri St.,CUSA,3.3,64,1300
 Louisville,ACC,3.3,65,400
 Clemson,ACC,3.3,66,700
 Texas,SEC,3.3,67,500
-Creighton,BE,3.3,68,1000
-Drake,MVC,3.3,69,900
-North Carolina Central,MEAC,3.3,70,400
-Northern Iowa,MVC,3.3,71,900
+Northern Iowa,MVC,3.3,68,900
+Creighton,BE,3.3,69,1000
+Drake,MVC,3.3,70,900
+North Carolina Central,MEAC,3.3,71,400
 Stanford,ACC,3.3,72,100
 Nebraska,B10,3.3,73,1100
 Montana St.,BSky,3.3,74,4900
@@ -85,8 +85,8 @@ Arizona St.,B12,3.2,83,1200
 Iowa,B10,3.2,84,700
 Oregon,B10,3.2,85,400
 Milwaukee,Horz,3.2,86,600
-Wichita St.,Amer,3.2,87,1400
-Houston,B12,3.2,88,0
+Houston,B12,3.2,87,0
+Wichita St.,Amer,3.2,88,1400
 N.C. State,ACC,3.2,89,400
 DePaul,BE,3.2,90,600
 Boston College,ACC,3.2,91,200
@@ -105,15 +105,15 @@ UAB,Amer,3.1,103,600
 St. John's,BE,3.1,104,100
 Indiana,B10,3.1,105,800
 Hampton,CAA,3.1,106,0
-Lamar,Slnd,3.1,107,0
-St. Thomas,Sum,3.1,108,900
-USC,B10,3.1,109,200
-Saint Joseph's,A10,3.1,110,300
-Kennesaw St.,CUSA,3.1,111,1100
-South Dakota,Sum,3.1,112,1200
-Maryland Eastern Shore,MEAC,3.1,113,0
-Vanderbilt,SEC,3.1,114,500
-North Texas,Amer,3.1,115,700
+St. Thomas,Sum,3.1,107,900
+USC,B10,3.1,108,200
+Saint Joseph's,A10,3.1,109,300
+Kennesaw St.,CUSA,3.1,110,1100
+South Dakota,Sum,3.1,111,1200
+Maryland Eastern Shore,MEAC,3.1,112,0
+Vanderbilt,SEC,3.1,113,500
+North Texas,Amer,3.1,114,700
+Lamar,Slnd,3.1,115,0
 Eastern Michigan,MAC,3.1,116,800
 Norfolk St.,MEAC,3.1,117,0
 North Carolina A&T,CAA,3.1,118,800
@@ -128,8 +128,8 @@ Sam Houston St.,CUSA,3.0,126,400
 Miami OH,MAC,3.0,127,900
 William & Mary,CAA,3.0,128,100
 Wisconsin,B10,3.0,129,900
-Delaware St.,MEAC,3.0,130,0
-Texas A&M,SEC,3.0,131,400
+Texas A&M,SEC,3.0,130,400
+Delaware St.,MEAC,3.0,131,0
 Syracuse,ACC,3.0,132,600
 Notre Dame,ACC,3.0,133,700
 LSU,SEC,3.0,134,0
@@ -139,8 +139,8 @@ Alabama A&M,SWAC,3.0,137,700
 George Washington,A10,2.9,138,100
 Seton Hall,BE,2.9,139,0
 Butler,BE,2.9,140,800
-West Georgia,UAC,2.9,141,1000
-San Jose St.,MWC,2.9,142,100
+San Jose St.,MWC,2.9,141,100
+West Georgia,UAC,2.9,142,1000
 Louisiana Tech,SB,2.9,143,300
 Minnesota,B10,2.9,144,800
 Drexel,CAA,2.9,145,100
@@ -175,21 +175,21 @@ Wright St.,Horz,2.8,173,900
 Monmouth,CAA,2.8,174,0
 Ball St.,MAC,2.8,175,900
 James Madison,SB,2.8,176,1400
-Jacksonville,ASun,2.8,177,0
-Florida St.,ACC,2.8,178,100
-Morgan St.,MEAC,2.8,179,200
-North Alabama,UAC,2.8,180,600
-Samford,SC,2.8,181,700
-Western Illinois,OVC,2.8,182,600
-Portland St.,BSky,2.8,183,200
-Bryant,AE,2.8,184,400
-Bowling Green,MAC,2.8,185,700
-Austin Peay,UAC,2.8,186,500
-McNeese,Slnd,2.8,187,0
-Alcorn St.,SWAC,2.8,188,300
-Northern Arizona,BSky,2.8,189,6900
-Montana,BSky,2.8,190,3200
-Belmont,MVC,2.7,191,600
+Belmont,MVC,2.8,177,600
+Jacksonville,ASun,2.8,178,0
+Florida St.,ACC,2.8,179,100
+Morgan St.,MEAC,2.8,180,200
+North Alabama,UAC,2.8,181,600
+Samford,SC,2.8,182,700
+Western Illinois,OVC,2.8,183,600
+Portland St.,BSky,2.8,184,200
+Bryant,AE,2.8,185,400
+Stephen F. Austin,Slnd,2.8,186,300
+Bowling Green,MAC,2.8,187,700
+Austin Peay,UAC,2.8,188,500
+Alcorn St.,SWAC,2.8,189,300
+Northern Arizona,BSky,2.8,190,6900
+Montana,BSky,2.8,191,3200
 SIUE,OVC,2.7,192,500
 Green Bay,Horz,2.7,193,600
 Duquesne,A10,2.7,194,800
@@ -198,15 +198,15 @@ Liberty,CUSA,2.7,196,900
 Florida Gulf Coast,ASun,2.7,197,0
 Northern Colorado,BSky,2.7,198,4800
 Murray St.,MVC,2.7,199,500
-Stephen F. Austin,Slnd,2.7,200,300
+McNeese,Slnd,2.7,200,0
 High Point,BSth,2.7,201,900
 Fresno St.,P12,2.7,202,300
 Furman,SC,2.7,203,1000
 Kansas City,Sum,2.7,204,900
 Queens,ASun,2.7,205,600
 Arkansas St.,SB,2.7,206,300
-Texas Southern,SWAC,2.7,207,0
-Georgia Tech,ACC,2.7,208,900
+Georgia Tech,ACC,2.7,207,900
+Texas Southern,SWAC,2.7,208,0
 South Florida,Amer,2.7,209,100
 Towson,CAA,2.7,210,400
 Mercer,SC,2.7,211,500
@@ -239,38 +239,38 @@ North Dakota,Sum,2.6,237,800
 Troy,SB,2.6,238,500
 Appalachian St.,SB,2.6,239,3200
 UNC Asheville,BSth,2.6,240,2100
-Hawaii,MWC,2.6,241,0
-UC Riverside,BW,2.6,242,1100
-New Hampshire,AE,2.6,243,100
-IU Indy,Horz,2.6,244,700
-Saint Mary's,WCC,2.6,245,600
-Siena,MC,2.6,246,100
-East Tennessee St.,SC,2.6,247,1700
-Nicholls,Slnd,2.6,248,0
-Western Michigan,MAC,2.6,249,800
-Jackson St.,SWAC,2.5,250,300
-Davidson,A10,2.5,251,800
-Texas A&M Corpus Chris,Slnd,2.5,252,0
-The Citadel,SC,2.5,253,0
-UMass Lowell,AE,2.5,254,100
+Texas A&M Corpus Chris,Slnd,2.6,241,0
+Southeastern Louisiana,Slnd,2.6,242,100
+Hawaii,MWC,2.6,243,0
+UC Riverside,BW,2.6,244,1100
+New Hampshire,AE,2.6,245,100
+IU Indy,Horz,2.6,246,700
+Saint Mary's,WCC,2.6,247,600
+Siena,MC,2.6,248,100
+Nicholls,Slnd,2.6,249,0
+East Tennessee St.,SC,2.6,250,1700
+Western Michigan,MAC,2.6,251,800
+Jackson St.,SWAC,2.5,252,300
+Davidson,A10,2.5,253,800
+The Citadel,SC,2.5,254,0
 North Dakota St.,Sum,2.5,255,900
-UC Irvine,BW,2.5,256,100
-Grambling St.,SWAC,2.5,257,300
-Bellarmine,ASun,2.5,258,500
-Southern Indiana,OVC,2.5,259,500
-Southeastern Louisiana,Slnd,2.5,260,100
-Marist,MC,2.5,261,100
-Penn,Ivy,2.5,262,0
-Purdue Fort Wayne,Horz,2.5,263,800
-CSUN,BW,2.5,264,900
-Louisiana Monroe,SB,2.5,265,100
-Prairie View A&M,SWAC,2.5,266,300
-USC Upstate,BSth,2.5,267,900
-Lipscomb,ASun,2.5,268,600
-San Francisco,WCC,2.5,269,300
-Georgia Southern,SB,2.5,270,200
-Tulane,Amer,2.4,271,0
-Incarnate Word,Slnd,2.4,272,700
+UMass Lowell,AE,2.5,256,100
+Incarnate Word,Slnd,2.5,257,700
+UC Irvine,BW,2.5,258,100
+Grambling St.,SWAC,2.5,259,300
+Bellarmine,ASun,2.5,260,500
+Southern Indiana,OVC,2.5,261,500
+Marist,MC,2.5,262,100
+Penn,Ivy,2.5,263,0
+Purdue Fort Wayne,Horz,2.5,264,800
+CSUN,BW,2.5,265,900
+Louisiana Monroe,SB,2.5,266,100
+Prairie View A&M,SWAC,2.5,267,300
+USC Upstate,BSth,2.5,268,900
+Lipscomb,ASun,2.5,269,600
+San Francisco,WCC,2.5,270,300
+Georgia Southern,SB,2.5,271,200
+Tulane,Amer,2.4,272,0
 Lindenwood,OVC,2.4,273,600
 Louisiana,SB,2.4,274,0
 Houston Christian,Slnd,2.4,275,100
@@ -289,9 +289,9 @@ Dartmouth,Ivy,2.4,287,500
 Tennessee Martin,OVC,2.4,288,400
 Stony Brook,CAA,2.4,289,100
 Texas St.,P12,2.4,290,700
-Fairfield,MC,2.4,291,0
-Longwood,BSth,2.4,292,400
-Northwestern St.,Slnd,2.4,293,100
+Northwestern St.,Slnd,2.4,291,100
+Fairfield,MC,2.4,292,0
+Longwood,BSth,2.4,293,400
 Presbyterian,BSth,2.4,294,700
 Akron,MAC,2.4,295,1100
 Northern Illinois,Horz,2.4,296,900
@@ -304,8 +304,8 @@ Boston University,PL,2.4,302,0
 Santa Clara,WCC,2.3,303,100
 Jacksonville St.,CUSA,2.3,304,700
 Buffalo,MAC,2.3,305,600
-UT Rio Grande Valley,Slnd,2.3,306,100
-Cornell,Ivy,2.3,307,900
+Cornell,Ivy,2.3,306,900
+UT Rio Grande Valley,Slnd,2.3,307,100
 Quinnipiac,MC,2.3,308,400
 Le Moyne,NEC,2.3,309,600
 Northeastern,CAA,2.3,310,0
@@ -321,13 +321,13 @@ Rider,MC,2.3,319,100
 Rice,Amer,2.3,320,0
 Canisius,MC,2.2,321,600
 Wofford,SC,2.2,322,800
-Fordham,A10,2.2,323,100
-Toledo,MAC,2.2,324,600
-Stonehill,NEC,2.2,325,100
-Eastern Washington,BSky,2.2,326,2500
-Princeton,Ivy,2.2,327,100
-Delaware,CUSA,2.2,328,100
-LSU New Orleans,Slnd,2.2,329,0
+LSU New Orleans,Slnd,2.2,323,0
+Fordham,A10,2.2,324,100
+Toledo,MAC,2.2,325,600
+Stonehill,NEC,2.2,326,100
+Eastern Washington,BSky,2.2,327,2500
+Princeton,Ivy,2.2,328,100
+Delaware,CUSA,2.2,329,100
 Long Beach St.,BW,2.2,330,0
 NJIT,AE,2.1,331,100
 Radford,BSth,2.1,332,1700
@@ -337,11 +337,11 @@ Navy,PL,2.1,335,0
 Mount St. Mary's,MC,2.1,336,500
 New Haven,NEC,2.1,337,200
 Colgate,PL,2.1,338,1100
-East Texas A&M,Slnd,2.1,339,600
-Coppin St.,MEAC,2.1,340,200
-Stetson,ASun,2.1,341,100
-Lehigh,PL,2.1,342,300
-Charleston Southern,BSth,2.1,343,0
+Coppin St.,MEAC,2.1,339,200
+Stetson,ASun,2.1,340,100
+Lehigh,PL,2.1,341,300
+Charleston Southern,BSth,2.1,342,0
+East Texas A&M,Slnd,2.1,343,600
 Merrimack,MC,2.1,344,200
 Pepperdine,WCC,2.1,345,300
 Hofstra,CAA,2.0,346,100
