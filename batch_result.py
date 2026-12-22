@@ -75,93 +75,165 @@ def get_certainty(prob_away, prob_home):
 def is_strictly_final(tokens):
     """
     Returns True ONLY if the game box tokens explicitly contain a 'FINAL' status
-    and do NOT contain any live game clock or in-progress period indicators.
+    and do NOT contain an active in-progress status or running game clock.
     """
     low_tokens = [t.lower().strip() for t in tokens if t.strip()]
-    
-    # 1. Must contain an explicit 'final' status token (e.g. 'final', 'final/ot', 'final - 2ot')
+
     has_final_token = any(
-        t == "final" or t.startswith("final/") or t.startswith("final ") or t.startswith("final-")
+        re.search(r"\bfinal\b", t) and len(t) <= 24
         for t in low_tokens
     )
     if not has_final_token:
         return False
 
-    # 2. Reject immediately if any token looks like a running game clock (e.g., '14:22', '0:45.2')
-    # or a scheduled start time ('7:00 pm', '1st half', '2nd half', 'halftime')
-    live_keywords = {"halftime", "half", "1st half", "2nd half", "in progress", "live", "delayed", "postponed", "canceled"}
-    for t in low_tokens:
-        if t in live_keywords:
+    reject_keywords = {"halftime", "in progress", "delayed", "postponed", "canceled", "cancelled"}
+    for i, t in enumerate(low_tokens):
+        if t in reject_keywords:
             return False
-        # Matches running game clocks like '12:34' or '4:05'
+        # Reject running game clocks like '14:22' (ignore tipoff times followed by am/pm)
         if re.match(r"^\d{1,2}:\d{2}(\.\d+)?$", t):
-            return False
+            nxt = low_tokens[i + 1] if i + 1 < len(low_tokens) else ""
+            if not re.match(r"^(?:am|pm|et|est|edt|ct|cst|cdt)\b", nxt):
+                return False
 
     return True
 
+
 def extract_verified_total_from_numbers(nums):
     """
-    Given a list of integers from a completed team row (which might start with a Top-25 rank
-    followed by [1st Half, 2nd Half, (OT...), Total]), verifies that each half is realistic
-    and that the periods sum to the Total score.
+    Prefers period-summed totals ([1H, 2H, (OT...), Total]) to guard against OT-only cells,
+    and falls back to the trailing score integer only when no period splits exist.
     """
-    if len(nums) < 3:
+    if len(nums) >= 3:
+        for end_idx in range(len(nums), 2, -1):
+            candidate_total = nums[end_idx - 1]
+            if candidate_total < 10:
+                continue
+            for start_idx in range(0, end_idx - 2):
+                periods = nums[start_idx:end_idx - 1]
+                if len(periods) >= 2 and periods[0] >= 5 and periods[1] >= 5 and sum(periods) == candidate_total:
+                    return candidate_total
         return None
 
-    for end_idx in range(len(nums), 2, -1):
-        candidate_total = nums[end_idx - 1]
-        if candidate_total < 10:
-            continue
-        for start_idx in range(0, end_idx - 2):
-            periods = nums[start_idx:end_idx - 1]
-            # A completed game must have at least 2 halves (first two periods >= 5 pts each)
-            # and all periods must sum to candidate_total
-            if len(periods) >= 2 and periods[0] >= 5 and periods[1] >= 5 and sum(periods) == candidate_total:
-                return candidate_total
+    # Verified FINAL table without half-by-half columns (e.g. [Total] or [Rank, Total])
+    if len(nums) in (1, 2) and nums[-1] >= 15:
+        return nums[-1]
 
     return None
 
 
 def scrape_completed_matchups(soup):
     """
-    Extracts every individual game box from the page, verifies that the specific game box
-    is strictly FINAL, and returns a list of completed game dictionaries:
-    [{norm_team_1: score_1, norm_team_2: score_2}, ...]
+    Extracts every verified FINAL game box from Warren Nolan's scores-live page.
     """
     completed_games = []
 
-    # Inspect each individual <table> that does not contain sub-tables (each single game box)
     for table in soup.find_all("table"):
         if table.find("table"):
             continue
 
-        # Include immediate header/status sibling or tight single-game wrapper (only if it has 1 table)
+        # Walk up to the outermost ancestor that still wraps ONLY this single game's table
         game_container = table
-        parent = table.find_parent("div")
-        if parent and len(parent.find_all("table")) == 1:
-            game_container = parent
+        cur = table.parent
+        while cur and cur.name not in ("body", "html", "[document]"):
+            if len(cur.find_all("table")) == 1:
+                game_container = cur
+                cur = cur.parent
+            else:
+                break
 
         box_tokens = [t.strip() for t in game_container.stripped_strings if t.strip()]
         if not is_strictly_final(box_tokens):
             continue
 
-        # Parse each team's <tr> inside this verified FINAL game table
         game_scores = {}
         for tr in table.find_all("tr"):
             row_tokens = [t.strip() for t in tr.stripped_strings if t.strip()]
             if not row_tokens:
                 continue
 
-            row_norm = [normalize_name(t) for t in row_tokens]
-            # Find the integer sequence at the end of the row
             nums = [int(tok) for tok in row_tokens if tok.isdigit()]
             total_score = extract_verified_total_from_numbers(nums)
+            if total_score is None:
+                continue
 
-            if total_score is not None:
-                # Record all non-numeric normalized strings in this row as potential team name keys
-                for raw_tok, norm_tok in zip(row_tokens, row_norm):
-                    if norm_tok and not raw_tok.isdigit() and not raw_tok.startswith("("):
-                        game_scores[norm_tok] = total_score
+            for raw_tok in row_tokens:
+                norm_tok = normalize_name(raw_tok)
+                if norm_tok and not raw_tok.isdigit() and not raw_tok.startswith("("):
+                    game_scores[norm_tok] = total_score
+
+        if len(game_scores) >= 2:
+            completed_games.append(game_scores)
+
+    return completed_games
+
+
+def _load_espn_to_warren_aliases():
+    """Maps normalized ESPN/KenPom names -> all normalized aliases (including Warren Name)."""
+    alias_map = {}
+    master_path = os.path.join("data", "stats_master.json")
+    if not os.path.isfile(master_path):
+        return alias_map
+    try:
+        with open(master_path, "r", encoding="utf-8") as f:
+            payload = json.load(f)
+        rows = payload.get("teams", payload) if isinstance(payload, dict) else payload
+        for r in rows:
+            names = [
+                normalize_name(r.get(k))
+                for k in ("Warren Name", "ESPN Name", "Kenpom Name", "CBBRef Name", "EvanMiya Name")
+                if r.get(k)
+            ]
+            names = [n for n in names if n]
+            for n in names:
+                alias_map.setdefault(n, set()).update(names)
+    except Exception:
+        pass
+    return alias_map
+
+
+def fetch_espn_completed_matchups(url_date):
+    """Fallback: fetches verified FINAL games from ESPN's public scoreboard JSON API."""
+    espn_date = url_date.replace("-", "")
+    url = (
+        f"https://site.api.espn.com/apis/site/v2/sports/basketball/"
+        f"mens-college-basketball/scoreboard?dates={espn_date}&groups=50&limit=500"
+    )
+    resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+    resp.raise_for_status()
+    data = resp.json()
+
+    alias_map = _load_espn_to_warren_aliases()
+    completed_games = []
+
+    for event in data.get("events", []):
+        comps = event.get("competitions") or []
+        if not comps:
+            continue
+        comp = comps[0]
+        st = (comp.get("status") or {}).get("type") or {}
+        if not (st.get("completed") is True and st.get("state") == "post" and "FINAL" in str(st.get("name", "")).upper()):
+            continue
+
+        game_scores = {}
+        for c in comp.get("competitors", []):
+            raw_score = c.get("score")
+            if raw_score is None or not str(raw_score).isdigit():
+                continue
+            score = int(raw_score)
+            tm = c.get("team") or {}
+            cands = {
+                normalize_name(tm.get(k))
+                for k in ("displayName", "location", "shortDisplayName", "name", "abbreviation")
+                if tm.get(k)
+            }
+            expanded = set(cands)
+            for k in list(cands):
+                if k in alias_map:
+                    expanded.update(alias_map[k])
+            for k in expanded:
+                if k:
+                    game_scores[k] = score
 
         if len(game_scores) >= 2:
             completed_games.append(game_scores)
@@ -184,14 +256,24 @@ def grade_games(url_date):
         return
 
     print(f"\nFetching actual scores from Warren Nolan for {url_date}...")
-    url = f"https://www.warrennolan.com/basketball/2027/scores-live?type=All%20Games&date={url_date}"
-    headers = {"User-Agent": "Mozilla/5.0"}
-    resp = requests.get(url, headers=headers, timeout=15)
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.content, 'html.parser')
+    completed_games = []
+    try:
+        url = f"https://www.warrennolan.com/basketball/2027/scores-live?type=All%20Games&date={url_date}"
+        resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+        resp.raise_for_status()
+        soup = BeautifulSoup(resp.content, "html.parser")
+        completed_games = scrape_completed_matchups(soup)
+        print(f"  -> Warren Nolan parsed {len(completed_games)} FINAL games.")
+    except Exception as exc:
+        print(f"  -> Warren Nolan fetch failed ({exc}); falling back to ESPN API.")
 
-    # Only scrape game boxes that are strictly FINAL
-    completed_games = scrape_completed_matchups(soup)
+    # Always merge ESPN API final games as backup so missed/altered Warren Nolan boxes still grade
+    try:
+        espn_games = fetch_espn_completed_matchups(url_date)
+        print(f"  -> ESPN API parsed {len(espn_games)} FINAL games.")
+        completed_games.extend(espn_games)
+    except Exception as exc:
+        print(f"  -> ESPN API fallback skipped ({exc}).")
 
     graded_count = 0
     for g in games:
@@ -211,7 +293,6 @@ def grade_games(url_date):
                 break
 
         if act_away is None or act_home is None:
-            # Never erase an already-graded final score if Warren Nolan hiccups on a later run
             if g.get("s1") is not None and g.get("s2") is not None:
                 act_away = int(g["s1"])
                 act_home = int(g["s2"])
