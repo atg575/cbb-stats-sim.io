@@ -398,5 +398,2325 @@
     "mascot_view": "https://www.sportslogos.net/logos/view/505089712013/Grand-Canyon-Antelopes-Logo/2013/Secondary-Logo",
     "alt_logo": "https://content.sportslogos.net/logos/31/5050/thumbs/505089712013.gif",
     "alt_view": "https://www.sportslogos.net/logos/view/505089712013/Grand-Canyon-Antelopes-Logo/2013/Secondary-Logo"
+  },
+  "Missouri": {
+    "script_logo": "https://content.sportslogos.net/logos/32/757/thumbs/75724502012.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/75724502012/Missouri-Tigers-Logo/2012/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/757/thumbs/75720562021.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/75720562021/Missouri-Tigers-Logo/2021/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/757/thumbs/he2ge3frfichsrzjvwfql1fhj.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/he2ge3frfichsrzjvwfql1fhj/Missouri-Tigers-Logo/1996/Secondary-Logo"
+  },
+  "SMU": {
+    "script_logo": "https://content.sportslogos.net/logos/34/842/thumbs/84268122021.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/84268122021/SMU-Mustangs-Logo/2021/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/842/thumbs/84293122012.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/84293122012/SMU-Mustangs-Logo/2012/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/842/thumbs/84250362021.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/84250362021/SMU-Mustangs-Logo/2021/Alternate-Logo"
+  },
+  "North Carolina": {
+    "script_logo": "https://content.sportslogos.net/logos/33/775/thumbs/77531112015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/77531112015/North-Carolina-Tar-Heels-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/775/thumbs/77515652015.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/77515652015/North-Carolina-Tar-Heels-Logo/2015/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/775/thumbs/77522042015.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/77522042015/North-Carolina-Tar-Heels-Logo/2015/Secondary-Logo"
+  },
+  "N.C. State": {
+    "script_logo": "https://content.sportslogos.net/logos/33/777/thumbs/77717052018.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/77717052018/North-Carolina-State-Wolfpack-Logo/2018/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/777/thumbs/jcmn1syys6pch785fhnb.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/jcmn1syys6pch785fhnb/North-Carolina-State-Wolfpack-Logo/2005/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/777/thumbs/77759072006.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/77759072006/North-Carolina-State-Wolfpack-Logo/2005/Primary-Logo"
+  },
+  "Virginia Tech": {
+    "script_logo": "https://content.sportslogos.net/logos/35/901/thumbs/90153162016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/90153162016/Virginia-Tech-Hokies-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/901/thumbs/90183112000.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/90183112000/Virginia-Tech-Hokies-Logo/1996/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/901/thumbs/2jjt3aucn0twc1pt47qg.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/2jjt3aucn0twc1pt47qg/Virginia-Tech-Hokies-Logo/1974/Primary-Logo"
+  },
+  "Seton Hall": {
+    "script_logo": "https://content.sportslogos.net/logos/34/831/thumbs/7113.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/7113/Seton-Hall-Pirates-Logo/2009/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/831/thumbs/83191832009.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/83191832009/Seton-Hall-Pirates-Logo/2009/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/831/thumbs/83161711998.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/83161711998/Seton-Hall-Pirates-Logo/1998/Secondary-Logo"
+  },
+  "Memphis": {
+    "script_logo": "https://content.sportslogos.net/logos/32/746/thumbs/74642962021.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/74642962021/Memphis-Tigers-Logo/2022/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/746/thumbs/74666702021.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/74666702021/Memphis-Tigers-Logo/2021/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/746/thumbs/74614272021.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/74614272021/Memphis-Tigers-Logo/2021/Throwback-Logo"
+  },
+  "Mississippi St.": {
+    "script_logo": "https://content.sportslogos.net/logos/32/755/thumbs/75525402019.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/75525402019/Mississippi-State-Bulldogs-Logo/2019/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/755/thumbs/frlpbubmr6lgojc2h1k7fqb3x.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/frlpbubmr6lgojc2h1k7fqb3x/Mississippi-State-Bulldogs-Logo/2009/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/755/thumbs/mississippi_state_bulldogs_logo_primary_2024sportslogosnet5254.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/75552542024/Mississippi-State-Bulldogs-Logo/2024/Primary-Logo"
+  },
+  "Murray St.": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/764/thumbs/76437752014.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/76437752014/Murray-State-Racers-Logo/2014/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/764/thumbs/76437752014.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/76437752014/Murray-State-Racers-Logo/2014/Secondary-Logo"
+  },
+  "Oregon": {
+    "script_logo": "https://content.sportslogos.net/logos/33/797/thumbs/79777961999.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/79777961999/Oregon-Ducks-Logo/1999/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/797/thumbs/2567.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/2567/Oregon-Ducks-Logo/1999/Alternate-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/797/thumbs/79715571999.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/79715571999/Oregon-Ducks-Logo/1999/Alternate-Logo"
+  },
+  "Xavier": {
+    "script_logo": "https://content.sportslogos.net/logos/35/919/thumbs/91946972008.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/91946972008/Xavier-Musketeers-Logo/2008/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/919/thumbs/91915612008.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/91915612008/Xavier-Musketeers-Logo/2008/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/919/thumbs/fghx7832m6hzfeew83sm7deb2.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/fghx7832m6hzfeew83sm7deb2/Xavier-Musketeers-Logo/2008/Secondary-Logo"
+  },
+  "Oregon St.": {
+    "script_logo": "https://content.sportslogos.net/logos/33/798/thumbs/79870692013.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/79870692013/Oregon-State-Beavers-Logo/2013/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/798/thumbs/79863401997.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/79863401997/Oregon-State-Beavers-Logo/2018/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/798/thumbs/q0fwmexextfff4zw0uk70jtkx.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/q0fwmexextfff4zw0uk70jtkx/Oregon-State-Beavers-Logo/2006/Alternate-Logo"
+  },
+  "Villanova": {
+    "script_logo": "https://content.sportslogos.net/logos/35/897/thumbs/89766302012.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/89766302012/Villanova-Wildcats-Logo/2012/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/897/thumbs/89735282024.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/89735282024/Villanova-Wildcats-Logo/2024/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/897/thumbs/89797372003.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/89797372003/Villanova-Wildcats-Logo/2002/Secondary-Logo"
+  },
+  "Wake Forest": {
+    "script_logo": "https://content.sportslogos.net/logos/35/903/thumbs/90321962007.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/90321962007/Wake-Forest-Demon-Deacons-Logo/2007/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/903/thumbs/90321312019.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/90321312019/Wake-Forest-Demon-Deacons-Logo/2019/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/903/thumbs/90387062019.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/90387062019/Wake-Forest-Demon-Deacons-Logo/2019/Primary-Logo"
+  },
+  "Providence": {
+    "script_logo": "https://content.sportslogos.net/logos/33/808/thumbs/80822192000.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/80822192000/Providence-Friars-Logo/2002/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/808/thumbs/80824872017.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/80824872017/Providence-Friars-Logo/2017/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/808/thumbs/80827362000.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/80827362000/Providence-Friars-Logo/2002/Secondary-Logo"
+  },
+  "Wisconsin": {
+    "script_logo": "https://content.sportslogos.net/logos/35/914/thumbs/91440332017.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/91440332017/Wisconsin-Badgers-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/914/thumbs/2728.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/2728/Wisconsin-Badgers-Logo/2003/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/914/thumbs/2728.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/2728/Wisconsin-Badgers-Logo/2003/Secondary-Logo"
+  },
+  "High Point": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/697/thumbs/69764782017.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/69764782017/High-Point-Panthers-Logo/2017/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/697/thumbs/69764782017.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/69764782017/High-Point-Panthers-Logo/2017/Secondary-Logo"
+  },
+  "Florida St.": {
+    "script_logo": "https://content.sportslogos.net/logos/31/679/thumbs/67959542014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/67959542014/Florida-State-Seminoles-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/679/thumbs/67959842014.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/67959842014/Florida-State-Seminoles-Logo/2014/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/679/thumbs/gfekgcddjsodqgj4w5gcebx1e.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/gfekgcddjsodqgj4w5gcebx1e/Florida-State-Seminoles-Logo/1992/Alternate-Logo"
+  },
+  "DePaul": {
+    "script_logo": "https://content.sportslogos.net/logos/31/656/thumbs/depaul-blue-demons-wordmark-logo-2025-65661012025-thumb.png",
+    "script_view": "https://www.sportslogos.net/logos/view/65661012025/DePaul-Blue-Demons-Logo/2025/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/656/thumbs/65613012005.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/65613012005/DePaul-Blue-Demons-Logo/2005/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/656/thumbs/65636742005.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/65636742005/DePaul-Blue-Demons-Logo/2005/Secondary-Logo"
+  },
+  "Arizona St.": {
+    "script_logo": "https://content.sportslogos.net/logos/30/604/thumbs/60456372012.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/60456372012/Arizona-State-Sun-Devils-Logo/2011/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/604/thumbs/60425041980.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/60425041980/Arizona-State-Sun-Devils-Logo/2011/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/604/thumbs/60480392012.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/60480392012/Arizona-State-Sun-Devils-Logo/1975/Alternate-Logo"
+  },
+  "Nevada": {
+    "script_logo": "https://content.sportslogos.net/logos/33/767/thumbs/76767322023.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/76767322023/Nevada-Wolf-Pack-Logo/2023/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/767/thumbs/76748882006.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/76748882006/Nevada-Wolf-Pack-Logo/2006/Alternate-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/767/thumbs/76724742023.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/76724742023/Nevada-Wolf-Pack-Logo/2023/Secondary-Logo"
+  },
+  "VCU": {
+    "script_logo": "https://content.sportslogos.net/logos/35/899/thumbs/89978112014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/89978112014/VCU-Rams-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/899/thumbs/89935232002.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/89935232002/VCU-Rams-Logo/2014/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/899/thumbs/89921382014.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/89921382014/VCU-Rams-Logo/2014/Alternate-Logo"
+  },
+  "Rutgers": {
+    "script_logo": "https://content.sportslogos.net/logos/33/817/thumbs/81726512016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/81726512016/Rutgers-Scarlet-Knights-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/817/thumbs/81715132016.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/81715132016/Rutgers-Scarlet-Knights-Logo/2016/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/817/thumbs/81715132016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/81715132016/Rutgers-Scarlet-Knights-Logo/2016/Secondary-Logo"
+  },
+  "Georgia": {
+    "script_logo": "https://content.sportslogos.net/logos/31/687/thumbs/68757782013.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/68757782013/Georgia-Bulldogs-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/687/thumbs/68766302015.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/68766302015/Georgia-Bulldogs-Logo/2015/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/687/thumbs/68779792015.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/68779792015/Georgia-Bulldogs-Logo/2015/Secondary-Logo"
+  },
+  "Boise St.": {
+    "script_logo": "https://content.sportslogos.net/logos/30/617/thumbs/61757382013.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/61757382013/Boise-State-Broncos-Logo/2013/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/617/thumbs/61734132013.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/61734132013/Boise-State-Broncos-Logo/2013/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/617/thumbs/61725762013.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/61725762013/Boise-State-Broncos-Logo/2013/Secondary-Logo"
+  },
+  "California": {
+    "script_logo": "https://content.sportslogos.net/logos/30/630/thumbs/63046292017.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/63046292017/California-Golden-Bears-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/630/thumbs/63026441952.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/63026441952/California-Golden-Bears-Logo/1952/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/630/thumbs/63080281978.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/63080281978/California-Golden-Bears-Logo/1978/Alternate-Logo"
+  },
+  "Oklahoma": {
+    "script_logo": "https://content.sportslogos.net/logos/33/793/thumbs/79345542018.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/79345542018/Oklahoma-Sooners-Logo/2018/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/793/thumbs/3vhmepbam91u95whfpo8.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/3vhmepbam91u95whfpo8/Oklahoma-Sooners-Logo/1950/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/793/thumbs/f2vxhs7qdd4wody7fmcd.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/f2vxhs7qdd4wody7fmcd/Oklahoma-Sooners-Logo/1979/Alternate-Logo"
+  },
+  "New Mexico": {
+    "script_logo": "https://content.sportslogos.net/logos/33/769/thumbs/76997832021.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/76997832021/New-Mexico-Lobos-Logo/2021/Secondary-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/769/thumbs/76956732017.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/76956732017/New-Mexico-Lobos-Logo/2017/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/769/thumbs/76914012017.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/76914012017/New-Mexico-Lobos-Logo/2017/Secondary-Logo"
+  },
+  "Saint Louis": {
+    "script_logo": "https://content.sportslogos.net/logos/34/822/thumbs/82231092015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/82231092015/Saint-Louis-Billikens-Logo/2015/Secondary-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/822/thumbs/82281362022.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/82281362022/Saint-Louis-Billikens-Logo/2022/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/822/thumbs/82248902015.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/82248902015/Saint-Louis-Billikens-Logo/2015/Secondary-Logo"
+  },
+  "UCF": {
+    "script_logo": "https://content.sportslogos.net/logos/30/635/thumbs/63521452016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/63521452016/UCF-Knights-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/635/thumbs/63557402021.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/63557402021/UCF-Knights-Logo/2021/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/635/thumbs/63597672012.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/63597672012/UCF-Knights-Logo/2012/Alternate-Logo"
+  },
+  "Maryland": {
+    "script_logo": "https://content.sportslogos.net/logos/32/743/thumbs/74364561997.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/74364561997/Maryland-Terrapins-Logo/2011/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/743/thumbs/74393322012.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/74393322012/Maryland-Terrapins-Logo/2012/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/743/thumbs/74393322012.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/74393322012/Maryland-Terrapins-Logo/2012/Secondary-Logo"
+  },
+  "South Carolina": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/834/thumbs/83444982008.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/83444982008/South-Carolina-Gamecocks-Logo/2008/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/834/thumbs/83497992002.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/83497992002/South-Carolina-Gamecocks-Logo/2018/Secondary-Logo"
+  },
+  "UC Santa Barbara": {
+    "script_logo": "https://content.sportslogos.net/logos/35/883/thumbs/88354222009.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/88354222009/UCSB-Gauchos-Logo/2009/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/883/full/ucsb_gauchos_logo_primary_20097166.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/88353622010/UCSB-Gauchos-Logo/2009/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/883/thumbs/88397172009.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/88397172009/UCSB-Gauchos-Logo/2009/Secondary-Logo"
+  },
+  "Tulsa": {
+    "script_logo": "https://content.sportslogos.net/logos/34/878/thumbs/87848382021.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/87848382021/Tulsa-Golden-Hurricane-Logo/2021/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/878/thumbs/87847600.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/87847600/Tulsa-Golden-Hurricane-Logo/2021/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/878/thumbs/87847600.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/87847600/Tulsa-Golden-Hurricane-Logo/2021/Secondary-Logo"
+  },
+  "Texas St.": {
+    "script_logo": "https://content.sportslogos.net/logos/34/847/thumbs/84791762013.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/84791762013/Texas-State-Bobcats-Logo/2008/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/847/thumbs/84753892013.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/84753892013/Texas-State-Bobcats-Logo/2015/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/847/thumbs/84753502013.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/84753502013/Texas-State-Bobcats-Logo/2003/Alternate-Logo"
+  },
+  "Colorado": {
+    "script_logo": "https://content.sportslogos.net/logos/30/647/thumbs/64768472006.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/64768472006/Colorado-Buffaloes-Logo/2005/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/647/thumbs/7489.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/7489/Colorado-Buffaloes-Logo/2005/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/647/thumbs/5celgwdt71ws08k6rpls3er9j.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/5celgwdt71ws08k6rpls3er9j/Colorado-Buffaloes-Logo/2005/Secondary-Logo"
+  },
+  "George Washington": {
+    "script_logo": "https://content.sportslogos.net/logos/31/685/full/george_washington_colonials_logo_primary_19897896.png",
+    "script_view": "https://www.sportslogos.net/logos/view/68587171989/George-Washington-Colonials-Logo/1989/Primary-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/685/thumbs/68528912012.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/68528912012/George-Washington-Colonials-Logo/2012/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/685/thumbs/68528912012.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/68528912012/George-Washington-Colonials-Logo/2012/Secondary-Logo"
+  },
+  "Butler": {
+    "script_logo": "https://content.sportslogos.net/logos/30/625/thumbs/62520652015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/62520652015/Butler-Bulldogs-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/625/thumbs/62574872015.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/62574872015/Butler-Bulldogs-Logo/2019/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/625/thumbs/62565642015.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/62565642015/Butler-Bulldogs-Logo/2016/Secondary-Logo"
+  },
+  "Central Arkansas": {
+    "script_logo": "https://content.sportslogos.net/logos/30/5028/thumbs/502883592009.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/502883592009/Central-Arkansas-Bears-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/5028/thumbs/502870322009.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/502870322009/Central-Arkansas-Bears-Logo/2017/Alternate-Logo",
+    "alt_logo": "",
+    "alt_view": ""
+  },
+  "Santa Clara": {
+    "script_logo": "https://content.sportslogos.net/logos/34/829/thumbs/82955402016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/82955402016/Santa-Clara-Broncos-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/829/thumbs/82942912016.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/82942912016/Santa-Clara-Broncos-Logo/2016/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/829/thumbs/82948342016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/82948342016/Santa-Clara-Broncos-Logo/2016/Secondary-Logo"
+  },
+  "Stanford": {
+    "script_logo": "https://content.sportslogos.net/logos/34/854/thumbs/85473942015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/85473942015/Stanford-Cardinal-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/854/full/stanford_cardinal_logo_primary_20151265.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/85459932014/Stanford-Cardinal-Logo/2015/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/854/thumbs/85453621993.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/85453621993/Stanford-Cardinal-Logo/2002/Alternate-Logo"
+  },
+  "Washington": {
+    "script_logo": "https://content.sportslogos.net/logos/35/904/thumbs/90421052016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/90421052016/Washington-Huskies-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/904/thumbs/90485211971.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/90485211971/Washington-Huskies-Logo/1971/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/904/thumbs/90483302016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/90483302016/Washington-Huskies-Logo/2016/Secondary-Logo"
+  },
+  "Colorado St.": {
+    "script_logo": "https://content.sportslogos.net/logos/30/648/thumbs/64839992015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/64839992015/Colorado-State-Rams-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/648/thumbs/64888481993.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/64888481993/Colorado-State-Rams-Logo/2021/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/648/thumbs/64847952015.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/64847952015/Colorado-State-Rams-Logo/2015/Wordmark-Logo"
+  },
+  "Seattle": {
+    "script_logo": "https://content.sportslogos.net/logos/34/5052/full/1754_seattle__redhawks-primary-2008.png",
+    "script_view": "https://www.sportslogos.net/logos/view/505217542008/Seattle-Redhawks-Logo/2008/Primary-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/5052/thumbs/505210082008.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/505210082008/Seattle-Redhawks-Logo/2008/Alternate-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/5052/thumbs/505210082008.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/505210082008/Seattle-Redhawks-Logo/2008/Alternate-Logo"
+  },
+  "Wyoming": {
+    "script_logo": "https://content.sportslogos.net/logos/35/918/thumbs/91870892024.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/91870892024/Wyoming-Cowboys-Logo/2024/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/918/thumbs/91896852004.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/91896852004/Wyoming-Cowboys-Logo/2015/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/918/thumbs/91867412022.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/91867412022/Wyoming-Cowboys-Logo/2022/Secondary-Logo"
+  },
+  "Georgetown": {
+    "script_logo": "https://content.sportslogos.net/logos/31/686/thumbs/68681391996.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/68681391996/Georgetown-Hoyas-Logo/1995/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/686/thumbs/68695031996.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/68695031996/Georgetown-Hoyas-Logo/2004/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/686/thumbs/68695031996.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/68695031996/Georgetown-Hoyas-Logo/2004/Secondary-Logo"
+  },
+  "Clemson": {
+    "script_logo": "https://content.sportslogos.net/logos/30/643/thumbs/64384772014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/64384772014/Clemson-Tigers-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/643/thumbs/2451.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/2451/Clemson-Tigers-Logo/1977/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/643/thumbs/64338031977.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/64338031977/Clemson-Tigers-Logo/1977/Alternate-Logo"
+  },
+  "Tennessee Tech": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/863/thumbs/npb9g7ehht8te65t5srexfgcd.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/npb9g7ehht8te65t5srexfgcd/Tennessee-Tech-Golden-Eagles-Logo/2006/Alternate-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/863/thumbs/6yrgf6tmfhfdvg1nh72o051hg.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/6yrgf6tmfhfdvg1nh72o051hg/Tennessee-Tech-Golden-Eagles-Logo/2006/Alternate-Logo"
+  },
+  "Akron": {
+    "script_logo": "https://content.sportslogos.net/logos/30/596/thumbs/59659882022.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/59659882022/Akron-Zips-Logo/2022/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/596/thumbs/igln9732w8v54zanc39kree1c.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/igln9732w8v54zanc39kree1c/Akron-Zips-Logo/2002/Secondary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/596/thumbs/59668872021.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/59668872021/Akron-Zips-Logo/2021/Secondary-Logo"
+  },
+  "South Florida": {
+    "script_logo": "https://content.sportslogos.net/logos/34/837/thumbs/south_florida_bulls_logo_wordmark_2023sportslogosnet5325.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/83753252023/South-Florida-Bulls-Logo/2023/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/837/thumbs/83790582011.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/83790582011/South-Florida-Bulls-Logo/2011/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/837/thumbs/83768372011.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/83768372011/South-Florida-Bulls-Logo/2011/Alternate-Logo"
+  },
+  "Western Kentucky": {
+    "script_logo": "https://content.sportslogos.net/logos/35/909/thumbs/90938901999.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/90938901999/Western-Kentucky-Hilltoppers-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/909/thumbs/90981212021.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/90981212021/Western-Kentucky-Hilltoppers-Logo/2021/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/909/thumbs/90989622017.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/90989622017/Western-Kentucky-Hilltoppers-Logo/2017/Alternate-Logo"
+  },
+  "Penn St.": {
+    "script_logo": "https://content.sportslogos.net/logos/33/801/thumbs/80145532005.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/80145532005/Penn-State-Nittany-Lions-Logo/2008/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/801/thumbs/80191492005.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/80191492005/Penn-State-Nittany-Lions-Logo/2008/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/801/thumbs/2573.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/2573/Penn-State-Nittany-Lions-Logo/1996/Secondary-Logo"
+  },
+  "Davidson": {
+    "script_logo": "https://content.sportslogos.net/logos/31/654/thumbs/65418742023.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/65418742023/Davidson-Wildcats-Logo/2023/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/654/thumbs/65425362010.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/65425362010/Davidson-Wildcats-Logo/2010/Alternate-Logo"
+  },
+  "Sam Houston St.": {
+    "script_logo": "https://content.sportslogos.net/logos/34/823/thumbs/82358702020.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/82358702020/Sam-Houston-State-Bearkats-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/823/thumbs/82387682020.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/82387682020/Sam-Houston-State-Bearkats-Logo/2020/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/823/thumbs/82325232001.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/82325232001/Sam-Houston-State-Bearkats-Logo/2001/Alternate-Logo"
+  },
+  "Boston College": {
+    "script_logo": "https://content.sportslogos.net/logos/30/618/thumbs/61888232021.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/61888232021/Boston-College-Eagles-Logo/2021/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/618/thumbs/61859602021.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/61859602021/Boston-College-Eagles-Logo/2021/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/618/thumbs/61842892014.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/61842892014/Boston-College-Eagles-Logo/2014/Secondary-Logo"
+  },
+  "Montana St.": {
+    "script_logo": "https://content.sportslogos.net/logos/32/760/thumbs/76087802013.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/76087802013/Montana-State-Bobcats-Logo/2013/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/760/thumbs/76073162013.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/76073162013/Montana-State-Bobcats-Logo/2013/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/760/thumbs/76065012004.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/76065012004/Montana-State-Bobcats-Logo/2006/Alternate-Logo"
+  },
+  "UNLV": {
+    "script_logo": "https://content.sportslogos.net/logos/35/888/thumbs/88819492017.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/88819492017/UNLV-Rebels-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/888/thumbs/88860812018.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/88860812018/UNLV-Rebels-Logo/2018/Alternate-Logo"
+  },
+  "UNC Wilmington": {
+    "script_logo": "https://content.sportslogos.net/logos/33/780/thumbs/78015742015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/78015742015/UNC-Wilmington-Seahawks-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/780/thumbs/unc-wilmington-seahawks-mascot-logo-1998-6564-thumb.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/f8e0hbozf7kixigsee22/UNC-Wilmington-Seahawks-Logo/1998/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/780/thumbs/78094722015.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/78094722015/UNC-Wilmington-Seahawks-Logo/2015/Secondary-Logo"
+  },
+  "Illinois St.": {
+    "script_logo": "https://content.sportslogos.net/logos/32/707/thumbs/70789362005.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/70789362005/Illinois-State-Redbirds-Logo/2005/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/707/full/illinois_state_redbirds_logo_primary_20058143.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/5l5bieqet3144zaiwte9/Illinois-State-Redbirds-Logo/2005/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/707/thumbs/70797512005.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/70797512005/Illinois-State-Redbirds-Logo/2005/Alternate-Logo"
+  },
+  "George Mason": {
+    "script_logo": "https://content.sportslogos.net/logos/31/684/thumbs/68448042024.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/68448042024/George-Mason-Patriots-Logo/2024/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/684/thumbs/68482952013.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/68482952013/George-Mason-Patriots-Logo/2013/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/684/thumbs/68424322017.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/68424322017/George-Mason-Patriots-Logo/2017/Alternate-Logo"
+  },
+  "Charlotte": {
+    "script_logo": "https://content.sportslogos.net/logos/30/639/thumbs/63922852020.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/63922852020/Charlotte-49ers-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/639/thumbs/63929292020.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/63929292020/Charlotte-49ers-Logo/2020/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/639/thumbs/63974492020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/63974492020/Charlotte-49ers-Logo/2020/Alternate-Logo"
+  },
+  "Appalachian St.": {
+    "script_logo": "https://content.sportslogos.net/logos/30/602/thumbs/60219652003.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/60219652003/Appalachian-State-Mountaineers-Logo/2003/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/602/thumbs/60231432013.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/60231432013/Appalachian-State-Mountaineers-Logo/2013/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/602/thumbs/60267332014.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/60267332014/Appalachian-State-Mountaineers-Logo/2013/Alternate-Logo"
+  },
+  "Wright St.": {
+    "script_logo": "https://content.sportslogos.net/logos/35/917/thumbs/91734922017.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/91734922017/Wright-State-Raiders-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/917/thumbs/91723322001.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/91723322001/Wright-State-Raiders-Logo/1997/Alternate-Logo"
+  },
+  "Portland St.": {
+    "script_logo": "https://content.sportslogos.net/logos/33/805/thumbs/80552732016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/80552732016/Portland-State-Vikings-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/805/full/portland_state_vikings_logo_primary_20167850.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/80548492016/Portland-State-Vikings-Logo/2016/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/805/thumbs/80554582016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/80554582016/Portland-State-Vikings-Logo/2016/Alternate-Logo"
+  },
+  "McNeese": {
+    "script_logo": "https://content.sportslogos.net/logos/32/745/thumbs/74561142011.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/74561142011/McNeese-State-Cowboys-Logo/2011/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/745/thumbs/74596282011.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/74596282011/McNeese-State-Cowboys-Logo/2011/Alternate-Logo"
+  },
+  "Kansas St.": {
+    "script_logo": "https://content.sportslogos.net/logos/32/719/thumbs/71942052019.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/71942052019/Kansas-State-Wildcats-Logo/2019/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/719/full/kansas_state_wildcats_logo_primary_2019_sportslogosnet-4434.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/71944342019/Kansas-State-Wildcats-Logo/2019/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/719/thumbs/kansas_state_wildcats_logo_alternate_2019sportslogosnet7916.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/71979162019/Kansas-State-Wildcats-Logo/2019/Alternate-Logo"
+  },
+  "James Madison": {
+    "script_logo": "https://content.sportslogos.net/logos/32/717/thumbs/71733932017.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/71733932017/James-Madison-Dukes-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/717/thumbs/71752672017.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/71752672017/James-Madison-Dukes-Logo/2017/Alternate-Logo"
+  },
+  "Liberty": {
+    "script_logo": "https://content.sportslogos.net/logos/32/728/thumbs/72836982013.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/72836982013/Liberty-Flames-Logo/2013/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/728/thumbs/72887372013.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/72887372013/Liberty-Flames-Logo/2013/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/728/thumbs/72841972013.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/72841972013/Liberty-Flames-Logo/2013/Alternate-Logo"
+  },
+  "Miami OH": {
+    "script_logo": "https://content.sportslogos.net/logos/32/749/thumbs/74947942014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/74947942014/Miami-Ohio-Redhawks-Logo/2013/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/749/thumbs/74965742014.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/74965742014/Miami-Ohio-Redhawks-Logo/2013/Secondary-Logo"
+  },
+  "San Francisco": {
+    "script_logo": "https://content.sportslogos.net/logos/34/827/full/san_francisco_dons_logo_primary_20123698.png",
+    "script_view": "https://www.sportslogos.net/logos/view/82715532012/San-Francisco-Dons-Logo/2012/Primary-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/827/thumbs/82711422012.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/82711422012/San-Francisco-Dons-Logo/2012/Alternate-Logo"
+  },
+  "Dayton": {
+    "script_logo": "https://content.sportslogos.net/logos/31/655/thumbs/65597322014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/65597322014/Dayton-Flyers-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/655/thumbs/65581882016.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/65581882016/Dayton-Flyers-Logo/2016/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/655/thumbs/9063ew76egpmh5n4i4wf.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/9063ew76egpmh5n4i4wf/Dayton-Flyers-Logo/2014/Alternate-Logo"
+  },
+  "San Diego": {
+    "script_logo": "https://content.sportslogos.net/logos/34/825/thumbs/82516302005.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/82516302005/San-Diego-Toreros-Logo/2006/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/825/full/san_diego_toreros_logo_primary_2016_sportslogosnet-4264.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/82542642016/San-Diego-Toreros-Logo/2016/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/825/thumbs/82563701979.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/82563701979/San-Diego-Toreros-Logo/1979/Alternate-Logo"
+  },
+  "Loyola Chicago": {
+    "script_logo": "https://content.sportslogos.net/logos/32/735/thumbs/73596142019.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/73596142019/Loyola-Ramblers-Logo/2019/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/735/thumbs/73595781994.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/73595781994/Loyola-Ramblers-Logo/1994/Alternate-Logo"
+  },
+  "Furman": {
+    "script_logo": "https://content.sportslogos.net/logos/31/682/thumbs/68250232013.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/68250232013/Furman-Paladins-Logo/2013/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/682/thumbs/68220762013.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/68220762013/Furman-Paladins-Logo/2013/Alternate-Logo"
+  },
+  "Saint Joseph's": {
+    "script_logo": "https://content.sportslogos.net/logos/34/851/thumbs/85193742018.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/85193742018/Saint-Josephs-Hawks-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/851/thumbs/2599.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/2599/Saint-Josephs-Hawks-Logo/2002/Alternate-Logo"
+  },
+  "Tennessee St.": {
+    "script_logo": "https://content.sportslogos.net/logos/34/862/thumbs/86291492021.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/86291492021/Tennessee-State-Tigers-Logo/2021/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/862/thumbs/86227372021.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/86227372021/Tennessee-State-Tigers-Logo/2021/Secondary-Logo"
+  },
+  "Pepperdine": {
+    "script_logo": "https://content.sportslogos.net/logos/33/802/thumbs/pepperdine_waves_logo_throwback_2024sportslogosnet5049.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/80250492024/Pepperdine-Waves-Logo/2024/Throwback-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/802/thumbs/80297202012.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/80297202012/Pepperdine-Waves-Logo/2012/Alternate-Logo"
+  },
+  "Cal St. Fullerton": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/627/full/cal_state_fullerton_titans_logo_primary_2020_sportslogosnet-7502.png",
+    "alt_view": "https://www.sportslogos.net/logos/view/62775022020/Cal-State-Fullerton-Titans-Logo/2020/Primary-Logo"
+  },
+  "Kennesaw St.": {
+    "script_logo": "https://content.sportslogos.net/logos/32/4949/thumbs/494944272012.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/494944272012/Kennesaw-State-Owls-Logo/2012/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/4949/thumbs/494915922012.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/494915922012/Kennesaw-State-Owls-Logo/2012/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/4949/thumbs/494939612012.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/494939612012/Kennesaw-State-Owls-Logo/2012/Alternate-Logo"
+  },
+  "Delaware": {
+    "script_logo": "https://content.sportslogos.net/logos/31/657/thumbs/65737342018.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/65737342018/Delaware-Blue-Hens-Logo/2018/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/657/thumbs/65786902018.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/65786902018/Delaware-Blue-Hens-Logo/2018/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/657/thumbs/65740031999.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/65740031999/Delaware-Blue-Hens-Logo/1999/Alternate-Logo"
+  },
+  "Illinois Chicago": {
+    "script_logo": "https://content.sportslogos.net/logos/32/708/full/illinois-chicago_flames_logo_primary_2020_sportslogosnet-4770.png",
+    "script_view": "https://www.sportslogos.net/logos/view/70847702020/Illinois-Chicago-Flames-Logo/2020/Primary-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/708/thumbs/70871252020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/70871252020/Illinois-Chicago-Flames-Logo/2020/Alternate-Logo"
+  },
+  "Rhode Island": {
+    "script_logo": "https://content.sportslogos.net/logos/33/812/full/6112_rhode_island_rams-primary-2010.png",
+    "script_view": "https://www.sportslogos.net/logos/view/81261122010/Rhode-Island-Rams-Logo/2010/Primary-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/812/thumbs/81244992010.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/81244992010/Rhode-Island-Rams-Logo/2010/Alternate-Logo"
+  },
+  "Old Dominion": {
+    "script_logo": "https://content.sportslogos.net/logos/33/795/thumbs/79581832003.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/79581832003/Old-Dominion-Monarchs-Logo/2002/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/795/thumbs/79527062016.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/79527062016/Old-Dominion-Monarchs-Logo/2016/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/795/thumbs/79590302003.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/79590302003/Old-Dominion-Monarchs-Logo/2002/Alternate-Logo"
+  },
+  "Tennessee Martin": {
+    "script_logo": "https://content.sportslogos.net/logos/34/864/thumbs/tennessee-martin_skyhawks_logo_wordmark_2020sportslogosnet3870.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/86438702020/UT-Martin-Skyhawks-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/864/full/tennessee-martin_skyhawks_logo_primary_2021_sportslogosnet-9989.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/86499892021/UT-Martin-Skyhawks-Logo/2021/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/864/thumbs/86458352020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/86458352020/UT-Martin-Skyhawks-Logo/2020/Alternate-Logo"
+  },
+  "Fordham": {
+    "script_logo": "https://content.sportslogos.net/logos/31/680/thumbs/68077232009.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/68077232009/Fordham-Rams-Logo/2008/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/680/thumbs/68029032009.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/68029032009/Fordham-Rams-Logo/2008/Alternate-Logo"
+  },
+  "Northwestern": {
+    "script_logo": "https://content.sportslogos.net/logos/33/787/thumbs/78764421981.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/78764421981/Northwestern-Wildcats-Logo/1981/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/787/thumbs/gzxrvh7g9cxed45s22e0.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/gzxrvh7g9cxed45s22e0/Northwestern-Wildcats-Logo/1998/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/787/thumbs/78743791981.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/78743791981/Northwestern-Wildcats-Logo/1981/Alternate-Logo"
+  },
+  "North Texas": {
+    "script_logo": "https://content.sportslogos.net/logos/33/782/thumbs/78266152005.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/78266152005/North-Texas-Mean-Green-Logo/2005/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/782/full/north_texas_mean_green_logo_primary_20051512.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/78267462005/North-Texas-Mean-Green-Logo/2005/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/782/thumbs/78289662005.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/78289662005/North-Texas-Mean-Green-Logo/2005/Alternate-Logo"
+  },
+  "Richmond": {
+    "script_logo": "https://content.sportslogos.net/logos/33/814/thumbs/81471372017.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/81471372017/Richmond-Spiders-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/814/thumbs/81488612011.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/81488612011/Richmond-Spiders-Logo/2011/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/814/thumbs/81474262017.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/81474262017/Richmond-Spiders-Logo/2017/Alternate-Logo"
+  },
+  "Marshall": {
+    "script_logo": "https://content.sportslogos.net/logos/32/742/thumbs/74250332015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/74250332015/Marshall-Thundering-Herd-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/742/thumbs/74235452001.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/74235452001/Marshall-Thundering-Herd-Logo/2001/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/742/thumbs/74229902015.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/74229902015/Marshall-Thundering-Herd-Logo/2015/Alternate-Logo"
+  },
+  "Belmont": {
+    "script_logo": "https://content.sportslogos.net/logos/30/614/thumbs/61420872003.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/61420872003/Belmont-Bruins-Logo/2003/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/614/thumbs/61418522013.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/61418522013/Belmont-Bruins-Logo/2013/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/614/thumbs/61488082003.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/61488082003/Belmont-Bruins-Logo/2003/Secondary-Logo"
+  },
+  "Stephen F. Austin": {
+    "script_logo": "https://content.sportslogos.net/logos/34/856/thumbs/85635812020.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/85635812020/Stephen-F-Austin-Lumberjacks-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/856/full/7471_stephen_f_austin_lumberjacks-primary-20201.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/85674712020/Stephen-F-Austin-Lumberjacks-Logo/2020/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/856/thumbs/85637462020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/85637462020/Stephen-F-Austin-Lumberjacks-Logo/2020/Alternate-Logo"
+  },
+  "Penn": {
+    "script_logo": "https://content.sportslogos.net/logos/33/800/thumbs/80027602017.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/80027602017/Penn-Quakers-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/800/thumbs/80042572017.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/80042572017/Penn-Quakers-Logo/2017/Alternate-Logo"
+  },
+  "St. Bonaventure": {
+    "script_logo": "https://content.sportslogos.net/logos/34/848/full/st_bonaventure_bonnies_logo_primary_20162682.png",
+    "script_view": "https://www.sportslogos.net/logos/view/84823232016/St-Bonaventure-Bonnies-Logo/2016/Primary-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/848/thumbs/84840012002.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/84840012002/St-Bonaventure-Bonnies-Logo/2016/Secondary-Logo"
+  },
+  "Bethune Cookman": {
+    "script_logo": "https://content.sportslogos.net/logos/30/615/thumbs/bethune-cookman_wildcats_logo_wordmark_2017sportslogosnet2263.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/61522632017/Bethune-Cookman-Wildcats-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/615/thumbs/bethune-cookman_wildcats_logo_alternate_1996sportslogosnet9244.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/61518600/Bethune-Cookman-Wildcats-Logo/1996/Alternate-Logo"
+  },
+  "Arkansas St.": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/605/thumbs/60576162008.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/60576162008/Arkansas-State-Red-Wolves-Logo/2008/Alternate-Logo"
+  },
+  "Hawaii": {
+    "script_logo": "https://content.sportslogos.net/logos/31/696/thumbs/69630442000.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/69630442000/Hawaii-Warriors-Logo/2000/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/696/thumbs/69692002000.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/69692002000/Hawaii-Warriors-Logo/2000/Secondary-Logo"
+  },
+  "Stony Brook": {
+    "script_logo": "https://content.sportslogos.net/logos/34/858/thumbs/85813212008.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/85813212008/Stony-Brook-Seawolves-Logo/2008/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/858/thumbs/85883712008.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/85883712008/Stony-Brook-Seawolves-Logo/2008/Alternate-Logo"
+  },
+  "Kent St.": {
+    "script_logo": "https://content.sportslogos.net/logos/32/720/thumbs/72072572017.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/72072572017/Kent-State-Golden-Flashes-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/720/thumbs/72074562017.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/72074562017/Kent-State-Golden-Flashes-Logo/2017/Secondary-Logo"
+  },
+  "Pacific": {
+    "script_logo": "https://content.sportslogos.net/logos/33/799/thumbs/2571.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/2571/Pacific-Tigers-Logo/1998/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/799/thumbs/79931771985.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/79931771985/Pacific-Tigers-Logo/1985/Alternate-Logo"
+  },
+  "Rice": {
+    "script_logo": "https://content.sportslogos.net/logos/33/813/thumbs/81373872017.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/81373872017/Rice-Owls-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/813/thumbs/81368432018.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/81368432018/Rice-Owls-Logo/2018/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/813/thumbs/81392982017.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/81392982017/Rice-Owls-Logo/2017/Alternate-Logo"
+  },
+  "St. Thomas": {
+    "script_logo": "https://content.sportslogos.net/logos/34/6817/thumbs/681760612021.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/681760612021/St-Thomas-Tommies-Logo/2021/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/6817/thumbs/681729832021.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/681729832021/St-Thomas-Tommies-Logo/2021/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/6817/thumbs/681780512021.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/681780512021/St-Thomas-Tommies-Logo/2021/Alternate-Logo"
+  },
+  "Western Michigan": {
+    "script_logo": "https://content.sportslogos.net/logos/35/910/thumbs/western_michigan_broncos_logo_champion_2025sportslogosnet6658.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/91066582025/Western-Michigan-Broncos-Logo/2025/Champion-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/910/full/western_michigan_broncos_logo_alternate_2021_sportslogosnet-9901.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/91099012021/Western-Michigan-Broncos-Logo/2021/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/910/thumbs/91031252021.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/91031252021/Western-Michigan-Broncos-Logo/2021/Alternate-Logo"
+  },
+  "Valparaiso": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/6820/thumbs/682031892021.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/682031892021/Valparaiso-Beacons-Logo/2021/Alternate-Logo"
+  },
+  "Towson": {
+    "script_logo": "https://content.sportslogos.net/logos/34/875/thumbs/87513182004.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/87513182004/Towson-Tigers-Logo/2011/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/875/thumbs/87589612004.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/87589612004/Towson-Tigers-Logo/2002/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/875/thumbs/87553752011.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/87553752011/Towson-Tigers-Logo/2011/Secondary-Logo"
+  },
+  "Middle Tennessee": {
+    "script_logo": "https://content.sportslogos.net/logos/32/752/thumbs/75222652019.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/75222652019/MTSU-Blue-Raiders-Logo/2019/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/752/thumbs/75231332015.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/75231332015/MTSU-Blue-Raiders-Logo/2015/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/752/thumbs/75284721998.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/75284721998/MTSU-Blue-Raiders-Logo/1998/Alternate-Logo"
+  },
+  "Southern Illinois": {
+    "script_logo": "https://content.sportslogos.net/logos/34/841/thumbs/84150482019.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/84150482019/Southern-Illinois-Salukis-Logo/2019/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/841/full/4349_southern_illinois_salukis-alternate-2019.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/84143492019/Southern-Illinois-Salukis-Logo/2019/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/841/thumbs/84134702019.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/84134702019/Southern-Illinois-Salukis-Logo/2019/Alternate-Logo"
+  },
+  "Ohio": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/792/thumbs/4688.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/4688/Ohio-Bobcats-Logo/1996/Alternate-Logo"
+  },
+  "Temple": {
+    "script_logo": "https://content.sportslogos.net/logos/34/860/thumbs/86098432020.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/86098432020/Temple-Owls-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/860/full/temple_owls_logo_primary_2020_sportslogosnet-4595.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/86045952020/Temple-Owls-Logo/2020/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/860/thumbs/86068452020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/86068452020/Temple-Owls-Logo/2020/Alternate-Logo"
+  },
+  "Washington St.": {
+    "script_logo": "https://content.sportslogos.net/logos/35/905/thumbs/90519761995.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/90519761995/Washington-State-Cougars-Logo/1976/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/905/thumbs/90515542003.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/90515542003/Washington-State-Cougars-Logo/2003/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/905/thumbs/90560461995.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/90560461995/Washington-State-Cougars-Logo/1959/Alternate-Logo"
+  },
+  "Yale": {
+    "script_logo": "https://content.sportslogos.net/logos/35/920/thumbs/92071950.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/92071950/Yale-Bulldogs-Logo/1935/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/920/thumbs/92048181972.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/92048181972/Yale-Bulldogs-Logo/1972/Alternate-Logo"
+  },
+  "Florida Atlantic": {
+    "script_logo": "https://content.sportslogos.net/logos/31/677/thumbs/67728082014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/67728082014/Florida-Atlantic-Owls-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/677/thumbs/67728522023.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/67728522023/Florida-Atlantic-Owls-Logo/2023/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/677/thumbs/vviv38wr7tk9nq4k2liou3r1e.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/vviv38wr7tk9nq4k2liou3r1e/Florida-Atlantic-Owls-Logo/2005/Alternate-Logo"
+  },
+  "Northern Arizona": {
+    "script_logo": "https://content.sportslogos.net/logos/33/784/thumbs/78427032020.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/78427032020/Northern-Arizona-Lumberjacks-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/784/thumbs/78499582020.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/78499582020/Northern-Arizona-Lumberjacks-Logo/2020/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/784/thumbs/78432422020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/78432422020/Northern-Arizona-Lumberjacks-Logo/2020/Alternate-Logo"
+  },
+  "New Mexico St.": {
+    "script_logo": "https://content.sportslogos.net/logos/33/770/thumbs/77087472006.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/77087472006/New-Mexico-State-Aggies-Logo/2005/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/770/thumbs/77063842006.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/77063842006/New-Mexico-State-Aggies-Logo/1969/Alternate-Logo"
+  },
+  "Oral Roberts": {
+    "script_logo": "https://content.sportslogos.net/logos/33/796/thumbs/79671522017.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/79671522017/Oral-Roberts-Golden-Eagles-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/796/thumbs/79690362017.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/79690362017/Oral-Roberts-Golden-Eagles-Logo/2017/Secondary-Logo"
+  },
+  "Siena": {
+    "script_logo": "https://content.sportslogos.net/logos/34/832/thumbs/83214842023.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/83214842023/Siena-Saints-Logo/2023/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/832/thumbs/83278172023.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/83278172023/Siena-Saints-Logo/2023/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/832/thumbs/83212272023.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/83212272023/Siena-Saints-Logo/2023/Alternate-Logo"
+  },
+  "Colgate": {
+    "script_logo": "https://content.sportslogos.net/logos/30/646/thumbs/64686662020.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/64686662020/Colgate-Raiders-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/646/thumbs/64635802020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/64635802020/Colgate-Raiders-Logo/2020/Alternate-Logo"
+  },
+  "Western Carolina": {
+    "script_logo": "https://content.sportslogos.net/logos/35/2724/thumbs/western-carolina-catamounts-wordmark-logo-2022-272477512022-thumb.png",
+    "script_view": "https://www.sportslogos.net/logos/view/272477512022/Western-Carolina-Catamounts-Logo/2022/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/2724/thumbs/western-carolina-catamounts-alternate-logo-1996-1314-thumb.png",
+    "alt_view": "https://www.sportslogos.net/logos/view/272459651995/Western-Carolina-Catamounts-Logo/1996/Alternate-Logo"
+  },
+  "Louisiana Tech": {
+    "script_logo": "https://content.sportslogos.net/logos/32/731/thumbs/tpjj7gkp4fla5aghdearijh1q.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/tpjj7gkp4fla5aghdearijh1q/Louisiana-Tech-Bulldogs-Logo/2008/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/731/thumbs/73146192008.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/73146192008/Louisiana-Tech-Bulldogs-Logo/2008/Alternate-Logo"
+  },
+  "San Jose St.": {
+    "script_logo": "https://content.sportslogos.net/logos/34/828/thumbs/82864632018.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/82864632018/San-Jose-State-Spartans-Logo/2018/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/828/full/san_jose_state_spartans_logo_primary_2018_sportslogosnet-7512.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/82875122018/San-Jose-State-Spartans-Logo/2018/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/828/thumbs/82872842018.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/82872842018/San-Jose-State-Spartans-Logo/2018/Alternate-Logo"
+  },
+  "Princeton": {
+    "script_logo": "https://content.sportslogos.net/logos/33/807/thumbs/80741382004.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/80741382004/Princeton-Tigers-Logo/2004/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/807/thumbs/7wos9chjvimzz155nxeb.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/7wos9chjvimzz155nxeb/Princeton-Tigers-Logo/2004/Alternate-Logo"
+  },
+  "Drake": {
+    "script_logo": "https://content.sportslogos.net/logos/31/661/thumbs/66147102015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/66147102015/Drake-Bulldogs-Logo/2011/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/661/thumbs/66191792005.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/66191792005/Drake-Bulldogs-Logo/2005/Alternate-Logo"
+  },
+  "Queens": {
+    "script_logo": "https://content.sportslogos.net/logos/33/6859/thumbs/685952812023.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/685952812023/Queens-Royals-Logo/2023/Primary-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/6859/thumbs/685981792022.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/685981792022/Queens-Royals-Logo/2022/Secondary-Logo"
+  },
+  "Utah": {
+    "script_logo": "https://content.sportslogos.net/logos/35/892/thumbs/89297172015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/89297172015/Utah-Utes-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/892/thumbs/89247112015.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/89247112015/Utah-Utes-Logo/2012/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/892/thumbs/89296601999.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/89296601999/Utah-Utes-Logo/1988/Alternate-Logo"
+  },
+  "Georgia Tech": {
+    "script_logo": "https://content.sportslogos.net/logos/31/690/thumbs/69046562018.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/69046562018/Georgia-Tech-Yellow-Jackets-Logo/2018/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/690/thumbs/69057121999.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/69057121999/Georgia-Tech-Yellow-Jackets-Logo/1999/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/690/thumbs/69012432018.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/69012432018/Georgia-Tech-Yellow-Jackets-Logo/2018/Alternate-Logo"
+  },
+  "Eastern Michigan": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/669/thumbs/6877.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/6877/Eastern-Michigan-Eagles-Logo/2003/Alternate-Logo"
+  },
+  "FIU": {
+    "script_logo": "https://content.sportslogos.net/logos/31/678/thumbs/67859792009.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/67859792009/FIU-Panthers-Logo/2008/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/678/thumbs/67866792017.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/67866792017/FIU-Panthers-Logo/2017/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/678/thumbs/0e0hyiilum9shxn949w6al5s3.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/0e0hyiilum9shxn949w6al5s3/FIU-Panthers-Logo/2001/Alternate-Logo"
+  },
+  "American": {
+    "script_logo": "https://content.sportslogos.net/logos/30/601/thumbs/60148542006.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/60148542006/American-Eagles-Logo/2006/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/601/thumbs/60114692006.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/60114692006/American-Eagles-Logo/2006/Alternate-Logo"
+  },
+  "Idaho": {
+    "script_logo": "https://content.sportslogos.net/logos/32/704/thumbs/70483502019.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/70483502019/Idaho-Vandals-Logo/2019/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/704/thumbs/70470512019.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/70470512019/Idaho-Vandals-Logo/2019/Alternate-Logo"
+  },
+  "Columbia": {
+    "script_logo": "https://content.sportslogos.net/logos/30/649/thumbs/columbia-lions-wordmark-logo-2006-64927652006-thumb.png",
+    "script_view": "https://www.sportslogos.net/logos/view/64927652006/Columbia-Lions-Logo/2006/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/649/thumbs/columbia-lions-alternate-logo-1997-64952951997-thumb.png",
+    "alt_view": "https://www.sportslogos.net/logos/view/64952951997/Columbia-Lions-Logo/1997/Alternate-Logo"
+  },
+  "Northern Illinois": {
+    "script_logo": "https://content.sportslogos.net/logos/33/785/thumbs/78533292011.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/78533292011/Northern-Illinois-Huskies-Logo/2011/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/785/thumbs/78559292011.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/78559292011/Northern-Illinois-Huskies-Logo/2011/Alternate-Logo"
+  },
+  "Elon": {
+    "script_logo": "https://content.sportslogos.net/logos/31/671/full/8331_elon_phoenix-primary-2016.png",
+    "script_view": "https://www.sportslogos.net/logos/view/67183312016/Elon-Phoenix-Logo/2016/Primary-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/671/thumbs/67122212016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/67122212016/Elon-Phoenix-Logo/2016/Alternate-Logo"
+  },
+  "UTEP": {
+    "script_logo": "https://content.sportslogos.net/logos/35/889/thumbs/utep-miners-wordmark-logo-2013-88911272013-thumb.png",
+    "script_view": "https://www.sportslogos.net/logos/view/88911272013/UTEP-Miners-Logo/2013/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/889/thumbs/utep-miners-alternate-logo-2013-88939352013-thumb.png",
+    "alt_view": "https://www.sportslogos.net/logos/view/88939352013/UTEP-Miners-Logo/2013/Alternate-Logo"
+  },
+  "CSUN": {
+    "script_logo": "https://content.sportslogos.net/logos/30/628/thumbs/62818492019.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/62818492019/Cal-State-Northridge-Matadors-Logo/2019/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/628/thumbs/62893492019.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/62893492019/Cal-State-Northridge-Matadors-Logo/2019/Alternate-Logo"
+  },
+  "Cornell": {
+    "script_logo": "https://content.sportslogos.net/logos/30/651/full/3971_cornell_big_red-primary-2002.png",
+    "script_view": "https://www.sportslogos.net/logos/view/65139712002/Cornell-Big-Red-Logo/2018/Primary-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/651/thumbs/7499.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/7499/Cornell-Big-Red-Logo/1865/Alternate-Logo"
+  },
+  "South Dakota St.": {
+    "script_logo": "https://content.sportslogos.net/logos/34/836/thumbs/kowcjik5vdxy2tg5q212adkvh.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/kowcjik5vdxy2tg5q212adkvh/South-Dakota-State-Jackrabbits-Logo/2008/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/836/thumbs/83632862008.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/83632862008/South-Dakota-State-Jackrabbits-Logo/1996/Alternate-Logo"
+  },
+  "Massachusetts": {
+    "script_logo": "https://content.sportslogos.net/logos/32/887/thumbs/88756922021.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/88756922021/Massachusetts-Minutemen-Logo/2021/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/887/full/massachusetts_minutemen_logo_primary_2021_sportslogosnet-3524.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/88735242021/Massachusetts-Minutemen-Logo/2021/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/887/thumbs/88759612012.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/88759612012/Massachusetts-Minutemen-Logo/2012/Alternate-Logo"
+  },
+  "Chattanooga": {
+    "script_logo": "https://content.sportslogos.net/logos/30/640/thumbs/64098622008.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/64098622008/Chattanooga-Mocs-Logo/2007/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/640/thumbs/64031572008.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/64031572008/Chattanooga-Mocs-Logo/2007/Alternate-Logo"
+  },
+  "Utah Valley": {
+    "script_logo": "https://content.sportslogos.net/logos/35/2606/thumbs/260691822016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/260691822016/Utah-Valley-Wolverines-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/2606/thumbs/utah-valley-wolverines-logo-primary-dark-2024-260655622024-thumb.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/260655622024/Utah-Valley-Wolverines-Logo/2024/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/2606/thumbs/utah-valley-wolverines-alternate-logo-2016-260664042016-thumb.png",
+    "alt_view": "https://www.sportslogos.net/logos/view/260664042016/Utah-Valley-Wolverines-Logo/2016/Alternate-Logo"
+  },
+  "Utah Tech": {
+    "script_logo": "https://content.sportslogos.net/logos/35/6866/thumbs/686697242022.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/686697242022/Utah-Tech-Trailblazers-Logo/2022/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/6866/thumbs/686617712022.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/686617712022/Utah-Tech-Trailblazers-Logo/2022/Alternate-Logo"
+  },
+  "Florida Gulf Coast": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/4946/thumbs/494633462023.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/494633462023/Florida-Gulf-Coast-Eagles-Logo/2022/Secondary-Logo"
+  },
+  "Lamar": {
+    "script_logo": "https://content.sportslogos.net/logos/32/726/thumbs/72613362010.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/72613362010/Lamar-Cardinals-Logo/2010/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/726/thumbs/72650172010.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/72650172010/Lamar-Cardinals-Logo/2010/Alternate-Logo"
+  },
+  "Mercer": {
+    "script_logo": "https://content.sportslogos.net/logos/32/747/thumbs/74743242007.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/74743242007/Mercer-Bears-Logo/2007/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/747/thumbs/74793320.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/74793320/Mercer-Bears-Logo/1993/Secondary-Logo"
+  },
+  "Duquesne": {
+    "script_logo": "https://content.sportslogos.net/logos/31/664/thumbs/66465612019.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/66465612019/Duquesne-Dukes-Logo/2019/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/664/thumbs/66454152019.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/66454152019/Duquesne-Dukes-Logo/2019/Alternate-Logo"
+  },
+  "Buffalo": {
+    "script_logo": "https://content.sportslogos.net/logos/30/819/thumbs/81938322007.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/81938322007/Buffalo-Bulls-Logo/2007/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/819/thumbs/81991542016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/81991542016/Buffalo-Bulls-Logo/2016/Alternate-Logo"
+  },
+  "Hofstra": {
+    "script_logo": "https://content.sportslogos.net/logos/31/698/thumbs/hofstra-pride-wordmark-logo-2005-6830-thumb.png",
+    "script_view": "https://www.sportslogos.net/logos/view/69856532005/Hofstra-Pride-Logo/2005/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/698/thumbs/hofstra-pride-alternate-logo-2025-69892242025-thumb.png",
+    "alt_view": "https://www.sportslogos.net/logos/view/69892242025/Hofstra-Pride-Logo/2025/Alternate-Logo"
+  },
+  "Radford": {
+    "script_logo": "https://content.sportslogos.net/logos/33/811/full/3285_radford_highlanders-primary-2016.png",
+    "script_view": "https://www.sportslogos.net/logos/view/81132852016/Radford-Highlanders-Logo/2016/Primary-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/811/thumbs/81150042016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/81150042016/Radford-Highlanders-Logo/2016/Alternate-Logo"
+  },
+  "Northwestern St.": {
+    "script_logo": "https://content.sportslogos.net/logos/33/788/thumbs/78817042008.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/78817042008/Northwestern-State-Demons-Logo/2008/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/788/thumbs/78829782008.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/78829782008/Northwestern-State-Demons-Logo/2008/Alternate-Logo"
+  },
+  "Boston University": {
+    "script_logo": "https://content.sportslogos.net/logos/30/619/thumbs/61924752005.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/61924752005/Boston-University-Terriers-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/619/thumbs/61916671996.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/61916671996/Boston-University-Terriers-Logo/1996/Alternate-Logo"
+  },
+  "Bowling Green": {
+    "script_logo": "https://content.sportslogos.net/logos/30/620/thumbs/62041742011.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/62041742011/Bowling-Green-Falcons-Logo/2011/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/620/thumbs/62012602006.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/62012602006/Bowling-Green-Falcons-Logo/2014/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/620/thumbs/62028722016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/62028722016/Bowling-Green-Falcons-Logo/2016/Secondary-Logo"
+  },
+  "Youngstown St.": {
+    "script_logo": "https://content.sportslogos.net/logos/35/921/thumbs/92134061993.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/92134061993/Youngstown-State-Penguins-Logo/2004/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/921/thumbs/92110701993.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/92110701993/Youngstown-State-Penguins-Logo/2007/Alternate-Logo"
+  },
+  "Houston Christian": {
+    "script_logo": "https://content.sportslogos.net/logos/31/6867/thumbs/686745402023.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/686745402023/Houston-Christian-Huskies-Logo/2023/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/6867/thumbs/686723902023.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/686723902023/Houston-Christian-Huskies-Logo/2023/Alternate-Logo"
+  },
+  "Portland": {
+    "script_logo": "https://content.sportslogos.net/logos/33/804/thumbs/80446022014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/80446022014/Portland-Pilots-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/804/thumbs/80447152014.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/80447152014/Portland-Pilots-Logo/2014/Alternate-Logo"
+  },
+  "Samford": {
+    "script_logo": "https://content.sportslogos.net/logos/34/824/thumbs/2608.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/2608/Samford-Bulldogs-Logo/2000/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/824/thumbs/82461032016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/82461032016/Samford-Bulldogs-Logo/2016/Alternate-Logo"
+  },
+  "Evansville": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/672/thumbs/67290062019.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/67290062019/Evansville-Purple-Aces-Logo/2019/Alternate-Logo"
+  },
+  "Montana": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/759/thumbs/75950852010.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/75950852010/Montana-Grizzlies-Logo/2010/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/759/thumbs/75912991996.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/75912991996/Montana-Grizzlies-Logo/1996/Alternate-Logo"
+  },
+  "Jacksonville": {
+    "script_logo": "https://content.sportslogos.net/logos/32/715/thumbs/71566492018.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/71566492018/Jacksonville-Dolphins-Logo/2018/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/715/thumbs/nfcn2fd9e2dz57k3a8jf.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/nfcn2fd9e2dz57k3a8jf/Jacksonville-Dolphins-Logo/1984/Alternate-Logo"
+  },
+  "Campbell": {
+    "script_logo": "https://content.sportslogos.net/logos/30/631/thumbs/63144332023.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/63144332023/Campbell-Fighting-Camels-Logo/2023/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/631/thumbs/63156902023.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/63156902023/Campbell-Fighting-Camels-Logo/2023/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/631/thumbs/63125442023.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/63125442023/Campbell-Fighting-Camels-Logo/2023/Alternate-Logo"
+  },
+  "Toledo": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/874/thumbs/87411692015.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/87411692015/Toledo-Rockets-Logo/2015/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/874/thumbs/jqiur0thoyetjs9h0h2zqytk4.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/jqiur0thoyetjs9h0h2zqytk4/Toledo-Rockets-Logo/1997/Alternate-Logo"
+  },
+  "Presbyterian": {
+    "script_logo": "https://content.sportslogos.net/logos/33/5053/thumbs/505349242013.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/505349242013/Presbyterian-Blue-Hose-Logo/2013/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/5053/thumbs/505353052010.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/505353052010/Presbyterian-Blue-Hose-Logo/2010/Secondary-Logo"
+  },
+  "Tulane": {
+    "script_logo": "https://content.sportslogos.net/logos/34/877/thumbs/87796432014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/87796432014/Tulane-Green-Wave-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/877/thumbs/87798392017.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/87798392017/Tulane-Green-Wave-Logo/2017/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/877/thumbs/87743502017.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/87743502017/Tulane-Green-Wave-Logo/2017/Alternate-Logo"
+  },
+  "Cal Poly": {
+    "script_logo": "https://content.sportslogos.net/logos/30/626/thumbs/62647012021.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/62647012021/Cal-Poly-Mustangs-Logo/2021/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/626/thumbs/62691762016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/62691762016/Cal-Poly-Mustangs-Logo/2016/Secondary-Logo"
+  },
+  "Loyola Marymount": {
+    "script_logo": "https://content.sportslogos.net/logos/32/737/full/2273_loyola_marymount_lions-primary-2019.png",
+    "script_view": "https://www.sportslogos.net/logos/view/73722732019/Loyola-Marymount-Lions-Logo/2019/Primary-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/737/thumbs/73792692019.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/73792692019/Loyola-Marymount-Lions-Logo/2019/Alternate-Logo"
+  },
+  "Northern Iowa": {
+    "script_logo": "https://content.sportslogos.net/logos/33/786/thumbs/78641902021.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/78641902021/Northern-Iowa-Panthers-Logo/2021/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/786/thumbs/78633272021.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/78633272021/Northern-Iowa-Panthers-Logo/2021/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/786/thumbs/78622502002.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/78622502002/Northern-Iowa-Panthers-Logo/2013/Alternate-Logo"
+  },
+  "Denver": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/659/full/denver_pioneers_logo_primary_2022_sportslogosnet-9520.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/65995202022/Denver-Pioneers-Logo/2022/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/659/thumbs/65924592018.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/65924592018/Denver-Pioneers-Logo/2018/Alternate-Logo"
+  },
+  "Eastern Washington": {
+    "script_logo": "https://content.sportslogos.net/logos/31/670/thumbs/eastern_washington_eagles_logo_wordmark_2023sportslogosnet4862.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/67048622023/Eastern-Washington-Eagles-Logo/2023/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/670/thumbs/eastern_washington_eagles_logo_primary_2023sportslogosnet6534.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/67065342023/Eastern-Washington-Eagles-Logo/2023/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/670/thumbs/eastern_washington_eagles_logo_secondary_2000sportslogosnet3674.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/67036742000/Eastern-Washington-Eagles-Logo/2015/Secondary-Logo"
+  },
+  "UAB": {
+    "script_logo": "https://content.sportslogos.net/logos/35/879/thumbs/87933732015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/87933732015/UAB-Blazers-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/879/thumbs/uab_blazers_logo_alternate_2025sportslogosnet7518.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/87975182025/UAB-Blazers-Logo/2025/Alternate-Logo"
+  },
+  "Jacksonville St.": {
+    "script_logo": "https://content.sportslogos.net/logos/32/716/thumbs/71667292002.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/71667292002/Jacksonville-State-Gamecocks-Logo/2002/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/716/thumbs/adveyeatx662ewcgdoxi8jgav.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/adveyeatx662ewcgdoxi8jgav/Jacksonville-State-Gamecocks-Logo/2002/Secondary-Logo"
+  },
+  "UC San Diego": {
+    "script_logo": "https://content.sportslogos.net/logos/35/6819/thumbs/681996962018.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/681996962018/UC-San-Diego-Tritons-Logo/2018/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/6819/thumbs/681918892002.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/681918892002/UC-San-Diego-Tritons-Logo/2002/Alternate-Logo"
+  },
+  "North Florida": {
+    "script_logo": "https://content.sportslogos.net/logos/35/4947/thumbs/unf_ospreys_logo_wordmark_2014sportslogosnet2882.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/494718662014/UNF-Ospreys-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/4947/thumbs/unf_ospreys_logo_primary_2024sportslogosnet7756.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/494777562024/UNF-Ospreys-Logo/2024/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/4947/thumbs/unf_ospreys_logo_alternate_2014sportslogosnet3043.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/494716002014/UNF-Ospreys-Logo/2014/Alternate-Logo"
+  },
+  "Northern Colorado": {
+    "script_logo": "https://content.sportslogos.net/logos/33/4954/thumbs/495414882015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/495414882015/Northern-Colorado-Bears-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/4954/thumbs/495430052015.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/495430052015/Northern-Colorado-Bears-Logo/2015/Alternate-Logo"
+  },
+  "Fresno St.": {
+    "script_logo": "https://content.sportslogos.net/logos/31/681/thumbs/68125592020.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/68125592020/Fresno-State-Bulldogs-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/681/thumbs/68137202015.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/68137202015/Fresno-State-Bulldogs-Logo/2015/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/681/thumbs/68158992020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/68158992020/Fresno-State-Bulldogs-Logo/2020/Alternate-Logo"
+  },
+  "Lindenwood": {
+    "script_logo": "https://content.sportslogos.net/logos/32/6858/thumbs/685833712018.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/685833712018/Lindenwood-Lions-Logo/2018/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/6858/full/lindenwood_lions_logo_primary_2021_sportslogosnet-8271.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/685882712021/Lindenwood-Lions-Logo/2021/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/6858/thumbs/685840122018.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/685840122018/Lindenwood-Lions-Logo/2018/Alternate-Logo"
+  },
+  "Stetson": {
+    "script_logo": "https://content.sportslogos.net/logos/34/857/thumbs/85714242018.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/85714242018/Stetson-Hatters-Logo/2018/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/857/full/stetson_hatters_logo_primary_20188808.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/85710302018/Stetson-Hatters-Logo/2018/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/857/thumbs/85737552018.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/85737552018/Stetson-Hatters-Logo/2018/Secondary-Logo"
+  },
+  "Northeastern": {
+    "script_logo": "https://content.sportslogos.net/logos/33/783/thumbs/ber3r717761hou8rcox1.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/ber3r717761hou8rcox1/Northeastern-Huskies-Logo/2001/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/783/thumbs/78355162007.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/78355162007/Northeastern-Huskies-Logo/2007/Alternate-Logo"
+  },
+  "Georgia St.": {
+    "script_logo": "https://content.sportslogos.net/logos/31/689/thumbs/68917232014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/68917232014/Georgia-State-Panthers-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/689/thumbs/68934042014.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/68934042014/Georgia-State-Panthers-Logo/2015/Alternate-Logo"
+  },
+  "La Salle": {
+    "script_logo": "https://content.sportslogos.net/logos/32/724/thumbs/72486452004.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/72486452004/La-Salle-Explorers-Logo/2004/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/724/thumbs/72423522016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/72423522016/La-Salle-Explorers-Logo/2016/Alternate-Logo"
+  },
+  "Coastal Carolina": {
+    "script_logo": "https://content.sportslogos.net/logos/30/645/thumbs/64530002016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/64530002016/Coastal-Carolina-Chanticleers-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/645/thumbs/64580542016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/64580542016/Coastal-Carolina-Chanticleers-Logo/2016/Alternate-Logo"
+  },
+  "Merrimack": {
+    "script_logo": "https://content.sportslogos.net/logos/32/5022/thumbs/merrimack_warriors_logo_wordmark_2006sportslogosnet3120.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/502282362005/Merrimack-Warriors-Logo/2006/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/5022/thumbs/merrimack_warriors_logo_primary_2003sportslogosnet6844.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/502268442003/Merrimack-Warriors-Logo/2003/Alternate-Logo"
+  },
+  "Sacramento St.": {
+    "script_logo": "https://content.sportslogos.net/logos/30/629/thumbs/okyaz26kurakymvf0hh42hijj.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/okyaz26kurakymvf0hh42hijj/Sacramento-State-Hornets-Logo/2006/Primary-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/629/thumbs/2aafah2yvjnkkdnxzna5npne2.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/2aafah2yvjnkkdnxzna5npne2/Sacramento-State-Hornets-Logo/2006/Alternate-Logo"
+  },
+  "Bellarmine": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/6811/thumbs/681115442020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/681115442020/Bellarmine-Knights-Logo/2020/Alternate-Logo"
+  },
+  "Nebraska Omaha": {
+    "script_logo": "https://content.sportslogos.net/logos/33/5049/thumbs/504913872011.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/504913872011/Nebraska-Omaha-Mavericks-Logo/2011/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/5049/thumbs/504911252011.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/504911252011/Nebraska-Omaha-Mavericks-Logo/2011/Alternate-Logo"
+  },
+  "Louisiana": {
+    "script_logo": "https://content.sportslogos.net/logos/32/732/thumbs/73210002013.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/73210002013/Louisiana-Ragin-Cajuns-Logo/2013/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/732/full/louisiana_ragin_cajuns_logo_primary_2018_sportslogosnet-3968.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/73239682018/Louisiana-Ragin-Cajuns-Logo/2018/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/732/thumbs/73211772015.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/73211772015/Louisiana-Ragin-Cajuns-Logo/2015/Alternate-Logo"
+  },
+  "South Dakota": {
+    "script_logo": "https://content.sportslogos.net/logos/34/5037/thumbs/503799382012.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/503799382012/South-Dakota-Coyotes-Logo/2012/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/5037/thumbs/503736802012.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/503736802012/South-Dakota-Coyotes-Logo/2011/Alternate-Logo"
+  },
+  "SIUE": {
+    "script_logo": "https://content.sportslogos.net/logos/34/5051/thumbs/505125622019.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/505125622019/SIU-Edwardsville-Cougars-Logo/2019/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/5051/thumbs/505151782023.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/505151782023/SIU-Edwardsville-Cougars-Logo/2023/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/5051/thumbs/505167442022.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/505167442022/SIU-Edwardsville-Cougars-Logo/2022/Alternate-Logo"
+  },
+  "UMass Lowell": {
+    "script_logo": "https://content.sportslogos.net/logos/35/5023/thumbs/502388372016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/502388372016/UMass-Lowell-River-Hawks-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/5023/thumbs/502327182016.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/502327182016/UMass-Lowell-River-Hawks-Logo/2016/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/5023/thumbs/502316022016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/502316022016/UMass-Lowell-River-Hawks-Logo/2016/Secondary-Logo"
+  },
+  "Austin Peay": {
+    "script_logo": "https://content.sportslogos.net/logos/30/611/thumbs/61112672014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/61112672014/Austin-Peay-Governors-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/611/thumbs/61126552015.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/61126552015/Austin-Peay-Governors-Logo/2015/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/611/thumbs/61133502014.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/61133502014/Austin-Peay-Governors-Logo/2014/Alternate-Logo"
+  },
+  "UC Riverside": {
+    "script_logo": "https://content.sportslogos.net/logos/30/881/thumbs/88141192020.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/88141192020/UC-Riverside-Highlanders-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/881/thumbs/88159102020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/88159102020/UC-Riverside-Highlanders-Logo/2020/Alternate-Logo"
+  },
+  "Long Beach St.": {
+    "script_logo": "https://content.sportslogos.net/logos/32/730/thumbs/73018682014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/73018682014/Long-Beach-State-49ers-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/730/thumbs/73086192020.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/73086192020/Long-Beach-State-49ers-Logo/2020/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/730/thumbs/73098812018.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/73098812018/Long-Beach-State-49ers-Logo/2018/Alternate-Logo"
+  },
+  "Abilene Christian": {
+    "script_logo": "https://content.sportslogos.net/logos/30/5071/thumbs/507142062013.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/507142062013/Abilene-Christian-Wildcats-Logo/2013/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/5071/thumbs/507154252013.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/507154252013/Abilene-Christian-Wildcats-Logo/2013/Alternate-Logo"
+  },
+  "Howard": {
+    "script_logo": "https://content.sportslogos.net/logos/31/701/thumbs/70131902015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/70131902015/Howard-Bison-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/701/thumbs/70176592015.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/70176592015/Howard-Bison-Logo/2015/Alternate-Logo"
+  },
+  "Wofford": {
+    "script_logo": "https://content.sportslogos.net/logos/35/916/thumbs/91653061987.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/91653061987/Wofford-Terriers-Logo/1987/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/916/thumbs/91673662015.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/91673662015/Wofford-Terriers-Logo/2015/Alternate-Logo"
+  },
+  "Eastern Kentucky": {
+    "script_logo": "https://content.sportslogos.net/logos/31/668/thumbs/66813462017.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/66813462017/Eastern-Kentucky-Colonels-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/668/thumbs/66887272017.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/66887272017/Eastern-Kentucky-Colonels-Logo/2017/Alternate-Logo"
+  },
+  "Fairleigh Dickinson": {
+    "script_logo": "https://content.sportslogos.net/logos/31/674/thumbs/67419532023.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/67419532023/Fairleigh-Dickinson-Knights-Logo/2023/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/674/thumbs/67469082023.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/67469082023/Fairleigh-Dickinson-Knights-Logo/2023/Alternate-Logo"
+  },
+  "Prairie View A&M": {
+    "script_logo": "https://content.sportslogos.net/logos/33/806/thumbs/80638982011.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/80638982011/Prairie-View-AM-Panthers-Logo/2011/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/806/thumbs/80692432011.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/80692432011/Prairie-View-AM-Panthers-Logo/2011/Alternate-Logo"
+  },
+  "North Dakota St.": {
+    "script_logo": "https://content.sportslogos.net/logos/33/781/thumbs/78122242012.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/78122242012/North-Dakota-State-Bison-Logo/2012/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/781/thumbs/2550.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/2550/North-Dakota-State-Bison-Logo/1999/Alternate-Logo"
+  },
+  "Longwood": {
+    "script_logo": "https://content.sportslogos.net/logos/32/2609/thumbs/260998102014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/260998102014/Longwood-Lancers-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/2609/thumbs/260960052014.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/260960052014/Longwood-Lancers-Logo/2014/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/2609/thumbs/260920022014.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/260920022014/Longwood-Lancers-Logo/2014/Secondary-Logo"
+  },
+  "Indiana St.": {
+    "script_logo": "https://content.sportslogos.net/logos/32/710/thumbs/71034592020.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/71034592020/Indiana-State-Sycamores-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/710/thumbs/71088712013.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/71088712013/Indiana-State-Sycamores-Logo/2013/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/710/thumbs/71089821999.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/71089821999/Indiana-State-Sycamores-Logo/1999/Cap-Logo"
+  },
+  "Grambling St.": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/692/thumbs/69274691994.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/69274691994/Grambling-State-Tigers-Logo/1994/Alternate-Logo"
+  },
+  "Vermont": {
+    "script_logo": "https://content.sportslogos.net/logos/35/896/thumbs/vermont-catamounts-wordmark-logo-2004-9952-thumb.png",
+    "script_view": "https://www.sportslogos.net/logos/view/ev1n4wol2f22adqaco1oxhjee/Vermont-Catamounts-Logo/2004/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/896/thumbs/89642151998.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/89642151998/Vermont-Catamounts-Logo/2004/Alternate-Logo"
+  },
+  "Little Rock": {
+    "script_logo": "https://content.sportslogos.net/logos/32/5844/thumbs/584458622015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/584458622015/Little-Rock-Trojans-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/5844/thumbs/584417622016.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/584417622016/Little-Rock-Trojans-Logo/2016/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/607/thumbs/60746341997.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/60746341997/Arkansas-Little-Rock-Trojans-Logo/2005/Alternate-Logo"
+  },
+  "Drexel": {
+    "script_logo": "https://content.sportslogos.net/logos/31/662/thumbs/66278302012.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/66278302012/Drexel-Dragons-Logo/2012/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/662/thumbs/66284362012.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/66284362012/Drexel-Dragons-Logo/2012/Alternate-Logo"
+  },
+  "Harvard": {
+    "script_logo": "https://content.sportslogos.net/logos/31/695/thumbs/69539252020.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/69539252020/Harvard-Crimson-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/695/thumbs/69577691965.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/69577691965/Harvard-Crimson-Logo/1965/Secondary-Logo"
+  },
+  "Iona": {
+    "script_logo": "https://content.sportslogos.net/logos/32/711/thumbs/71182162016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/71182162016/Iona-Gaels-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/711/thumbs/71146012013.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/71146012013/Iona-Gaels-Logo/2013/Alternate-Logo"
+  },
+  "Kansas City": {
+    "script_logo": "https://content.sportslogos.net/logos/32/6704/thumbs/670418812019.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/670418812019/Kansas-City-Roos-Logo/2019/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/886/thumbs/88643632016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/88643632016/UMKC-Kangaroos-Logo/2016/Alternate-Logo"
+  },
+  "Lehigh": {
+    "script_logo": "https://content.sportslogos.net/logos/32/727/thumbs/72768022004.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/72768022004/Lehigh-Mountain-Hawks-Logo/2003/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/727/thumbs/72777122004.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/72777122004/Lehigh-Mountain-Hawks-Logo/2008/Alternate-Logo"
+  },
+  "Troy": {
+    "script_logo": "https://content.sportslogos.net/logos/34/876/thumbs/troy_trojans_logo_wordmark_2019sportslogosnet4146.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/87641462019/Troy-Trojans-Logo/2019/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/876/thumbs/87617922016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/87617922016/Troy-Trojans-Logo/2016/Alternate-Logo"
+  },
+  "Dartmouth": {
+    "script_logo": "https://content.sportslogos.net/logos/31/653/thumbs/65372342019.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/65372342019/Dartmouth-Big-Green-Logo/2019/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/653/thumbs/h2p0pfe1mv2llte5swnz.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/h2p0pfe1mv2llte5swnz/Dartmouth-Big-Green-Logo/1769/Alternate-Logo"
+  },
+  "VMI": {
+    "script_logo": "https://content.sportslogos.net/logos/35/900/thumbs/vmi-keydets-wordmark-logo-2016-90094232016-thumb.png",
+    "script_view": "https://www.sportslogos.net/logos/view/90094232016/VMI-Keydets-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/900/thumbs/vmi-keydets-mascot-logo-2025-90019212025-thumb.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/90019212025/VMI-Keydets-Logo/2025/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/900/thumbs/vmi-keydets-secondary-logo-2016-90061162016-thumb.png",
+    "alt_view": "https://www.sportslogos.net/logos/view/90061162016/VMI-Keydets-Logo/2016/Secondary-Logo"
+  },
+  "Southern Miss": {
+    "script_logo": "https://content.sportslogos.net/logos/34/843/thumbs/84364872003.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/84364872003/Southern-Miss-Golden-Eagles-Logo/2003/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/843/thumbs/84334702003.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/84334702003/Southern-Miss-Golden-Eagles-Logo/2003/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/843/thumbs/84360242015.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/84360242015/Southern-Miss-Golden-Eagles-Logo/2015/Alternate-Logo"
+  },
+  "Wagner": {
+    "script_logo": "https://content.sportslogos.net/logos/35/902/thumbs/90261052008.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/90261052008/Wagner-Seahawks-Logo/2008/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/902/thumbs/90271562008.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/90271562008/Wagner-Seahawks-Logo/2008/Alternate-Logo"
+  },
+  "Missouri St.": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/4974/thumbs/497417312006.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/497417312006/Missouri-State-Bears-Logo/2005/Alternate-Logo"
+  },
+  "Southern": {
+    "script_logo": "https://content.sportslogos.net/logos/34/845/thumbs/84510682001.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/84510682001/Southern-Jaguars-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/845/thumbs/84517432014.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/84517432014/Southern-Jaguars-Logo/2014/Alternate-Logo"
+  },
+  "Southeastern Louisiana": {
+    "script_logo": "https://content.sportslogos.net/logos/34/839/thumbs/83955252021.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/83955252021/Southeastern-Louisiana-Lions-Logo/2021/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/839/thumbs/83917592021.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/83917592021/Southeastern-Louisiana-Lions-Logo/2021/Alternate-Logo"
+  },
+  "Morehead St.": {
+    "script_logo": "https://content.sportslogos.net/logos/32/761/thumbs/76159841994.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/76159841994/Morehead-State-Eagles-Logo/1994/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/761/thumbs/76187092019.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/76187092019/Morehead-State-Eagles-Logo/2019/Alternate-Logo"
+  },
+  "Lipscomb": {
+    "script_logo": "https://content.sportslogos.net/logos/32/729/thumbs/lipscomb_bisons_logo_wordmark_2011sportslogosnet9340.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/72936372012/Lipscomb-Bisons-Logo/2011/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/729/thumbs/lipscomb_bisons_logo_alternate_2011sportslogosnet9618.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/72993642012/Lipscomb-Bisons-Logo/2011/Alternate-Logo"
+  },
+  "Winthrop": {
+    "script_logo": "https://content.sportslogos.net/logos/35/913/thumbs/91378052020.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/91378052020/Winthrop-Eagles-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/913/thumbs/91377792020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/91377792020/Winthrop-Eagles-Logo/2020/Alternate-Logo"
+  },
+  "Oakland": {
+    "script_logo": "https://content.sportslogos.net/logos/33/790/thumbs/79031802013.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/79031802013/Oakland-Golden-Grizzlies-Logo/2013/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/790/full/oakland_golden_grizzlies_logo_primary_2021_sportslogosnet-1405.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/79014052021/Oakland-Golden-Grizzlies-Logo/2021/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/790/thumbs/79061851998.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/79061851998/Oakland-Golden-Grizzlies-Logo/1998/Alternate-Logo"
+  },
+  "North Alabama": {
+    "script_logo": "https://content.sportslogos.net/logos/33/4754/thumbs/475429802022.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/475429802022/North-Alabama-Lions-Logo/2022/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/4754/thumbs/475414702018.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/475414702018/North-Alabama-Lions-Logo/2018/Alternate-Logo"
+  },
+  "Southern Utah": {
+    "script_logo": "https://content.sportslogos.net/logos/34/844/thumbs/southern-utah-thunderbirds-wordmark-logo-2024-84433392024-thumb.png",
+    "script_view": "https://www.sportslogos.net/logos/view/84433392024/Southern-Utah-Thunderbirds-Logo/2024/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/844/thumbs/southern-utah-thunderbirds-alternate-logo-2021-84435222021-thumb.png",
+    "alt_view": "https://www.sportslogos.net/logos/view/84435222021/Southern-Utah-Thunderbirds-Logo/2021/Alternate-Logo"
+  },
+  "East Carolina": {
+    "script_logo": "https://content.sportslogos.net/logos/31/665/thumbs/66597482014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/66597482014/East-Carolina-Pirates-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/665/thumbs/66579612021.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/66579612021/East-Carolina-Pirates-Logo/2021/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/665/thumbs/he0whml1vokjexbfqt0g5vzqf.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/he0whml1vokjexbfqt0g5vzqf/East-Carolina-Pirates-Logo/2009/Alternate-Logo"
+  },
+  "South Alabama": {
+    "script_logo": "https://content.sportslogos.net/logos/34/833/thumbs/south-alabama-jaguars-wordmark-logo-2008-2876-thumb.png",
+    "script_view": "https://www.sportslogos.net/logos/view/83390702008/South-Alabama-Jaguars-Logo/2008/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/833/thumbs/south-alabama-jaguars-mascot-logo-2008-83367472008-thumb.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/83367472008/South-Alabama-Jaguars-Logo/2008/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/833/thumbs/south-alabama-jaguars-alternate-logo-2016-83393982016-thumb.png",
+    "alt_view": "https://www.sportslogos.net/logos/view/83393982016/South-Alabama-Jaguars-Logo/2016/Alternate-Logo"
+  },
+  "Ball St.": {
+    "script_logo": "https://content.sportslogos.net/logos/30/612/thumbs/61238872012.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/61238872012/Ball-State-Cardinals-Logo/2012/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/612/thumbs/61224202015.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/61224202015/Ball-State-Cardinals-Logo/2015/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/612/thumbs/61248341965.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/61248341965/Ball-State-Cardinals-Logo/1965/Alternate-Logo"
+  },
+  "Alabama A&M": {
+    "script_logo": "https://content.sportslogos.net/logos/30/598/thumbs/alabama-a&m-bulldogs-logo-primary-2023-59889022023-thumb.png",
+    "script_view": "https://www.sportslogos.net/logos/view/59889022023/Alabama-AM-Bulldogs-Logo/2023/Primary-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/598/thumbs/alabama-a&m-bulldogs-alternate-logo-2023-59897002023-thumb.png",
+    "alt_view": "https://www.sportslogos.net/logos/view/59897002023/Alabama-AM-Bulldogs-Logo/2023/Alternate-Logo"
+  },
+  "Fairfield": {
+    "script_logo": "https://content.sportslogos.net/logos/31/673/thumbs/67327832002.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/67327832002/Fairfield-Stags-Logo/2002/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/673/thumbs/67319432002.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/67319432002/Fairfield-Stags-Logo/2002/Alternate-Logo"
+  },
+  "Lafayette": {
+    "script_logo": "https://content.sportslogos.net/logos/32/725/thumbs/72562262000.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/72562262000/Lafayette-Leopards-Logo/2004/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/725/thumbs/72597202010.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/72597202010/Lafayette-Leopards-Logo/2013/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/725/thumbs/72515082010.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/72515082010/Lafayette-Leopards-Logo/1984/Alternate-Logo"
+  },
+  "Northern Kentucky": {
+    "script_logo": "https://content.sportslogos.net/logos/33/5047/thumbs/504782822016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/504782822016/Northern-Kentucky-Norse-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/5047/thumbs/504718532020.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/504718532020/Northern-Kentucky-Norse-Logo/2020/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/5047/thumbs/504798782014.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/504798782014/Northern-Kentucky-Norse-Logo/2014/Alternate-Logo"
+  },
+  "Central Michigan": {
+    "script_logo": "https://content.sportslogos.net/logos/30/636/thumbs/63614021997.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/63614021997/Central-Michigan-Chippewas-Logo/1996/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "",
+    "alt_view": ""
+  },
+  "North Dakota": {
+    "script_logo": "https://content.sportslogos.net/logos/33/2607/thumbs/260791472016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/260791472016/North-Dakota-Fighting-Hawks-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/2607/thumbs/260741152016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/260741152016/North-Dakota-Fighting-Hawks-Logo/2016/Alternate-Logo"
+  },
+  "Bryant": {
+    "script_logo": "https://content.sportslogos.net/logos/30/5021/thumbs/502131622005.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/502131622005/Bryant-Bulldogs-Logo/2004/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/5021/thumbs/502118232004.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/502118232004/Bryant-Bulldogs-Logo/2004/Secondary-Logo"
+  },
+  "The Citadel": {
+    "script_logo": "https://content.sportslogos.net/logos/34/873/thumbs/87332172021.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/87332172021/The-Citadel-Bulldogs-Logo/2021/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/873/thumbs/87348792021.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/87348792021/The-Citadel-Bulldogs-Logo/2021/Alternate-Logo"
+  },
+  "Stonehill": {
+    "script_logo": "https://content.sportslogos.net/logos/34/6861/thumbs/686174512017.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/686174512017/Stonehill-Skyhawks-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/6861/thumbs/686185882012.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/686185882012/Stonehill-Skyhawks-Logo/2012/Secondary-Logo"
+  },
+  "Monmouth": {
+    "script_logo": "https://content.sportslogos.net/logos/32/758/thumbs/75866992014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/75866992014/Monmouth-Hawks-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/758/thumbs/75816202014.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/75816202014/Monmouth-Hawks-Logo/2014/Secondary-Logo"
+  },
+  "Mercyhurst": {
+    "script_logo": "https://content.sportslogos.net/logos/32/5328/thumbs/532881002009.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/532881002009/Mercyhurst-Lakers-Logo/2012/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/5328/thumbs/532867622009.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/532867622009/Mercyhurst-Lakers-Logo/2017/Alternate-Logo"
+  },
+  "Bradley": {
+    "script_logo": "https://content.sportslogos.net/logos/30/621/thumbs/bradley_braves_logo_wordmark_2012sportslogosnet5735.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/62172312012/Bradley-Braves-Logo/2012/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/621/thumbs/bradley_braves_logo_mascot_2012sportslogosnet3415.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/62134152012/Bradley-Braves-Logo/2012/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/621/thumbs/bradley_braves_logo_secondary_2012sportslogosnet7740.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/62199132012/Bradley-Braves-Logo/2012/Secondary-Logo"
+  },
+  "LIU": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/6705/thumbs/670543872019.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/670543872019/LIU-Sharks-Logo/2019/Alternate-Logo"
+  },
+  "Louisiana Monroe": {
+    "script_logo": "https://content.sportslogos.net/logos/32/733/thumbs/73349872018.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/73349872018/Louisiana-Monroe-Warhawks-Logo/2018/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/733/full/louisiana-monroe_warhawks_logo_primary_20187644.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/73317772017/Louisiana-Monroe-Warhawks-Logo/2018/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/733/thumbs/hfhqh4t6fqh0flcfxfm4.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/hfhqh4t6fqh0flcfxfm4/Louisiana-Monroe-Warhawks-Logo/1999/Alternate-Logo"
+  },
+  "Air Force": {
+    "script_logo": "https://content.sportslogos.net/logos/30/595/thumbs/59594072018.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/59594072018/Air-Force-Falcons-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/595/thumbs/59572012021.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/59572012021/Air-Force-Falcons-Logo/2021/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/595/thumbs/59513552020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/59513552020/Air-Force-Falcons-Logo/2020/Secondary-Logo"
+  },
+  "Cal Baptist": {
+    "script_logo": "https://content.sportslogos.net/logos/30/6812/thumbs/681270132017.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/681270132017/California-Baptist-Lancers-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/6812/thumbs/681236922017.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/681236922017/California-Baptist-Lancers-Logo/2017/Alternate-Logo"
+  },
+  "Idaho St.": {
+    "script_logo": "https://content.sportslogos.net/logos/32/705/thumbs/70526662018.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/70526662018/Idaho-State-Bengals-Logo/2018/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/705/thumbs/70542002019.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/70542002019/Idaho-State-Bengals-Logo/2019/Alternate-Logo"
+  },
+  "Cleveland St.": {
+    "script_logo": "https://content.sportslogos.net/logos/30/644/thumbs/64449562007.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/64449562007/Cleveland-State-Vikings-Logo/2007/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/644/thumbs/64443492007.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/64443492007/Cleveland-State-Vikings-Logo/2007/Secondary-Logo"
+  },
+  "North Carolina A&T": {
+    "script_logo": "https://content.sportslogos.net/logos/33/776/thumbs/77667262006.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/77667262006/North-Carolina-AT-Aggies-Logo/2006/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/776/thumbs/77612492006.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/77612492006/North-Carolina-AT-Aggies-Logo/2006/Alternate-Logo"
+  },
+  "Bucknell": {
+    "script_logo": "https://content.sportslogos.net/logos/30/624/thumbs/62499132011.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/62499132011/Bucknell-Bison-Logo/2011/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/624/thumbs/62452202011.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/62452202011/Bucknell-Bison-Logo/2011/Alternate-Logo"
+  },
+  "Purdue Fort Wayne": {
+    "script_logo": "https://content.sportslogos.net/logos/33/6619/thumbs/661947482018.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/661947482018/Purdue-Fort-Wayne-Mastodons-Logo/2018/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "",
+    "alt_view": ""
+  },
+  "Le Moyne": {
+    "script_logo": "https://content.sportslogos.net/logos/32/6865/thumbs/686514152008.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/686514152008/Le-Moyne-Dolphins-Logo/2008/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/6865/thumbs/686552642008.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/686552642008/Le-Moyne-Dolphins-Logo/2008/Alternate-Logo"
+  },
+  "Southern Indiana": {
+    "script_logo": "https://content.sportslogos.net/logos/34/6860/thumbs/686095992014.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/686095992014/Southern-Indiana-Screaming-Eagles-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/6860/thumbs/686031302014.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/686031302014/Southern-Indiana-Screaming-Eagles-Logo/2014/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/6860/thumbs/686025072014.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/686025072014/Southern-Indiana-Screaming-Eagles-Logo/2014/Secondary-Logo"
+  },
+  "Georgia Southern": {
+    "script_logo": "https://content.sportslogos.net/logos/31/688/thumbs/68898442016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/68898442016/Georgia-Southern-Eagles-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/688/thumbs/68861792016.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/68861792016/Georgia-Southern-Eagles-Logo/2016/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/688/thumbs/68818662016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/68818662016/Georgia-Southern-Eagles-Logo/2016/Secondary-Logo"
+  },
+  "Incarnate Word": {
+    "script_logo": "https://content.sportslogos.net/logos/32/5075/full/7473_incarnate_word__cardinals-secondary-2011.png",
+    "script_view": "https://www.sportslogos.net/logos/view/507574732011/Incarnate-Word-Cardinals-Logo/2011/Primary-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/5075/thumbs/507564642011.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/507564642011/Incarnate-Word-Cardinals-Logo/2011/Alternate-Logo"
+  },
+  "Weber St.": {
+    "script_logo": "https://content.sportslogos.net/logos/35/906/thumbs/weber-state-wildcats-wordmark-logo-2023-90619402023-thumb.png",
+    "script_view": "https://www.sportslogos.net/logos/view/90619402023/Weber-State-Wildcats-Logo/2023/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/906/thumbs/90631371996.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/90631371996/Weber-State-Wildcats-Logo/1995/Alternate-Logo"
+  },
+  "Jackson St.": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/714/thumbs/71446432011.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/71446432011/Jackson-State-Tigers-Logo/2006/Alternate-Logo"
+  },
+  "Quinnipiac": {
+    "script_logo": "https://content.sportslogos.net/logos/33/810/thumbs/81017622017.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/81017622017/Quinnipiac-Bobcats-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/810/full/quinnipiac_bobcats_logo_primary_20176082.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/81028122019/Quinnipiac-Bobcats-Logo/2017/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/810/thumbs/81087032002.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/81087032002/Quinnipiac-Bobcats-Logo/2017/Alternate-Logo"
+  },
+  "Manhattan": {
+    "script_logo": "https://content.sportslogos.net/logos/32/739/thumbs/73922512012.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/73922512012/Manhattan-Jaspers-Logo/2012/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/739/thumbs/73943892012.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/73943892012/Manhattan-Jaspers-Logo/2012/Alternate-Logo"
+  },
+  "Robert Morris": {
+    "script_logo": "https://content.sportslogos.net/logos/33/816/thumbs/81635742020.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/81635742020/Robert-Morris-Colonials-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/816/thumbs/81685102020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/81685102020/Robert-Morris-Colonials-Logo/2020/Alternate-Logo"
+  },
+  "UMBC": {
+    "script_logo": "https://content.sportslogos.net/logos/35/885/thumbs/88562482010.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/88562482010/UMBC-Retrievers-Logo/2010/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/885/thumbs/88581032010.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/88581032010/UMBC-Retrievers-Logo/2010/Alternate-Logo"
+  },
+  "Marist": {
+    "script_logo": "https://content.sportslogos.net/logos/32/740/thumbs/74024542008.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/74024542008/Marist-Red-Foxes-Logo/2008/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/740/thumbs/74017312008.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/74017312008/Marist-Red-Foxes-Logo/2008/Alternate-Logo"
+  },
+  "New Hampshire": {
+    "script_logo": "https://content.sportslogos.net/logos/33/768/thumbs/76894842000.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/76894842000/New-Hampshire-Wildcats-Logo/2000/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/768/full/new_hampshire_wildcats_logo_primary_2021_sportslogosnet-9635.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/76896352021/New-Hampshire-Wildcats-Logo/2019/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/768/thumbs/76819981993.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/76819981993/New-Hampshire-Wildcats-Logo/1993/Alternate-Logo"
+  },
+  "Gardner Webb": {
+    "script_logo": "https://content.sportslogos.net/logos/31/683/thumbs/68316472022.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/68316472022/Gardner-Webb-Bulldogs-Logo/2022/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/683/thumbs/68396202022.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/68396202022/Gardner-Webb-Bulldogs-Logo/2022/Alternate-Logo"
+  },
+  "Army": {
+    "script_logo": "https://content.sportslogos.net/logos/30/609/thumbs/60910392015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/60910392015/Army-Black-Knights-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/609/thumbs/60965902010.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/60965902010/Army-Black-Knights-Logo/2010/Alternate-Logo"
+  },
+  "Coppin St.": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/650/thumbs/coppin_state_eagles_logo_secondary_2017sportslogosnet4423.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/65029802017/Coppin-State-Eagles-Logo/2017/Secondary-Logo"
+  },
+  "Brown": {
+    "script_logo": "https://content.sportslogos.net/logos/30/623/thumbs/62376852022.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/62376852022/Brown-Bears-Logo/2022/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/623/thumbs/62375932022.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/62375932022/Brown-Bears-Logo/2022/Alternate-Logo"
+  },
+  "Maine": {
+    "script_logo": "https://content.sportslogos.net/logos/32/738/thumbs/73823281999.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/73823281999/Maine-Black-Bears-Logo/1999/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/738/thumbs/73820791999.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/73820791999/Maine-Black-Bears-Logo/1999/Alternate-Logo"
+  },
+  "Nicholls": {
+    "script_logo": "https://content.sportslogos.net/logos/33/773/thumbs/77322122009.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/77322122009/Nicholls-State-Colonels-Logo/2009/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/773/thumbs/77310722009.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/77310722009/Nicholls-State-Colonels-Logo/2009/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/773/thumbs/77333232006.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/77333232006/Nicholls-State-Colonels-Logo/2005/Alternate-Logo"
+  },
+  "Hampton": {
+    "script_logo": "https://content.sportslogos.net/logos/31/693/thumbs/69374652007.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/69374652007/Hampton-Pirates-Logo/2012/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/693/thumbs/hampton-pirates-alternate-logo-2012-3277-thumb.png",
+    "alt_view": "https://www.sportslogos.net/logos/view/9gni8igr6qa0wfciodwl27896/Hampton-Pirates-Logo/2006/Alternate-Logo"
+  },
+  "Texas Southern": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/869/thumbs/86942892018.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/86942892018/Texas-Southern-Tigers-Logo/2018/Secondary-Logo"
+  },
+  "Mississippi Valley St.": {
+    "script_logo": "https://content.sportslogos.net/logos/32/756/thumbs/75624982002.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/75624982002/MVSU-Delta-Devils-Logo/2002/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/756/thumbs/75686891996.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/75686891996/MVSU-Delta-Devils-Logo/1996/Alternate-Logo"
+  },
+  "Sacred Heart": {
+    "script_logo": "https://content.sportslogos.net/logos/34/820/thumbs/82097242004.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/82097242004/Sacred-Heart-Pioneers-Logo/2004/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/34/820/thumbs/82017822004.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/82017822004/Sacred-Heart-Pioneers-Logo/2004/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/34/820/thumbs/mgg3tm0h17zohovij5h1g85hh.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/mgg3tm0h17zohovij5h1g85hh/Sacred-Heart-Pioneers-Logo/2004/Alternate-Logo"
+  },
+  "Eastern Illinois": {
+    "script_logo": "https://content.sportslogos.net/logos/31/667/thumbs/66755542015.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/66755542015/Eastern-Illinois-Panthers-Logo/2015/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/667/thumbs/66723982015.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/66723982015/Eastern-Illinois-Panthers-Logo/2015/Alternate-Logo"
+  },
+  "Western Illinois": {
+    "script_logo": "https://content.sportslogos.net/logos/35/908/thumbs/90835662019.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/90835662019/Western-Illinois-Leathernecks-Logo/2019/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/35/908/full/western_illinois_leathernecks_logo_primary_2019_sportslogosnet-5267.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/90852672019/Western-Illinois-Leathernecks-Logo/2019/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/35/908/thumbs/90897392019.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/90897392019/Western-Illinois-Leathernecks-Logo/2019/Alternate-Logo"
+  },
+  "Chicago St.": {
+    "script_logo": "https://content.sportslogos.net/logos/30/641/thumbs/chicago_state_cougars_logo_wordmark_2007sportslogosnet1805.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/64118052007/Chicago-State-Cougars-Logo/2007/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/641/thumbs/chicago_state_cougars_logo_secondary_1974sportslogosnet5953.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/64159531974/Chicago-State-Cougars-Logo/1974/Secondary-Logo"
+  },
+  "Central Connecticut": {
+    "script_logo": "https://content.sportslogos.net/logos/30/634/full/central_connecticut_blue_devils_logo_primary_20119240.png",
+    "script_view": "https://www.sportslogos.net/logos/view/63417352012/Central-Connecticut-Blue-Devils-Logo/2011/Primary-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/634/thumbs/63461232012.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/63461232012/Central-Connecticut-Blue-Devils-Logo/2011/Secondary-Logo"
+  },
+  "Binghamton": {
+    "script_logo": "https://content.sportslogos.net/logos/30/855/thumbs/85537662001.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/85537662001/Binghamton-Bearcats-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/855/thumbs/85545312014.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/85545312014/Binghamton-Bearcats-Logo/2014/Secondary-Logo"
+  },
+  "Norfolk St.": {
+    "script_logo": "https://content.sportslogos.net/logos/33/774/thumbs/77412761999.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/77412761999/Norfolk-State-Spartans-Logo/1999/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/774/thumbs/77442691999.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/77442691999/Norfolk-State-Spartans-Logo/1999/Alternate-Logo"
+  },
+  "Delaware St.": {
+    "script_logo": "https://content.sportslogos.net/logos/31/658/thumbs/delaware_state_hornets_logo_wordmark_2023sportslogosnet8618.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/65886182023/Delaware-State-Hornets-Logo/2023/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/658/thumbs/65840312004.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/65840312004/Delaware-State-Hornets-Logo/2001/Alternate-Logo"
+  },
+  "Niagara": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "",
+    "alt_view": ""
+  },
+  "Alabama St.": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/599/thumbs/59990242001.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/59990242001/Alabama-State-Hornets-Logo/2001/Alternate-Logo"
+  },
+  "Navy": {
+    "script_logo": "https://content.sportslogos.net/logos/33/765/thumbs/76596601942.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/76596601942/Navy-Midshipmen-Logo/2009/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/765/thumbs/76527101998.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/76527101998/Navy-Midshipmen-Logo/2009/Alternate-Logo"
+  },
+  "Holy Cross": {
+    "script_logo": "https://content.sportslogos.net/logos/31/699/thumbs/holy-cross-crusaders-wordmark-logo-2023-69937972023-thumb.png",
+    "script_view": "https://www.sportslogos.net/logos/view/69937972023/Holy-Cross-Crusaders-Logo/2023/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/699/thumbs/holy-cross-crusaders-alternate-logo-2023-69917272023-thumb.png",
+    "alt_view": "https://www.sportslogos.net/logos/view/69917272023/Holy-Cross-Crusaders-Logo/2023/Alternate-Logo"
+  },
+  "Saint Peter's": {
+    "script_logo": "https://content.sportslogos.net/logos/34/853/thumbs/85369052020.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/85369052020/Saint-Peters-Peacocks-Logo/2020/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/853/thumbs/85349662020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/85349662020/Saint-Peters-Peacocks-Logo/2020/Alternate-Logo"
+  },
+  "Detroit Mercy": {
+    "script_logo": "https://content.sportslogos.net/logos/31/660/thumbs/66054772016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/66054772016/Detroit-Mercy-Titans-Logo/2016/Throwback-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/31/660/thumbs/66028732016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/66028732016/Detroit-Mercy-Titans-Logo/2016/Alternate-Logo"
+  },
+  "Mount St. Mary's": {
+    "script_logo": "https://content.sportslogos.net/logos/32/763/thumbs/76354422016.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/76354422016/Mount-St-Marys-Mountaineers-Logo/2016/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/32/763/thumbs/76378862016.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/76378862016/Mount-St-Marys-Mountaineers-Logo/2016/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/32/763/thumbs/76356662016.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/76356662016/Mount-St-Marys-Mountaineers-Logo/2016/Secondary-Logo"
+  },
+  "South Carolina St.": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/34/835/thumbs/83525720.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/83525720/South-Carolina-State-Bulldogs-Logo/2000/Alternate-Logo"
+  },
+  "USC Upstate": {
+    "script_logo": "https://content.sportslogos.net/logos/35/4948/thumbs/494853652021.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/494853652021/USC-Upstate-Spartans-Logo/2021/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/35/4948/thumbs/494858462003.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/494858462003/USC-Upstate-Spartans-Logo/2011/Alternate-Logo"
+  },
+  "Loyola MD": {
+    "script_logo": "https://content.sportslogos.net/logos/32/736/thumbs/73667952011.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/73667952011/Loyola-Maryland-Greyhounds-Logo/2014/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/736/thumbs/73670262011.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/73670262011/Loyola-Maryland-Greyhounds-Logo/2014/Secondary-Logo"
+  },
+  "NJIT": {
+    "script_logo": "https://content.sportslogos.net/logos/33/2605/thumbs/260559782006.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/260559782006/NJIT-Highlanders-Logo/2006/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/33/2605/thumbs/260552702006.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/260552702006/NJIT-Highlanders-Logo/2006/Alternate-Logo"
+  },
+  "Albany": {
+    "script_logo": "https://content.sportslogos.net/logos/30/818/thumbs/81820672020.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/81820672020/Albany-Great-Danes-Logo/2017/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/818/thumbs/81834972020.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/81834972020/Albany-Great-Danes-Logo/2020/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/818/thumbs/81875422020.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/81875422020/Albany-Great-Danes-Logo/2020/Alternate-Logo"
+  },
+  "Rider": {
+    "script_logo": "https://content.sportslogos.net/logos/33/815/thumbs/81583932007.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/81583932007/Rider-Broncs-Logo/2007/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/33/815/thumbs/81519302016.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/81519302016/Rider-Broncs-Logo/2016/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/33/815/thumbs/81523602007.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/81523602007/Rider-Broncs-Logo/2007/Secondary-Logo"
+  },
+  "Morgan St.": {
+    "script_logo": "https://content.sportslogos.net/logos/32/762/thumbs/76210322002.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/76210322002/Morgan-State-Bears-Logo/2002/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/762/thumbs/3mwzebmof3bzb6aamh7vcykao.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/3mwzebmof3bzb6aamh7vcykao/Morgan-State-Bears-Logo/2002/Alternate-Logo"
+  },
+  "Canisius": {
+    "script_logo": "https://content.sportslogos.net/logos/30/632/thumbs/canisius_golden_griffins_logo_wordmark_2006sportslogosnet9174.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/63281702006/Canisius-Golden-Griffins-Logo/2006/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/30/632/full/canisius_golden_griffins_logo_primary_2013sportslogosnet1350.png",
+    "mascot_view": "https://www.sportslogos.net/logos/view/63213502013/Canisius-Golden-Griffins-Logo/2013/Primary-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/30/632/thumbs/canisius_golden_griffins_logo_alternate_2006sportslogosnet9220.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/63239041999/Canisius-Golden-Griffins-Logo/2006/Alternate-Logo"
+  },
+  "Alcorn St.": {
+    "script_logo": "https://content.sportslogos.net/logos/30/600/thumbs/60017222004.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/60017222004/Alcorn-State-Braves-Logo/2004/Wordmark-Logo",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/30/600/thumbs/7293.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/7293/Alcorn-State-Braves-Logo/1971/Alternate-Logo"
+  },
+  "Maryland Eastern Shore": {
+    "script_logo": "",
+    "script_view": "",
+    "mascot_logo": "",
+    "mascot_view": "",
+    "alt_logo": "https://content.sportslogos.net/logos/32/744/full/maryland-eastern_shore_hawks_logo_primary_2022_sportslogosnet-1938.png",
+    "alt_view": "https://www.sportslogos.net/logos/view/74419382022/Maryland-Eastern-Shore-Hawks-Logo/2022/Primary-Logo"
+  },
+  "Florida A&M": {
+    "script_logo": "https://content.sportslogos.net/logos/31/676/thumbs/67635372013.gif",
+    "script_view": "https://www.sportslogos.net/logos/view/67635372013/Florida-AM-Rattlers-Logo/2013/Wordmark-Logo",
+    "mascot_logo": "https://content.sportslogos.net/logos/31/676/thumbs/67618742013.gif",
+    "mascot_view": "https://www.sportslogos.net/logos/view/67618742013/Florida-AM-Rattlers-Logo/2013/Mascot-Logo",
+    "alt_logo": "https://content.sportslogos.net/logos/31/676/thumbs/67670212006.gif",
+    "alt_view": "https://www.sportslogos.net/logos/view/67670212006/Florida-AM-Rattlers-Logo/2006/Alternate-Logo"
   }
 }
