@@ -247,5 +247,1245 @@
     "script_logo": "assets/marks/grand_canyon_script.png",
     "mascot_logo": "assets/marks/grand_canyon_mascot.png",
     "alt_logo": "assets/marks/grand_canyon_alt.png"
+  },
+  "Missouri": {
+    "script_logo": "assets/marks/missouri_script.png",
+    "mascot_logo": "assets/marks/missouri_mascot.png",
+    "alt_logo": "assets/marks/missouri_alt.png"
+  },
+  "SMU": {
+    "script_logo": "assets/marks/smu_script.png",
+    "alt_logo": "assets/marks/smu_alt.png"
+  },
+  "North Carolina": {
+    "script_logo": "assets/marks/north_carolina_script.png",
+    "alt_logo": "assets/marks/north_carolina_alt.png"
+  },
+  "N.C. State": {
+    "script_logo": "assets/marks/n_c_state_script.png",
+    "alt_logo": "assets/marks/n_c_state_alt.png"
+  },
+  "Virginia Tech": {
+    "script_logo": "assets/marks/virginia_tech_script.png",
+    "mascot_logo": "assets/marks/virginia_tech_mascot.png",
+    "alt_logo": "assets/marks/virginia_tech_alt.png"
+  },
+  "Seton Hall": {
+    "script_logo": "assets/marks/seton_hall_script.png",
+    "alt_logo": "assets/marks/seton_hall_alt.png"
+  },
+  "Memphis": {
+    "script_logo": "assets/marks/memphis_script.png",
+    "alt_logo": "assets/marks/memphis_alt.png"
+  },
+  "Mississippi St.": {
+    "script_logo": "assets/marks/mississippi_st_script.png",
+    "mascot_logo": "assets/marks/mississippi_st_mascot.png",
+    "alt_logo": "assets/marks/mississippi_st_alt.png"
+  },
+  "Murray St.": {
+    "script_logo": "assets/marks/murray_st_script.png",
+    "alt_logo": "assets/marks/murray_st_alt.png"
+  },
+  "Oregon": {
+    "script_logo": "assets/marks/oregon_script.gif",
+    "alt_logo": "assets/marks/oregon_alt.png"
+  },
+  "Xavier": {
+    "script_logo": "assets/marks/xavier_script.png",
+    "mascot_logo": "assets/marks/xavier_mascot.png",
+    "alt_logo": "assets/marks/xavier_alt.png"
+  },
+  "Oregon St.": {
+    "script_logo": "assets/marks/oregon_st_script.png",
+    "mascot_logo": "assets/marks/oregon_st_mascot.png",
+    "alt_logo": "assets/marks/oregon_st_alt.png"
+  },
+  "Villanova": {
+    "script_logo": "assets/marks/villanova_script.png",
+    "mascot_logo": "assets/marks/villanova_mascot.png",
+    "alt_logo": "assets/marks/villanova_alt.png"
+  },
+  "Wake Forest": {
+    "script_logo": "assets/marks/wake_forest_script.gif",
+    "mascot_logo": "assets/marks/wake_forest_mascot.png",
+    "alt_logo": "assets/marks/wake_forest_alt.png"
+  },
+  "Providence": {
+    "script_logo": "assets/marks/providence_script.png",
+    "alt_logo": "assets/marks/providence_alt.png"
+  },
+  "Wisconsin": {
+    "script_logo": "assets/marks/wisconsin_script.png",
+    "alt_logo": "assets/marks/wisconsin_alt.png"
+  },
+  "High Point": {
+    "script_logo": "assets/marks/high_point_script.png",
+    "alt_logo": "assets/marks/high_point_alt.png"
+  },
+  "Florida St.": {
+    "script_logo": "assets/marks/florida_st_script.png",
+    "alt_logo": "assets/marks/florida_st_alt.png"
+  },
+  "DePaul": {
+    "script_logo": "assets/marks/depaul_script.png",
+    "alt_logo": "assets/marks/depaul_alt.png"
+  },
+  "Arizona St.": {
+    "script_logo": "assets/marks/arizona_st_script.png",
+    "alt_logo": "assets/marks/arizona_st_alt.png"
+  },
+  "Nevada": {
+    "script_logo": "assets/marks/nevada_script.png",
+    "alt_logo": "assets/marks/nevada_alt.png"
+  },
+  "VCU": {
+    "script_logo": "assets/marks/vcu_script.png",
+    "mascot_logo": "assets/marks/vcu_mascot.png",
+    "alt_logo": "assets/marks/vcu_alt.png"
+  },
+  "Rutgers": {
+    "script_logo": "assets/marks/rutgers_script.png",
+    "mascot_logo": "assets/marks/rutgers_mascot.png",
+    "alt_logo": "assets/marks/rutgers_alt.png"
+  },
+  "Georgia": {
+    "script_logo": "assets/marks/georgia_script.png",
+    "mascot_logo": "assets/marks/georgia_mascot.png",
+    "alt_logo": "assets/marks/georgia_alt.png"
+  },
+  "Boise St.": {
+    "script_logo": "assets/marks/boise_st_script.png",
+    "mascot_logo": "assets/marks/boise_st_mascot.png",
+    "alt_logo": "assets/marks/boise_st_alt.png"
+  },
+  "California": {
+    "script_logo": "assets/marks/california_script.png",
+    "alt_logo": "assets/marks/california_alt.png"
+  },
+  "Oklahoma": {
+    "script_logo": "assets/marks/oklahoma_script.png",
+    "alt_logo": "assets/marks/oklahoma_alt.png"
+  },
+  "New Mexico": {
+    "script_logo": "assets/marks/new_mexico_script.png",
+    "alt_logo": "assets/marks/new_mexico_alt.png"
+  },
+  "Saint Louis": {
+    "alt_logo": "assets/marks/saint_louis_alt.png"
+  },
+  "UCF": {
+    "script_logo": "assets/marks/ucf_script.png",
+    "mascot_logo": "assets/marks/ucf_mascot.png",
+    "alt_logo": "assets/marks/ucf_alt.png"
+  },
+  "Maryland": {
+    "script_logo": "assets/marks/maryland_script.png",
+    "alt_logo": "assets/marks/maryland_alt.png"
+  },
+  "South Carolina": {
+    "script_logo": "assets/marks/south_carolina_script.png",
+    "mascot_logo": "assets/marks/south_carolina_mascot.png",
+    "alt_logo": "assets/marks/south_carolina_alt.png"
+  },
+  "UC Santa Barbara": {
+    "script_logo": "assets/marks/uc_santa_barbara_script.png",
+    "mascot_logo": "assets/marks/uc_santa_barbara_mascot.png",
+    "alt_logo": "assets/marks/uc_santa_barbara_alt.png"
+  },
+  "Tulsa": {
+    "script_logo": "assets/marks/tulsa_script.png",
+    "mascot_logo": "assets/marks/tulsa_mascot.png",
+    "alt_logo": "assets/marks/tulsa_alt.png"
+  },
+  "Texas St.": {
+    "script_logo": "assets/marks/texas_st_script.png",
+    "mascot_logo": "assets/marks/texas_st_mascot.png",
+    "alt_logo": "assets/marks/texas_st_alt.png"
+  },
+  "Colorado": {
+    "script_logo": "assets/marks/colorado_script.png",
+    "mascot_logo": "assets/marks/colorado_mascot.png",
+    "alt_logo": "assets/marks/colorado_alt.png"
+  },
+  "George Washington": {
+    "script_logo": "assets/marks/george_washington_script.png",
+    "alt_logo": "assets/marks/george_washington_alt.png"
+  },
+  "Butler": {
+    "script_logo": "assets/marks/butler_script.png",
+    "alt_logo": "assets/marks/butler_alt.png"
+  },
+  "Central Arkansas": {
+    "script_logo": "assets/marks/central_arkansas_script.png",
+    "alt_logo": "assets/marks/central_arkansas_alt.png"
+  },
+  "Santa Clara": {
+    "script_logo": "assets/marks/santa_clara_script.png",
+    "alt_logo": "assets/marks/santa_clara_alt.png"
+  },
+  "Stanford": {
+    "script_logo": "assets/marks/stanford_script.png",
+    "mascot_logo": "assets/marks/stanford_mascot.png",
+    "alt_logo": "assets/marks/stanford_alt.png"
+  },
+  "Washington": {
+    "script_logo": "assets/marks/washington_script.png",
+    "alt_logo": "assets/marks/washington_alt.png"
+  },
+  "Colorado St.": {
+    "script_logo": "assets/marks/colorado_st_script.png",
+    "alt_logo": "assets/marks/colorado_st_alt.png"
+  },
+  "Seattle": {
+    "mascot_logo": "assets/marks/seattle_mascot.png",
+    "alt_logo": "assets/marks/seattle_alt.png"
+  },
+  "Wyoming": {
+    "script_logo": "assets/marks/wyoming_script.png",
+    "mascot_logo": "assets/marks/wyoming_mascot.png",
+    "alt_logo": "assets/marks/wyoming_alt.png"
+  },
+  "Georgetown": {
+    "script_logo": "assets/marks/georgetown_script.png",
+    "mascot_logo": "assets/marks/georgetown_mascot.png",
+    "alt_logo": "assets/marks/georgetown_alt.png"
+  },
+  "Clemson": {
+    "script_logo": "assets/marks/clemson_script.png",
+    "mascot_logo": "assets/marks/clemson_mascot.png",
+    "alt_logo": "assets/marks/clemson_alt.png"
+  },
+  "Tennessee Tech": {
+    "script_logo": "assets/marks/tennessee_tech_script.gif",
+    "alt_logo": "assets/marks/tennessee_tech_alt.gif"
+  },
+  "Akron": {
+    "script_logo": "assets/marks/akron_script.png",
+    "mascot_logo": "assets/marks/akron_mascot.png",
+    "alt_logo": "assets/marks/akron_alt.png"
+  },
+  "South Florida": {
+    "script_logo": "assets/marks/south_florida_script.png",
+    "mascot_logo": "assets/marks/south_florida_mascot.png",
+    "alt_logo": "assets/marks/south_florida_alt.png"
+  },
+  "Western Kentucky": {
+    "script_logo": "assets/marks/western_kentucky_script.png",
+    "mascot_logo": "assets/marks/western_kentucky_mascot.png",
+    "alt_logo": "assets/marks/western_kentucky_alt.png"
+  },
+  "Penn St.": {
+    "script_logo": "assets/marks/penn_st_script.png",
+    "mascot_logo": "assets/marks/penn_st_mascot.png",
+    "alt_logo": "assets/marks/penn_st_alt.png"
+  },
+  "Davidson": {
+    "script_logo": "assets/marks/davidson_script.png",
+    "alt_logo": "assets/marks/davidson_alt.png"
+  },
+  "Sam Houston St.": {
+    "script_logo": "assets/marks/sam_houston_st_script.png",
+    "mascot_logo": "assets/marks/sam_houston_st_mascot.png",
+    "alt_logo": "assets/marks/sam_houston_st_alt.png"
+  },
+  "Boston College": {
+    "script_logo": "assets/marks/boston_college_script.png",
+    "mascot_logo": "assets/marks/boston_college_mascot.png",
+    "alt_logo": "assets/marks/boston_college_alt.png"
+  },
+  "Montana St.": {
+    "script_logo": "assets/marks/montana_st_script.png",
+    "mascot_logo": "assets/marks/montana_st_mascot.png",
+    "alt_logo": "assets/marks/montana_st_alt.png"
+  },
+  "UNLV": {
+    "script_logo": "assets/marks/unlv_script.png",
+    "alt_logo": "assets/marks/unlv_alt.png"
+  },
+  "UNC Wilmington": {
+    "script_logo": "assets/marks/unc_wilmington_script.png",
+    "mascot_logo": "assets/marks/unc_wilmington_mascot.png",
+    "alt_logo": "assets/marks/unc_wilmington_alt.png"
+  },
+  "Illinois St.": {
+    "script_logo": "assets/marks/illinois_st_script.png",
+    "mascot_logo": "assets/marks/illinois_st_mascot.png",
+    "alt_logo": "assets/marks/illinois_st_alt.png"
+  },
+  "George Mason": {
+    "script_logo": "assets/marks/george_mason_script.png",
+    "mascot_logo": "assets/marks/george_mason_mascot.png",
+    "alt_logo": "assets/marks/george_mason_alt.png"
+  },
+  "Charlotte": {
+    "script_logo": "assets/marks/charlotte_script.png",
+    "mascot_logo": "assets/marks/charlotte_mascot.png",
+    "alt_logo": "assets/marks/charlotte_alt.png"
+  },
+  "Appalachian St.": {
+    "script_logo": "assets/marks/appalachian_st_script.png",
+    "mascot_logo": "assets/marks/appalachian_st_mascot.png",
+    "alt_logo": "assets/marks/appalachian_st_alt.png"
+  },
+  "Wright St.": {
+    "script_logo": "assets/marks/wright_st_script.png",
+    "alt_logo": "assets/marks/wright_st_alt.png"
+  },
+  "Portland St.": {
+    "script_logo": "assets/marks/portland_st_script.png",
+    "mascot_logo": "assets/marks/portland_st_mascot.png",
+    "alt_logo": "assets/marks/portland_st_alt.png"
+  },
+  "McNeese": {
+    "script_logo": "assets/marks/mcneese_script.png",
+    "alt_logo": "assets/marks/mcneese_alt.png"
+  },
+  "Kansas St.": {
+    "script_logo": "assets/marks/kansas_st_script.png",
+    "mascot_logo": "assets/marks/kansas_st_mascot.png",
+    "alt_logo": "assets/marks/kansas_st_alt.png"
+  },
+  "James Madison": {
+    "script_logo": "assets/marks/james_madison_script.png",
+    "alt_logo": "assets/marks/james_madison_alt.png"
+  },
+  "Liberty": {
+    "script_logo": "assets/marks/liberty_script.png",
+    "mascot_logo": "assets/marks/liberty_mascot.png",
+    "alt_logo": "assets/marks/liberty_alt.png"
+  },
+  "Miami OH": {
+    "script_logo": "assets/marks/miami_oh_script.png",
+    "alt_logo": "assets/marks/miami_oh_alt.png"
+  },
+  "San Francisco": {
+    "script_logo": "assets/marks/san_francisco_script.png",
+    "alt_logo": "assets/marks/san_francisco_alt.png"
+  },
+  "Dayton": {
+    "script_logo": "assets/marks/dayton_script.png",
+    "mascot_logo": "assets/marks/dayton_mascot.png",
+    "alt_logo": "assets/marks/dayton_alt.png"
+  },
+  "San Diego": {
+    "script_logo": "assets/marks/san_diego_script.png",
+    "mascot_logo": "assets/marks/san_diego_mascot.png",
+    "alt_logo": "assets/marks/san_diego_alt.png"
+  },
+  "Loyola Chicago": {
+    "script_logo": "assets/marks/loyola_chicago_script.png",
+    "alt_logo": "assets/marks/loyola_chicago_alt.png"
+  },
+  "Furman": {
+    "script_logo": "assets/marks/furman_script.png",
+    "alt_logo": "assets/marks/furman_alt.png"
+  },
+  "Saint Joseph's": {
+    "script_logo": "assets/marks/saint_joseph_s_script.png",
+    "alt_logo": "assets/marks/saint_joseph_s_alt.png"
+  },
+  "Tennessee St.": {
+    "script_logo": "assets/marks/tennessee_st_script.png",
+    "alt_logo": "assets/marks/tennessee_st_alt.png"
+  },
+  "Pepperdine": {
+    "script_logo": "assets/marks/pepperdine_script.png",
+    "alt_logo": "assets/marks/pepperdine_alt.png"
+  },
+  "Cal St. Fullerton": {
+    "alt_logo": "assets/marks/cal_st_fullerton_alt.png"
+  },
+  "Kennesaw St.": {
+    "script_logo": "assets/marks/kennesaw_st_script.png",
+    "mascot_logo": "assets/marks/kennesaw_st_mascot.png",
+    "alt_logo": "assets/marks/kennesaw_st_alt.png"
+  },
+  "Delaware": {
+    "script_logo": "assets/marks/delaware_script.png",
+    "mascot_logo": "assets/marks/delaware_mascot.png",
+    "alt_logo": "assets/marks/delaware_alt.png"
+  },
+  "Illinois Chicago": {
+    "script_logo": "assets/marks/illinois_chicago_script.png",
+    "alt_logo": "assets/marks/illinois_chicago_alt.png"
+  },
+  "Rhode Island": {
+    "script_logo": "assets/marks/rhode_island_script.png",
+    "alt_logo": "assets/marks/rhode_island_alt.png"
+  },
+  "Old Dominion": {
+    "script_logo": "assets/marks/old_dominion_script.png",
+    "mascot_logo": "assets/marks/old_dominion_mascot.png",
+    "alt_logo": "assets/marks/old_dominion_alt.png"
+  },
+  "Tennessee Martin": {
+    "script_logo": "assets/marks/tennessee_martin_script.png",
+    "mascot_logo": "assets/marks/tennessee_martin_mascot.png",
+    "alt_logo": "assets/marks/tennessee_martin_alt.png"
+  },
+  "Fordham": {
+    "script_logo": "assets/marks/fordham_script.gif",
+    "alt_logo": "assets/marks/fordham_alt.png"
+  },
+  "Northwestern": {
+    "script_logo": "assets/marks/northwestern_script.png",
+    "mascot_logo": "assets/marks/northwestern_mascot.png",
+    "alt_logo": "assets/marks/northwestern_alt.png"
+  },
+  "North Texas": {
+    "script_logo": "assets/marks/north_texas_script.png",
+    "mascot_logo": "assets/marks/north_texas_mascot.png",
+    "alt_logo": "assets/marks/north_texas_alt.png"
+  },
+  "Richmond": {
+    "script_logo": "assets/marks/richmond_script.png",
+    "mascot_logo": "assets/marks/richmond_mascot.png",
+    "alt_logo": "assets/marks/richmond_alt.png"
+  },
+  "Marshall": {
+    "script_logo": "assets/marks/marshall_script.png",
+    "mascot_logo": "assets/marks/marshall_mascot.png",
+    "alt_logo": "assets/marks/marshall_alt.png"
+  },
+  "Belmont": {
+    "script_logo": "assets/marks/belmont_script.png",
+    "mascot_logo": "assets/marks/belmont_mascot.png",
+    "alt_logo": "assets/marks/belmont_alt.png"
+  },
+  "Stephen F. Austin": {
+    "script_logo": "assets/marks/stephen_f_austin_script.png",
+    "mascot_logo": "assets/marks/stephen_f_austin_mascot.png",
+    "alt_logo": "assets/marks/stephen_f_austin_alt.png"
+  },
+  "Penn": {
+    "script_logo": "assets/marks/penn_script.png",
+    "alt_logo": "assets/marks/penn_alt.png"
+  },
+  "St. Bonaventure": {
+    "script_logo": "assets/marks/st_bonaventure_script.png",
+    "alt_logo": "assets/marks/st_bonaventure_alt.png"
+  },
+  "Bethune Cookman": {
+    "script_logo": "assets/marks/bethune_cookman_script.png",
+    "alt_logo": "assets/marks/bethune_cookman_alt.png"
+  },
+  "Arkansas St.": {
+    "alt_logo": "assets/marks/arkansas_st_alt.png"
+  },
+  "Hawaii": {
+    "script_logo": "assets/marks/hawaii_script.png",
+    "alt_logo": "assets/marks/hawaii_alt.png"
+  },
+  "Stony Brook": {
+    "script_logo": "assets/marks/stony_brook_script.png",
+    "alt_logo": "assets/marks/stony_brook_alt.png"
+  },
+  "Kent St.": {
+    "script_logo": "assets/marks/kent_st_script.png"
+  },
+  "Pacific": {
+    "script_logo": "assets/marks/pacific_script.png",
+    "alt_logo": "assets/marks/pacific_alt.png"
+  },
+  "Rice": {
+    "script_logo": "assets/marks/rice_script.png",
+    "mascot_logo": "assets/marks/rice_mascot.png",
+    "alt_logo": "assets/marks/rice_alt.png"
+  },
+  "St. Thomas": {
+    "script_logo": "assets/marks/st_thomas_script.png",
+    "mascot_logo": "assets/marks/st_thomas_mascot.png",
+    "alt_logo": "assets/marks/st_thomas_alt.png"
+  },
+  "Western Michigan": {
+    "script_logo": "assets/marks/western_michigan_script.png",
+    "mascot_logo": "assets/marks/western_michigan_mascot.png",
+    "alt_logo": "assets/marks/western_michigan_alt.png"
+  },
+  "Valparaiso": {
+    "alt_logo": "assets/marks/valparaiso_alt.png"
+  },
+  "Towson": {
+    "script_logo": "assets/marks/towson_script.png",
+    "mascot_logo": "assets/marks/towson_mascot.png",
+    "alt_logo": "assets/marks/towson_alt.png"
+  },
+  "Middle Tennessee": {
+    "script_logo": "assets/marks/middle_tennessee_script.png",
+    "mascot_logo": "assets/marks/middle_tennessee_mascot.png",
+    "alt_logo": "assets/marks/middle_tennessee_alt.png"
+  },
+  "Southern Illinois": {
+    "script_logo": "assets/marks/southern_illinois_script.png",
+    "mascot_logo": "assets/marks/southern_illinois_mascot.png",
+    "alt_logo": "assets/marks/southern_illinois_alt.png"
+  },
+  "Ohio": {
+    "alt_logo": "assets/marks/ohio_alt.png"
+  },
+  "Temple": {
+    "script_logo": "assets/marks/temple_script.png",
+    "mascot_logo": "assets/marks/temple_mascot.png",
+    "alt_logo": "assets/marks/temple_alt.png"
+  },
+  "Washington St.": {
+    "script_logo": "assets/marks/washington_st_script.png",
+    "mascot_logo": "assets/marks/washington_st_mascot.png",
+    "alt_logo": "assets/marks/washington_st_alt.png"
+  },
+  "Yale": {
+    "script_logo": "assets/marks/yale_script.png",
+    "alt_logo": "assets/marks/yale_alt.png"
+  },
+  "Florida Atlantic": {
+    "script_logo": "assets/marks/florida_atlantic_script.png",
+    "mascot_logo": "assets/marks/florida_atlantic_mascot.png",
+    "alt_logo": "assets/marks/florida_atlantic_alt.png"
+  },
+  "Northern Arizona": {
+    "script_logo": "assets/marks/northern_arizona_script.png",
+    "mascot_logo": "assets/marks/northern_arizona_mascot.png",
+    "alt_logo": "assets/marks/northern_arizona_alt.png"
+  },
+  "New Mexico St.": {
+    "script_logo": "assets/marks/new_mexico_st_script.png",
+    "alt_logo": "assets/marks/new_mexico_st_alt.png"
+  },
+  "Oral Roberts": {
+    "script_logo": "assets/marks/oral_roberts_script.png",
+    "alt_logo": "assets/marks/oral_roberts_alt.png"
+  },
+  "Siena": {
+    "script_logo": "assets/marks/siena_script.png",
+    "mascot_logo": "assets/marks/siena_mascot.png",
+    "alt_logo": "assets/marks/siena_alt.png"
+  },
+  "Colgate": {
+    "script_logo": "assets/marks/colgate_script.png",
+    "alt_logo": "assets/marks/colgate_alt.png"
+  },
+  "Western Carolina": {
+    "script_logo": "assets/marks/western_carolina_script.png",
+    "alt_logo": "assets/marks/western_carolina_alt.png"
+  },
+  "Louisiana Tech": {
+    "script_logo": "assets/marks/louisiana_tech_script.png",
+    "alt_logo": "assets/marks/louisiana_tech_alt.png"
+  },
+  "San Jose St.": {
+    "script_logo": "assets/marks/san_jose_st_script.png",
+    "mascot_logo": "assets/marks/san_jose_st_mascot.png",
+    "alt_logo": "assets/marks/san_jose_st_alt.png"
+  },
+  "Princeton": {
+    "script_logo": "assets/marks/princeton_script.png",
+    "alt_logo": "assets/marks/princeton_alt.png"
+  },
+  "Drake": {
+    "script_logo": "assets/marks/drake_script.png",
+    "alt_logo": "assets/marks/drake_alt.png"
+  },
+  "Queens": {
+    "script_logo": "assets/marks/queens_script.png",
+    "alt_logo": "assets/marks/queens_alt.png"
+  },
+  "Utah": {
+    "script_logo": "assets/marks/utah_script.png",
+    "mascot_logo": "assets/marks/utah_mascot.png",
+    "alt_logo": "assets/marks/utah_alt.png"
+  },
+  "Georgia Tech": {
+    "script_logo": "assets/marks/georgia_tech_script.png",
+    "mascot_logo": "assets/marks/georgia_tech_mascot.png",
+    "alt_logo": "assets/marks/georgia_tech_alt.png"
+  },
+  "Eastern Michigan": {
+    "alt_logo": "assets/marks/eastern_michigan_alt.png"
+  },
+  "FIU": {
+    "script_logo": "assets/marks/fiu_script.png",
+    "mascot_logo": "assets/marks/fiu_mascot.png",
+    "alt_logo": "assets/marks/fiu_alt.png"
+  },
+  "American": {
+    "script_logo": "assets/marks/american_script.png",
+    "alt_logo": "assets/marks/american_alt.png"
+  },
+  "Idaho": {
+    "script_logo": "assets/marks/idaho_script.png",
+    "alt_logo": "assets/marks/idaho_alt.png"
+  },
+  "Columbia": {
+    "script_logo": "assets/marks/columbia_script.png",
+    "alt_logo": "assets/marks/columbia_alt.png"
+  },
+  "Northern Illinois": {
+    "script_logo": "assets/marks/northern_illinois_script.png",
+    "alt_logo": "assets/marks/northern_illinois_alt.png"
+  },
+  "Elon": {
+    "script_logo": "assets/marks/elon_script.png",
+    "alt_logo": "assets/marks/elon_alt.png"
+  },
+  "UTEP": {
+    "script_logo": "assets/marks/utep_script.png",
+    "alt_logo": "assets/marks/utep_alt.png"
+  },
+  "CSUN": {
+    "script_logo": "assets/marks/csun_script.png",
+    "alt_logo": "assets/marks/csun_alt.png"
+  },
+  "Cornell": {
+    "script_logo": "assets/marks/cornell_script.png",
+    "alt_logo": "assets/marks/cornell_alt.png"
+  },
+  "South Dakota St.": {
+    "script_logo": "assets/marks/south_dakota_st_script.png",
+    "alt_logo": "assets/marks/south_dakota_st_alt.png"
+  },
+  "Massachusetts": {
+    "script_logo": "assets/marks/massachusetts_script.png",
+    "mascot_logo": "assets/marks/massachusetts_mascot.png",
+    "alt_logo": "assets/marks/massachusetts_alt.png"
+  },
+  "Chattanooga": {
+    "script_logo": "assets/marks/chattanooga_script.png",
+    "alt_logo": "assets/marks/chattanooga_alt.png"
+  },
+  "Utah Valley": {
+    "script_logo": "assets/marks/utah_valley_script.png",
+    "mascot_logo": "assets/marks/utah_valley_mascot.png",
+    "alt_logo": "assets/marks/utah_valley_alt.png"
+  },
+  "Utah Tech": {
+    "script_logo": "assets/marks/utah_tech_script.png",
+    "alt_logo": "assets/marks/utah_tech_alt.png"
+  },
+  "Florida Gulf Coast": {
+    "alt_logo": "assets/marks/florida_gulf_coast_alt.png"
+  },
+  "Lamar": {
+    "script_logo": "assets/marks/lamar_script.png",
+    "alt_logo": "assets/marks/lamar_alt.png"
+  },
+  "Mercer": {
+    "script_logo": "assets/marks/mercer_script.png",
+    "alt_logo": "assets/marks/mercer_alt.png"
+  },
+  "Duquesne": {
+    "script_logo": "assets/marks/duquesne_script.png",
+    "alt_logo": "assets/marks/duquesne_alt.png"
+  },
+  "Buffalo": {
+    "script_logo": "assets/marks/buffalo_script.png",
+    "alt_logo": "assets/marks/buffalo_alt.png"
+  },
+  "Hofstra": {
+    "script_logo": "assets/marks/hofstra_script.png",
+    "alt_logo": "assets/marks/hofstra_alt.png"
+  },
+  "Radford": {
+    "script_logo": "assets/marks/radford_script.png",
+    "alt_logo": "assets/marks/radford_alt.png"
+  },
+  "Northwestern St.": {
+    "script_logo": "assets/marks/northwestern_st_script.png",
+    "alt_logo": "assets/marks/northwestern_st_alt.png"
+  },
+  "Boston University": {
+    "script_logo": "assets/marks/boston_university_script.png",
+    "alt_logo": "assets/marks/boston_university_alt.png"
+  },
+  "Bowling Green": {
+    "script_logo": "assets/marks/bowling_green_script.png",
+    "mascot_logo": "assets/marks/bowling_green_mascot.png",
+    "alt_logo": "assets/marks/bowling_green_alt.png"
+  },
+  "Youngstown St.": {
+    "script_logo": "assets/marks/youngstown_st_script.png",
+    "alt_logo": "assets/marks/youngstown_st_alt.png"
+  },
+  "Houston Christian": {
+    "script_logo": "assets/marks/houston_christian_script.png",
+    "alt_logo": "assets/marks/houston_christian_alt.png"
+  },
+  "Portland": {
+    "script_logo": "assets/marks/portland_script.png",
+    "alt_logo": "assets/marks/portland_alt.png"
+  },
+  "Samford": {
+    "script_logo": "assets/marks/samford_script.png",
+    "alt_logo": "assets/marks/samford_alt.png"
+  },
+  "Evansville": {
+    "alt_logo": "assets/marks/evansville_alt.png"
+  },
+  "Montana": {
+    "mascot_logo": "assets/marks/montana_mascot.png",
+    "alt_logo": "assets/marks/montana_alt.png"
+  },
+  "Jacksonville": {
+    "script_logo": "assets/marks/jacksonville_script.png",
+    "alt_logo": "assets/marks/jacksonville_alt.gif"
+  },
+  "Campbell": {
+    "script_logo": "assets/marks/campbell_script.png",
+    "mascot_logo": "assets/marks/campbell_mascot.png",
+    "alt_logo": "assets/marks/campbell_alt.png"
+  },
+  "Toledo": {
+    "mascot_logo": "assets/marks/toledo_mascot.png",
+    "alt_logo": "assets/marks/toledo_alt.png"
+  },
+  "Presbyterian": {
+    "script_logo": "assets/marks/presbyterian_script.png",
+    "alt_logo": "assets/marks/presbyterian_alt.png"
+  },
+  "Tulane": {
+    "script_logo": "assets/marks/tulane_script.png",
+    "mascot_logo": "assets/marks/tulane_mascot.png",
+    "alt_logo": "assets/marks/tulane_alt.png"
+  },
+  "Cal Poly": {
+    "script_logo": "assets/marks/cal_poly_script.png",
+    "alt_logo": "assets/marks/cal_poly_alt.png"
+  },
+  "Loyola Marymount": {
+    "script_logo": "assets/marks/loyola_marymount_script.png",
+    "alt_logo": "assets/marks/loyola_marymount_alt.png"
+  },
+  "Northern Iowa": {
+    "script_logo": "assets/marks/northern_iowa_script.png",
+    "mascot_logo": "assets/marks/northern_iowa_mascot.png",
+    "alt_logo": "assets/marks/northern_iowa_alt.png"
+  },
+  "Denver": {
+    "mascot_logo": "assets/marks/denver_mascot.png",
+    "alt_logo": "assets/marks/denver_alt.png"
+  },
+  "Eastern Washington": {
+    "script_logo": "assets/marks/eastern_washington_script.png",
+    "mascot_logo": "assets/marks/eastern_washington_mascot.png",
+    "alt_logo": "assets/marks/eastern_washington_alt.png"
+  },
+  "UAB": {
+    "script_logo": "assets/marks/uab_script.png",
+    "alt_logo": "assets/marks/uab_alt.png"
+  },
+  "Jacksonville St.": {
+    "script_logo": "assets/marks/jacksonville_st_script.png",
+    "alt_logo": "assets/marks/jacksonville_st_alt.png"
+  },
+  "UC San Diego": {
+    "script_logo": "assets/marks/uc_san_diego_script.png",
+    "alt_logo": "assets/marks/uc_san_diego_alt.png"
+  },
+  "North Florida": {
+    "script_logo": "assets/marks/north_florida_script.png",
+    "mascot_logo": "assets/marks/north_florida_mascot.png",
+    "alt_logo": "assets/marks/north_florida_alt.png"
+  },
+  "Northern Colorado": {
+    "script_logo": "assets/marks/northern_colorado_script.png",
+    "alt_logo": "assets/marks/northern_colorado_alt.png"
+  },
+  "Fresno St.": {
+    "script_logo": "assets/marks/fresno_st_script.png",
+    "mascot_logo": "assets/marks/fresno_st_mascot.png",
+    "alt_logo": "assets/marks/fresno_st_alt.png"
+  },
+  "Lindenwood": {
+    "script_logo": "assets/marks/lindenwood_script.png",
+    "mascot_logo": "assets/marks/lindenwood_mascot.png",
+    "alt_logo": "assets/marks/lindenwood_alt.png"
+  },
+  "Stetson": {
+    "script_logo": "assets/marks/stetson_script.png",
+    "mascot_logo": "assets/marks/stetson_mascot.png",
+    "alt_logo": "assets/marks/stetson_alt.png"
+  },
+  "Northeastern": {
+    "script_logo": "assets/marks/northeastern_script.png",
+    "alt_logo": "assets/marks/northeastern_alt.png"
+  },
+  "Georgia St.": {
+    "script_logo": "assets/marks/georgia_st_script.png",
+    "alt_logo": "assets/marks/georgia_st_alt.png"
+  },
+  "La Salle": {
+    "script_logo": "assets/marks/la_salle_script.png",
+    "alt_logo": "assets/marks/la_salle_alt.png"
+  },
+  "Coastal Carolina": {
+    "script_logo": "assets/marks/coastal_carolina_script.png",
+    "alt_logo": "assets/marks/coastal_carolina_alt.png"
+  },
+  "Merrimack": {
+    "script_logo": "assets/marks/merrimack_script.png",
+    "alt_logo": "assets/marks/merrimack_alt.png"
+  },
+  "Sacramento St.": {
+    "script_logo": "assets/marks/sacramento_st_script.png",
+    "alt_logo": "assets/marks/sacramento_st_alt.png"
+  },
+  "Bellarmine": {
+    "alt_logo": "assets/marks/bellarmine_alt.png"
+  },
+  "Nebraska Omaha": {
+    "script_logo": "assets/marks/nebraska_omaha_script.png",
+    "alt_logo": "assets/marks/nebraska_omaha_alt.png"
+  },
+  "Louisiana": {
+    "script_logo": "assets/marks/louisiana_script.png",
+    "mascot_logo": "assets/marks/louisiana_mascot.png",
+    "alt_logo": "assets/marks/louisiana_alt.png"
+  },
+  "South Dakota": {
+    "script_logo": "assets/marks/south_dakota_script.png",
+    "alt_logo": "assets/marks/south_dakota_alt.png"
+  },
+  "SIUE": {
+    "script_logo": "assets/marks/siue_script.png",
+    "mascot_logo": "assets/marks/siue_mascot.png",
+    "alt_logo": "assets/marks/siue_alt.png"
+  },
+  "UMass Lowell": {
+    "script_logo": "assets/marks/umass_lowell_script.png",
+    "mascot_logo": "assets/marks/umass_lowell_mascot.png",
+    "alt_logo": "assets/marks/umass_lowell_alt.png"
+  },
+  "Austin Peay": {
+    "script_logo": "assets/marks/austin_peay_script.png",
+    "mascot_logo": "assets/marks/austin_peay_mascot.png",
+    "alt_logo": "assets/marks/austin_peay_alt.png"
+  },
+  "UC Riverside": {
+    "script_logo": "assets/marks/uc_riverside_script.png",
+    "alt_logo": "assets/marks/uc_riverside_alt.png"
+  },
+  "Long Beach St.": {
+    "script_logo": "assets/marks/long_beach_st_script.png",
+    "mascot_logo": "assets/marks/long_beach_st_mascot.png",
+    "alt_logo": "assets/marks/long_beach_st_alt.png"
+  },
+  "Abilene Christian": {
+    "script_logo": "assets/marks/abilene_christian_script.png",
+    "alt_logo": "assets/marks/abilene_christian_alt.png"
+  },
+  "Howard": {
+    "script_logo": "assets/marks/howard_script.png",
+    "alt_logo": "assets/marks/howard_alt.png"
+  },
+  "Wofford": {
+    "script_logo": "assets/marks/wofford_script.png",
+    "alt_logo": "assets/marks/wofford_alt.png"
+  },
+  "Eastern Kentucky": {
+    "script_logo": "assets/marks/eastern_kentucky_script.png",
+    "alt_logo": "assets/marks/eastern_kentucky_alt.png"
+  },
+  "Fairleigh Dickinson": {
+    "script_logo": "assets/marks/fairleigh_dickinson_script.png",
+    "alt_logo": "assets/marks/fairleigh_dickinson_alt.png"
+  },
+  "Prairie View A&M": {
+    "script_logo": "assets/marks/prairie_view_a_m_script.png",
+    "alt_logo": "assets/marks/prairie_view_a_m_alt.png"
+  },
+  "North Dakota St.": {
+    "script_logo": "assets/marks/north_dakota_st_script.png",
+    "alt_logo": "assets/marks/north_dakota_st_alt.png"
+  },
+  "Longwood": {
+    "script_logo": "assets/marks/longwood_script.png",
+    "mascot_logo": "assets/marks/longwood_mascot.png",
+    "alt_logo": "assets/marks/longwood_alt.png"
+  },
+  "Indiana St.": {
+    "script_logo": "assets/marks/indiana_st_script.png",
+    "mascot_logo": "assets/marks/indiana_st_mascot.png",
+    "alt_logo": "assets/marks/indiana_st_alt.png"
+  },
+  "Grambling St.": {
+    "alt_logo": "assets/marks/grambling_st_alt.png"
+  },
+  "Vermont": {
+    "script_logo": "assets/marks/vermont_script.png",
+    "alt_logo": "assets/marks/vermont_alt.png"
+  },
+  "Little Rock": {
+    "script_logo": "assets/marks/little_rock_script.png",
+    "mascot_logo": "assets/marks/little_rock_mascot.png",
+    "alt_logo": "assets/marks/little_rock_alt.png"
+  },
+  "Drexel": {
+    "script_logo": "assets/marks/drexel_script.png",
+    "alt_logo": "assets/marks/drexel_alt.png"
+  },
+  "Harvard": {
+    "script_logo": "assets/marks/harvard_script.png",
+    "alt_logo": "assets/marks/harvard_alt.png"
+  },
+  "Iona": {
+    "script_logo": "assets/marks/iona_script.png",
+    "alt_logo": "assets/marks/iona_alt.png"
+  },
+  "Kansas City": {
+    "script_logo": "assets/marks/kansas_city_script.png",
+    "alt_logo": "assets/marks/kansas_city_alt.png"
+  },
+  "Lehigh": {
+    "script_logo": "assets/marks/lehigh_script.png",
+    "alt_logo": "assets/marks/lehigh_alt.png"
+  },
+  "Troy": {
+    "script_logo": "assets/marks/troy_script.png",
+    "alt_logo": "assets/marks/troy_alt.png"
+  },
+  "Dartmouth": {
+    "script_logo": "assets/marks/dartmouth_script.png",
+    "alt_logo": "assets/marks/dartmouth_alt.gif"
+  },
+  "VMI": {
+    "script_logo": "assets/marks/vmi_script.png",
+    "mascot_logo": "assets/marks/vmi_mascot.png",
+    "alt_logo": "assets/marks/vmi_alt.png"
+  },
+  "Southern Miss": {
+    "script_logo": "assets/marks/southern_miss_script.png",
+    "mascot_logo": "assets/marks/southern_miss_mascot.png",
+    "alt_logo": "assets/marks/southern_miss_alt.png"
+  },
+  "Wagner": {
+    "script_logo": "assets/marks/wagner_script.png",
+    "alt_logo": "assets/marks/wagner_alt.png"
+  },
+  "Missouri St.": {
+    "alt_logo": "assets/marks/missouri_st_alt.png"
+  },
+  "Southern": {
+    "script_logo": "assets/marks/southern_script.png",
+    "alt_logo": "assets/marks/southern_alt.png"
+  },
+  "Southeastern Louisiana": {
+    "script_logo": "assets/marks/southeastern_louisiana_script.png",
+    "alt_logo": "assets/marks/southeastern_louisiana_alt.png"
+  },
+  "Morehead St.": {
+    "script_logo": "assets/marks/morehead_st_script.png",
+    "alt_logo": "assets/marks/morehead_st_alt.png"
+  },
+  "Lipscomb": {
+    "script_logo": "assets/marks/lipscomb_script.png",
+    "alt_logo": "assets/marks/lipscomb_alt.png"
+  },
+  "Winthrop": {
+    "script_logo": "assets/marks/winthrop_script.png",
+    "alt_logo": "assets/marks/winthrop_alt.png"
+  },
+  "Oakland": {
+    "script_logo": "assets/marks/oakland_script.png",
+    "mascot_logo": "assets/marks/oakland_mascot.png",
+    "alt_logo": "assets/marks/oakland_alt.png"
+  },
+  "North Alabama": {
+    "script_logo": "assets/marks/north_alabama_script.png",
+    "alt_logo": "assets/marks/north_alabama_alt.png"
+  },
+  "Southern Utah": {
+    "script_logo": "assets/marks/southern_utah_script.png",
+    "alt_logo": "assets/marks/southern_utah_alt.png"
+  },
+  "East Carolina": {
+    "script_logo": "assets/marks/east_carolina_script.png",
+    "mascot_logo": "assets/marks/east_carolina_mascot.png",
+    "alt_logo": "assets/marks/east_carolina_alt.png"
+  },
+  "South Alabama": {
+    "script_logo": "assets/marks/south_alabama_script.png",
+    "mascot_logo": "assets/marks/south_alabama_mascot.png",
+    "alt_logo": "assets/marks/south_alabama_alt.png"
+  },
+  "Ball St.": {
+    "script_logo": "assets/marks/ball_st_script.png",
+    "mascot_logo": "assets/marks/ball_st_mascot.png",
+    "alt_logo": "assets/marks/ball_st_alt.png"
+  },
+  "Alabama A&M": {
+    "script_logo": "assets/marks/alabama_a_m_script.png",
+    "alt_logo": "assets/marks/alabama_a_m_alt.png"
+  },
+  "Fairfield": {
+    "script_logo": "assets/marks/fairfield_script.png",
+    "alt_logo": "assets/marks/fairfield_alt.png"
+  },
+  "Lafayette": {
+    "script_logo": "assets/marks/lafayette_script.png",
+    "mascot_logo": "assets/marks/lafayette_mascot.png",
+    "alt_logo": "assets/marks/lafayette_alt.png"
+  },
+  "Northern Kentucky": {
+    "script_logo": "assets/marks/northern_kentucky_script.png",
+    "mascot_logo": "assets/marks/northern_kentucky_mascot.png",
+    "alt_logo": "assets/marks/northern_kentucky_alt.png"
+  },
+  "Central Michigan": {
+    "script_logo": "assets/marks/central_michigan_script.png"
+  },
+  "North Dakota": {
+    "script_logo": "assets/marks/north_dakota_script.png",
+    "alt_logo": "assets/marks/north_dakota_alt.png"
+  },
+  "Bryant": {
+    "script_logo": "assets/marks/bryant_script.png",
+    "alt_logo": "assets/marks/bryant_alt.png"
+  },
+  "The Citadel": {
+    "script_logo": "assets/marks/the_citadel_script.png",
+    "alt_logo": "assets/marks/the_citadel_alt.png"
+  },
+  "Stonehill": {
+    "script_logo": "assets/marks/stonehill_script.png",
+    "alt_logo": "assets/marks/stonehill_alt.png"
+  },
+  "Monmouth": {
+    "script_logo": "assets/marks/monmouth_script.png",
+    "alt_logo": "assets/marks/monmouth_alt.png"
+  },
+  "Mercyhurst": {
+    "script_logo": "assets/marks/mercyhurst_script.png",
+    "alt_logo": "assets/marks/mercyhurst_alt.png"
+  },
+  "Bradley": {
+    "script_logo": "assets/marks/bradley_script.png",
+    "mascot_logo": "assets/marks/bradley_mascot.png",
+    "alt_logo": "assets/marks/bradley_alt.png"
+  },
+  "LIU": {
+    "alt_logo": "assets/marks/liu_alt.png"
+  },
+  "Louisiana Monroe": {
+    "script_logo": "assets/marks/louisiana_monroe_script.png",
+    "mascot_logo": "assets/marks/louisiana_monroe_mascot.png",
+    "alt_logo": "assets/marks/louisiana_monroe_alt.gif"
+  },
+  "Air Force": {
+    "script_logo": "assets/marks/air_force_script.png",
+    "mascot_logo": "assets/marks/air_force_mascot.png",
+    "alt_logo": "assets/marks/air_force_alt.png"
+  },
+  "Cal Baptist": {
+    "script_logo": "assets/marks/cal_baptist_script.png",
+    "alt_logo": "assets/marks/cal_baptist_alt.png"
+  },
+  "Idaho St.": {
+    "script_logo": "assets/marks/idaho_st_script.png",
+    "alt_logo": "assets/marks/idaho_st_alt.png"
+  },
+  "Cleveland St.": {
+    "script_logo": "assets/marks/cleveland_st_script.png",
+    "alt_logo": "assets/marks/cleveland_st_alt.png"
+  },
+  "North Carolina A&T": {
+    "script_logo": "assets/marks/north_carolina_a_t_script.png",
+    "alt_logo": "assets/marks/north_carolina_a_t_alt.png"
+  },
+  "Bucknell": {
+    "script_logo": "assets/marks/bucknell_script.png",
+    "alt_logo": "assets/marks/bucknell_alt.png"
+  },
+  "Purdue Fort Wayne": {
+    "script_logo": "assets/marks/purdue_fort_wayne_script.png"
+  },
+  "Le Moyne": {
+    "script_logo": "assets/marks/le_moyne_script.png",
+    "alt_logo": "assets/marks/le_moyne_alt.png"
+  },
+  "Southern Indiana": {
+    "script_logo": "assets/marks/southern_indiana_script.png",
+    "mascot_logo": "assets/marks/southern_indiana_mascot.png",
+    "alt_logo": "assets/marks/southern_indiana_alt.png"
+  },
+  "Georgia Southern": {
+    "script_logo": "assets/marks/georgia_southern_script.png",
+    "mascot_logo": "assets/marks/georgia_southern_mascot.png",
+    "alt_logo": "assets/marks/georgia_southern_alt.png"
+  },
+  "Incarnate Word": {
+    "script_logo": "assets/marks/incarnate_word_script.png",
+    "alt_logo": "assets/marks/incarnate_word_alt.png"
+  },
+  "Weber St.": {
+    "script_logo": "assets/marks/weber_st_script.png",
+    "alt_logo": "assets/marks/weber_st_alt.png"
+  },
+  "Jackson St.": {
+    "alt_logo": "assets/marks/jackson_st_alt.png"
+  },
+  "Quinnipiac": {
+    "script_logo": "assets/marks/quinnipiac_script.png",
+    "mascot_logo": "assets/marks/quinnipiac_mascot.png",
+    "alt_logo": "assets/marks/quinnipiac_alt.png"
+  },
+  "Manhattan": {
+    "script_logo": "assets/marks/manhattan_script.png",
+    "alt_logo": "assets/marks/manhattan_alt.png"
+  },
+  "Robert Morris": {
+    "script_logo": "assets/marks/robert_morris_script.png",
+    "alt_logo": "assets/marks/robert_morris_alt.png"
+  },
+  "UMBC": {
+    "script_logo": "assets/marks/umbc_script.png",
+    "alt_logo": "assets/marks/umbc_alt.png"
+  },
+  "Marist": {
+    "script_logo": "assets/marks/marist_script.png",
+    "alt_logo": "assets/marks/marist_alt.png"
+  },
+  "New Hampshire": {
+    "script_logo": "assets/marks/new_hampshire_script.png",
+    "mascot_logo": "assets/marks/new_hampshire_mascot.png",
+    "alt_logo": "assets/marks/new_hampshire_alt.png"
+  },
+  "Gardner Webb": {
+    "script_logo": "assets/marks/gardner_webb_script.png",
+    "alt_logo": "assets/marks/gardner_webb_alt.png"
+  },
+  "Army": {
+    "script_logo": "assets/marks/army_script.png",
+    "alt_logo": "assets/marks/army_alt.png"
+  },
+  "Coppin St.": {
+    "alt_logo": "assets/marks/coppin_st_alt.png"
+  },
+  "Brown": {
+    "script_logo": "assets/marks/brown_script.png",
+    "alt_logo": "assets/marks/brown_alt.png"
+  },
+  "Maine": {
+    "script_logo": "assets/marks/maine_script.gif",
+    "alt_logo": "assets/marks/maine_alt.gif"
+  },
+  "Nicholls": {
+    "script_logo": "assets/marks/nicholls_script.png",
+    "mascot_logo": "assets/marks/nicholls_mascot.png",
+    "alt_logo": "assets/marks/nicholls_alt.png"
+  },
+  "Hampton": {
+    "script_logo": "assets/marks/hampton_script.png",
+    "alt_logo": "assets/marks/hampton_alt.png"
+  },
+  "Texas Southern": {
+    "alt_logo": "assets/marks/texas_southern_alt.png"
+  },
+  "Mississippi Valley St.": {
+    "script_logo": "assets/marks/mississippi_valley_st_script.png",
+    "alt_logo": "assets/marks/mississippi_valley_st_alt.png"
+  },
+  "Sacred Heart": {
+    "script_logo": "assets/marks/sacred_heart_script.png",
+    "mascot_logo": "assets/marks/sacred_heart_mascot.png",
+    "alt_logo": "assets/marks/sacred_heart_alt.png"
+  },
+  "Eastern Illinois": {
+    "script_logo": "assets/marks/eastern_illinois_script.png",
+    "alt_logo": "assets/marks/eastern_illinois_alt.png"
+  },
+  "Western Illinois": {
+    "script_logo": "assets/marks/western_illinois_script.png",
+    "mascot_logo": "assets/marks/western_illinois_mascot.png",
+    "alt_logo": "assets/marks/western_illinois_alt.png"
+  },
+  "Chicago St.": {
+    "script_logo": "assets/marks/chicago_st_script.png",
+    "alt_logo": "assets/marks/chicago_st_alt.png"
+  },
+  "Central Connecticut": {
+    "script_logo": "assets/marks/central_connecticut_script.png",
+    "alt_logo": "assets/marks/central_connecticut_alt.png"
+  },
+  "Binghamton": {
+    "script_logo": "assets/marks/binghamton_script.png",
+    "alt_logo": "assets/marks/binghamton_alt.png"
+  },
+  "Norfolk St.": {
+    "script_logo": "assets/marks/norfolk_st_script.png",
+    "alt_logo": "assets/marks/norfolk_st_alt.png"
+  },
+  "Delaware St.": {
+    "script_logo": "assets/marks/delaware_st_script.png",
+    "alt_logo": "assets/marks/delaware_st_alt.png"
+  },
+  "Alabama St.": {
+    "alt_logo": "assets/marks/alabama_st_alt.png"
+  },
+  "Navy": {
+    "script_logo": "assets/marks/navy_script.png",
+    "alt_logo": "assets/marks/navy_alt.png"
+  },
+  "Holy Cross": {
+    "script_logo": "assets/marks/holy_cross_script.png",
+    "alt_logo": "assets/marks/holy_cross_alt.png"
+  },
+  "Saint Peter's": {
+    "script_logo": "assets/marks/saint_peter_s_script.png",
+    "alt_logo": "assets/marks/saint_peter_s_alt.png"
+  },
+  "Detroit Mercy": {
+    "script_logo": "assets/marks/detroit_mercy_script.png",
+    "alt_logo": "assets/marks/detroit_mercy_alt.png"
+  },
+  "Mount St. Mary's": {
+    "script_logo": "assets/marks/mount_st_mary_s_script.png",
+    "mascot_logo": "assets/marks/mount_st_mary_s_mascot.png",
+    "alt_logo": "assets/marks/mount_st_mary_s_alt.png"
+  },
+  "South Carolina St.": {
+    "alt_logo": "assets/marks/south_carolina_st_alt.png"
+  },
+  "USC Upstate": {
+    "script_logo": "assets/marks/usc_upstate_script.png",
+    "alt_logo": "assets/marks/usc_upstate_alt.png"
+  },
+  "Loyola MD": {
+    "script_logo": "assets/marks/loyola_md_script.png",
+    "alt_logo": "assets/marks/loyola_md_alt.png"
+  },
+  "NJIT": {
+    "script_logo": "assets/marks/njit_script.png",
+    "alt_logo": "assets/marks/njit_alt.png"
+  },
+  "Albany": {
+    "script_logo": "assets/marks/albany_script.png",
+    "mascot_logo": "assets/marks/albany_mascot.png",
+    "alt_logo": "assets/marks/albany_alt.png"
+  },
+  "Rider": {
+    "script_logo": "assets/marks/rider_script.png",
+    "mascot_logo": "assets/marks/rider_mascot.png",
+    "alt_logo": "assets/marks/rider_alt.png"
+  },
+  "Morgan St.": {
+    "script_logo": "assets/marks/morgan_st_script.png",
+    "alt_logo": "assets/marks/morgan_st_alt.png"
+  },
+  "Canisius": {
+    "script_logo": "assets/marks/canisius_script.png",
+    "mascot_logo": "assets/marks/canisius_mascot.png",
+    "alt_logo": "assets/marks/canisius_alt.png"
+  },
+  "Alcorn St.": {
+    "script_logo": "assets/marks/alcorn_st_script.png",
+    "alt_logo": "assets/marks/alcorn_st_alt.png"
+  },
+  "Maryland Eastern Shore": {
+    "alt_logo": "assets/marks/maryland_eastern_shore_alt.png"
+  },
+  "Florida A&M": {
+    "script_logo": "assets/marks/florida_a_m_script.png",
+    "mascot_logo": "assets/marks/florida_a_m_mascot.png",
+    "alt_logo": "assets/marks/florida_a_m_alt.png"
   }
 }
