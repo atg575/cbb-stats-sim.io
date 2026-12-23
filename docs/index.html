@@ -1488,6 +1488,7 @@
           ? window.CbbModels.getPrimary(g, modelStats.bestModel)
           : { modelName: modelStats.bestModel, data: g.m && (g.m[modelStats.bestModel] || g.m['Live Morey Z'] || Object.values(g.m)[0]) };
         const m = primary.data;
+        const [wp1, wp2, ps1, ps2] = Array.isArray(m) ? m : [];
         const t1 = TEAM_MAP.get(g.t1.toLowerCase());
         const t2 = TEAM_MAP.get(g.t2.toLowerCase());
         if (!t1 || !t2) return;
@@ -1573,6 +1574,7 @@
           ? window.CbbModels.getPrimary(g, modelStats.bestModel)
           : { modelName: modelStats.bestModel, data: g.m && (g.m[modelStats.bestModel] || g.m['Live Morey Z'] || Object.values(g.m)[0]) };
         const m = primary.data;
+        const [wp1, wp2, ps1, ps2] = Array.isArray(m) ? m : [];
         const diff = (typeof ps1 === 'number' && typeof ps2 === 'number') ? (ps1 - ps2) : null;
         const spreadTxt = diff === null
           ? '—'
@@ -2892,9 +2894,6 @@
       renderUniNewspaper(modelStats, bubble);
       renderFrontPageFormSpotlight(modelStats);
       const slateMeta = getTodayCombinedSlate();
-      if (!slateMeta.isFallbackDate) {
-        enrichHomeSlateWithEspn(slateMeta.slateDateLabel, modelStats, bubble);
-      }
       if (!slateMeta.isFallbackDate) {
         enrichHomeSlateWithEspn(slateMeta.slateDateLabel, modelStats, bubble);
       }

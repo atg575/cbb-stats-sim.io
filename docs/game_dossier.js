@@ -1783,7 +1783,7 @@
       const tvBadge = (tvChannel && window.CbbTv)
         ? window.CbbTv.renderBadges(tvChannel, {
             eventId: game.espnEventId || '',
-            watchUrl: parsed?.watchUrl || game.watchUrl || ''
+            watchUrl: game.watch_url || parsed?.watchUrl || game.watchUrl || ''
           })
         : esc(tvChannel);
       metaEl.innerHTML = `<span class="inline-flex items-center gap-1.5">${esc(formatPrettyDate(game.d))} • ${esc(statusTxt)}${tvBadge ? ` • ${tvBadge}` : ''}</span>`;
