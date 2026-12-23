@@ -8077,8 +8077,8 @@
     {
       "t1": "washington state",
       "t2": "eastern washington",
-      "s1": null,
-      "s2": null,
+      "s1": 65,
+      "s2": 59,
       "watch_url": "",
       "proj_stats": [
         {
@@ -8145,37 +8145,49 @@
           "wp1": 0.5654,
           "wp2": 0.4346,
           "ps1": 83.9,
-          "ps2": 81.6
+          "ps2": 81.6,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.553,
           "wp2": 0.447,
           "ps1": 83.6,
-          "ps2": 81.8
+          "ps2": 81.8,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         },
         "Live Log5": {
           "wp1": 0.5744,
           "wp2": 0.4256,
           "ps1": 83.7,
-          "ps2": 81.2
+          "ps2": 81.2,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.558,
           "wp2": 0.442,
           "ps1": 83.4,
-          "ps2": 81.4
+          "ps2": 81.4,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         },
         "Adj. Eff.": {
           "wp1": 0.577,
           "wp2": 0.423,
           "ps1": 83.1,
-          "ps2": 80.3
+          "ps2": 80.3,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.6337,
           "wp2": 0.3663,
           "ps1": 88.7,
-          "ps2": 83.9
+          "ps2": 83.9,
+          "acc": "TEAM AND DIFF",
+          "cert": "60%+"
         }
       }
     },
@@ -8533,8 +8545,8 @@
     {
       "t1": "western michigan",
       "t2": "usc",
-      "s1": null,
-      "s2": null,
+      "s1": 62,
+      "s2": 82,
       "watch_url": "https://www.foxsports.com/college-basketball/western-michigan-broncos-vs-usc-trojans-dec-22-2026-game-boxscore-266445",
       "proj_stats": [
         {
@@ -8601,45 +8613,57 @@
           "wp1": 0.1464,
           "wp2": 0.8536,
           "ps1": 72.9,
-          "ps2": 87.5
+          "ps2": 87.5,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.1267,
           "wp2": 0.8733,
           "ps1": 72.7,
-          "ps2": 88.5
+          "ps2": 88.5,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.1392,
           "wp2": 0.8608,
           "ps1": 70.1,
-          "ps2": 85.0
+          "ps2": 85.0,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.1246,
           "wp2": 0.8754,
           "ps1": 70.0,
-          "ps2": 85.8
+          "ps2": 85.8,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.1012,
           "wp2": 0.8988,
           "ps1": 71.8,
-          "ps2": 89.6
+          "ps2": 89.6,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.1332,
           "wp2": 0.8668,
           "ps1": 71.6,
-          "ps2": 87.1
+          "ps2": 87.1,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         }
       }
     },
     {
       "t1": "alabama state",
       "t2": "hawaii",
-      "s1": null,
-      "s2": null,
+      "s1": 67,
+      "s2": 79,
       "watch_url": "https://watch.themw.com/hawaii",
       "proj_stats": [
         {
@@ -8706,37 +8730,49 @@
           "wp1": 0.1578,
           "wp2": 0.8422,
           "ps1": 70.9,
-          "ps2": 84.5
+          "ps2": 84.5,
+          "acc": "ALL",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.1443,
           "wp2": 0.8557,
           "ps1": 71.1,
-          "ps2": 85.5
+          "ps2": 85.5,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.0468,
           "wp2": 0.9532,
           "ps1": 63.8,
-          "ps2": 86.3
+          "ps2": 86.3,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.0418,
           "wp2": 0.9582,
           "ps1": 64.0,
-          "ps2": 87.2
+          "ps2": 87.2,
+          "acc": "TEAM",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.268,
           "wp2": 0.732,
           "ps1": 73.6,
-          "ps2": 82.1
+          "ps2": 82.1,
+          "acc": "ALL",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.0349,
           "wp2": 0.9651,
           "ps1": 66.7,
-          "ps2": 91.8
+          "ps2": 91.8,
+          "acc": "TEAM",
+          "cert": "90%+"
         }
       }
     }
