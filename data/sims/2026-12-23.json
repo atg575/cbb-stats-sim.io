@@ -4,8 +4,8 @@
     {
       "t1": "njit",
       "t2": "wagner",
-      "s1": null,
-      "s2": null,
+      "s1": 69,
+      "s2": 71,
       "watch_url": "https://necfrontrow.com/game/16719",
       "proj_stats": [
         {
@@ -72,45 +72,57 @@
           "wp1": 0.286,
           "wp2": 0.714,
           "ps1": 70.3,
-          "ps2": 78.0
+          "ps2": 78.0,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.2681,
           "wp2": 0.7319,
           "ps1": 71.1,
-          "ps2": 79.5
+          "ps2": 79.5,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.2311,
           "wp2": 0.7689,
           "ps1": 65.3,
-          "ps2": 75.2
+          "ps2": 75.2,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.212,
           "wp2": 0.788,
           "ps1": 66.0,
-          "ps2": 76.7
+          "ps2": 76.7,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.3077,
           "wp2": 0.6923,
           "ps1": 71.4,
-          "ps2": 78.2
+          "ps2": 78.2,
+          "acc": "ALL",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.1927,
           "wp2": 0.8073,
           "ps1": 69.1,
-          "ps2": 81.1
+          "ps2": 81.1,
+          "acc": "TEAM",
+          "cert": "75%+"
         }
       }
     },
     {
       "t1": "ohio",
       "t2": "robert morris",
-      "s1": null,
-      "s2": null,
+      "s1": 92,
+      "s2": 74,
       "watch_url": "https://www.espn.com/watch/player/_/id/3b6bf65a-c815-44c0-b6fb-dbd166fe403c",
       "proj_stats": [
         {
@@ -177,37 +189,49 @@
           "wp1": 0.6652,
           "wp2": 0.3348,
           "ps1": 82.1,
-          "ps2": 76.3
+          "ps2": 76.3,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.5981,
           "wp2": 0.4019,
           "ps1": 81.1,
-          "ps2": 77.7
+          "ps2": 77.7,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Live Log5": {
           "wp1": 0.7804,
           "wp2": 0.2196,
           "ps1": 82.5,
-          "ps2": 72.1
+          "ps2": 72.1,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.7251,
           "wp2": 0.2749,
           "ps1": 81.6,
-          "ps2": 73.4
+          "ps2": 73.4,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.5328,
           "wp2": 0.4672,
           "ps1": 79.9,
-          "ps2": 78.8
+          "ps2": 78.8,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.8162,
           "wp2": 0.1838,
           "ps1": 86.8,
-          "ps2": 74.3
+          "ps2": 74.3,
+          "acc": "ALL",
+          "cert": "75%+"
         }
       }
     },
