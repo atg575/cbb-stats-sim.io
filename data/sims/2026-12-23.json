@@ -238,8 +238,8 @@
     {
       "t1": "georgetown",
       "t2": "connecticut",
-      "s1": null,
-      "s2": null,
+      "s1": 63,
+      "s2": 87,
       "watch_url": "",
       "proj_stats": [
         {
@@ -306,45 +306,57 @@
           "wp1": 0.2714,
           "wp2": 0.7286,
           "ps1": 77.8,
-          "ps2": 86.3
+          "ps2": 86.3,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.324,
           "wp2": 0.676,
           "ps1": 78.7,
-          "ps2": 85.0
+          "ps2": 85.0,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.2468,
           "wp2": 0.7532,
           "ps1": 77.5,
-          "ps2": 87.0
+          "ps2": 87.0,
+          "acc": "TEAM",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.301,
           "wp2": 0.699,
           "ps1": 78.4,
-          "ps2": 85.7
+          "ps2": 85.7,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.3046,
           "wp2": 0.6954,
           "ps1": 78.5,
-          "ps2": 85.7
+          "ps2": 85.7,
+          "acc": "TEAM",
+          "cert": "60%+"
         },
         "Base": {
           "wp1": 0.197,
           "wp2": 0.803,
           "ps1": 77.9,
-          "ps2": 89.9
+          "ps2": 89.9,
+          "acc": "TEAM",
+          "cert": "75%+"
         }
       }
     },
     {
       "t1": "new mexico",
       "t2": "boise state",
-      "s1": null,
-      "s2": null,
+      "s1": 73,
+      "s2": 61,
       "watch_url": "https://www.usanetwork.com/live",
       "proj_stats": [
         {
@@ -411,37 +423,49 @@
           "wp1": 0.5255,
           "wp2": 0.4745,
           "ps1": 85.6,
-          "ps2": 84.7
+          "ps2": 84.7,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.4978,
           "wp2": 0.5022,
           "ps1": 85.1,
-          "ps2": 85.2
+          "ps2": 85.2,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Live Log5": {
           "wp1": 0.4997,
           "wp2": 0.5003,
           "ps1": 85.9,
-          "ps2": 85.9
+          "ps2": 85.9,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.4764,
           "wp2": 0.5236,
           "ps1": 85.5,
-          "ps2": 86.3
+          "ps2": 86.3,
+          "acc": "WRONG",
+          "cert": "50%+"
         },
         "Adj. Eff.": {
           "wp1": 0.5037,
           "wp2": 0.4963,
           "ps1": 84.2,
-          "ps2": 84.0
+          "ps2": 84.0,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.454,
           "wp2": 0.546,
           "ps1": 88.2,
-          "ps2": 89.9
+          "ps2": 89.9,
+          "acc": "WRONG",
+          "cert": "50%+"
         }
       }
     },
