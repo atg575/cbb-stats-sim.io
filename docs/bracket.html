@@ -155,6 +155,49 @@
       text-overflow: ellipsis;
     }
 
+
+    /* Floating Broadsheet Team & Seed-Movement Hover Card (inspired by Ratings Off/Def Plot) */
+    #bk-hover-card {
+      position: fixed;
+      z-index: 75;
+      width: 288px;
+      pointer-events: none;
+      background-color: #f3ede0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.35 0 0 0 0.22  0.30 0 0 0 0.17  0.22 0 0 0 0.11  0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+      color: #181512;
+      border: 1px solid #1f1b17;
+      border-radius: 2px;
+      box-shadow:
+        -3px -3px 0 0 #eae1ce,
+        0 14px 32px -6px rgba(10, 9, 8, 0.45);
+      opacity: 0;
+      transform: translate(-50%, -108%) scale(0.92);
+      transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+    }
+    #bk-hover-card.visible {
+      opacity: 1;
+      transform: translate(-50%, -108%) scale(1);
+    }
+    #bk-hover-card.flip-below {
+      transform: translate(-50%, 14px) scale(0.92);
+    }
+    #bk-hover-card.flip-below.visible {
+      transform: translate(-50%, 14px) scale(1);
+    }
+    #bk-hover-card .bkh-stamp-up {
+      background: #d1fae5; color: #065f46; border: 1px solid #059669;
+    }
+    #bk-hover-card .bkh-stamp-down {
+      background: #ffe4e6; color: #9f1239; border: 1px solid #e11d48;
+    }
+    #bk-hover-card .bkh-stamp-steady {
+      background: #e8e0ce; color: #4a443b; border: 1px solid #9c917d;
+    }
+    #bk-hover-card .bkh-stamp-new {
+      background: #d1fae5; color: #065f46; border: 1px solid #059669;
+    }
+
     /* Light Mode Overrides */
     html:not(.dark) body { background-color: #f8fafc; color: #0f172a; }
     html:not(.dark) header { background-color: rgba(255, 255, 255, 0.94) !important; border-bottom-color: #e2e8f0 !important; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06) !important; }
@@ -481,6 +524,31 @@
     </div>
   </main>
 
+  <!-- FLOATING NEWSPRINT BRACKET HOVER CARD (MATCHES RATINGS OFF/DEF PLOT STYLE) -->
+  <div id="bk-hover-card" role="tooltip" aria-hidden="true">
+    <div class="p-3 space-y-2">
+      <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[#1f1b17]">
+        <span id="bkh-context" class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#9a3412] truncate"></span>
+        <span id="bkh-move-stamp" class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-extrabold uppercase shrink-0"></span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div id="bkh-logo-wrap" class="w-11 h-11 p-1 border border-[#1f1b17]/30 bg-[#faf6ec] flex items-center justify-center shrink-0">
+          <img id="bkh-logo-img" src="" alt="" class="w-full h-full object-contain" />
+        </div>
+        <div class="min-w-0 leading-snug flex-1">
+          <div id="bkh-team-name" class="text-[13px] font-extrabold text-[#181512] leading-tight"></div>
+          <div id="bkh-team-sub" class="text-[10px] font-mono text-[#6f675b]"></div>
+          <div id="bkh-net-line" class="text-[10.5px] font-mono font-bold text-[#9a3412] mt-0.5"></div>
+          <div id="bkh-eff-line" class="text-[10px] font-mono text-[#4a443b]"></div>
+        </div>
+      </div>
+
+      <div id="bkh-delta-row" class="pt-1.5 border-t border-[#1f1b17]/25 text-[10px] font-mono text-[#181512] flex items-center justify-between gap-2"></div>
+      <div id="bkh-extra-row" class="hidden pt-1 border-t border-[#1f1b17]/15 text-[9.5px] font-mono text-[#6f675b] flex items-center justify-between gap-2"></div>
+    </div>
+  </div>
+
   <!-- TEAM DOSSIER MODAL -->
   <div id="team-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4" onclick="if (event.target === this) closeTeamModal()">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-5 sm:p-6 space-y-5">
@@ -529,7 +597,7 @@
       const isUp = d > 0;
       const cls = isUp ? 'text-emerald-400' : 'text-rose-400';
       const sz = compact ? 'text-[9px]' : 'text-[10px]';
-      return `<span class="${sz} font-mono font-bold ${cls} shrink-0" title="${isUp ? 'Up' : 'Down'} ${Math.abs(d)} spots (7-day)">${isUp ? '▲' : '▼'}${Math.abs(d)}</span>`;
+      return `<span class="${sz} font-mono font-bold ${cls} shrink-0">${isUp ? '▲' : '▼'}${Math.abs(d)}</span>`;
     }
 
     function bracketDeltaBadge(team, b, compact = false) {
@@ -541,15 +609,14 @@
       const sd = b.seedDeltaMap?.get(team.id);
       if (!sd) return '';
       if (sd.isNew) {
-        return `<span class="${compact ? 'text-[8.5px] px-1' : 'text-[9.5px] px-1.5'} font-mono font-extrabold rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shrink-0 leading-tight" title="New to 76-team field (outside bracket 7d ago)">NEW</span>`;
+        return `<span class="${compact ? 'text-[8.5px] px-1' : 'text-[9.5px] px-1.5'} font-mono font-extrabold rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shrink-0 leading-tight">NEW</span>`;
       }
       if (!sd.delta) return '';
       const isUp = sd.delta > 0;
       const absD = Math.abs(sd.delta);
       const cls = isUp ? 'text-emerald-400' : 'text-rose-400';
       const sz = compact ? 'text-[9px]' : 'text-[10px]';
-      const tip = `${isUp ? 'Up' : 'Down'} ${absD} seed line${absD === 1 ? '' : 's'}: #${sd.prevSeed} → #${sd.curSeed} (7-day)`;
-      return `<span class="${sz} font-mono font-bold ${cls} shrink-0" title="${tip}">${isUp ? '▲' : '▼'}${absD}</span>`;
+      return `<span class="${sz} font-mono font-bold ${cls} shrink-0">${isUp ? '▲' : '▼'}${absD}</span>`;
     }
 
     function renderPlayInSlot(seed, slot, b, isBottomRow) {
@@ -560,8 +627,8 @@
 
       const row = (t) => `
         <div onclick="event.stopPropagation(); openTeamModalByName('${escJs(t.team)}')"
-             class="bk-playin-row cursor-pointer hover:underline"
-             title="${esc(t.espn_name || t.team)} (${esc(t.conf_short)}) • #${t[b.rkKey]}">
+             data-bk-hover="${esc(t.team)}"
+             class="bk-playin-row cursor-pointer hover:underline">
           <div class="flex items-center gap-1.5 min-w-0">
             ${bracketLogoHtml(t.team, 'w-4 h-4')}
             <span class="bk-playin-name text-orange-300">${esc(t.team)}</span>
@@ -571,7 +638,7 @@
       `;
 
       return `
-        <div class="flex items-stretch gap-2 text-xs ${borderCls}" title="${isAutoBid ? 'Auto-Bid' : 'At-Large'} Play-In">
+        <div class="flex items-stretch gap-2 text-xs ${borderCls}">
           <div class="bk-playin-seedcol">
             <span class="w-5 h-5 rounded bg-slate-800 ${seedColor} font-mono font-bold text-[11px] flex items-center justify-center shrink-0">${seed}</span>
             <span class="bk-playin-tag">${tag}</span>
@@ -1061,7 +1128,7 @@
             </span>
             <span class="text-[10px] font-mono font-bold text-orange-400 shrink-0">Sim →</span>
           </div>
-          <div class="flex items-center justify-between gap-2 text-xs">
+          <div data-bk-hover="${esc(g.tA.team)}" class="flex items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2 min-w-0">
               ${bracketLogoHtml(g.tA.team, 'w-5 h-5')}
               <span class="font-bold text-white truncate">${esc(g.tA.team)}</span>
@@ -1069,7 +1136,7 @@
             </div>
             <span class="inline-flex items-center gap-1 text-[10px] font-mono text-slate-400 shrink-0">#${g.tA[b.rkKey]}${bracketDeltaBadge(g.tA, b, true)}</span>
           </div>
-          <div class="flex items-center justify-between gap-2 text-xs pt-1 border-t border-slate-800/60">
+          <div data-bk-hover="${esc(g.tB.team)}" class="flex items-center justify-between gap-2 text-xs pt-1 border-t border-slate-800/60">
             <div class="flex items-center gap-2 min-w-0">
               ${bracketLogoHtml(g.tB.team, 'w-5 h-5')}
               <span class="font-bold text-white truncate">${esc(g.tB.team)}</span>
@@ -1156,13 +1223,13 @@
       `;
 
       // Compact 2-line bubble row so long names (North Carolina, Virginia Tech, Michigan St.) never truncate
-      const bubbleRow = (t, numIdx, col) => `
-        <div onclick="openTeamModalByName('${escJs(t.team)}')" class="px-2 py-1.5 rounded-lg bg-slate-950/80 hover:bg-slate-800 border border-slate-800/80 cursor-pointer transition flex items-center justify-between gap-1.5">
+      const bubbleRow = (t, numIdx, col, tierLbl = '') => `
+        <div onclick="openTeamModalByName('${escJs(t.team)}')" data-bk-hover="${esc(t.team)}" data-bk-tier="${esc(tierLbl)}" class="px-2 py-1.5 rounded-lg bg-slate-950/80 hover:bg-slate-800 border border-slate-800/80 cursor-pointer transition flex items-center justify-between gap-1.5">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="w-4 text-right text-[10px] font-mono font-bold ${col} shrink-0">${numIdx}.</span>
             ${bracketLogoHtml(t.team, 'w-4 h-4')}
             <div class="min-w-0 leading-tight">
-              <div class="text-xs font-bold text-white truncate" title="${esc(t.espn_name || t.team)}">${esc(t.team)}</div>
+              <div class="text-xs font-bold text-white truncate">${esc(t.team)}</div>
               <div class="text-[9.5px] font-mono text-slate-400">${esc(t.conf_short)} • ${t.w}-${t.l}</div>
             </div>
           </div>
@@ -1172,19 +1239,19 @@
       document.getElementById('brk-bubble-grid').innerHTML = `
         <div class="bg-slate-950/60 rounded-xl p-3 border border-emerald-500/30 space-y-2">
           <div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase text-emerald-400">Last Four Byes</span><span class="text-[10px] font-mono text-slate-400">R64 Direct</span></div>
-          <div class="space-y-1.5">${b.lastFourByes.map((t, i) => bubbleRow(t, i + 1, 'text-emerald-400')).join('')}</div>
+          <div class="space-y-1.5">${b.lastFourByes.map((t, i) => bubbleRow(t, i + 1, 'text-emerald-400', 'Last Four Byes')).join('')}</div>
         </div>
         <div class="bg-slate-950/60 rounded-xl p-3 border border-orange-500/40 space-y-2">
           <div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase text-orange-400">Last 12 In (Dayton)</span><span class="text-[10px] font-mono text-slate-400">Opening Rd</span></div>
-          <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">${b.lastTwelveIn.map((t, i) => bubbleRow(t, i + 1, 'text-orange-400')).join('')}</div>
+          <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">${b.lastTwelveIn.map((t, i) => bubbleRow(t, i + 1, 'text-orange-400', 'Last 12 In (Dayton)')).join('')}</div>
         </div>
         <div class="bg-slate-950/60 rounded-xl p-3 border border-rose-500/40 space-y-2">
           <div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase text-rose-400">First Four Out</span><span class="text-[10px] font-mono text-slate-400">Just Missed</span></div>
-          <div class="space-y-1.5">${b.firstFourOut.map((t, i) => bubbleRow(t, i + 1, 'text-rose-400')).join('')}</div>
+          <div class="space-y-1.5">${b.firstFourOut.map((t, i) => bubbleRow(t, i + 1, 'text-rose-400', 'First Four Out')).join('')}</div>
         </div>
         <div class="bg-slate-950/60 rounded-xl p-3 border border-slate-700 space-y-2">
           <div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase text-amber-300">Next Four Out &amp; Watch</span><span class="text-[10px] font-mono text-slate-400">On Radar</span></div>
-          <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">${[...b.nextFourOut, ...b.nextEightOut.slice(0, 4)].map((t, i) => bubbleRow(t, i + 5, 'text-amber-300')).join('')}</div>
+          <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">${[...b.nextFourOut, ...b.nextEightOut.slice(0, 4)].map((t, i) => bubbleRow(t, i + 5, 'text-amber-300', 'Next Four Out')).join('')}</div>
         </div>
       `;
 
@@ -1358,7 +1425,7 @@
           }
           return `<div class="bracket-team-slot text-slate-500 italic cursor-default">TBD</div>`;
         }
-        return `<div onclick="pickBracketSlot('${nextKey}', '${escJs(entry.team.team)}', ${entry.seed})" class="bracket-team-slot ${isPicked ? 'picked text-emerald-300' : 'text-slate-200'}" title="${esc(entry.team.espn_name || entry.team.team)} (${esc(entry.team.conf_short)}) • #${entry.team[b.rkKey]}">
+        return `<div onclick="pickBracketSlot('${nextKey}', '${escJs(entry.team.team)}', ${entry.seed})" data-bk-hover="${esc(entry.team.team)}" class="bracket-team-slot ${isPicked ? 'picked text-emerald-300' : 'text-slate-200'}">
           <span class="flex items-center min-w-0 flex-1">
             <span class="w-5 text-right font-mono font-bold text-orange-400 shrink-0 pr-1.5 mr-1.5 border-r border-slate-700/60 mono-num">${entry.seed}</span>
             <span class="inline-flex items-center gap-1 min-w-0 flex-1">
@@ -1386,7 +1453,7 @@
             const isAq = String(piSlot.bidType || '').startsWith('AQ');
             cells.push(`
               <div class="bk-tree-cell" style="grid-column: 1; grid-row: ${rowStart} / span 1;">
-                <div class="bk-tree-card rounded-lg border border-orange-500/40 bg-slate-900 overflow-hidden divide-y divide-slate-800/60" title="${isAq ? 'Auto-Bid' : 'At-Large'} Opening Round Play-In">
+                <div class="bk-tree-card rounded-lg border border-orange-500/40 bg-slate-900 overflow-hidden divide-y divide-slate-800/60">
                   ${slotHtml({ team: piSlot.team, seed: piSeed }, piKey, piPicked === piSlot.team.team)}
                   ${slotHtml({ team: piSlot.teamB, seed: piSeed }, piKey, piPicked === piSlot.teamB.team)}
                 </div>
@@ -1527,10 +1594,10 @@
         const seedColor = isBottomRow ? 'text-sky-400' : 'text-orange-400';
         const borderCls = isBottomRow ? 'pt-1.5 border-t border-slate-800/60' : '';
         return `
-          <div class="flex items-center gap-2 text-xs ${borderCls}">
+          <div data-bk-hover="${esc(slot.team.team)}" class="flex items-center gap-2 text-xs ${borderCls}">
             <span class="w-5 h-5 rounded bg-slate-800 ${seedColor} font-mono font-bold text-[11px] flex items-center justify-center shrink-0">${seed}</span>
             <div class="flex-1 min-w-0 flex items-center justify-between gap-1.5">
-              <div class="flex items-center gap-1.5 min-w-0" title="${esc(slot.team.espn_name || slot.team.team)} (${esc(slot.team.conf_short)})">
+              <div class="flex items-center gap-1.5 min-w-0">
                 ${bracketLogoHtml(slot.team.team, 'w-5 h-5')}
                 <span class="font-bold text-white truncate">${esc(slot.team.team)}</span>
                 <span class="hidden xl:inline text-[10px] text-slate-400 mono-num shrink-0">(${esc(slot.team.conf_short)})</span>
@@ -1799,12 +1866,206 @@
     }
 
     // -----------------------------------------------------------------------
+    // FLOATING BROADSHEET HOVER CARD (MATCHES RATINGS OFF/DEF PLOT STYLE)
+    // -----------------------------------------------------------------------
+    let ACTIVE_HOVER_EL = null;
+
+    function getBracketModeEff(t) {
+      const mode = STATE.bracketMode;
+      if (mode === 'consensus') {
+        return { label: 'Consensus', ortg: t.con_ortg || 0, drtg: t.con_drtg || 0, net: t.con_net || 0, rk: t.con_rk };
+      }
+      if (mode === 'live') {
+        return { label: 'Live', ortg: t.live_ortg || 0, drtg: t.live_drtg || 0, net: t.live_net || 0, rk: t.live_rk };
+      }
+      const avO = ((t.con_ortg || 0) + (t.live_ortg || 0)) / 2;
+      const avD = ((t.con_drtg || 0) + (t.live_drtg || 0)) / 2;
+      return { label: 'AV Poll', ortg: avO, drtg: avD, net: t.net_score || 0, rk: t.net_score_rk };
+    }
+
+    function showBracketHoverCard(targetEl) {
+      const card = document.getElementById('bk-hover-card');
+      const b = CURRENT_BRACKET_DATA;
+      if (!card || !b || !targetEl) return;
+
+      const teamName = targetEl.getAttribute('data-bk-hover');
+      const tierOverride = targetEl.getAttribute('data-bk-tier') || '';
+      const t = TEAM_BY_NAME.get(String(teamName || '').toLowerCase());
+      if (!t) return;
+
+      const info = b.teamBracketInfo[t.id] || null;
+      const sd = b.seedDeltaMap?.get(t.id) || null;
+      const prevOutSeed = !info && b.prevSeedById?.has(t.id) ? b.prevSeedById.get(t.id) : null;
+      const eff = getBracketModeEff(t);
+      const rkDelta = typeof t[b.deltaKey] === 'number' && !isNaN(t[b.deltaKey]) ? t[b.deltaKey] : 0;
+      const prevRk = eff.rk + rkDelta;
+
+      // Top-left context label
+      const ctxEl = document.getElementById('bkh-context');
+      if (info) {
+        ctxEl.textContent = `${info.region} • #${info.seedLine} Seed${info.isPlayIn ? ' (Dayton)' : ''}`;
+      } else {
+        ctxEl.textContent = tierOverride ? `${tierOverride} • Bubble` : 'Bubble Watch';
+      }
+
+      // Top-right movement stamp (adapts to active 7d Δ toggle: Seed Line vs Rank)
+      const stampEl = document.getElementById('bkh-move-stamp');
+      let stampCls = 'bkh-stamp-steady';
+      let stampTxt = 'STEADY';
+
+      if (STATE.bracketDeltaMode === 'seed') {
+        if (sd?.isNew) {
+          stampCls = 'bkh-stamp-new';
+          stampTxt = '★ NEW TO FIELD';
+        } else if (sd && sd.delta > 0) {
+          stampCls = 'bkh-stamp-up';
+          stampTxt = `▲${sd.delta} SEED${sd.delta === 1 ? '' : 'S'}`;
+        } else if (sd && sd.delta < 0) {
+          stampCls = 'bkh-stamp-down';
+          stampTxt = `▼${Math.abs(sd.delta)} SEED${Math.abs(sd.delta) === 1 ? '' : 'S'}`;
+        } else if (prevOutSeed !== null) {
+          stampCls = 'bkh-stamp-down';
+          stampTxt = `FELL OUT (#${prevOutSeed})`;
+        } else if (info) {
+          stampCls = 'bkh-stamp-steady';
+          stampTxt = `HELD #${info.seedLine} SEED`;
+        } else {
+          stampCls = 'bkh-stamp-steady';
+          stampTxt = 'OUTSIDE FIELD';
+        }
+      } else {
+        if (rkDelta > 0) {
+          stampCls = 'bkh-stamp-up';
+          stampTxt = `▲${rkDelta} SPOT${rkDelta === 1 ? '' : 'S'} (7D)`;
+        } else if (rkDelta < 0) {
+          stampCls = 'bkh-stamp-down';
+          stampTxt = `▼${Math.abs(rkDelta)} SPOT${Math.abs(rkDelta) === 1 ? '' : 'S'} (7D)`;
+        } else {
+          stampCls = 'bkh-stamp-steady';
+          stampTxt = 'EVEN (7D)';
+        }
+      }
+      stampEl.className = `px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-extrabold uppercase shrink-0 ${stampCls}`;
+      stampEl.textContent = stampTxt;
+
+      // Logo (respects global Marks switcher)
+      const logoWrap = document.getElementById('bkh-logo-wrap');
+      const logoImg = document.getElementById('bkh-logo-img');
+      const logoUrl = (window.CbbMarks ? window.CbbMarks.getLogo(t) : t.logo) || '';
+      if (logoUrl) {
+        logoImg.src = logoUrl;
+        logoImg.alt = t.team;
+        logoWrap.classList.remove('hidden');
+      } else {
+        logoWrap.classList.add('hidden');
+      }
+
+      // Main team & Off/Def efficiency block (matching Ratings Off/Def plot)
+      document.getElementById('bkh-team-name').textContent = t.team;
+      document.getElementById('bkh-team-sub').textContent = `${t.conf} (${t.conf_short}) • ${t.w}-${t.l}`;
+      document.getElementById('bkh-net-line').textContent =
+        `${eff.label}: #${eff.rk} (${eff.net >= 0 ? '+' : ''}${eff.net.toFixed(2)})`;
+      document.getElementById('bkh-eff-line').textContent =
+        `ORtg: ${eff.ortg.toFixed(1)} • DRtg: ${eff.drtg.toFixed(1)}`;
+
+      // 7-day Seed & Poll Rank movement row
+      let seedMoveHtml = '';
+      if (sd?.isNew) {
+        seedMoveHtml = `<span>7d Seed: <strong class="text-[#065f46]">Out → #${sd.curSeed}</strong></span>`;
+      } else if (sd && sd.delta !== 0) {
+        const col = sd.delta > 0 ? 'text-[#065f46]' : 'text-[#9f1239]';
+        seedMoveHtml = `<span>7d Seed: <strong class="${col}">#${sd.prevSeed} → #${sd.curSeed}</strong></span>`;
+      } else if (info) {
+        seedMoveHtml = `<span>7d Seed: <strong class="text-[#4a443b]">#${info.seedLine} (Unch.)</strong></span>`;
+      } else if (prevOutSeed !== null) {
+        seedMoveHtml = `<span>7d Seed: <strong class="text-[#9f1239]">#${prevOutSeed} → Out</strong></span>`;
+      } else {
+        seedMoveHtml = `<span>Status: <strong class="text-[#4a443b]">Outside 76</strong></span>`;
+      }
+
+      const rkMoveHtml = rkDelta === 0
+        ? `<span class="text-[#6f675b]">7d Rk: #${eff.rk} (—)</span>`
+        : `<span class="${rkDelta > 0 ? 'text-[#065f46]' : 'text-[#9f1239]'} font-bold">Rk: #${prevRk}→#${eff.rk} (${rkDelta > 0 ? '▲' : '▼'}${Math.abs(rkDelta)})</span>`;
+
+      document.getElementById('bkh-delta-row').innerHTML = `${seedMoveHtml}${rkMoveHtml}`;
+
+      // Optional footer: Play-in opponent / External seeds / Injury impact
+      const extraEl = document.getElementById('bkh-extra-row');
+      const leftBits = [];
+      if (info?.isPlayIn && info.opponent) leftBits.push(`Play-In vs ${info.opponent}`);
+      else if (info) leftBits.push(info.status);
+
+      const extBits = [];
+      const cbsSeed = EXTERNAL_BRACKETOLOGY.cbs[t.team]?.seed;
+      const espnSeed = EXTERNAL_BRACKETOLOGY.espn[t.team]?.seed;
+      if (cbsSeed) extBits.push(`CBS #${cbsSeed}`);
+      if (espnSeed) extBits.push(`ESPN #${espnSeed}`);
+      if (typeof t.inj_delta_pct === 'number' && t.inj_delta_pct < -0.1) {
+        extBits.push(`Inj ${t.inj_delta_pct.toFixed(1)}%`);
+      }
+
+      if (leftBits.length || extBits.length) {
+        extraEl.innerHTML = `<span class="truncate">${esc(leftBits.join(' • '))}</span><span class="shrink-0 font-bold text-[#4a443b]">${esc(extBits.join(' • '))}</span>`;
+        extraEl.classList.remove('hidden');
+      } else {
+        extraEl.classList.add('hidden');
+      }
+
+      // Position card smoothly above the hovered slot (flip below if near top)
+      const rect = targetEl.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const clampedX = Math.max(154, Math.min(window.innerWidth - 154, centerX));
+      const flipBelow = rect.top < 175;
+
+      card.style.left = `${clampedX}px`;
+      card.style.top = `${flipBelow ? rect.bottom : rect.top}px`;
+      card.classList.toggle('flip-below', flipBelow);
+      card.classList.add('visible');
+      card.setAttribute('aria-hidden', 'false');
+    }
+
+    function hideBracketHoverCard() {
+      ACTIVE_HOVER_EL = null;
+      const card = document.getElementById('bk-hover-card');
+      if (!card) return;
+      card.classList.remove('visible');
+      card.setAttribute('aria-hidden', 'true');
+    }
+
+    function initBracketHoverDelegation() {
+      document.addEventListener('mouseover', (e) => {
+        const hit = e.target.closest('[data-bk-hover]');
+        if (!hit) {
+          if (ACTIVE_HOVER_EL) hideBracketHoverCard();
+          return;
+        }
+        if (hit !== ACTIVE_HOVER_EL) {
+          ACTIVE_HOVER_EL = hit;
+          showBracketHoverCard(hit);
+        }
+      });
+
+      document.addEventListener('mouseout', (e) => {
+        if (!ACTIVE_HOVER_EL) return;
+        const related = e.relatedTarget;
+        if (!related || !ACTIVE_HOVER_EL.contains(related)) {
+          const nextHit = related?.closest ? related.closest('[data-bk-hover]') : null;
+          if (!nextHit) hideBracketHoverCard();
+        }
+      });
+
+      window.addEventListener('scroll', hideBracketHoverCard, { passive: true, capture: true });
+      document.addEventListener('click', hideBracketHoverCard, { passive: true });
+    }
+
+    // -----------------------------------------------------------------------
     // BOOTSTRAP
     // -----------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', async () => {
       initThemeSystem();
       fetchLastMainCommitDate();
       syncBracketDeltaToggleUI();
+      initBracketHoverDelegation();
 
       window.addEventListener('cbb:markschange', () => {
         if (CURRENT_BRACKET_DATA) renderBracketologyPage();
@@ -1823,3 +2084,4 @@
 
 </body>
 </html>
+Displaying bracket.html.
