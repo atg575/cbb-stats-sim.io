@@ -33,17 +33,17 @@ Arkansas,SEC,3.6,31,1300
 Wyoming,MWC,3.6,32,7200
 Tennessee,SEC,3.6,33,900
 Nebraska Omaha,Sum,3.6,34,1000
-Connecticut,BE,3.5,35,600
+Connecticut,BE,3.6,35,600
 Kentucky,SEC,3.5,36,1000
 Alabama,SEC,3.5,37,200
 Tulsa,Amer,3.5,38,800
 Washington St.,P12,3.5,39,2600
 Virginia,ACC,3.5,40,500
-Marquette,BE,3.5,41,600
-Memphis,Amer,3.5,42,200
-Virginia Tech,ACC,3.5,43,2200
-South Dakota St.,Sum,3.5,44,1600
-Arizona,B12,3.5,45,2400
+Memphis,Amer,3.5,41,200
+Virginia Tech,ACC,3.5,42,2200
+South Dakota St.,Sum,3.5,43,1600
+Arizona,B12,3.5,44,2400
+Marquette,BE,3.5,45,600
 Grand Canyon,MWC,3.5,46,1100
 Charlotte,Amer,3.4,47,700
 UTEP,MWC,3.4,48,3800
@@ -102,22 +102,22 @@ UNLV,MWC,3.1,100,2000
 Ohio St.,B10,3.1,101,700
 Eastern Kentucky,UAC,3.1,102,1000
 UAB,Amer,3.1,103,600
-St. John's,BE,3.1,104,100
-Indiana,B10,3.1,105,800
-Hampton,CAA,3.1,106,0
-St. Thomas,Sum,3.1,107,900
-USC,B10,3.1,108,200
-Saint Joseph's,A10,3.1,109,300
-Kennesaw St.,CUSA,3.1,110,1100
-South Dakota,Sum,3.1,111,1200
-Maryland Eastern Shore,MEAC,3.1,112,0
-Vanderbilt,SEC,3.1,113,500
-North Texas,Amer,3.1,114,700
-Lamar,Slnd,3.1,115,0
-Eastern Michigan,MAC,3.1,116,800
-Norfolk St.,MEAC,3.1,117,0
-Cal Baptist,BW,3.1,118,800
-North Carolina A&T,CAA,3.1,119,800
+Indiana,B10,3.1,104,800
+Hampton,CAA,3.1,105,0
+St. Thomas,Sum,3.1,106,900
+USC,B10,3.1,107,200
+Saint Joseph's,A10,3.1,108,300
+Kennesaw St.,CUSA,3.1,109,1100
+South Dakota,Sum,3.1,110,1200
+Maryland Eastern Shore,MEAC,3.1,111,0
+Vanderbilt,SEC,3.1,112,500
+North Texas,Amer,3.1,113,700
+Lamar,Slnd,3.1,114,0
+Eastern Michigan,MAC,3.1,115,800
+Norfolk St.,MEAC,3.1,116,0
+Cal Baptist,BW,3.1,117,800
+North Carolina A&T,CAA,3.1,118,800
+St. John's,BE,3.1,119,100
 Purdue,B10,3.1,120,600
 Valparaiso,MVC,3.1,121,800
 Massachusetts,MAC,3.1,122,200
@@ -138,22 +138,22 @@ Cleveland St.,Horz,3.0,136,700
 Tennessee Tech,SC,3.0,137,1100
 Alabama A&M,SWAC,3.0,138,700
 George Washington,A10,2.9,139,100
-Seton Hall,BE,2.9,140,0
-Butler,BE,2.9,141,800
-San Jose St.,MWC,2.9,142,100
-West Georgia,UAC,2.9,143,1000
-Louisiana Tech,SB,2.9,144,300
-Minnesota,B10,2.9,145,800
-Drexel,CAA,2.9,146,100
-Southeast Missouri,OVC,2.9,147,500
-Rhode Island,A10,2.9,148,100
-Richmond,A10,2.9,149,200
-Marshall,SB,2.9,150,500
-Iona,MC,2.9,151,0
-Old Dominion,SB,2.9,152,0
-Little Rock,UAC,2.9,153,300
-Southern Utah,BSky,2.9,154,5800
-Florida Atlantic,Amer,2.9,155,0
+San Jose St.,MWC,2.9,140,100
+West Georgia,UAC,2.9,141,1000
+Louisiana Tech,SB,2.9,142,300
+Minnesota,B10,2.9,143,800
+Drexel,CAA,2.9,144,100
+Southeast Missouri,OVC,2.9,145,500
+Rhode Island,A10,2.9,146,100
+Richmond,A10,2.9,147,200
+Marshall,SB,2.9,148,500
+Iona,MC,2.9,149,0
+Old Dominion,SB,2.9,150,0
+Little Rock,UAC,2.9,151,300
+Southern Utah,BSky,2.9,152,5800
+Florida Atlantic,Amer,2.9,153,0
+Seton Hall,BE,2.9,154,0
+Butler,BE,2.9,155,800
 Florida,SEC,2.9,156,200
 Illinois,B10,2.9,157,800
 South Carolina,SEC,2.9,158,200
@@ -187,8 +187,8 @@ Samford,SC,2.8,185,700
 Stephen F. Austin,Slnd,2.8,186,300
 Bowling Green,MAC,2.8,187,700
 Austin Peay,UAC,2.8,188,500
-Alcorn St.,SWAC,2.8,189,300
-Northern Arizona,BSky,2.8,190,6900
+Northern Arizona,BSky,2.8,189,6900
+Alcorn St.,SWAC,2.8,190,300
 Montana,BSky,2.8,191,3200
 SIUE,OVC,2.7,192,500
 Green Bay,Horz,2.7,193,600
@@ -215,16 +215,16 @@ Morehead St.,OVC,2.7,213,800
 Utah Tech,BSky,2.7,214,2700
 Sacramento St.,BW,2.7,215,0
 Miami FL,ACC,2.7,216,0
-Temple,Amer,2.7,217,100
-Central Arkansas,UAC,2.7,218,300
-West Florida,ASun,2.6,219,100
-Florida A&M,SWAC,2.6,220,100
-Loyola Marymount,WCC,2.6,221,100
-Detroit Mercy,Horz,2.6,222,600
-Mississippi,SEC,2.6,223,500
-Saint Peter's,MC,2.6,224,100
-Robert Morris,Horz,2.6,225,1200
-Georgetown,BE,2.6,226,0
+Georgetown,BE,2.7,217,0
+Temple,Amer,2.7,218,100
+Central Arkansas,UAC,2.7,219,300
+West Florida,ASun,2.6,220,100
+Florida A&M,SWAC,2.6,221,100
+Loyola Marymount,WCC,2.6,222,100
+Detroit Mercy,Horz,2.6,223,600
+Mississippi,SEC,2.6,224,500
+Saint Peter's,MC,2.6,225,100
+Robert Morris,Horz,2.6,226,1200
 Campbell,CAA,2.6,227,200
 Northwestern,B10,2.6,228,600
 UTSA,Amer,2.6,229,300
