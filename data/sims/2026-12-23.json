@@ -823,8 +823,8 @@
     {
       "t1": "idaho",
       "t2": "arizona state",
-      "s1": null,
-      "s2": null,
+      "s1": 60,
+      "s2": 72,
       "watch_url": "https://www.espn.com/watch/player/_/id/680c4c21-deaf-432c-bbe8-573836730a41",
       "proj_stats": [
         {
@@ -891,45 +891,57 @@
           "wp1": 0.1784,
           "wp2": 0.8216,
           "ps1": 71.2,
-          "ps2": 83.8
+          "ps2": 83.8,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.1569,
           "wp2": 0.8431,
           "ps1": 70.6,
-          "ps2": 84.3
+          "ps2": 84.3,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.196,
           "wp2": 0.804,
           "ps1": 71.0,
-          "ps2": 82.7
+          "ps2": 82.7,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Log5": {
           "wp1": 0.176,
           "wp2": 0.824,
           "ps1": 70.4,
-          "ps2": 83.1
+          "ps2": 83.1,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Adj. Eff.": {
           "wp1": 0.1255,
           "wp2": 0.8745,
           "ps1": 68.8,
-          "ps2": 84.4
+          "ps2": 84.4,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.1978,
           "wp2": 0.8022,
           "ps1": 75.7,
-          "ps2": 87.6
+          "ps2": 87.6,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         }
       }
     },
     {
       "t1": "saint john's",
       "t2": "seton hall",
-      "s1": null,
-      "s2": null,
+      "s1": 75,
+      "s2": 68,
       "watch_url": "",
       "proj_stats": [
         {
@@ -996,37 +1008,49 @@
           "wp1": 0.5555,
           "wp2": 0.4445,
           "ps1": 78.3,
-          "ps2": 76.4
+          "ps2": 76.4,
+          "acc": "TEAM",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.5706,
           "wp2": 0.4294,
           "ps1": 79.8,
-          "ps2": 77.4
+          "ps2": 77.4,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         },
         "Live Log5": {
           "wp1": 0.5819,
           "wp2": 0.4181,
           "ps1": 75.6,
-          "ps2": 72.7
+          "ps2": 72.7,
+          "acc": "ALL",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.5941,
           "wp2": 0.4059,
           "ps1": 76.9,
-          "ps2": 73.7
+          "ps2": 73.7,
+          "acc": "ALL",
+          "cert": "50%+"
         },
         "Adj. Eff.": {
           "wp1": 0.5699,
           "wp2": 0.4301,
           "ps1": 80.3,
-          "ps2": 77.8
+          "ps2": 77.8,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.5885,
           "wp2": 0.4115,
           "ps1": 81.6,
-          "ps2": 78.5
+          "ps2": 78.5,
+          "acc": "TEAM AND DIFF",
+          "cert": "50%+"
         }
       }
     }
