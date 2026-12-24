@@ -37,8 +37,8 @@
     /* Visual Bracket Tree */
     .bracket-tree-scroll { overflow-x: auto; padding-bottom: 12px; }
     .bracket-team-slot {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding: 4px 7px; font-size: 11px; line-height: 1.2; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      padding: 4px 6px; font-size: 11px; line-height: 1.2; cursor: pointer;
       transition: background-color 0.12s ease;
     }
     .bracket-team-slot:hover { background-color: rgba(249, 115, 22, 0.16); }
@@ -48,8 +48,8 @@
     .bk-tree-headers,
     .bk-tree-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(176px, 1fr));
-      column-gap: 24px;
+      grid-template-columns: repeat(5, minmax(190px, 1fr));
+      column-gap: 22px;
       row-gap: 0;
     }
     .bk-tree-grid {
@@ -72,8 +72,8 @@
     .bk-tree-from-pi::before {
       content: '';
       position: absolute;
-      left: -24px;
-      width: 24px;
+      left: -22px;
+      width: 22px;
       top: 50%;
       height: 1.5px;
       background: rgba(120, 113, 108, 0.52);
@@ -85,8 +85,8 @@
     .bk-tree-fork::before {
       content: '';
       position: absolute;
-      left: -24px;
-      width: 12px;
+      left: -22px;
+      width: 11px;
       top: 25%;
       bottom: 25%;
       border-top: 1.5px solid rgba(120, 113, 108, 0.52);
@@ -99,8 +99,8 @@
     .bk-tree-fork::after {
       content: '';
       position: absolute;
-      left: -12px;
-      width: 12px;
+      left: -11px;
+      width: 11px;
       top: 50%;
       height: 1.5px;
       background: rgba(120, 113, 108, 0.52);
@@ -315,7 +315,7 @@
           Cutline: At-Large #44
         </span>
       </div>
-      <div id="brk-bubble-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      <div id="brk-bubble-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
     </div>
 
     <!-- 12-Game Opening Round -->
@@ -337,6 +337,12 @@
           <p class="text-xs text-slate-400">Click teams in the Visual Bracket to make picks, or switch to Matchup Cards to launch head-to-head simulations.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <!-- 7d Delta Display Mode Toggle (Seed Line default vs Rank) -->
+          <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800" role="group" aria-label="Bracket 7-Day Delta Display" title="Toggle bracket deltas between 7-day seed-line movement and raw poll rank movement">
+            <span class="px-1.5 text-[10px] font-mono font-bold uppercase text-slate-400">7d Δ:</span>
+            <button id="brk-delta-seed-btn" type="button" onclick="setBracketDeltaMode('seed')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white shadow">Seed Line</button>
+            <button id="brk-delta-rank-btn" type="button" onclick="setBracketDeltaMode('rank')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white">Rank</button>
+          </div>
           <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
             <button id="brk-view-cards-btn" type="button" onclick="setBracketViewMode('cards')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white shadow">Matchups</button>
             <button id="brk-view-tree-btn" type="button" onclick="setBracketViewMode('tree')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white">Bracket</button>
@@ -497,24 +503,25 @@
     // STATE, EXTERNAL BRACKETOLOGY SNAPSHOT & DATA LOADER
     // -----------------------------------------------------------------------
     let RAW_DATA = { teams: [], games: [] };
-    let TEAM_LOGO_MAP = new Map();
+    let TEAM_BY_NAME = new Map();
 
-    function buildLogoMap(teams) {
-      TEAM_LOGO_MAP = new Map(
+    function buildTeamMap(teams) {
+      TEAM_BY_NAME = new Map(
         (teams || [])
-          .filter(t => t && t.team && t.logo)
-          .map(t => [t.team.toLowerCase(), t.logo])
+          .filter(t => t && t.team)
+          .map(t => [t.team.toLowerCase(), t])
       );
     }
 
     function bracketLogoHtml(teamName, size = 'w-5 h-5') {
-      const url = TEAM_LOGO_MAP.get(String(teamName || '').toLowerCase());
+      const t = TEAM_BY_NAME.get(String(teamName || '').toLowerCase());
+      const url = window.CbbMarks ? window.CbbMarks.getLogo(t) : t?.logo;
       if (!url) return '';
       return `<span class="${size} inline-flex items-center justify-center shrink-0">
         <img src="${esc(url)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-full object-contain" />
       </span>`;
     }
-    
+
     function rankDeltaBadge(team, deltaKey, compact = false) {
       if (!team || !deltaKey) return '';
       const d = team[deltaKey];
@@ -525,7 +532,27 @@
       return `<span class="${sz} font-mono font-bold ${cls} shrink-0" title="${isUp ? 'Up' : 'Down'} ${Math.abs(d)} spots (7-day)">${isUp ? '▲' : '▼'}${Math.abs(d)}</span>`;
     }
 
-    function renderPlayInSlot(seed, slot, rkKey, isBottomRow, deltaKey) {
+    function bracketDeltaBadge(team, b, compact = false) {
+      if (!team || !b) return '';
+      if (STATE.bracketDeltaMode === 'rank') {
+        return rankDeltaBadge(team, b.deltaKey, compact);
+      }
+
+      const sd = b.seedDeltaMap?.get(team.id);
+      if (!sd) return '';
+      if (sd.isNew) {
+        return `<span class="${compact ? 'text-[8.5px] px-1' : 'text-[9.5px] px-1.5'} font-mono font-extrabold rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shrink-0 leading-tight" title="New to 76-team field (outside bracket 7d ago)">NEW</span>`;
+      }
+      if (!sd.delta) return '';
+      const isUp = sd.delta > 0;
+      const absD = Math.abs(sd.delta);
+      const cls = isUp ? 'text-emerald-400' : 'text-rose-400';
+      const sz = compact ? 'text-[9px]' : 'text-[10px]';
+      const tip = `${isUp ? 'Up' : 'Down'} ${absD} seed line${absD === 1 ? '' : 's'}: #${sd.prevSeed} → #${sd.curSeed} (7-day)`;
+      return `<span class="${sz} font-mono font-bold ${cls} shrink-0" title="${tip}">${isUp ? '▲' : '▼'}${absD}</span>`;
+    }
+
+    function renderPlayInSlot(seed, slot, b, isBottomRow) {
       const isAutoBid = String(slot.bidType || '').startsWith('AQ');
       const tag = isAutoBid ? 'AQ' : 'AL';
       const seedColor = isBottomRow ? 'text-sky-400' : 'text-orange-400';
@@ -534,12 +561,12 @@
       const row = (t) => `
         <div onclick="event.stopPropagation(); openTeamModalByName('${escJs(t.team)}')"
              class="bk-playin-row cursor-pointer hover:underline"
-             title="${esc(t.espn_name || t.team)} (${esc(t.conf_short)}) • #${t[rkKey]}">
+             title="${esc(t.espn_name || t.team)} (${esc(t.conf_short)}) • #${t[b.rkKey]}">
           <div class="flex items-center gap-1.5 min-w-0">
             ${bracketLogoHtml(t.team, 'w-4 h-4')}
             <span class="bk-playin-name text-orange-300">${esc(t.team)}</span>
           </div>
-          <span class="inline-flex items-center gap-1 text-[9.5px] font-mono text-slate-400 shrink-0">#${t[rkKey]}${rankDeltaBadge(t, deltaKey, true)}</span>
+          <span class="inline-flex items-center gap-1 text-[9.5px] font-mono text-slate-400 shrink-0">#${t[b.rkKey]}${bracketDeltaBadge(t, b, true)}</span>
         </div>
       `;
 
@@ -564,6 +591,7 @@
       bracketMode: 'net_score', // 'net_score' | 'consensus' | 'live'
       bracketRegionView: 'ALL',
       bracketViewMode: 'cards', // 'cards' | 'tree'
+      bracketDeltaMode: localStorage.getItem('cbb_bracket_delta_mode') === 'rank' ? 'rank' : 'seed', // 'seed' (default) | 'rank'
       themeMode: localStorage.getItem('cbb_theme_mode') || 'auto',
       userCoords: null
     };
@@ -649,6 +677,8 @@
           if (ext.top1s) EXTERNAL_BRACKETOLOGY.top1s = { ...EXTERNAL_BRACKETOLOGY.top1s, ...ext.top1s };
           if (ext.updated) EXTERNAL_BRACKETOLOGY.updated = { ...EXTERNAL_BRACKETOLOGY.updated, ...ext.updated };
         }
+        window.RAW_DATA = RAW_DATA;
+        if (window.CbbDossier) window.CbbDossier.init(RAW_DATA);
         banner.classList.add('hidden');
         const badge = document.getElementById('header-counts-badge');
         if (badge) badge.textContent = `${RAW_DATA.teams.length} D1 Teams • ${RAW_DATA.games.length} Graded Sims`;
@@ -770,6 +800,33 @@
       renderBracketologyPage();
     }
 
+    function syncBracketDeltaToggleUI() {
+      const isSeed = STATE.bracketDeltaMode === 'seed';
+      const seedBtn = document.getElementById('brk-delta-seed-btn');
+      const rankBtn = document.getElementById('brk-delta-rank-btn');
+      if (seedBtn) {
+        seedBtn.className = isSeed
+          ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white shadow'
+          : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white';
+      }
+      if (rankBtn) {
+        rankBtn.className = !isSeed
+          ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white shadow'
+          : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white';
+      }
+    }
+
+    function setBracketDeltaMode(mode) {
+      STATE.bracketDeltaMode = mode === 'rank' ? 'rank' : 'seed';
+      localStorage.setItem('cbb_bracket_delta_mode', STATE.bracketDeltaMode);
+      syncBracketDeltaToggleUI();
+      if (!CURRENT_BRACKET_DATA) return;
+      renderOpeningRoundGrid();
+      renderBracketRegions();
+      renderBracketVisualTree();
+      renderBracketAQTable();
+    }
+
     function setBracketViewMode(view) {
       STATE.bracketViewMode = view;
       const treeBtn = document.getElementById('brk-view-tree-btn');
@@ -807,6 +864,48 @@
 
     function simulateBracketMatchup(teamA, teamB) {
       window.location.href = `climate.html?a=${encodeURIComponent(teamA)}&b=${encodeURIComponent(teamB)}#matchup-simulator-card`;
+    }
+
+    // Helper: runs the exact 76-team AQ + At-Large + 16-seed-line algorithm on any ranked team ordering
+    function buildSeedLineLookup(sortedList, getRank) {
+      const confChamps = {};
+      sortedList.forEach(t => {
+        if (t.conf_short && !confChamps[t.conf_short]) confChamps[t.conf_short] = t;
+      });
+      const aqList = Object.values(confChamps).sort((a, b) => getRank(a) - getRank(b));
+      const aqSet = new Set(aqList.map(t => t.id));
+      const numAq = aqList.length;
+      const aqPlayInCount = Math.min(12, Math.max(0, numAq - 20));
+      const aqByes = aqList.slice(0, numAq - aqPlayInCount);
+      const aqPlayIn = aqList.slice(numAq - aqPlayInCount);
+
+      const remaining = sortedList.filter(t => !aqSet.has(t.id));
+      const atLargeTotal = 76 - numAq;
+      const atLargeAll = remaining.slice(0, atLargeTotal);
+      const atLargeByes = atLargeAll.slice(0, atLargeTotal - 12);
+      const atLargePlayIn = atLargeAll.slice(atLargeTotal - 12, atLargeTotal);
+
+      const slots64 = [];
+      aqByes.forEach(t => slots64.push({ isPlayIn: false, team: t, sortRk: getRank(t) }));
+      atLargeByes.forEach(t => slots64.push({ isPlayIn: false, team: t, sortRk: getRank(t) }));
+      for (let i = 0; i < Math.floor(atLargePlayIn.length / 2); i++) {
+        const tA = atLargePlayIn[i], tB = atLargePlayIn[atLargePlayIn.length - 1 - i];
+        slots64.push({ isPlayIn: true, team: tA, teamB: tB, sortRk: getRank(tA) + 0.1 });
+      }
+      for (let i = 0; i < Math.floor(aqPlayIn.length / 2); i++) {
+        const tA = aqPlayIn[i], tB = aqPlayIn[aqPlayIn.length - 1 - i];
+        slots64.push({ isPlayIn: true, team: tA, teamB: tB, sortRk: getRank(tA) + 0.1 });
+      }
+      slots64.sort((a, b) => a.sortRk - b.sortRk);
+
+      const seedById = new Map();
+      for (let seedLine = 1; seedLine <= 16; seedLine++) {
+        slots64.slice((seedLine - 1) * 4, seedLine * 4).forEach(s => {
+          seedById.set(s.team.id, seedLine);
+          if (s.isPlayIn && s.teamB) seedById.set(s.teamB.id, seedLine);
+        });
+      }
+      return seedById;
     }
 
     function computeBracketology76() {
@@ -901,6 +1000,38 @@
         }
       });
 
+      // Compute 7-day seed-line deltas by reconstructing the 76-team bracket from 7-day-ago ranks
+      const hasHistory = RAW_DATA.teams.some(t => typeof t[deltaKey] === 'number' && t[deltaKey] !== 0);
+      const seedDeltaMap = new Map();
+      let prevSeedById = new Map();
+      if (hasHistory) {
+        const prevRankMap = new Map();
+        RAW_DATA.teams.forEach(t => {
+          const d = typeof t[deltaKey] === 'number' ? t[deltaKey] : 0;
+          prevRankMap.set(t.id, t[rkKey] + d);
+        });
+        const prevSorted = [...RAW_DATA.teams].sort((a, b) =>
+          (prevRankMap.get(a.id) - prevRankMap.get(b.id)) || (a[rkKey] - b[rkKey])
+        );
+        prevSeedById = buildSeedLineLookup(prevSorted, t => prevRankMap.get(t.id));
+      }
+
+      Object.entries(teamBracketInfo).forEach(([idStr, info]) => {
+        const id = Number(idStr);
+        const curSeed = info.seedLine;
+        if (!hasHistory) {
+          seedDeltaMap.set(id, { curSeed, prevSeed: curSeed, delta: 0, isNew: false });
+          return;
+        }
+        const prevSeed = prevSeedById.has(id) ? prevSeedById.get(id) : null;
+        seedDeltaMap.set(id, {
+          curSeed,
+          prevSeed,
+          delta: prevSeed !== null ? (prevSeed - curSeed) : null, // positive = moved UP seed lines
+          isNew: prevSeed === null
+        });
+      });
+
       const all76Teams = [...aqList, ...atLargeAll];
       const confBidCounts = {};
       all76Teams.forEach(t => {
@@ -913,15 +1044,64 @@
       return {
         rkKey, deltaKey, netKey, aqList, atLargeAll, lastFourByes, lastTwelveIn, firstFourOut, nextFourOut, nextEightOut,
         atLargeOpeningGames, aqOpeningGames, regions, regionOrder, regionMeta, teamBracketInfo, teamSeedByName,
+        seedDeltaMap, prevSeedById,
         confBidCounts: Object.values(confBidCounts).sort((a, b) => b.total - a.total || a.conf.localeCompare(b.conf)),
         all76Teams
       };
+    }
+
+    function renderOpeningRoundGrid() {
+      const b = CURRENT_BRACKET_DATA;
+      if (!b) return;
+      const playInCard = (g, idx) => `
+        <div onclick="simulateBracketMatchup('${escJs(g.tA.team)}', '${escJs(g.tB.team)}')" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800/90 border border-slate-800/90 cursor-pointer transition space-y-1.5">
+          <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/60">
+            <span class="px-1.5 py-0.5 rounded text-[9.5px] font-mono font-bold bg-orange-500/20 text-orange-300 border border-orange-500/30 truncate">
+              ${esc(g.region)} #${g.seedLine} • G${idx + 1}
+            </span>
+            <span class="text-[10px] font-mono font-bold text-orange-400 shrink-0">Sim →</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              ${bracketLogoHtml(g.tA.team, 'w-5 h-5')}
+              <span class="font-bold text-white truncate">${esc(g.tA.team)}</span>
+              <span class="text-[10px] text-slate-400 mono-num shrink-0">(${esc(g.tA.conf_short)})</span>
+            </div>
+            <span class="inline-flex items-center gap-1 text-[10px] font-mono text-slate-400 shrink-0">#${g.tA[b.rkKey]}${bracketDeltaBadge(g.tA, b, true)}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs pt-1 border-t border-slate-800/60">
+            <div class="flex items-center gap-2 min-w-0">
+              ${bracketLogoHtml(g.tB.team, 'w-5 h-5')}
+              <span class="font-bold text-white truncate">${esc(g.tB.team)}</span>
+              <span class="text-[10px] text-slate-400 mono-num shrink-0">(${esc(g.tB.conf_short)})</span>
+            </div>
+            <span class="inline-flex items-center gap-1 text-[10px] font-mono text-slate-400 shrink-0">#${g.tB[b.rkKey]}${bracketDeltaBadge(g.tB, b, true)}</span>
+          </div>
+        </div>`;
+
+      document.getElementById('brk-opening-round-grid').innerHTML = `
+        <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-orange-400">6 At-Large Opening Round Games (Last 12 In)</h4>
+            <span class="text-[10.5px] font-mono text-slate-400 shrink-0">Click game to sim</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${b.atLargeOpeningGames.map((g, i) => playInCard(g, i)).join('')}</div>
+        </div>
+        <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-400">6 Auto-Bid (AQ) Opening Round Games</h4>
+            <span class="text-[10.5px] font-mono text-slate-400 shrink-0">Click game to sim</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${b.aqOpeningGames.map((g, i) => playInCard(g, i + 6)).join('')}</div>
+        </div>
+      `;
     }
 
     function renderBracketologyPage() {
       if (RAW_DATA.teams.length < 76) return;
       CURRENT_BRACKET_DATA = computeBracketology76();
       const b = CURRENT_BRACKET_DATA;
+      syncBracketDeltaToggleUI();
 
       const s1M = b.regions.Midwest[1].team, s1E = b.regions.East[1].team, s1S = b.regions.South[1].team, s1W = b.regions.West[1].team;
       const lastIn = b.lastTwelveIn[b.lastTwelveIn.length - 1];
@@ -975,79 +1155,40 @@
         </div>
       `;
 
-      const bubbleRow = (t, lbl, col) => `
-        <div onclick="openTeamModalByName('${escJs(t.team)}')" class="p-2 rounded-lg bg-slate-950/80 hover:bg-slate-800 border border-slate-800/80 cursor-pointer transition flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-11 text-[10px] font-mono ${col} shrink-0">${lbl}</span>
-            ${bracketLogoHtml(t.team, 'w-5 h-5')}
-            <span class="text-xs font-bold text-white truncate">${esc(t.team)}</span>
-            <span class="text-[10px] text-slate-400 mono-num shrink-0">(${esc(t.conf_short)})</span>
+      // Compact 2-line bubble row so long names (North Carolina, Virginia Tech, Michigan St.) never truncate
+      const bubbleRow = (t, numIdx, col) => `
+        <div onclick="openTeamModalByName('${escJs(t.team)}')" class="px-2 py-1.5 rounded-lg bg-slate-950/80 hover:bg-slate-800 border border-slate-800/80 cursor-pointer transition flex items-center justify-between gap-1.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-4 text-right text-[10px] font-mono font-bold ${col} shrink-0">${numIdx}.</span>
+            ${bracketLogoHtml(t.team, 'w-4 h-4')}
+            <div class="min-w-0 leading-tight">
+              <div class="text-xs font-bold text-white truncate" title="${esc(t.espn_name || t.team)}">${esc(t.team)}</div>
+              <div class="text-[9.5px] font-mono text-slate-400">${esc(t.conf_short)} • ${t.w}-${t.l}</div>
+            </div>
           </div>
-          <span class="inline-flex items-center gap-1 text-[11px] font-mono text-slate-300 shrink-0">#${t[b.rkKey]}${rankDeltaBadge(t, b.deltaKey)}</span>
+          <span class="inline-flex items-center gap-1 text-[10.5px] font-mono text-slate-300 shrink-0">#${t[b.rkKey]}${rankDeltaBadge(t, b.deltaKey, true)}</span>
         </div>`;
 
       document.getElementById('brk-bubble-grid').innerHTML = `
-        <div class="bg-slate-950/60 rounded-xl p-3.5 border border-emerald-500/30 space-y-2">
+        <div class="bg-slate-950/60 rounded-xl p-3 border border-emerald-500/30 space-y-2">
           <div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase text-emerald-400">Last Four Byes</span><span class="text-[10px] font-mono text-slate-400">R64 Direct</span></div>
-          <div class="space-y-1.5">${b.lastFourByes.map((t, i) => bubbleRow(t, `BYE #${i + 1}`, 'text-emerald-400')).join('')}</div>
+          <div class="space-y-1.5">${b.lastFourByes.map((t, i) => bubbleRow(t, i + 1, 'text-emerald-400')).join('')}</div>
         </div>
-        <div class="bg-slate-950/60 rounded-xl p-3.5 border border-orange-500/40 space-y-2">
+        <div class="bg-slate-950/60 rounded-xl p-3 border border-orange-500/40 space-y-2">
           <div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase text-orange-400">Last 12 In (Dayton)</span><span class="text-[10px] font-mono text-slate-400">Opening Rd</span></div>
-          <div class="space-y-1.5 max-h-52 overflow-y-auto pr-1">${b.lastTwelveIn.map((t, i) => bubbleRow(t, `IN #${i + 1}`, 'text-orange-400')).join('')}</div>
+          <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">${b.lastTwelveIn.map((t, i) => bubbleRow(t, i + 1, 'text-orange-400')).join('')}</div>
         </div>
-        <div class="bg-slate-950/60 rounded-xl p-3.5 border border-rose-500/40 space-y-2">
+        <div class="bg-slate-950/60 rounded-xl p-3 border border-rose-500/40 space-y-2">
           <div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase text-rose-400">First Four Out</span><span class="text-[10px] font-mono text-slate-400">Just Missed</span></div>
-          <div class="space-y-1.5">${b.firstFourOut.map((t, i) => bubbleRow(t, `OUT #${i + 1}`, 'text-rose-400')).join('')}</div>
+          <div class="space-y-1.5">${b.firstFourOut.map((t, i) => bubbleRow(t, i + 1, 'text-rose-400')).join('')}</div>
         </div>
-        <div class="bg-slate-950/60 rounded-xl p-3.5 border border-slate-700 space-y-2">
+        <div class="bg-slate-950/60 rounded-xl p-3 border border-slate-700 space-y-2">
           <div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase text-amber-300">Next Four Out &amp; Watch</span><span class="text-[10px] font-mono text-slate-400">On Radar</span></div>
-          <div class="space-y-1.5 max-h-52 overflow-y-auto pr-1">${[...b.nextFourOut, ...b.nextEightOut.slice(0, 4)].map((t, i) => bubbleRow(t, `OUT #${i + 5}`, 'text-amber-300')).join('')}</div>
+          <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">${[...b.nextFourOut, ...b.nextEightOut.slice(0, 4)].map((t, i) => bubbleRow(t, i + 5, 'text-amber-300')).join('')}</div>
         </div>
       `;
 
-      const playInCard = (g, idx) => `
-        <div onclick="simulateBracketMatchup('${escJs(g.tA.team)}', '${escJs(g.tB.team)}')" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800/90 border border-slate-800/90 cursor-pointer transition space-y-1.5">
-          <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/60">
-            <span class="px-1.5 py-0.5 rounded text-[9.5px] font-mono font-bold bg-orange-500/20 text-orange-300 border border-orange-500/30 truncate">
-              ${esc(g.region)} #${g.seedLine} • G${idx + 1}
-            </span>
-            <span class="text-[10px] font-mono font-bold text-orange-400 shrink-0">Sim →</span>
-          </div>
-          <div class="flex items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2 min-w-0">
-              ${bracketLogoHtml(g.tA.team, 'w-5 h-5')}
-              <span class="font-bold text-white truncate">${esc(g.tA.team)}</span>
-              <span class="text-[10px] text-slate-400 mono-num shrink-0">(${esc(g.tA.conf_short)})</span>
-            </div>
-            <span class="inline-flex items-center gap-1 text-[10px] font-mono text-slate-400 shrink-0">#${g.tA[b.rkKey]}${rankDeltaBadge(g.tA, b.deltaKey, true)}</span>
-          </div>
-          <div class="flex items-center justify-between gap-2 text-xs pt-1 border-t border-slate-800/60">
-            <div class="flex items-center gap-2 min-w-0">
-              ${bracketLogoHtml(g.tB.team, 'w-5 h-5')}
-              <span class="font-bold text-white truncate">${esc(g.tB.team)}</span>
-              <span class="text-[10px] text-slate-400 mono-num shrink-0">(${esc(g.tB.conf_short)})</span>
-            </div>
-            <span class="inline-flex items-center gap-1 text-[10px] font-mono text-slate-400 shrink-0">#${g.tB[b.rkKey]}${rankDeltaBadge(g.tB, b.deltaKey, true)}</span>
-          </div>
-        </div>`;
-
-      document.getElementById('brk-opening-round-grid').innerHTML = `
-        <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800 space-y-3">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-            <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-orange-400">6 At-Large Opening Round Games (Last 12 In)</h4>
-            <span class="text-[10.5px] font-mono text-slate-400 shrink-0">Click game to sim</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${b.atLargeOpeningGames.map((g, i) => playInCard(g, i)).join('')}</div>
-        </div>
-        <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800 space-y-3">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-            <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-400">6 Auto-Bid (AQ) Opening Round Games</h4>
-            <span class="text-[10.5px] font-mono text-slate-400 shrink-0">Click game to sim</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${b.aqOpeningGames.map((g, i) => playInCard(g, i + 6)).join('')}</div>
-        </div>
-      `;
-
+      renderOpeningRoundGrid();
       renderBracketRegions();
       renderBracketVisualTree();
       renderBracketComparison();
@@ -1210,22 +1351,22 @@
           if (pendingSeed !== null) {
             return `<div class="bracket-team-slot text-slate-400 italic cursor-default" title="Select winner in Opening Round">
               <span class="flex items-center min-w-0 flex-1">
-                <span class="w-6 text-right font-mono font-bold text-orange-400 shrink-0 pr-2 mr-2 border-r border-slate-700/60 mono-num">${pendingSeed}</span>
+                <span class="w-5 text-right font-mono font-bold text-orange-400 shrink-0 pr-1.5 mr-1.5 border-r border-slate-700/60 mono-num">${pendingSeed}</span>
                 <span class="truncate text-[10.5px]">${esc(pendingLabel)}</span>
               </span>
             </div>`;
           }
           return `<div class="bracket-team-slot text-slate-500 italic cursor-default">TBD</div>`;
         }
-        return `<div onclick="pickBracketSlot('${nextKey}', '${escJs(entry.team.team)}', ${entry.seed})" class="bracket-team-slot ${isPicked ? 'picked text-emerald-300' : 'text-slate-200'}">
+        return `<div onclick="pickBracketSlot('${nextKey}', '${escJs(entry.team.team)}', ${entry.seed})" class="bracket-team-slot ${isPicked ? 'picked text-emerald-300' : 'text-slate-200'}" title="${esc(entry.team.espn_name || entry.team.team)} (${esc(entry.team.conf_short)}) • #${entry.team[b.rkKey]}">
           <span class="flex items-center min-w-0 flex-1">
-            <span class="w-6 text-right font-mono font-bold text-orange-400 shrink-0 pr-2 mr-2 border-r border-slate-700/60 mono-num">${entry.seed}</span>
-            <span class="inline-flex items-center gap-1.5 min-w-0 flex-1">
+            <span class="w-5 text-right font-mono font-bold text-orange-400 shrink-0 pr-1.5 mr-1.5 border-r border-slate-700/60 mono-num">${entry.seed}</span>
+            <span class="inline-flex items-center gap-1 min-w-0 flex-1">
               ${bracketLogoHtml(entry.team.team, 'w-4 h-4')}
               <span class="truncate">${esc(entry.team.team)}</span>
             </span>
           </span>
-          <span class="inline-flex items-center gap-1 text-[9px] font-mono text-slate-400 shrink-0 ml-1.5">${rankDeltaBadge(entry.team, b.deltaKey, true)}<span>${esc(entry.team.conf_short)}</span></span>
+          <span class="inline-flex items-center gap-1 text-[9px] font-mono text-slate-400 shrink-0 ml-1">${bracketDeltaBadge(entry.team, b, true)}<span>${esc(entry.team.conf_short)}</span></span>
         </div>`;
       };
 
@@ -1316,7 +1457,7 @@
         `);
 
         return `
-          <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800 min-w-[990px] space-y-2.5">
+          <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800 min-w-[1040px] space-y-2.5">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <span class="text-sm font-extrabold text-white">${reg} Region <span class="text-xs font-mono text-orange-300 ml-1">${b.regionMeta[reg].city}</span></span>
               <span class="text-xs font-mono text-emerald-400">Region Winner: <strong>${champ ? `#${champ.seed} ${esc(champ.team.team)}` : 'TBD'}</strong></span>
@@ -1341,7 +1482,7 @@
       const ff0 = BRACKET_PICKS.FF_0, ff1 = BRACKET_PICKS.FF_1, natChamp = BRACKET_PICKS.CHAMP;
 
       const ffHtml = `
-        <div class="bg-slate-950/80 rounded-2xl p-4 border border-orange-500/40 min-w-[990px] grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+        <div class="bg-slate-950/80 rounded-2xl p-4 border border-orange-500/40 min-w-[1040px] grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
           <div class="space-y-1.5">
             <div class="text-[10px] font-mono uppercase text-orange-400 font-bold">Final Four Semifinal 1 (Detroit)</div>
             <div class="rounded-lg border border-slate-800 bg-slate-900 overflow-hidden divide-y divide-slate-800/60">
@@ -1381,7 +1522,7 @@
 
       const renderSlotRow = (seed, slot, isBottomRow) => {
         if (slot.isPlayIn) {
-          return renderPlayInSlot(seed, slot, b.rkKey, isBottomRow, b.deltaKey);
+          return renderPlayInSlot(seed, slot, b, isBottomRow);
         }
         const seedColor = isBottomRow ? 'text-sky-400' : 'text-orange-400';
         const borderCls = isBottomRow ? 'pt-1.5 border-t border-slate-800/60' : '';
@@ -1394,7 +1535,7 @@
                 <span class="font-bold text-white truncate">${esc(slot.team.team)}</span>
                 <span class="hidden xl:inline text-[10px] text-slate-400 mono-num shrink-0">(${esc(slot.team.conf_short)})</span>
               </div>
-              <span class="inline-flex items-center gap-1 text-[10px] font-mono text-slate-400 shrink-0">#${slot.team[b.rkKey]}${rankDeltaBadge(slot.team, b.deltaKey, true)}</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-mono text-slate-400 shrink-0">#${slot.team[b.rkKey]}${bracketDeltaBadge(slot.team, b, true)}</span>
             </div>
           </div>
         `;
@@ -1585,10 +1726,10 @@
             <td class="py-2 px-2.5"><div class="flex items-center gap-2 whitespace-nowrap">${bracketLogoHtml(t.team, 'w-5 h-5')}<span class="font-bold text-white">${esc(t.team)}</span> <span class="text-[10px] font-normal text-slate-400 mono-num">(${t.w}-${t.l})</span></div></td>
             <td class="py-2 px-2.5 mono-num text-slate-200 whitespace-nowrap">#${t[b.rkKey]} ${rankDeltaBadge(t, b.deltaKey)}</td>
             <td class="py-2 px-2.5 mono-num ${t[b.netKey] >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${t[b.netKey] >= 0 ? '+' : ''}${t[b.netKey].toFixed(2)}</td>
-            <td class="py-2 px-2.5 mono-num font-bold text-orange-300">#${info.seedLine} (${info.region})</td>
+            <td class="py-2 px-2.5 mono-num font-bold text-orange-300 whitespace-nowrap">#${info.seedLine} (${info.region}) ${bracketDeltaBadge(t, b, true)}</td>
             <td class="py-2 px-2.5">
               <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold ${info.isPlayIn ? 'bg-orange-500/20 text-orange-300 border border-orange-500/30' : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'}">
-                ${info.isPlayIn ? 'Dayton vs ' + esc(info.opponent) : 'R64 Direct Bye'}
+                ${info.isPlayIn ? 'Play-In vs ' + esc(info.opponent) : 'R64 Direct Bye'}
               </span>
             </td>
           </tr>
@@ -1663,9 +1804,15 @@
     window.addEventListener('DOMContentLoaded', async () => {
       initThemeSystem();
       fetchLastMainCommitDate();
+      syncBracketDeltaToggleUI();
+
+      window.addEventListener('cbb:markschange', () => {
+        if (CURRENT_BRACKET_DATA) renderBracketologyPage();
+      });
+
       const ok = await loadDashboardData();
       if (!ok) return;
-      buildLogoMap(RAW_DATA.teams);
+      buildTeamMap(RAW_DATA.teams);
       renderBracketologyPage();
     });
   </script>
