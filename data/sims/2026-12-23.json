@@ -472,8 +472,8 @@
     {
       "t1": "marquette",
       "t2": "butler",
-      "s1": null,
-      "s2": null,
+      "s1": 80,
+      "s2": 77,
       "watch_url": "",
       "proj_stats": [
         {
@@ -540,45 +540,57 @@
           "wp1": 0.5169,
           "wp2": 0.4831,
           "ps1": 79.9,
-          "ps2": 79.3
+          "ps2": 79.3,
+          "acc": "ALL",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.5218,
           "wp2": 0.4782,
           "ps1": 81.1,
-          "ps2": 80.3
+          "ps2": 80.3,
+          "acc": "ALL",
+          "cert": "50%+"
         },
         "Live Log5": {
           "wp1": 0.5671,
           "wp2": 0.4329,
           "ps1": 78.8,
-          "ps2": 76.4
+          "ps2": 76.4,
+          "acc": "ALL",
+          "cert": "50%+"
         },
         "Consensus Log5": {
           "wp1": 0.5812,
           "wp2": 0.4188,
           "ps1": 80.2,
-          "ps2": 77.2
+          "ps2": 77.2,
+          "acc": "SUPER ALL",
+          "cert": "50%+"
         },
         "Adj. Eff.": {
           "wp1": 0.5208,
           "wp2": 0.4792,
           "ps1": 79.5,
-          "ps2": 78.7
+          "ps2": 78.7,
+          "acc": "ALL",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.6857,
           "wp2": 0.3143,
           "ps1": 83.6,
-          "ps2": 76.7
+          "ps2": 76.7,
+          "acc": "ALL",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "santa clara",
       "t2": "oregon state",
-      "s1": null,
-      "s2": null,
+      "s1": 100,
+      "s2": 85,
       "watch_url": "",
       "proj_stats": [
         {
@@ -645,45 +657,57 @@
           "wp1": 0.4143,
           "wp2": 0.5857,
           "ps1": 87.8,
-          "ps2": 90.9
+          "ps2": 90.9,
+          "acc": "TOTAL",
+          "cert": "50%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.3583,
           "wp2": 0.6417,
           "ps1": 85.7,
-          "ps2": 91.0
+          "ps2": 91.0,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Live Log5": {
           "wp1": 0.3329,
           "wp2": 0.6671,
           "ps1": 86.9,
-          "ps2": 93.1
+          "ps2": 93.1,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Consensus Log5": {
           "wp1": 0.2809,
           "wp2": 0.7191,
           "ps1": 84.7,
-          "ps2": 93.1
+          "ps2": 93.1,
+          "acc": "TOTAL",
+          "cert": "60%+"
         },
         "Adj. Eff.": {
           "wp1": 0.4552,
           "wp2": 0.5448,
           "ps1": 86.9,
-          "ps2": 88.6
+          "ps2": 88.6,
+          "acc": "TOTAL",
+          "cert": "50%+"
         },
         "Base": {
           "wp1": 0.284,
           "wp2": 0.716,
           "ps1": 87.0,
-          "ps2": 95.5
+          "ps2": 95.5,
+          "acc": "TOTAL",
+          "cert": "60%+"
         }
       }
     },
     {
       "t1": "southeastern louisiana",
       "t2": "dayton",
-      "s1": null,
-      "s2": null,
+      "s1": 54,
+      "s2": 71,
       "watch_url": "https://www.espn.com/watch/player/_/id/64b511b4-ef3f-469b-84be-16636a7feb6e",
       "proj_stats": [
         {
@@ -750,37 +774,49 @@
           "wp1": 0.175,
           "wp2": 0.825,
           "ps1": 72.2,
-          "ps2": 85.0
+          "ps2": 85.0,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Consensus Morey Z": {
           "wp1": 0.1626,
           "wp2": 0.8374,
           "ps1": 71.7,
-          "ps2": 85.2
+          "ps2": 85.2,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Live Log5": {
           "wp1": 0.0917,
           "wp2": 0.9083,
           "ps1": 69.5,
-          "ps2": 87.6
+          "ps2": 87.6,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Consensus Log5": {
           "wp1": 0.0835,
           "wp2": 0.9165,
           "ps1": 69.0,
-          "ps2": 87.8
+          "ps2": 87.8,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         },
         "Adj. Eff.": {
           "wp1": 0.2225,
           "wp2": 0.7775,
           "ps1": 73.1,
-          "ps2": 83.7
+          "ps2": 83.7,
+          "acc": "TEAM AND DIFF",
+          "cert": "75%+"
         },
         "Base": {
           "wp1": 0.0793,
           "wp2": 0.9207,
           "ps1": 71.3,
-          "ps2": 90.9
+          "ps2": 90.9,
+          "acc": "TEAM AND DIFF",
+          "cert": "90%+"
         }
       }
     },
