@@ -7,6 +7,7 @@
     'schedule.html',
     'ratings.html',
     'teams.html',
+    'players.html',
     'models.html',
     'climate.html',
     'simulator.html',
@@ -18,6 +19,7 @@
     { href: 'schedule.html', label: 'Schedule' },
     { href: 'ratings.html', label: 'Power Ratings' },
     { href: 'teams.html', label: 'Teams' },
+    { href: 'players.html', label: 'Players' },
     { href: 'models.html', label: 'Model Performance' },
     { href: 'climate.html', label: 'Climate' },
     { href: 'simulator.html', label: 'Matchup Lab' },
@@ -59,6 +61,11 @@
       code: 'Section A2 • Teams & Rosters',
       title: 'Team Rosters, Player Dossiers & 100k Comparison Lab',
       sub: 'All 365 D-I rosters, position-specific player scouting dossiers & configurable 100,000-iteration head-to-head simulations.'
+    },
+    'players.html': {
+      code: 'Section A3 • Player Leaders',
+      title: 'D-I Player & Archetype Leaders',
+      sub: 'Filter all 5,200+ Division I players by Level Tier, 2K Archetype, BPM, PORPAGATU!, D-PORPAGATU! & EvanMiya BPR.'
     },
     'models.html': {
       code: 'Section B • Model Performance',

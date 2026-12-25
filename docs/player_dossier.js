@@ -1096,7 +1096,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
         <span class="text-[10.5px] pd-mono pd-muted">Source: Bart Torvik &amp; EvanMiya • Press Esc to close</span>
         <div class="flex flex-wrap items-center gap-2">
-          ${p.arch_name ? `<a href="teams.html?tab=archetypes&arch=${encodeURIComponent(p.arch_name)}" class="pd-btn-secondary px-3 py-1.5 text-xs pd-mono font-bold">Top ${esc(p.arch_name)}s →</a>` : ''}
+          ${p.arch_name ? `<a href="players.html?arch=${encodeURIComponent(p.arch_name)}" class="pd-btn-secondary px-3 py-1.5 text-xs pd-mono font-bold">Top ${esc(p.arch_name)}s →</a>` : ''}
           <button type="button" onclick="window.CbbPlayerDossier.close(); if(window.openTeamModalByName) window.openTeamModalByName('${escJs(p.team)}');" class="pd-btn-secondary px-3 py-1.5 text-xs pd-mono font-bold cursor-pointer">
             Team Dossier →
           </button>

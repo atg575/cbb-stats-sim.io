@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Players &amp; Archetype Leaders • The Consensus CBB</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: { slate: { 850: '#151e2e', 925: '#0b1120' } }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #0b1120; color: #f1f5f9; font-family: 'Inter', sans-serif; }
+    .mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+  </style>
+  <link rel="stylesheet" href="broadsheet.css" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
+
+  <!-- TOP HEADER & MULTI-PAGE NAVIGATION (synced automatically by broadsheet.js) -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-10 h-10 p-1.5 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shrink-0">
+          <img src="favicon.png" alt="The Consensus CBB Logo" class="w-full h-full object-contain" />
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">CBB 2026-27 Analytics &amp; Simulation Hub</h1>
+            <span id="header-counts-badge" class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold mono-num">365 D1 Teams</span>
+          </div>
+          <p id="site-last-updated" class="text-xs text-slate-400 mono-num">theconsensuscbb.com • 2026-27 Season</p>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 gap-1" aria-label="Main Navigation"></nav>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <div class="flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80">
+          <button id="theme-btn-auto" type="button" onclick="setThemeMode('auto')" class="px-2 py-1 rounded-md text-[11px] font-bold transition bg-orange-500 text-white">Auto</button>
+          <button id="theme-btn-light" type="button" onclick="setThemeMode('light')" class="px-2 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white">Light</button>
+          <button id="theme-btn-dark" type="button" onclick="setThemeMode('dark')" class="px-2 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <div id="data-load-banner" class="hidden rounded-xl px-4 py-3 border border-amber-500/40 bg-amber-500/10 text-xs text-amber-200 mono-num">
+      Loading 2026-27 D-I player rankings &amp; archetypes...
+    </div>
+
+    <!-- FILTER & QUICK-PICK CONTROL CARD -->
+    <section class="bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-800 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] mono-num font-extrabold uppercase tracking-widest text-orange-400">
+            National Scouting Directory • All 365 D-I Programs
+          </span>
+          <h2 class="text-xl sm:text-2xl font-black leading-tight">D-I Player &amp; Archetype Leaders</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openLegendForCurrentFilter()"
+                  class="px-3 py-1.5 rounded text-xs mono-num font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">
+            ⓘ Archetype Legend
+          </button>
+          <button type="button" onclick="exportFilteredPlayersCSV()"
+                  class="px-3 py-1.5 rounded text-xs mono-num font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 cursor-pointer">
+            ⬇ Export CSV
+          </button>
+          <button type="button" onclick="resetFilters()"
+                  class="px-3 py-1.5 rounded text-xs mono-num font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Level Tier Filter Bar -->
+      <div class="space-y-1.5">
+        <div class="text-[10px] mono-num font-bold uppercase tracking-wider text-slate-400">Level Tier</div>
+        <div id="arch-level-pills" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- Popular 2K Archetype Quick-Pick Chips -->
+      <div class="space-y-1.5">
+        <div class="text-[10px] mono-num font-bold uppercase tracking-wider text-slate-400">Quick-Pick Archetypes</div>
+        <div id="arch-quick-chips" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- Multi-Variable Filter Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 pt-2 border-t border-slate-800 items-end">
+        <div class="lg:col-span-3">
+          <label for="arch-exact-select" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Exact Archetype</label>
+          <select id="arch-exact-select" onchange="handleFilterChange()" class="w-full px-2.5 py-2 rounded text-xs"></select>
+        </div>
+
+        <div class="lg:col-span-2">
+          <label for="arch-mod-select" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Modifier</label>
+          <select id="arch-mod-select" onchange="handleFilterChange()" class="w-full px-2.5 py-2 rounded text-xs">
+            <option value="ALL">All Modifiers</option>
+            <option value="2-Way">2-Way Only</option>
+            <option value="Diming">Diming Only</option>
+            <option value="Floor-Spacing">Floor-Spacing Only</option>
+            <option value="Lockdown">Lockdown Only</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-2">
+          <label for="arch-pos-select" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Position</label>
+          <select id="arch-pos-select" onchange="handleFilterChange()" class="w-full px-2.5 py-2 rounded text-xs">
+            <option value="ALL">All Positions</option>
+            <option value="Guard">Guards (PG / SG)</option>
+            <option value="Wing">Wings (G/F / SF)</option>
+            <option value="Big">Bigs (PF / C)</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-2">
+          <label for="arch-conf-select" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Conference</label>
+          <select id="arch-conf-select" onchange="handleFilterChange()" class="w-full px-2.5 py-2 rounded text-xs"></select>
+        </div>
+
+        <div class="lg:col-span-3">
+          <label for="arch-search-input" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Search Player, Team or Archetype</label>
+          <input id="arch-search-input" type="text" oninput="handleFilterChange()" placeholder="e.g. Krivas, Duke, Floor General..." class="w-full px-2.5 py-2 rounded text-xs" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs mono-num text-slate-400">
+        <div class="flex flex-wrap items-center gap-3">
+          <span id="arch-count-label" class="font-bold text-white">Loading players...</span>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input id="arch-qual-only" type="checkbox" checked onchange="handleFilterChange()" />
+            <span>Qualified Only</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="hidden sm:inline text-[11px]">Click header to sort • Hover row for scouting card</span>
+          <div class="inline-flex p-0.5 rounded border border-slate-700 bg-slate-950">
+            <button id="view-btn-impact" type="button" onclick="setTableView('impact')" class="px-2.5 py-1 rounded text-[11px] font-bold bg-orange-500 text-white cursor-pointer">Impact</button>
+            <button id="view-btn-rates" type="button" onclick="setTableView('rates')" class="px-2.5 py-1 rounded text-[11px] font-bold text-slate-400 cursor-pointer">Shooting &amp; Rates</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COHORT KPI SUMMARY STRIP -->
+    <section id="arch-kpi-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></section>
+
+    <!-- D-I LEADERBOARD TABLE -->
+    <section class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+      <div class="overflow-x-auto max-h-[700px]">
+        <table class="w-full text-left border-collapse">
+          <thead id="arch-thead" class="sticky top-0 z-10"></thead>
+          <tbody id="arch-tbody"></tbody>
+        </table>
+      </div>
+      <div id="arch-load-more-wrap" class="hidden p-3 text-center border-t border-slate-800">
+        <button type="button" onclick="loadMoreLeaders()" class="px-4 py-1.5 rounded text-xs mono-num font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">
+          Show More Players (+100)
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let RAW_DATA = { teams: [], games: [], external_rankings: {} };
+    let PLAYERS_DATA = { meta: {}, rosters: {} };
+    let ALL_PLAYERS_FLAT = [];
+    let TEAM_BY_NAME = new Map();
+    let LAST_FILTERED_LIST = [];
+
+    const FEATURED_ARCHETYPES = [
+      '2-Way Floor General',
+      'Stretch Rim Protector',
+      '2-Way Paint Beast',
+      '3-Level Shot Creator',
+      '3&D Wing',
+      'Point Forward',
+      'Sharpshooter',
+      'Glass-Cleaning Anchor',
+      '2-Way 3-Level Scorer',
+      'Playmaking Paint Hub'
+    ];
+
+    const LEVEL_ORDER = [
+      { key: 'ALL',            label: 'All Levels',     icon: '' },
+      { key: 'All-American',   label: 'All-American',   icon: '★ ' },
+      { key: 'Draft Pick',     label: 'Draft Pick',     icon: '◆ ' },
+      { key: 'All-Conference', label: 'All-Conference', icon: '▲ ' },
+      { key: 'Starter',        label: 'Starter',        icon: '● ' },
+      { key: 'Average',        label: 'Average',        icon: '▪ ' },
+      { key: 'Benchwarmer',    label: 'Benchwarmer',    icon: '· ' }
+    ];
+
+    const STATE = {
+      level: 'ALL',
+      exact: 'ALL',
+      mod: 'ALL',
+      pos: 'ALL',
+      conf: 'ALL',
+      search: '',
+      tableView: 'impact', // 'impact' | 'rates'
+      sortCol: 'impact_pct',
+      sortAsc: false,
+      limit: 100,
+      themeMode: localStorage.getItem('cbb_theme_mode') || 'auto'
+    };
+
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const escJs = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    const getLogo = (t) => (window.CbbMarks ? window.CbbMarks.getLogo(t) : t?.logo) || '';
+
+    function setThemeMode(mode) {
+      STATE.themeMode = mode;
+      localStorage.setItem('cbb_theme_mode', mode);
+      const hr = new Date().getHours();
+      const isDark = mode === 'dark' || (mode === 'auto' && (hr < 7 || hr >= 19));
+      document.documentElement.classList.toggle('dark', isDark);
+      ['auto', 'light', 'dark'].forEach((m) => {
+        const b = document.getElementById('theme-btn-' + m);
+        if (b) b.className = m === mode
+          ? 'px-2 py-1 rounded-md text-[11px] font-bold transition bg-orange-500 text-white'
+          : 'px-2 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white';
+      });
+    }
+
+    function openLegendForCurrentFilter() {
+      if (window.CbbPlayerDossier?.openArchetypeLegend) {
+        window.CbbPlayerDossier.openArchetypeLegend(
+          STATE.level !== 'ALL' ? STATE.level : '',
+          STATE.exact !== 'ALL' ? STATE.exact : ''
+        );
+      }
+    }
+
+    function initFilters() {
+      // 1. Level Tier pills with live counts
+      const lvlCounts = new Map();
+      ALL_PLAYERS_FLAT.forEach((p) => {
+        const lbl = p.level_label || 'Benchwarmer';
+        lvlCounts.set(lbl, (lvlCounts.get(lbl) || 0) + 1);
+      });
+      const qualTotal = ALL_PLAYERS_FLAT.filter((p) => p.qualified).length;
+
+      document.getElementById('arch-level-pills').innerHTML = LEVEL_ORDER.map((item) => {
+        const cnt = item.key === 'ALL' ? qualTotal : (lvlCounts.get(item.key) || 0);
+        return `<button type="button" data-level="${esc(item.key)}" onclick="setLevelFilter('${escJs(item.key)}')"
+                        class="arch-lvl-pill px-2.5 py-1 rounded text-[11px] mono-num font-bold bg-slate-800 text-slate-300 cursor-pointer">
+                  ${item.icon}${esc(item.label)} <span class="opacity-70">(${cnt.toLocaleString()})</span>
+                </button>`;
+      }).join('');
+
+      // 2. Conference dropdown
+      const confs = Array.from(new Set(RAW_DATA.teams.map((t) => t.conf).filter(Boolean))).sort();
+      document.getElementById('arch-conf-select').innerHTML =
+        `<option value="ALL">All ${confs.length} Conferences</option>` +
+        confs.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+
+      // 3. Exact Archetype dropdown + Quick-Pick Chips
+      const archCounts = new Map();
+      ALL_PLAYERS_FLAT.forEach((p) => {
+        if (!p.qualified || !p.arch_name) return;
+        archCounts.set(p.arch_name, (archCounts.get(p.arch_name) || 0) + 1);
+      });
+
+      const sortedArches = Array.from(archCounts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+      document.getElementById('arch-exact-select').innerHTML =
+        `<option value="ALL">All ${sortedArches.length} Archetypes (${qualTotal.toLocaleString()})</option>` +
+        sortedArches.map(([name, cnt]) => `<option value="${esc(name)}">${esc(name)} (${cnt})</option>`).join('');
+
+      const picked = [];
+      FEATURED_ARCHETYPES.forEach((name) => {
+        if (archCounts.has(name)) picked.push([name, archCounts.get(name)]);
+      });
+      Array.from(archCounts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([name, cnt]) => {
+          if (picked.length < 10 && !picked.some((x) => x[0] === name)) picked.push([name, cnt]);
+        });
+
+      document.getElementById('arch-quick-chips').innerHTML = picked.map(([name, cnt]) => `
+        <button type="button" data-arch="${esc(name)}" onclick="toggleQuickArch('${escJs(name)}')"
+                class="arch-chip px-2.5 py-1 rounded text-[11px] mono-num font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">
+          ${esc(name)} <span class="opacity-70">(${cnt})</span>
+        </button>
+      `).join('');
+
+      syncFilterPillUI();
+    }
+
+    function syncFilterPillUI() {
+      document.querySelectorAll('.arch-lvl-pill').forEach((btn) => {
+        const on = btn.dataset.level === STATE.level;
+        btn.className = on
+          ? 'arch-lvl-pill px-2.5 py-1 rounded text-[11px] mono-num font-bold bg-orange-500 text-white cursor-pointer'
+          : 'arch-lvl-pill px-2.5 py-1 rounded text-[11px] mono-num font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
+      });
+      document.querySelectorAll('.arch-chip').forEach((btn) => {
+        const on = btn.dataset.arch === STATE.exact;
+        btn.className = on
+          ? 'arch-chip px-2.5 py-1 rounded text-[11px] mono-num font-bold bg-orange-500 text-white cursor-pointer'
+          : 'arch-chip px-2.5 py-1 rounded text-[11px] mono-num font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
+      });
+    }
+
+    function setLevelFilter(lvl) {
+      STATE.level = lvl;
+      STATE.limit = 100;
+      if (lvl === 'Benchwarmer') {
+        const cb = document.getElementById('arch-qual-only');
+        if (cb) cb.checked = false;
+      }
+      syncFilterPillUI();
+      renderLeaderboard();
+    }
+
+    function toggleQuickArch(archName) {
+      STATE.exact = STATE.exact === archName ? 'ALL' : archName;
+      STATE.limit = 100;
+      document.getElementById('arch-exact-select').value = STATE.exact;
+      syncFilterPillUI();
+      renderLeaderboard();
+    }
+
+    function setTableView(view) {
+      STATE.tableView = view === 'rates' ? 'rates' : 'impact';
+      document.getElementById('view-btn-impact').className = STATE.tableView === 'impact'
+        ? 'px-2.5 py-1 rounded text-[11px] font-bold bg-orange-500 text-white cursor-pointer'
+        : 'px-2.5 py-1 rounded text-[11px] font-bold text-slate-400 cursor-pointer';
+      document.getElementById('view-btn-rates').className = STATE.tableView === 'rates'
+        ? 'px-2.5 py-1 rounded text-[11px] font-bold bg-orange-500 text-white cursor-pointer'
+        : 'px-2.5 py-1 rounded text-[11px] font-bold text-slate-400 cursor-pointer';
+      renderLeaderboard();
+    }
+
+    function handleFilterChange() {
+      STATE.exact = document.getElementById('arch-exact-select').value;
+      STATE.mod = document.getElementById('arch-mod-select').value;
+      STATE.pos = document.getElementById('arch-pos-select').value;
+      STATE.conf = document.getElementById('arch-conf-select').value;
+      STATE.search = (document.getElementById('arch-search-input').value || '').trim().toLowerCase();
+      STATE.limit = 100;
+      syncFilterPillUI();
+      renderLeaderboard();
+    }
+
+    function resetFilters() {
+      STATE.level = 'ALL';
+      STATE.exact = 'ALL';
+      STATE.mod = 'ALL';
+      STATE.pos = 'ALL';
+      STATE.conf = 'ALL';
+      STATE.search = '';
+      STATE.sortCol = 'impact_pct';
+      STATE.sortAsc = false;
+      STATE.limit = 100;
+      ['arch-exact-select', 'arch-mod-select', 'arch-pos-select', 'arch-conf-select'].forEach((id) => {
+        document.getElementById(id).value = 'ALL';
+      });
+      document.getElementById('arch-search-input').value = '';
+      document.getElementById('arch-qual-only').checked = true;
+      syncFilterPillUI();
+      renderLeaderboard();
+    }
+
+    function sortBy(col) {
+      if (STATE.sortCol === col) STATE.sortAsc = !STATE.sortAsc;
+      else {
+        STATE.sortCol = col;
+        STATE.sortAsc = ['name', 'team', 'arch_name', 'to_pct'].includes(col);
+      }
+      renderLeaderboard();
+    }
+
+    function loadMoreLeaders() {
+      STATE.limit += 100;
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const qualOnly = document.getElementById('arch-qual-only').checked;
+
+      let list = ALL_PLAYERS_FLAT.filter((p) => {
+        if (qualOnly && !p.qualified) return false;
+        if (STATE.level !== 'ALL' && p.level_label !== STATE.level) return false;
+        if (STATE.exact !== 'ALL' && p.arch_name !== STATE.exact) return false;
+        if (STATE.mod !== 'ALL' && !(p.arch_name || '').includes(STATE.mod)) return false;
+        if (STATE.pos !== 'ALL' && p.pos_group !== STATE.pos) return false;
+        if (STATE.conf !== 'ALL') {
+          const tObj = TEAM_BY_NAME.get(p.team);
+          if (!tObj || tObj.conf !== STATE.conf) return false;
+        }
+        if (STATE.search) {
+          const q = STATE.search;
+          const hit = p.name.toLowerCase().includes(q)
+            || p.team.toLowerCase().includes(q)
+            || (p.arch_name || '').toLowerCase().includes(q)
+            || (p.level_label || '').toLowerCase().includes(q);
+          if (!hit) return false;
+        }
+        return true;
+      });
+
+      const dir = STATE.sortAsc ? 1 : -1;
+      list.sort((a, b) => {
+        if (STATE.sortCol === 'impact_pct' && !STATE.sortAsc) {
+          const d = ((b.impact_pct || 0) - (a.impact_pct || 0))
+            || ((b.bpm ?? -999) - (a.bpm ?? -999))
+            || ((b.porpag ?? -999) - (a.porpag ?? -999));
+          if (d !== 0) return d;
+        }
+        let va = a[STATE.sortCol], vb = b[STATE.sortCol];
+        if (va == null) va = STATE.sortAsc ? 99999 : -99999;
+        if (vb == null) vb = STATE.sortAsc ? 99999 : -99999;
+        return typeof va === 'string' ? va.localeCompare(vb) * dir : (va - vb) * dir;
+      });
+
+      LAST_FILTERED_LIST = list;
+      const shown = list.slice(0, STATE.limit);
+
+      document.getElementById('arch-count-label').textContent =
+        `Showing ${shown.length.toLocaleString()} of ${list.length.toLocaleString()} matching D-I players`;
+      document.getElementById('arch-load-more-wrap').classList.toggle('hidden', shown.length >= list.length);
+
+      // Cohort KPI Strip
+      const top1 = list[0];
+      const avg = (k) => {
+        const vals = list.map((x) => x[k]).filter((v) => typeof v === 'number' && Number.isFinite(v));
+        return vals.length ? (vals.reduce((s, x) => s + x, 0) / vals.length) : null;
+      };
+      const confMap = new Map();
+      list.forEach((p) => {
+        const cs = TEAM_BY_NAME.get(p.team)?.conf_short;
+        if (cs) confMap.set(cs, (confMap.get(cs) || 0) + 1);
+      });
+      const topConf = Array.from(confMap.entries()).sort((a, b) => b[1] - a[1])[0];
+      const avgBpm = avg('bpm'), avgPpg = avg('pts'), avgPorp = avg('porpag');
+
+      document.getElementById('arch-kpi-strip').innerHTML = top1 ? `
+        <div onclick="window.openPlayerDossier('${escJs(top1.slug)}')" class="bg-slate-900 hover:bg-slate-800/70 cursor-pointer p-3.5 border border-slate-800 space-y-1">
+          <div class="text-[10px] mono-num uppercase font-bold text-orange-400">#1 Matching Player</div>
+          <div class="flex items-center gap-2.5">
+            ${window.CbbPlayerDossier.avatarHtml(top1, TEAM_BY_NAME.get(top1.team), 'w-10 h-10')}
+            <div class="min-w-0">
+              <div class="font-extrabold text-sm truncate">${esc(top1.name)}</div>
+              <div class="text-[10.5px] mono-num text-slate-400 truncate">${esc(top1.team)} • BPM ${top1.bpm != null ? (top1.bpm >= 0 ? '+' : '') + top1.bpm.toFixed(1) : '—'}</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-slate-900 p-3.5 border border-slate-800 space-y-1 mono-num">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Cohort Size</div>
+          <div class="text-xl font-extrabold text-white">${list.length.toLocaleString()} Players</div>
+          <div class="text-[10.5px] text-slate-400 truncate">${STATE.exact !== 'ALL' ? esc(STATE.exact) : (STATE.level !== 'ALL' ? esc(STATE.level) : 'All D-I Archetypes')}</div>
+        </div>
+        <div class="bg-slate-900 p-3.5 border border-slate-800 space-y-1 mono-num">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Cohort Averages</div>
+          <div class="text-base font-extrabold text-emerald-400">${avgPpg != null ? avgPpg.toFixed(1) : '—'} PPG • ${avgBpm != null ? (avgBpm >= 0 ? '+' : '') + avgBpm.toFixed(1) : '—'} BPM</div>
+          <div class="text-[10.5px] text-slate-400">Avg PORPAGATU!: ${avgPorp != null ? (avgPorp >= 0 ? '+' : '') + avgPorp.toFixed(2) : '—'}</div>
+        </div>
+        <div class="bg-slate-900 p-3.5 border border-slate-800 space-y-1 mono-num">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Top Conference</div>
+          <div class="text-xl font-extrabold text-sky-400">${topConf ? esc(topConf[0]) : '—'}</div>
+          <div class="text-[10.5px] text-slate-400">${topConf ? `${topConf[1]} matching player${topConf[1] === 1 ? '' : 's'}` : 'No conference data'}</div>
+        </div>
+      ` : '';
+
+      const sIcon = (c) => STATE.sortCol === c ? (STATE.sortAsc ? ' ▲' : ' ▼') : '';
+      const f1 = (v, s = '') => v != null ? `${Number(v).toFixed(1)}${s}` : '—';
+      const fSign = (v, d = 1) => v != null ? `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(d)}` : '—';
+      const head = document.getElementById('arch-thead');
+      const body = document.getElementById('arch-tbody');
+
+      const renderIdentityCells = (p, idx, tObj) => {
+        const tLogo = getLogo(tObj);
+        return `
+          <td class="mono-num font-extrabold">#${idx + 1}</td>
+          <td>
+            <div class="flex items-center gap-2">
+              ${window.CbbPlayerDossier.avatarHtml(p, tObj, 'w-8 h-8')}
+              <div>
+                <div class="font-bold text-white">${esc(p.name)}</div>
+                <div class="text-[10px] mono-num text-slate-500">${esc(p.cls || '—')} • ${p.g}G • ${f1(p.min_pct, '%')} Min</div>
+              </div>
+            </div>
+          </td>
+          <td onclick="event.stopPropagation(); window.CbbPlayerDossier.hideHoverTip(); window.openTeamModalByName('${escJs(p.team)}')" class="hover:underline">
+            <div class="flex items-center gap-1.5">
+              ${tLogo ? `<img src="${esc(tLogo)}" alt="" loading="lazy" class="w-4 h-4 object-contain shrink-0" />` : ''}
+              <span class="font-semibold">${esc(p.team)}</span>
+              <span class="text-[10px] mono-num text-slate-500">${esc(tObj?.conf_short || '')}</span>
+            </div>
+          </td>
+          <td>${window.CbbPlayerDossier.archetypeBadgeHtml(p, { compact: true, showInfo: true })}</td>
+          <td class="mono-num text-slate-400">${esc(p.pos)} • ${esc(p.ht || '—')}</td>
+        `;
+      };
+
+      if (STATE.tableView === 'impact') {
+        head.innerHTML = `<tr>
+          <th onclick="sortBy('impact_pct')" class="cursor-pointer text-left">Rk${sIcon('impact_pct')}</th>
+          <th onclick="sortBy('name')" class="cursor-pointer text-left">Player${sIcon('name')}</th>
+          <th onclick="sortBy('team')" class="cursor-pointer text-left">Team${sIcon('team')}</th>
+          <th onclick="sortBy('arch_name')" class="cursor-pointer text-left">Level &amp; Archetype${sIcon('arch_name')}</th>
+          <th class="text-left">Pos / Ht</th>
+          <th onclick="sortBy('mpg')" class="cursor-pointer text-right">MPG${sIcon('mpg')}</th>
+          <th onclick="sortBy('pts')" class="cursor-pointer text-right">PPG${sIcon('pts')}</th>
+          <th onclick="sortBy('treb')" class="cursor-pointer text-right">RPG${sIcon('treb')}</th>
+          <th onclick="sortBy('ast')" class="cursor-pointer text-right">APG${sIcon('ast')}</th>
+          <th onclick="sortBy('gmsc')" class="cursor-pointer text-right">GmSc${sIcon('gmsc')}</th>
+          <th onclick="sortBy('porpag')" class="cursor-pointer text-right text-sky-400">PORPAGATU!${sIcon('porpag')}</th>
+          <th onclick="sortBy('dporpag')" class="cursor-pointer text-right text-sky-400">D-PORPAGATU!${sIcon('dporpag')}</th>
+          <th onclick="sortBy('em_bpr')" class="cursor-pointer text-right text-sky-400">EM BPR${sIcon('em_bpr')}</th>
+          <th onclick="sortBy('bpm')" class="cursor-pointer text-right text-orange-400">BPM${sIcon('bpm')}</th>
+        </tr>`;
+
+        body.innerHTML = shown.map((p, idx) => `
+          <tr onclick="window.CbbPlayerDossier.hideHoverTip(); window.openPlayerDossier('${escJs(p.slug)}')"
+              onmouseenter="window.CbbPlayerDossier.showHoverTip(event, '${escJs(p.slug)}')"
+              onmousemove="window.CbbPlayerDossier.moveHoverTip(event)"
+              onmouseleave="window.CbbPlayerDossier.hideHoverTip()"
+              class="hover:bg-slate-800/70 cursor-pointer transition">
+            ${renderIdentityCells(p, idx, TEAM_BY_NAME.get(p.team))}
+            <td class="mono-num text-right">${f1(p.mpg)}</td>
+            <td class="mono-num text-right font-bold text-white">${f1(p.pts)}</td>
+            <td class="mono-num text-right">${f1(p.treb)}</td>
+            <td class="mono-num text-right">${f1(p.ast)}</td>
+            <td class="mono-num text-right font-semibold">${f1(p.gmsc)}</td>
+            <td class="mono-num text-right font-bold text-sky-400">${fSign(p.porpag, 2)}</td>
+            <td class="mono-num text-right font-bold text-sky-400">${fSign(p.dporpag, 2)}</td>
+            <td class="mono-num text-right font-bold ${Number(p.em_bpr) >= 0 ? 'text-sky-400' : 'text-rose-400'}">${fSign(p.em_bpr, 2)}</td>
+            <td class="mono-num text-right font-extrabold ${Number(p.bpm) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fSign(p.bpm, 1)}</td>
+          </tr>
+        `).join('') || `<tr><td colspan="14" class="p-6 text-center text-xs mono-num text-slate-400">No players match the selected filters.</td></tr>`;
+      } else {
+        head.innerHTML = `<tr>
+          <th onclick="sortBy('impact_pct')" class="cursor-pointer text-left">Rk${sIcon('impact_pct')}</th>
+          <th onclick="sortBy('name')" class="cursor-pointer text-left">Player${sIcon('name')}</th>
+          <th onclick="sortBy('team')" class="cursor-pointer text-left">Team${sIcon('team')}</th>
+          <th onclick="sortBy('arch_name')" class="cursor-pointer text-left">Level &amp; Archetype${sIcon('arch_name')}</th>
+          <th class="text-left">Pos / Ht</th>
+          <th onclick="sortBy('o_rtg')" class="cursor-pointer text-right">ORtg${sIcon('o_rtg')}</th>
+          <th onclick="sortBy('usage')" class="cursor-pointer text-right">USG%${sIcon('usage')}</th>
+          <th onclick="sortBy('e_fg')" class="cursor-pointer text-right">eFG%${sIcon('e_fg')}</th>
+          <th onclick="sortBy('ts_pct')" class="cursor-pointer text-right">TS%${sIcon('ts_pct')}</th>
+          <th onclick="sortBy('three_p_pct')" class="cursor-pointer text-right">3P%${sIcon('three_p_pct')}</th>
+          <th onclick="sortBy('ft_pct')" class="cursor-pointer text-right">FT%${sIcon('ft_pct')}</th>
+          <th onclick="sortBy('ast_pct')" class="cursor-pointer text-right">AST%${sIcon('ast_pct')}</th>
+          <th onclick="sortBy('to_pct')" class="cursor-pointer text-right">TOV%${sIcon('to_pct')}</th>
+          <th onclick="sortBy('orb_pct')" class="cursor-pointer text-right">ORB%${sIcon('orb_pct')}</th>
+          <th onclick="sortBy('drb_pct')" class="cursor-pointer text-right">DRB%${sIcon('drb_pct')}</th>
+          <th onclick="sortBy('blk_pct')" class="cursor-pointer text-right">BLK%${sIcon('blk_pct')}</th>
+          <th onclick="sortBy('stl_pct')" class="cursor-pointer text-right">STL%${sIcon('stl_pct')}</th>
+        </tr>`;
+
+        body.innerHTML = shown.map((p, idx) => `
+          <tr onclick="window.CbbPlayerDossier.hideHoverTip(); window.openPlayerDossier('${escJs(p.slug)}')"
+              onmouseenter="window.CbbPlayerDossier.showHoverTip(event, '${escJs(p.slug)}')"
+              onmousemove="window.CbbPlayerDossier.moveHoverTip(event)"
+              onmouseleave="window.CbbPlayerDossier.hideHoverTip()"
+              class="hover:bg-slate-800/70 cursor-pointer transition">
+            ${renderIdentityCells(p, idx, TEAM_BY_NAME.get(p.team))}
+            <td class="mono-num text-right font-bold text-emerald-400">${f1(p.o_rtg)}</td>
+            <td class="mono-num text-right">${f1(p.usage, '%')}</td>
+            <td class="mono-num text-right">${f1(p.e_fg, '%')}</td>
+            <td class="mono-num text-right">${f1(p.ts_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.three_p_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.ft_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.ast_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.to_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.orb_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.drb_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.blk_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.stl_pct, '%')}</td>
+          </tr>
+        `).join('') || `<tr><td colspan="17" class="p-6 text-center text-xs mono-num text-slate-400">No players match the selected filters.</td></tr>`;
+      }
+    }
+
+    function exportFilteredPlayersCSV() {
+      const headers = [
+        'Rk', 'Player', 'Team', 'Conf', 'Level', 'Archetype', 'Pos', 'Class', 'Ht',
+        'G', 'Min%', 'MPG', 'PPG', 'RPG', 'APG', 'eFG%', '3P%', 'FT%',
+        'ORtg', 'USG%', 'GmSc', 'PORPAGATU!', 'D-PORPAGATU!', 'EM_BPR', 'BPM'
+      ];
+      const rows = LAST_FILTERED_LIST.map((p, i) => [
+        i + 1, `"${p.name}"`, `"${p.team}"`, `"${TEAM_BY_NAME.get(p.team)?.conf_short || ''}"`,
+        `"${p.level_label || ''}"`, `"${p.arch_name || ''}"`, `"${p.pos || ''}"`, `"${p.cls || ''}"`, `"${p.ht || ''}"`,
+        p.g, p.min_pct ?? '', p.mpg ?? '', p.pts ?? '', p.treb ?? '', p.ast ?? '',
+        p.e_fg ?? '', p.three_p_pct ?? '', p.ft_pct ?? '',
+        p.o_rtg ?? '', p.usage ?? '', p.gmsc ?? '', p.porpag ?? '', p.dporpag ?? '', p.em_bpr ?? '', p.bpm ?? ''
+      ]);
+      const blob = new Blob([[headers.join(','), ...rows.map((r) => r.join(','))].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `cbb_2026_27_player_archetypes.csv`;
+      a.click();
+    }
+
+    // -----------------------------------------------------------------------
+    // BOOTSTRAP
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', async () => {
+      setThemeMode(STATE.themeMode);
+      const banner = document.getElementById('data-load-banner');
+      banner.classList.remove('hidden');
+
+      try {
+        const [dResp, pResp] = await Promise.all([
+          fetch(`data.json?v=${Date.now()}`, { cache: 'no-store' }),
+          fetch(`players.json?v=${Date.now()}`, { cache: 'no-store' })
+        ]);
+        if (!dResp.ok) throw new Error(`data.json HTTP ${dResp.status}`);
+        if (!pResp.ok) throw new Error(`players.json HTTP ${pResp.status}`);
+        RAW_DATA = await dResp.json();
+        PLAYERS_DATA = await pResp.json();
+        banner.classList.add('hidden');
+      } catch (err) {
+        banner.textContent = `Load error: ${err.message}`;
+        return;
+      }
+
+      RAW_DATA.teams.forEach((t) => {
+        if (typeof t.net_score !== 'number') t.net_score = Number((((t.con_net || 0) + (t.live_net || 0)) / 2).toFixed(2));
+      });
+      [...RAW_DATA.teams].sort((a, b) => b.net_score - a.net_score).forEach((t, i) => { if (!t.av_rk) t.av_rk = i + 1; });
+      TEAM_BY_NAME = new Map(RAW_DATA.teams.map((t) => [t.team, t]));
+
+      if (window.CbbDossier) window.CbbDossier.init(RAW_DATA);
+      if (window.CbbGameDossier) window.CbbGameDossier.init(RAW_DATA);
+      if (window.CbbPlayerDossier) {
+        window.CbbPlayerDossier.init(PLAYERS_DATA, RAW_DATA.teams);
+        window.CbbPlayerDossier.ensureTeamColors();
+      }
+
+      ALL_PLAYERS_FLAT = [];
+      Object.entries(PLAYERS_DATA.rosters || {}).forEach(([tName, arr]) => {
+        arr.forEach((r) => ALL_PLAYERS_FLAT.push(window.CbbPlayerDossier.normalizePlayer(r, tName, PLAYERS_DATA.meta)));
+      });
+
+      const badge = document.getElementById('header-counts-badge');
+      if (badge) badge.textContent = `${ALL_PLAYERS_FLAT.length.toLocaleString()} D1 Players • ${RAW_DATA.teams.length} Teams`;
+      const upd = document.getElementById('site-last-updated');
+      if (upd && PLAYERS_DATA.meta?.build_date) {
+        upd.textContent = `theconsensuscbb.com • Player Data ${PLAYERS_DATA.meta.build_date}`;
+      }
+
+      initFilters();
+
+      // Apply optional URL deep-link parameters (?arch=, ?level=, ?pos=, ?mod=, ?conf=, ?player=)
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('level')) {
+        STATE.level = params.get('level');
+        if (STATE.level === 'Benchwarmer') document.getElementById('arch-qual-only').checked = false;
+      }
+      if (params.get('arch')) {
+        STATE.exact = params.get('arch');
+        const sel = document.getElementById('arch-exact-select');
+        if ([...sel.options].some((o) => o.value === STATE.exact)) sel.value = STATE.exact;
+      }
+      if (params.get('mod')) {
+        STATE.mod = params.get('mod');
+        document.getElementById('arch-mod-select').value = STATE.mod;
+      }
+      if (params.get('pos')) {
+        STATE.pos = params.get('pos');
+        document.getElementById('arch-pos-select').value = STATE.pos;
+      }
+      if (params.get('conf')) {
+        STATE.conf = params.get('conf');
+        document.getElementById('arch-conf-select').value = STATE.conf;
+      }
+
+      syncFilterPillUI();
+      renderLeaderboard();
+
+      if (params.get('player')) {
+        window.openPlayerDossier(params.get('player'));
+      }
+
+      window.addEventListener('cbb:markschange', () => renderLeaderboard());
+    });
+  </script>
+
+  <script src="broadsheet.js"></script>
+  <script src="dossier.js"></script>
+  <script src="game_dossier.js"></script>
+  <script src="player_dossier.js"></script>
+</body>
+</html>
