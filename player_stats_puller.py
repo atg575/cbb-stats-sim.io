@@ -1224,14 +1224,13 @@ def compute_rankings_and_scouting(players, min_games=3, min_pct=15.0):
         "pos_pools": pos_pool_sizes,
     }
 
-AURA_TIERS = [
-    # (min_impact_pct, tier_id, tier_name)
-    (99.0, 5, "MYTHIC"),
-    (96.0, 4, "HALL OF FAME"),
-    (88.0, 3, "GOLD"),
-    (70.0, 2, "SILVER"),
-    (40.0, 1, "BRONZE"),
-    (0.0,  0, "STANDARD"),
+LEVEL_TIERS = [
+    (98.5, 5, "All-American"),
+    (95.0, 4, "Draft Pick"),
+    (85.0, 3, "All-Conference"),
+    (60.0, 2, "Starter"),
+    (25.0, 1, "Average"),
+    (0.0,  0, "Benchwarmer"),
 ]
 
 
@@ -1351,15 +1350,10 @@ def _pick_archetype_name(p):
     return core
 
 
-def compute_archetypes_and_aura(players):
-    """
-    Computes a 0-99 composite national Aura score (blending BPM, PORPAGATU!,
-    D-PORPAGATU!, Avg GmSc, and EvanMiya BPR) + 2K archetype & tier for every player.
-    """
+def compute_archetypes_and_levels(players):
     qualified = [p for p in players if p.get("qualified")]
     n_q = len(qualified)
 
-    # Convert each core impact metric to a national percentile (0-100) across qualified D-I players
     impact_metrics = [
         ("bpm",     0.30),
         ("porpag",  0.25),
@@ -1369,61 +1363,45 @@ def compute_archetypes_and_aura(players):
     ]
     nat_pcts = defaultdict(dict)
     for m, _w in impact_metrics:
-        ranks, pcts, _n = _rank_cohort(qualified, m, True)
+        _ranks, pcts, _n = _rank_cohort(qualified, m, True)
         for pid, pct in pcts.items():
             nat_pcts[pid][m] = pct
 
-    # Raw weighted impact score for each qualified player, then re-rank to exact 0-100 percentile
     raw_scores = []
     for p in qualified:
         pid = p["pid"]
-        w_sum = 0.0
-        val_sum = 0.0
+        w_sum, val_sum = 0.0, 0.0
         for m, w in impact_metrics:
             if m in nat_pcts[pid]:
                 val_sum += nat_pcts[pid][m] * w
                 w_sum += w
-        score = (val_sum / w_sum) if w_sum > 0 else 50.0
-        raw_scores.append((pid, score))
+        raw_scores.append((pid, (val_sum / w_sum) if w_sum > 0 else 50.0))
 
     raw_scores.sort(key=lambda x: x[1], reverse=True)
-    aura_pct_map = {}
-    for idx, (pid, _sc) in enumerate(raw_scores, start=1):
-        aura_pct_map[pid] = round(((n_q - idx) / max(1, n_q - 1)) * 100.0, 2) if n_q > 1 else 100.0
+    impact_pct_map = {
+        pid: (round(((n_q - idx) / max(1, n_q - 1)) * 100.0, 2) if n_q > 1 else 100.0)
+        for idx, (pid, _sc) in enumerate(raw_scores, start=1)
+    }
 
     for p in players:
         if not p.get("qualified"):
+            p["level_tier"] = 0
+            p["level_label"] = "Benchwarmer"
             p["arch_name"] = f"Developing {p['pos_group']}"
-            p["aura_tier"] = 0
-            p["aura_label"] = "STANDARD"
-            p["aura_score"] = 0
+            p["impact_pct"] = 0.0
             continue
 
-        pct = aura_pct_map.get(p["pid"], 50.0)
-        # Map percentile onto a crisp 2K-style 60-99 Aura Rating (top ~35 hit 95-99)
-        if pct >= 99.0:
-            aura_ovr = min(99, 95 + int(round((pct - 99.0) * 4.0)))
-        elif pct >= 96.0:
-            aura_ovr = 90 + int(round(((pct - 96.0) / 3.0) * 4.0))
-        elif pct >= 88.0:
-            aura_ovr = 84 + int(round(((pct - 88.0) / 8.0) * 5.0))
-        elif pct >= 70.0:
-            aura_ovr = 77 + int(round(((pct - 70.0) / 18.0) * 6.0))
-        elif pct >= 40.0:
-            aura_ovr = 70 + int(round(((pct - 40.0) / 30.0) * 6.0))
-        else:
-            aura_ovr = max(60, 60 + int(round((pct / 40.0) * 9.0)))
-
-        tier_id, tier_name = 0, "STANDARD"
-        for min_pct, tid, tname in AURA_TIERS:
+        pct = impact_pct_map.get(p["pid"], 50.0)
+        tier_id, level_label = 0, "Benchwarmer"
+        for min_pct, tid, lbl in LEVEL_TIERS:
             if pct >= min_pct:
-                tier_id, tier_name = tid, tname
+                tier_id, level_label = tid, lbl
                 break
 
+        p["level_tier"] = tier_id
+        p["level_label"] = level_label
         p["arch_name"] = _pick_archetype_name(p)
-        p["aura_tier"] = tier_id
-        p["aura_label"] = tier_name
-        p["aura_score"] = aura_ovr
+        p["impact_pct"] = pct
 
 # ---------------------------------------------------------------------------
 # 5. Season-Long Daily National Rank History + Split Per-Team Output
@@ -1617,7 +1595,7 @@ def build_compact_frontend_payload(players, pool_meta, today_iso):
             "str": st_c,
             "wk": wk_c,
             "rks": rks,
-            "arch": [p["arch_name"], p["aura_tier"], p["aura_score"]],
+            "arch": [p["level_label"], p["arch_name"], p["level_tier"], p["impact_pct"]],
         })
 
     for roster in by_team.values():
@@ -1725,7 +1703,7 @@ def main():
 
     # 4. Rankings, Scouting & History
     pool_meta = compute_rankings_and_scouting(players, min_games=args.min_games, min_pct=args.min_pct)
-    compute_archetypes_and_aura(players)
+    compute_archetypes_and_levels(players)
     data_hist_path = os.path.join(base_dir, "data", "player_rank_history.json")
     history_payload = update_rank_history(players, data_hist_path, today_iso, lookback_days=7)
 

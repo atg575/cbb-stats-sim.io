@@ -1,4 +1,4 @@
-// docs/player_dossier.js — Shared Newsprint Player Scouting Dossier for The Consensus CBB
+// docs/player_dossier.js — Shared Newsprint Player Scouting Dossier, Hover Card, Half-Court Lineup & Archetype Legend
 (() => {
   'use strict';
 
@@ -11,37 +11,37 @@
     monolithicHistory: null, // fallback for docs/player_rank_history.json
     loadingPlayers: null,
     activePlayer: null,
-    activeMetric: 'pts',
+    activeMetric: 'bpm',
     chartInstance: null
   };
 
   const METRIC_META = {
-    pts:         { label: 'PPG',   full: 'Points Per Game',           fmt: (v) => v.toFixed(1) },
-    treb:        { label: 'RPG',   full: 'Rebounds Per Game',         fmt: (v) => v.toFixed(1) },
-    ast:         { label: 'APG',   full: 'Assists Per Game',          fmt: (v) => v.toFixed(1) },
-    o_rtg:       { label: 'ORtg',  full: 'Offensive Rating',          fmt: (v) => v.toFixed(1) },
-    e_fg:        { label: 'eFG%',  full: 'Effective FG%',             fmt: (v) => `${v.toFixed(1)}%` },
-    three_p_pct: { label: '3P%',   full: '3-Point Shooting %',        fmt: (v) => `${v.toFixed(1)}%` },
-    ast_pct:     { label: 'AST%',  full: 'Assist Rate',               fmt: (v) => `${v.toFixed(1)}%` },
-    to_pct:      { label: 'TOV%',  full: 'Turnover Rate (Lower = Better)', fmt: (v) => `${v.toFixed(1)}%` },
-    drb_pct:     { label: 'DRB%',  full: 'Defensive Rebound %',       fmt: (v) => `${v.toFixed(1)}%` },
-    blk_pct:     { label: 'BLK%',  full: 'Block Rate',                fmt: (v) => `${v.toFixed(1)}%` },
-    porpag:      { label: 'PORPAGATU!',   full: 'PORPAGATU! (Off. Pts Over Replacement)', fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
+    pts:         { label: 'PPG',          full: 'Points Per Game',                          fmt: (v) => v.toFixed(1) },
+    treb:        { label: 'RPG',          full: 'Rebounds Per Game',                        fmt: (v) => v.toFixed(1) },
+    ast:         { label: 'APG',          full: 'Assists Per Game',                         fmt: (v) => v.toFixed(1) },
+    o_rtg:       { label: 'ORtg',         full: 'Offensive Rating',                         fmt: (v) => v.toFixed(1) },
+    e_fg:        { label: 'eFG%',         full: 'Effective FG%',                            fmt: (v) => `${v.toFixed(1)}%` },
+    three_p_pct: { label: '3P%',          full: '3-Point Shooting %',                       fmt: (v) => `${v.toFixed(1)}%` },
+    ast_pct:     { label: 'AST%',         full: 'Assist Rate',                              fmt: (v) => `${v.toFixed(1)}%` },
+    to_pct:      { label: 'TOV%',         full: 'Turnover Rate (Lower = Better)',           fmt: (v) => `${v.toFixed(1)}%` },
+    drb_pct:     { label: 'DRB%',         full: 'Defensive Rebound %',                      fmt: (v) => `${v.toFixed(1)}%` },
+    blk_pct:     { label: 'BLK%',         full: 'Block Rate',                               fmt: (v) => `${v.toFixed(1)}%` },
+    porpag:      { label: 'PORPAGATU!',   full: 'PORPAGATU! (Off. Pts Over Replacement)',   fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
     dporpag:     { label: 'D-PORPAGATU!', full: 'D-PORPAGATU! (Def. Pts Over Replacement)', fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
-    bpm:         { label: 'BPM',   full: 'Box Plus-Minus',            fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
-    ts_pct:      { label: 'TS%',   full: 'True Shooting %',           fmt: (v) => `${v.toFixed(1)}%` },
-    two_p_pct:   { label: '2P%',   full: '2-Point %',                 fmt: (v) => `${v.toFixed(1)}%` },
-    ft_pct:      { label: 'FT%',   full: 'Free Throw %',              fmt: (v) => `${v.toFixed(1)}%` },
-    rim_pct:     { label: 'Rim%',  full: 'At-Rim Finishing %',        fmt: (v) => `${v.toFixed(1)}%` },
-    orb_pct:     { label: 'ORB%',  full: 'Offensive Rebound %',       fmt: (v) => `${v.toFixed(1)}%` },
-    stl_pct:     { label: 'STL%',  full: 'Steal Rate',                fmt: (v) => `${v.toFixed(1)}%` },
-    ftr:         { label: 'FTr',   full: 'Free Throw Rate',           fmt: (v) => `${v.toFixed(1)}%` },
-    dbpm:        { label: 'DBPM',  full: 'Defensive BPM',             fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
-    obpm:        { label: 'OBPM',  full: 'Offensive BPM',             fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
-    gmsc:        { label: 'GmSc',  full: 'Avg Hollinger Game Score',  fmt: (v) => v.toFixed(1) },
-    em_bpr:      { label: 'BPR',   full: 'EvanMiya BPR',              fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
-    em_obpr:     { label: 'OBPR',  full: 'EvanMiya Offensive BPR',    fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
-    em_dbpr:     { label: 'DBPR',  full: 'EvanMiya Defensive BPR',    fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
+    bpm:         { label: 'BPM',          full: 'Box Plus-Minus',                           fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
+    ts_pct:      { label: 'TS%',          full: 'True Shooting %',                          fmt: (v) => `${v.toFixed(1)}%` },
+    two_p_pct:   { label: '2P%',          full: '2-Point %',                                fmt: (v) => `${v.toFixed(1)}%` },
+    ft_pct:      { label: 'FT%',          full: 'Free Throw %',                             fmt: (v) => `${v.toFixed(1)}%` },
+    rim_pct:     { label: 'Rim%',         full: 'At-Rim Finishing %',                       fmt: (v) => `${v.toFixed(1)}%` },
+    orb_pct:     { label: 'ORB%',         full: 'Offensive Rebound %',                      fmt: (v) => `${v.toFixed(1)}%` },
+    stl_pct:     { label: 'STL%',         full: 'Steal Rate',                               fmt: (v) => `${v.toFixed(1)}%` },
+    ftr:         { label: 'FTr',          full: 'Free Throw Rate',                          fmt: (v) => `${v.toFixed(1)}%` },
+    dbpm:        { label: 'DBPM',         full: 'Defensive BPM',                            fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
+    obpm:        { label: 'OBPM',         full: 'Offensive BPM',                            fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
+    gmsc:        { label: 'GmSc',         full: 'Avg Hollinger Game Score',                 fmt: (v) => v.toFixed(1) },
+    em_bpr:      { label: 'BPR',          full: 'EvanMiya BPR',                             fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
+    em_obpr:     { label: 'OBPR',         full: 'EvanMiya Offensive BPR',                   fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
+    em_dbpr:     { label: 'DBPR',         full: 'EvanMiya Defensive BPR',                   fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` }
   };
 
   const POSITION_GRID_METRICS = {
@@ -50,29 +50,64 @@
     Big:   ['two_p_pct', 'rim_pct', 'orb_pct', 'drb_pct', 'blk_pct', 'dbpm']
   };
 
-  const HISTORY_TABS = ['bpm', 'em_bpr', 'gmsc', 'porpag', 'dporpag', 'pts', 'treb', 'ast', 'o_rtg', 'e_fg', 'three_p_pct', 'ast_pct', 'to_pct', 'drb_pct', 'blk_pct'];
+  const HISTORY_TABS = [
+    'bpm', 'em_bpr', 'gmsc', 'porpag', 'dporpag', 'pts', 'treb', 'ast',
+    'o_rtg', 'e_fg', 'three_p_pct', 'ast_pct', 'to_pct', 'drb_pct', 'blk_pct'
+  ];
 
-  const AURA_META = {
-    5: { label: 'MYTHIC',       icon: '✦', cls: 'cbb-aura-5' },
-    4: { label: 'HALL OF FAME', icon: '★', cls: 'cbb-aura-4' },
-    3: { label: 'GOLD',         icon: '◆', cls: 'cbb-aura-3' },
-    2: { label: 'SILVER',       icon: '◈', cls: 'cbb-aura-2' },
-    1: { label: 'BRONZE',       icon: '◇', cls: 'cbb-aura-1' },
-    0: { label: 'STANDARD',     icon: '•', cls: 'cbb-aura-0' }
+  const LEVEL_TIERS = [
+    { tier: 5, label: 'All-American',   band: 'Top 1.5% (~Top 50 D-I)',       desc: 'National Player of the Year contenders and consensus All-America caliber stars.',           cls: 'cbb-lvl-5', icon: '★' },
+    { tier: 4, label: 'Draft Pick',     band: 'Top 1.5%–5% (~#51–#175)',      desc: 'Pro-caliber impact players and premier high-major difference-makers.',                      cls: 'cbb-lvl-4', icon: '◆' },
+    { tier: 3, label: 'All-Conference', band: 'Top 5%–15% (~#176–#530)',      desc: 'All-League stalwarts, high-major core starters, and dominant mid-major stars.',             cls: 'cbb-lvl-3', icon: '▲' },
+    { tier: 2, label: 'Starter',        band: 'Top 15%–40% (~#531–#1,425)',   desc: 'Dependable, above-average Division I starters who win their minutes.',                      cls: 'cbb-lvl-2', icon: '●' },
+    { tier: 1, label: 'Average',        band: 'Top 40%–75% (~#1,426–#2,675)', desc: 'Solid rotation regulars and situational specialists around D-I median impact.',             cls: 'cbb-lvl-1', icon: '▪' },
+    { tier: 0, label: 'Benchwarmer',    band: 'Bottom 25% or <15% Min',       desc: 'Deep-bench reserves, low-sample players, or struggling rotation pieces.',                   cls: 'cbb-lvl-0', icon: '·' }
+  ];
+
+  const ARCHETYPE_LEGEND = {
+    modifiers: [
+      { name: '2-Way',         desc: 'Grades in the top ~28% of their position on offense (ORtg + PORPAGATU!/OBPM) AND top ~22% on defense (D-PORPAGATU!/DBPM/DBPR).' },
+      { name: 'Diming',        desc: 'Top ~22% positional Assist Rate (top ~18% for Bigs) paired with another primary scoring or defensive identity.' },
+      { name: 'Floor-Spacing', desc: 'Shoots 37.5%+ (or ≥72nd pct) from three on ≥2.2 3PA/game alongside a slasher or creator base.' },
+      { name: 'Lockdown',      desc: 'Elite defensive event creator (top ~14% in D-PORPAGATU!, DBPM, STL%, or BLK%).' }
+    ],
+    Guard: [
+      { name: 'Floor General',        desc: 'High-assist orchestrator (≥78th pct AST%) who protects the ball (≥65th pct TOV%).' },
+      { name: '3-Level Shot Creator', desc: 'High-usage guard who scores efficiently at the rim, off the dribble, and from three.' },
+      { name: 'Sharpshooter',         desc: 'High-volume perimeter sniper (≥3.5 3PA/g at ≥39.5% or ≥82nd pct 3P%).' },
+      { name: 'Slashing Playmaker',   desc: 'Downhill creator who pressures the paint and creates for teammates off penetration.' },
+      { name: '3&D Guard',            desc: 'Reliable three-point threat paired with top-tier perimeter defense.' },
+      { name: 'Shot Creator',         desc: 'Primary high-usage scoring guard with strong true-shooting efficiency.' },
+      { name: 'Slashing Guard',       desc: 'Rim-attacking guard who finishes inside and draws fouls at a high rate.' },
+      { name: 'Perimeter Lockdown',   desc: 'Defense-first stopper who disrupts ball-handlers and generates steals.' },
+      { name: 'Playmaking Guard',     desc: 'Pass-first initiator whose main value comes from table-setting.' },
+      { name: 'Combo Guard',          desc: 'Balanced guard contributing across scoring, ball-handling, and defense.' }
+    ],
+    Wing: [
+      { name: '3-Level Scorer',       desc: 'High-usage wing capable of scoring efficiently inside, mid-range, and from deep.' },
+      { name: '3&D Wing',             desc: 'Spaces the floor from three while guarding opposing perimeter scorers at an elite level.' },
+      { name: 'Point Forward',        desc: 'High-usage wing hub who initiates offense with elite positional assist rates.' },
+      { name: 'Sharpshooting Wing',   desc: 'High-volume floor spacer who stretches defenses from beyond the arc.' },
+      { name: 'Slashing Rebounder',   desc: 'Athletic paint-attacking wing who crashes the offensive glass.' },
+      { name: 'Slashing Wing',        desc: 'Attacks closeouts, finishes through contact, and earns trips to the free-throw line.' },
+      { name: 'Lockdown Defender',    desc: 'Defensive wing specialist built on deflections, rim help, and high D-PORPAGATU!.' },
+      { name: 'All-Around Wing',      desc: 'Versatile rebounder and positive box-score contributor across categories.' },
+      { name: 'Glue Wing',            desc: 'Low-mistake connective piece who fills gaps without dominating usage.' }
+    ],
+    Big: [
+      { name: 'Stretch Rim Protector',  desc: 'Rare unicorn big who blocks shots at the rim and shoots ≥34% from three on volume.' },
+      { name: 'Glass-Cleaning Stretch', desc: 'Controls the boards while pulling opposing centers out to the three-point line.' },
+      { name: 'Stretch Big',            desc: 'Frontcourt floor spacer shooting ≥34% on at least 1.5 three-point attempts per game.' },
+      { name: 'Playmaking Paint Hub',   desc: 'Interior finisher who runs offense from the post or high elbow (≥82nd pct AST%).' },
+      { name: 'Paint Beast',            desc: 'High-usage interior force combining elite rim finishing with shot-blocking dominance.' },
+      { name: 'Glass-Cleaning Anchor',  desc: 'Classic defensive centerpiece who owns the glass and protects the rim.' },
+      { name: 'Rim Protector',          desc: 'Shot-blocking interior deterrent (≥78th pct BLK%).' },
+      { name: 'Interior Finisher',      desc: 'Efficient paint scorer who dominates on rolls, cuts, and putbacks.' },
+      { name: 'Glass Cleaner',          desc: 'Relentless offensive and/or defensive rebounder.' },
+      { name: 'Post Scorer',            desc: 'High-percentage two-point scorer around the basket.' },
+      { name: 'Energy Big',             desc: 'Hustle frontcourt player providing screens, physicality, and spot minutes.' }
+    ]
   };
-
-  function archetypeBadgeHtml(p, compact = false) {
-    ensureCourtStyles()
-    const tier = Math.max(0, Math.min(5, Number(p?.aura_tier || 0)));
-    const meta = AURA_META[tier] || AURA_META[0];
-    const name = p?.arch_name || p?.role || 'Player';
-    const ovr = p?.aura_score ? ` • ${p.aura_score}` : '';
-    return `<span class="cbb-arch-pill ${meta.cls} ${compact ? 'cbb-arch-sm' : ''}" title="${esc(meta.label)} Tier Archetype${ovr}">
-      <span>${meta.icon}</span>
-      <span>${esc(name)}</span>
-      ${(!compact && tier >= 1) ? `<span class="cbb-arch-tier">${esc(meta.label)}${ovr}</span>` : ''}
-    </span>`;
-  }
 
   const esc = (s) => String(s ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -89,6 +124,10 @@
     const m = v % 100;
     if (m >= 11 && m <= 13) return `${v}th`;
     return `${v}${['th', 'st', 'nd', 'rd'][v % 10] || 'th'}`;
+  };
+  const tierMetaOf = (tier) => {
+    const clamped = Math.max(0, Math.min(5, Number(tier || 0)));
+    return LEVEL_TIERS.find((x) => x.tier === clamped) || LEVEL_TIERS[5];
   };
 
   // -------------------------------------------------------------------------
@@ -138,6 +177,37 @@
       });
     }
 
+    // Supports both new 4-item arch [level_label, arch_name, level_tier, impact_pct]
+    // and legacy 3-item arch [arch_name, aura_tier, aura_score] seamlessly
+    let levelTier = 0;
+    let levelLabel = 'Benchwarmer';
+    let archName = raw.role || raw.pos_group || 'Player';
+    let impactPct = 0;
+
+    if (raw.level_tier !== undefined || raw.level_label) {
+      levelTier = Number(raw.level_tier ?? 0);
+      levelLabel = raw.level_label || tierMetaOf(levelTier).label;
+      archName = raw.arch_name || archName;
+      impactPct = Number(raw.impact_pct ?? 0);
+    } else if (Array.isArray(raw.arch)) {
+      if (raw.arch.length >= 4) {
+        levelLabel = raw.arch[0] || tierMetaOf(raw.arch[2]).label;
+        archName = raw.arch[1] || archName;
+        levelTier = Number(raw.arch[2] ?? 0);
+        impactPct = Number(raw.arch[3] ?? 0);
+      } else if (raw.arch.length === 3) {
+        archName = raw.arch[0] || archName;
+        levelTier = Number(raw.arch[1] ?? 0);
+        levelLabel = tierMetaOf(levelTier).label;
+        impactPct = Number(raw.arch[2] ?? 0);
+      }
+    } else if (raw.aura_tier !== undefined) {
+      levelTier = Number(raw.aura_tier || 0);
+      levelLabel = tierMetaOf(levelTier).label;
+      archName = raw.arch_name || archName;
+      impactPct = Number(raw.aura_score || 0);
+    }
+
     return {
       ...raw,
       team: raw.team || teamName,
@@ -145,9 +215,10 @@
       nat_rk: natRk,
       pos_rk: posRk,
       pos_pct: posPct,
-      arch_name: raw.arch_name || (Array.isArray(raw.arch) ? raw.arch[0] : `${raw.role || raw.pos_group}`),
-      aura_tier: raw.aura_tier !== undefined ? Number(raw.aura_tier) : (Array.isArray(raw.arch) ? Number(raw.arch[1]) : 0),
-      aura_score: raw.aura_score !== undefined ? Number(raw.aura_score) : (Array.isArray(raw.arch) ? Number(raw.arch[2]) : 0),
+      level_tier: levelTier,
+      level_label: levelLabel,
+      arch_name: archName,
+      impact_pct: impactPct,
       strengths: raw.strengths || expandTags(raw.str, true),
       weaknesses: raw.weaknesses || expandTags(raw.wk, false),
       rk_summary: rkSummary,
@@ -195,7 +266,6 @@
     const slug = teamSlug(p.team);
     if (STATE.historyCache.has(slug)) return STATE.historyCache.get(slug);
 
-    // 1. Try compact per-team split file first: docs/player_history/<team_slug>.json
     try {
       const r = await fetch(`player_history/${slug}.json?v=${Date.now()}`, { cache: 'no-store' });
       if (r.ok) {
@@ -205,7 +275,6 @@
       }
     } catch {}
 
-    // 2. Fallback to monolithic docs/player_rank_history.json
     if (!STATE.monolithicHistory) {
       try {
         const r = await fetch(`player_rank_history.json?v=${Date.now()}`, { cache: 'no-store' });
@@ -216,7 +285,7 @@
   }
 
   // -------------------------------------------------------------------------
-  // 2. INJECT IDENTICAL NEWSPRINT CSS & MODAL DOM (MATCHING dossier.js)
+  // 2. LEVEL TIER BADGES, ARCHETYPE LEGEND & SCOPED NEWSPRINT STYLES
   // -------------------------------------------------------------------------
   function ensureFonts() {
     if (document.getElementById('cbb-dossier-fonts')) return;
@@ -225,6 +294,231 @@
     link.rel = 'stylesheet';
     link.href = 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap';
     document.head.appendChild(link);
+  }
+
+  function ensureArchetypeStyles() {
+    if (document.getElementById('cbb-arch-styles')) return;
+    const st = document.createElement('style');
+    st.id = 'cbb-arch-styles';
+    st.textContent = `
+      @keyframes cbbAllAmPulse {
+        0%, 100% { box-shadow: 0 0 9px rgba(180, 83, 9, 0.52), 0 0 20px rgba(154, 52, 18, 0.36); }
+        50%      { box-shadow: 0 0 15px rgba(217, 119, 6, 0.80), 0 0 28px rgba(159, 18, 57, 0.48); }
+      }
+      @keyframes cbbDraftPulse {
+        0%, 100% { box-shadow: 0 0 7px rgba(107, 45, 92, 0.36), 0 0 14px rgba(126, 34, 206, 0.22); }
+        50%      { box-shadow: 0 0 12px rgba(147, 51, 234, 0.54), 0 0 20px rgba(168, 85, 247, 0.28); }
+      }
+
+      .cbb-arch-wrap { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; vertical-align: middle; }
+      .cbb-arch-pill {
+        display: inline-flex; align-items: center; gap: 4px;
+        padding: 3px 8px; border-radius: 2px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 10.5px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase;
+        line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+      }
+      .cbb-arch-sm { padding: 1.5px 5px; font-size: 8.5px; gap: 3px; }
+      .cbb-arch-lvl { font-weight: 900; }
+      .cbb-arch-sep { opacity: 0.65; }
+
+      .cbb-arch-pill.cbb-lvl-5 {
+        background: linear-gradient(135deg, #7c2d12 0%, #9f1239 50%, #b45309 100%) !important;
+        color: #fef3c7 !important; border: 1.5px solid #f59e0b !important;
+        animation: cbbAllAmPulse 2.6s ease-in-out infinite;
+      }
+      .cbb-arch-pill.cbb-lvl-4 {
+        background: linear-gradient(135deg, #4c1d95 0%, #6b2d5c 100%) !important;
+        color: #f5f3ff !important; border: 1.5px solid #c084fc !important;
+        animation: cbbDraftPulse 3.2s ease-in-out infinite;
+      }
+      .cbb-arch-pill.cbb-lvl-3 {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
+        color: #78350f !important; border: 1.5px solid #b45309 !important;
+        box-shadow: 0 0 8px rgba(217, 119, 6, 0.34);
+      }
+      .cbb-arch-pill.cbb-lvl-2 {
+        background: #dce7ed !important; color: #163a4f !important;
+        border: 1px solid #1e4e68 !important;
+      }
+      .cbb-arch-pill.cbb-lvl-1 {
+        background: #f3e6d6 !important; color: #7c2d12 !important;
+        border: 1px solid #b45309 !important;
+      }
+      .cbb-arch-pill.cbb-lvl-0 {
+        background: #e8e0ce !important; color: #5c5449 !important;
+        border: 1px solid #a89f8d !important;
+      }
+
+      /* Scaling Portrait & Court Card Borders */
+      .cbb-lvl-ring-5 { border: 2px solid #f59e0b !important; animation: cbbAllAmPulse 2.6s ease-in-out infinite; }
+      .cbb-lvl-ring-4 { border: 2px solid #9333ea !important; animation: cbbDraftPulse 3.2s ease-in-out infinite; }
+      .cbb-lvl-ring-3 { border: 2px solid #d97706 !important; box-shadow: 0 0 9px rgba(217, 119, 6, 0.38); }
+      .cbb-lvl-ring-2 { border: 1.5px solid #1e4e68 !important; }
+      .cbb-lvl-ring-1 { border: 1.5px solid #9a3412 !important; }
+      .cbb-lvl-ring-0 { border: 1px solid rgba(31, 27, 23, 0.30) !important; }
+
+      .cbb-arch-info-btn {
+        width: 17px; height: 17px; border-radius: 50%; flex-shrink: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-family: Georgia, serif; font-style: italic; font-weight: 900; font-size: 11px;
+        background: #faf6ec !important; color: #181512 !important;
+        border: 1.25px solid #1f1b17 !important; cursor: pointer;
+        transition: background-color 0.14s ease, color 0.14s ease;
+      }
+      .cbb-arch-info-btn:hover { background: #181512 !important; color: #f3ede0 !important; }
+
+      #cbb-arch-legend-modal {
+        position: fixed; inset: 0; z-index: 88;
+        background: rgba(24, 21, 18, 0.72); backdrop-filter: blur(3px);
+        padding: 16px; display: none; align-items: center; justify-content: center;
+      }
+      #cbb-arch-legend-modal.open { display: flex; }
+      #cbb-arch-legend-card {
+        width: 100%; max-width: 52rem; max-height: 88vh; overflow-y: auto;
+        padding: 20px 24px 22px; background: #f3ede0 !important; color: #181512 !important;
+        border: 1.5px solid #1f1b17; border-radius: 2px;
+        box-shadow: -6px -5px 0 #eae1ce, 0 24px 55px -10px rgba(10, 9, 8, 0.72);
+      }
+      .cbb-legend-hi {
+        background: rgba(154, 52, 18, 0.11) !important;
+        border-left: 3px solid #9a3412 !important;
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function archetypeBadgeHtml(p, opts = {}) {
+    ensureArchetypeStyles();
+    const compact = typeof opts === 'boolean' ? opts : Boolean(opts.compact);
+    const showInfo = typeof opts === 'boolean' ? !opts : (opts.showInfo !== false);
+    const tier = Math.max(0, Math.min(5, Number(p?.level_tier || 0)));
+    const meta = tierMetaOf(tier);
+    const lvlLabel = p?.level_label || meta.label;
+    const archName = p?.arch_name || p?.role || 'Player';
+    const fullTitle = `${lvlLabel} ${archName}`;
+
+    const infoBtn = showInfo
+      ? `<button type="button" class="cbb-arch-info-btn" title="What do Level Tiers &amp; Archetypes mean?" aria-label="Archetype Legend"
+                 onclick="event.stopPropagation(); window.CbbPlayerDossier.openArchetypeLegend('${escJs(lvlLabel)}', '${escJs(archName)}')">i</button>`
+      : '';
+
+    return `<span class="cbb-arch-wrap">
+      <span class="cbb-arch-pill ${meta.cls} ${compact ? 'cbb-arch-sm' : ''}" title="${esc(fullTitle)}">
+        <span class="cbb-arch-lvl">${meta.icon} ${esc(lvlLabel)}</span>
+        <span class="cbb-arch-sep">•</span>
+        <span>${esc(archName)}</span>
+      </span>${infoBtn}
+    </span>`;
+  }
+
+  function openArchetypeLegend(highlightLevel = '', highlightArch = '') {
+    ensureFonts();
+    ensureArchetypeStyles();
+    hideHoverTip();
+
+    let modal = document.getElementById('cbb-arch-legend-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'cbb-arch-legend-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeArchetypeLegend(); });
+      document.body.appendChild(modal);
+    }
+
+    const coreMatch = (name) => highlightArch && highlightArch.toLowerCase().includes(name.toLowerCase());
+
+    const renderGroup = (title, items) => `
+      <div class="space-y-1.5">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#9a3412;border-bottom:1px solid #1f1b17;padding-bottom:3px;">
+          ${esc(title)}
+        </div>
+        <div class="divide-y divide-[#1f1b17]/15">
+          ${items.map((it) => `
+            <div class="py-1.5 px-1.5 ${coreMatch(it.name) ? 'cbb-legend-hi' : ''}">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;color:#181512;">
+                ${esc(it.name)}${coreMatch(it.name) ? ' <span style="color:#9a3412;font-size:9.5px;">● ACTIVE</span>' : ''}
+              </div>
+              <div style="font-family:'Newsreader',Georgia,serif;font-size:12.5px;color:#4a443b;line-height:1.3;">
+                ${esc(it.desc)}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    modal.innerHTML = `
+      <div id="cbb-arch-legend-card" class="space-y-4">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1.5px solid #1f1b17;padding-bottom:10px;">
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#9a3412;">
+              ● The Consensus • Scouting Guide
+            </div>
+            <h3 style="font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:22px;line-height:1.15;color:#181512;margin-top:2px;">
+              Level Tiers &amp; Player Archetype Legend
+            </h3>
+            <p style="font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:13px;color:#4a443b;margin-top:2px;">
+              Format: <strong>[Level Tier] • [Modifier] [Core Archetype]</strong> — Level reflects national impact across BPM, PORPAGATU!, EvanMiya BPR, Avg GmSc &amp; D-PORPAGATU!; Archetype reflects playstyle relative to position.
+            </p>
+          </div>
+          <button type="button" onclick="window.CbbPlayerDossier.closeArchetypeLegend()"
+                  style="padding:5px 10px;background:#eae1ce;color:#181512;border:1px solid #1f1b17;border-radius:2px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0;">
+            ✕ Close
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#4a443b;">
+            1. Level Tiers (National Impact Prefix)
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            ${LEVEL_TIERS.map((lv) => {
+              const isCur = highlightLevel && lv.label.toLowerCase() === highlightLevel.toLowerCase();
+              return `
+                <div class="p-2.5 ${isCur ? 'cbb-legend-hi' : ''}" style="background:rgba(24,21,18,0.035);border:1px solid rgba(31,27,23,0.25);border-radius:2px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+                    <span class="cbb-arch-pill ${lv.cls} cbb-arch-sm">${lv.icon} ${esc(lv.label)}</span>
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;color:#6f675b;">${esc(lv.band)}</span>
+                  </div>
+                  <div style="font-family:'Newsreader',Georgia,serif;font-size:12px;color:#4a443b;line-height:1.3;">
+                    ${esc(lv.desc)}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#4a443b;">
+            2. Archetype Modifiers
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${ARCHETYPE_LEGEND.modifiers.map((m) => `
+              <div class="p-2 ${coreMatch(m.name) ? 'cbb-legend-hi' : ''}" style="background:rgba(24,21,18,0.03);border:1px solid rgba(31,27,23,0.2);border-radius:2px;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;color:#9a3412;">${esc(m.name)}</div>
+                <div style="font-family:'Newsreader',Georgia,serif;font-size:12px;color:#4a443b;line-height:1.3;">${esc(m.desc)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+          ${renderGroup('Guards (PG / SG)', ARCHETYPE_LEGEND.Guard)}
+          ${renderGroup('Wings (G/F / SF)', ARCHETYPE_LEGEND.Wing)}
+          ${renderGroup('Bigs (PF / C)', ARCHETYPE_LEGEND.Big)}
+        </div>
+      </div>
+    `;
+
+    modal.classList.add('open');
+  }
+
+  function closeArchetypeLegend() {
+    const modal = document.getElementById('cbb-arch-legend-modal');
+    if (modal) modal.classList.remove('open');
   }
 
   function ensureStyles() {
@@ -395,7 +689,13 @@
     modal.addEventListener('click', (e) => { if (e.target === modal) closePlayerDossier(); });
     document.body.appendChild(modal);
     document.getElementById('pd-close-btn')?.addEventListener('click', closePlayerDossier);
-    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePlayerDossier(); });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const leg = document.getElementById('cbb-arch-legend-modal');
+      if (leg && leg.classList.contains('open')) closeArchetypeLegend();
+      else closePlayerDossier();
+    });
     return modal;
   }
 
@@ -537,7 +837,7 @@
             ticks: { color: '#4a443b', font: { family: 'JetBrains Mono', size: 10 }, maxTicksLimit: 10 }
           },
           y: {
-            reverse: true, // #1 at the top!
+            reverse: true,
             suggestedMin: minR,
             suggestedMax: maxR,
             title: { display: true, text: 'National Rank (#1 Top)', color: '#4a443b', font: { family: 'JetBrains Mono', size: 10 } },
@@ -557,8 +857,9 @@
   // 4. OPEN & RENDER PLAYER DOSSIER
   // -------------------------------------------------------------------------
   async function openPlayerDossier(playerInput) {
-    hideHoverTip()
+    hideHoverTip();
     ensureFonts();
+    ensureArchetypeStyles();
     ensureStyles();
     const modal = ensureModalDOM();
 
@@ -582,34 +883,33 @@
     const meta = STATE.playersPayload?.meta || {};
     const posPool = meta.pos_pools?.[p.pos_group] || 0;
     const natPool = meta.qualified_players || 3500;
+    const tier = Math.max(0, Math.min(5, Number(p.level_tier || 0)));
 
     // ESPN Player Headshot (falls back cleanly to Team Logo)
     const logoWrap = document.getElementById('pd-logo-wrap');
     const logoImg = document.getElementById('pd-logo-img');
     const activeLogo = (window.CbbMarks ? window.CbbMarks.getLogo(tObj) : tObj?.logo) || '';
-    const headshotUrl = p.espn_id
-      ? `https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/${encodeURIComponent(p.espn_id)}.png`
-      : '';
+    const hsUrl = headshotUrl(p);
 
     if (logoWrap && logoImg) {
-      if (headshotUrl) {
-        logoWrap.className = `w-16 h-16 pd-logo-box shrink-0 flex items-center justify-center overflow-hidden cbb-aura-ring-${p.aura_tier || 0}`;
+      if (hsUrl) {
+        logoWrap.className = `w-16 h-16 pd-logo-box shrink-0 flex items-center justify-center overflow-hidden cbb-lvl-ring-${tier}`;
         logoImg.className = 'w-full h-full object-cover object-top';
         logoImg.onerror = () => {
           logoImg.onerror = null;
           if (activeLogo) {
-            logoWrap.className = `w-14 h-14 p-1.5 pd-logo-box shrink-0 flex items-center justify-center cbb-aura-ring-${p.aura_tier || 0}`;
+            logoWrap.className = `w-14 h-14 p-1.5 pd-logo-box shrink-0 flex items-center justify-center cbb-lvl-ring-${tier}`;
             logoImg.className = 'w-full h-full object-contain';
             logoImg.src = activeLogo;
           } else {
             logoWrap.classList.add('hidden');
           }
         };
-        logoImg.src = headshotUrl;
+        logoImg.src = hsUrl;
         logoImg.alt = p.name;
         logoWrap.classList.remove('hidden');
       } else if (activeLogo) {
-        logoWrap.className = `w-14 h-14 p-1.5 pd-logo-box shrink-0 flex items-center justify-center cbb-aura-ring-${p.aura_tier || 0}`;
+        logoWrap.className = `w-14 h-14 p-1.5 pd-logo-box shrink-0 flex items-center justify-center cbb-lvl-ring-${tier}`;
         logoImg.className = 'w-full h-full object-contain';
         logoImg.src = activeLogo;
         logoImg.alt = p.team;
@@ -636,8 +936,8 @@
     const bpmRk = p.nat_rk?.bpm;
     const bprRk = p.em_rk || p.nat_rk?.em_bpr;
     document.getElementById('pd-badges').innerHTML = `
+      ${archetypeBadgeHtml(p, { compact: false, showInfo: true })}
       <span class="pd-stamp pd-stamp-sienna">${esc(p.pos_group)} • ${esc(p.pos)}</span>
-      ${archetypeBadgeHtml(p)}
       ${bpmRk ? `<span class="pd-stamp pd-stamp-all">BPM Nat'l #${bpmRk}</span>` : ''}
       ${p.em_bpr != null ? `<span class="pd-stamp pd-stamp-blue">EM BPR ${p.em_bpr >= 0 ? '+' : ''}${p.em_bpr.toFixed(2)}${bprRk ? ` (#${bprRk})` : ''}</span>` : ''}
       ${p.gmsc != null ? `<span class="pd-stamp pd-stamp-total">Avg GmSc ${p.gmsc.toFixed(1)}</span>` : ''}
@@ -669,7 +969,7 @@
     const summaryText = buildScoutingSummary(p, posPool);
 
     document.getElementById('pd-content').innerHTML = `
-      <!-- BOX SCORE & ADVANCED PROFILES (MATCHING TEAM DOSSIER 2-COL STRUCTURE) -->
+      <!-- BOX SCORE & ADVANCED PROFILES -->
       <div class="grid grid-cols-1 md:grid-cols-2 pd-rule-b pb-4">
         <div class="md:pr-5 pd-md-rule-r pb-3.5 md:pb-0 space-y-2">
           <div class="text-[10px] pd-mono font-extrabold uppercase tracking-[0.14em] pd-sienna">Per-Game Production &amp; Splits</div>
@@ -717,7 +1017,6 @@
 
         <p class="pd-editorial italic text-sm sm:text-[15px] pd-sub leading-snug">${esc(summaryText)}</p>
 
-        <!-- CORE POSITION BENCHMARKS GRID -->
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
           ${gridMetrics.map((m) => {
             const val = p[m];
@@ -743,7 +1042,6 @@
           }).join('')}
         </div>
 
-        <!-- STRENGTHS VS WEAKNESSES (2-COLUMN EDITORIAL SPLIT) -->
         <div class="grid grid-cols-1 md:grid-cols-2 pd-rule-t pt-1">
           <div class="md:pr-4 pd-md-rule-r pt-2 pb-3 md:pb-0">
             <div class="text-[10px] pd-mono font-extrabold uppercase tracking-[0.14em] pd-green pb-1 pd-rule-b">
@@ -796,8 +1094,9 @@
 
       <!-- FOOTER -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-        <span class="text-[10.5px] pd-mono pd-muted">Source: Bart Torvik D-I Player Feed • Press Esc to close</span>
+        <span class="text-[10.5px] pd-mono pd-muted">Source: Bart Torvik &amp; EvanMiya • Press Esc to close</span>
         <div class="flex flex-wrap items-center gap-2">
+          ${p.arch_name ? `<a href="teams.html?tab=archetypes&arch=${encodeURIComponent(p.arch_name)}" class="pd-btn-secondary px-3 py-1.5 text-xs pd-mono font-bold">Top ${esc(p.arch_name)}s →</a>` : ''}
           <button type="button" onclick="window.CbbPlayerDossier.close(); if(window.openTeamModalByName) window.openTeamModalByName('${escJs(p.team)}');" class="pd-btn-secondary px-3 py-1.5 text-xs pd-mono font-bold cursor-pointer">
             Team Dossier →
           </button>
@@ -868,7 +1167,6 @@
       const pKeys = pNameKeys(p.name);
       if (pKeys.some((k) => targetKeys.has(k))) return p;
     }
-    // Last-name unique fallback within same team (handles ESPN shortened names like "J. Smith")
     const parts = normPName(playerName).split(' ');
     const last = parts[parts.length - 1];
     if (last && last.length >= 3) {
@@ -908,7 +1206,7 @@
     tip.id = 'cbb-player-hover-tip';
     tip.style.cssText = [
       'position:fixed', 'z-index:90', 'pointer-events:none', 'display:none',
-      'width:316px', 'padding:12px', 'background:#faf6ec', 'color:#181512',
+      'width:324px', 'padding:12px', 'background:#faf6ec', 'color:#181512',
       'border:1px solid #1f1b17', 'border-radius:2px',
       'box-shadow:-4px -4px 0 0 #eae1ce, 0 18px 38px -8px rgba(10,9,8,0.55)'
     ].join(';');
@@ -920,8 +1218,8 @@
     const tip = document.getElementById('cbb-player-hover-tip');
     if (!tip || tip.style.display === 'none') return;
     const pad = 16;
-    const w = tip.offsetWidth || 316;
-    const h = tip.offsetHeight || 230;
+    const w = tip.offsetWidth || 324;
+    const h = tip.offsetHeight || 250;
     let x = e.clientX + pad;
     let y = e.clientY + pad;
     if (x + w > window.innerWidth - 10) x = e.clientX - w - pad;
@@ -936,6 +1234,7 @@
   }
 
   function showHoverTip(e, slugOrPlayer, teamName, fallbackName, athleteId) {
+    ensureArchetypeStyles();
     let p = null;
     if (slugOrPlayer && typeof slugOrPlayer === 'object') {
       p = STATE.playerBySlug.get(slugOrPlayer.slug) || normalizePlayer(slugOrPlayer, slugOrPlayer.team || teamName, STATE.playersPayload?.meta);
@@ -949,13 +1248,14 @@
 
     const tip = ensureHoverTipEl();
     const tObj = STATE.teamMap.get(String(p.team || '').toLowerCase());
+    const tier = Math.max(0, Math.min(5, Number(p.level_tier || 0)));
     const sign = (v, d = 1) => v != null ? `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(d)}` : '—';
     const topStr = p.strengths?.[0];
     const topWk = p.weaknesses?.[0];
 
     tip.innerHTML = `
       <div style="display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(31,27,23,0.22);">
-        ${avatarHtml(p, tObj, `w-12 h-12 cbb-aura-ring-${p.aura_tier || 0}`)}
+        ${avatarHtml(p, tObj, `w-12 h-12 cbb-lvl-ring-${tier}`)}
         <div style="min-width:0;flex:1;">
           <div style="font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:14.5px;line-height:1.15;color:#181512;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
             ${esc(p.name)}${p.num ? ` <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6f675b;">#${esc(p.num)}</span>` : ''}
@@ -963,8 +1263,8 @@
           <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4a443b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">
             ${esc(p.team)} • ${esc(p.role)} • ${esc(p.cls || '—')} ${esc(p.ht || '')}
           </div>
-          <div style="margin-top:4px;">${archetypeBadgeHtml(p, true)}</div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#9a3412;font-weight:700;margin-top:2px;">
+          <div style="margin-top:4px;">${archetypeBadgeHtml(p, { compact: true, showInfo: false })}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#9a3412;font-weight:700;margin-top:3px;">
             ${Number(p.mpg || 0).toFixed(1)} MPG (${Number(p.min_pct || 0).toFixed(0)}% Min) • ${p.g}G
           </div>
         </div>
@@ -1015,7 +1315,7 @@
     moveHoverTip(e);
   }
 
-  // Live ESPN Team Color fallback cache (used if data.json hasn't been rebuilt with color/alt_color yet)
+  // Live ESPN Team Color fallback cache
   async function ensureTeamColors() {
     if (COLOR_CACHE.size > 0) return;
     if (!espnColorsPromise) {
@@ -1066,14 +1366,12 @@
   }
 
   function assignStartingFormation(players) {
-    // Average starting 5 = top 5 players by % of team minutes played (tie-break: MPG, then BPM)
     const byMin = [...players].sort((a, b) =>
       ((b.min_pct || 0) - (a.min_pct || 0)) || ((b.mpg || 0) - (a.mpg || 0)) || ((b.bpm ?? -99) - (a.bpm ?? -99))
     );
     const startersRaw = byMin.slice(0, 5);
     const starterPids = new Set(startersRaw.map((p) => p.pid));
 
-    // Bench sorted by BPM descending
     const bench = players
       .filter((p) => !starterPids.has(p.pid))
       .sort((a, b) => ((b.qualified ? 1 : 0) - (a.qualified ? 1 : 0)) || ((b.bpm ?? -999) - (a.bpm ?? -999)));
@@ -1101,67 +1399,6 @@
     const st = document.createElement('style');
     st.id = 'cbb-court-styles';
     st.textContent = `
-
-        @keyframes cbbMythicPulse {
-        0%, 100% { box-shadow: 0 0 10px rgba(180, 83, 9, 0.55), 0 0 22px rgba(154, 52, 18, 0.42), inset 0 0 0 1px rgba(254, 243, 199, 0.65); }
-        50%      { box-shadow: 0 0 16px rgba(217, 119, 6, 0.85), 0 0 32px rgba(159, 18, 57, 0.55), inset 0 0 0 1px rgba(254, 243, 199, 0.9); }
-      }
-      @keyframes cbbHofPulse {
-        0%, 100% { box-shadow: 0 0 8px rgba(107, 45, 92, 0.42), 0 0 16px rgba(147, 51, 234, 0.28); }
-        50%      { box-shadow: 0 0 14px rgba(147, 51, 234, 0.62), 0 0 24px rgba(192, 132, 252, 0.34); }
-      }
-
-      /* Archetype Pills — Scale in foil, contrast & glow by Aura Tier */
-      .cbb-arch-pill {
-        display: inline-flex; align-items: center; gap: 5px;
-        padding: 3px 8px; border-radius: 2px;
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
-        line-height: 1.25; white-space: nowrap;
-      }
-      .cbb-arch-sm { padding: 1.5px 5px; font-size: 8.8px; gap: 3px; }
-      .cbb-arch-tier {
-        padding-left: 5px; margin-left: 2px;
-        border-left: 1px solid currentColor; opacity: 0.92; font-size: 9.5px;
-      }
-
-      .cbb-arch-pill.cbb-aura-5 {
-        background: linear-gradient(135deg, #7c2d12 0%, #9f1239 48%, #b45309 100%) !important;
-        color: #fef3c7 !important; border: 1.5px solid #f59e0b !important;
-        animation: cbbMythicPulse 2.6s ease-in-out infinite;
-      }
-      .cbb-arch-pill.cbb-aura-4 {
-        background: linear-gradient(135deg, #4c1d95 0%, #6b2d5c 100%) !important;
-        color: #f5f3ff !important; border: 1.5px solid #c084fc !important;
-        animation: cbbHofPulse 3.2s ease-in-out infinite;
-      }
-      .cbb-arch-pill.cbb-aura-3 {
-        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
-        color: #78350f !important; border: 1.5px solid #b45309 !important;
-        box-shadow: 0 0 10px rgba(217, 119, 6, 0.36);
-      }
-      .cbb-arch-pill.cbb-aura-2 {
-        background: #e2e8f0 !important; color: #1e3a5f !important;
-        border: 1px solid #64748b !important;
-        box-shadow: 0 0 6px rgba(30, 78, 104, 0.22);
-      }
-      .cbb-arch-pill.cbb-aura-1 {
-        background: #f3e4d3 !important; color: #7c2d12 !important;
-        border: 1px solid #b45309 !important;
-      }
-      .cbb-arch-pill.cbb-aura-0 {
-        background: #e8e0ce !important; color: #5c5449 !important;
-        border: 1px solid #a89f8d !important;
-      }
-
-      /* Scaling Portrait & Court-Card Aura Rings */
-      .cbb-aura-ring-5 { border: 2px solid #f59e0b !important; animation: cbbMythicPulse 2.6s ease-in-out infinite; }
-      .cbb-aura-ring-4 { border: 2px solid #9333ea !important; animation: cbbHofPulse 3.2s ease-in-out infinite; }
-      .cbb-aura-ring-3 { border: 2px solid #d97706 !important; box-shadow: 0 0 10px rgba(217, 119, 6, 0.42); }
-      .cbb-aura-ring-2 { border: 1.5px solid #475569 !important; box-shadow: 0 0 5px rgba(71, 85, 105, 0.25); }
-      .cbb-aura-ring-1 { border: 1.5px solid #9a3412 !important; }
-      .cbb-aura-ring-0 { border: 1px solid rgba(31, 27, 23, 0.30) !important; }
-
       .cbb-court-shell {
         position: relative;
         width: 100%;
@@ -1206,7 +1443,7 @@
         grid-template-rows: auto auto auto;
         gap: 12px 14px;
         align-items: center;
-        min-height: 365px;
+        min-height: 380px;
       }
       .cbb-slot-pf { grid-column: 1; grid-row: 1; justify-self: end; }
       .cbb-slot-c  { grid-column: 3; grid-row: 1; justify-self: start; }
@@ -1216,7 +1453,7 @@
 
       .cbb-court-card {
         width: 100%;
-        max-width: 215px;
+        max-width: 228px;
         background: rgba(250, 246, 236, 0.94);
         border: 1.5px solid #1f1b17;
         border-top: 3.5px solid var(--court-pri, #9a3412);
@@ -1259,15 +1496,15 @@
   }
 
   function renderLineupCourtHtml(teamObj, rawRoster, opts = {}) {
+    ensureArchetypeStyles();
     ensureCourtStyles();
     const qualOnly = opts.qualifiedOnly !== false;
     const posFilter = opts.posFilter || 'ALL';
     const meta = STATE.playersPayload?.meta || {};
     const teamName = teamObj?.team || '';
 
-    let allNorm = (rawRoster || []).map((r) => normalizePlayer(r, teamName, meta));
-    let filtered = qualOnly ? allNorm.filter((p) => p.qualified) : allNorm;
-    // Safety net: if a team has <5 qualified players early season, fall back to top 5 by min_pct for the court
+    const allNorm = (rawRoster || []).map((r) => normalizePlayer(r, teamName, meta));
+    const filtered = qualOnly ? allNorm.filter((p) => p.qualified) : allNorm;
     const courtPool = filtered.length >= 5 ? filtered : allNorm;
     const { starters, bench: rawBench } = assignStartingFormation(courtPool);
 
@@ -1280,39 +1517,43 @@
     const pri = priIsLight ? (hexLuminance(colors.alt) < 0.72 ? colors.alt : '#9a3412') : colors.primary;
     const trim = hexLuminance(colors.alt) > 0.42 ? colors.alt : '#faf6ec';
     const mascotSrc = teamObj?.mascot_logo || teamObj?.alt_logo || teamObj?.logo || '';
-
     const sign = (v, d = 1) => v != null ? `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(d)}` : '—';
 
-    const cardHtml = (p, badgeLabel, isBench = false) => `
-  <div class="${isBench ? 'cbb-bench-card' : 'cbb-court-card'} ${p.aura_tier >= 3 ? `cbb-aura-ring-${p.aura_tier}` : ''}"
-       style="--court-pri:${esc(pri)};"
-       onclick="window.CbbPlayerDossier.hideHoverTip(); window.openPlayerDossier('${escJs(p.slug)}');"
-       onmouseenter="window.CbbPlayerDossier.showHoverTip(event, '${escJs(p.slug)}')"
-       onmousemove="window.CbbPlayerDossier.moveHoverTip(event)"
-       onmouseleave="window.CbbPlayerDossier.hideHoverTip()">
-    <div style="display:flex;align-items:center;gap:7px;">
-      ${avatarHtml(p, teamObj, `${isBench ? 'w-9 h-9' : 'w-10 h-10'} cbb-aura-ring-${p.aura_tier || 0}`)}
-          cbb-aura-ring-${p.aura_tier || 0}
-          <div style="min-width:0;flex:1;">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:800;padding:1px 4px;background:${esc(pri)};color:#faf6ec;border-radius:1px;">${esc(badgeLabel)}</span>
-              <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#6f675b;">${Number(p.min_pct || 0).toFixed(0)}% Min</span>
-            </div>
-            <div style="font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:12.5px;line-height:1.15;color:#181512;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">
-              ${esc(p.name)}
-            </div>
-            ${archetypeBadgeHtml(p, true)}
-            <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#4a443b;">
-              ${esc(p.cls || '—')} • ${esc(p.ht || '—')}${p.num ? ` • #${esc(p.num)}` : ''}
+    const cardHtml = (p, badgeLabel, isBench = false) => {
+      const tier = Math.max(0, Math.min(5, Number(p.level_tier || 0)));
+      const cardRing = tier >= 3 ? `cbb-lvl-ring-${tier}` : '';
+      return `
+        <div class="${isBench ? 'cbb-bench-card' : 'cbb-court-card'} ${cardRing}"
+             style="--court-pri:${esc(pri)};"
+             onclick="window.CbbPlayerDossier.hideHoverTip(); window.openPlayerDossier('${escJs(p.slug)}');"
+             onmouseenter="window.CbbPlayerDossier.showHoverTip(event, '${escJs(p.slug)}')"
+             onmousemove="window.CbbPlayerDossier.moveHoverTip(event)"
+             onmouseleave="window.CbbPlayerDossier.hideHoverTip()">
+          <div style="display:flex;align-items:center;gap:7px;">
+            ${avatarHtml(p, teamObj, `${isBench ? 'w-9 h-9' : 'w-10 h-10'} cbb-lvl-ring-${tier}`)}
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:800;padding:1px 4px;background:${esc(pri)};color:#faf6ec;border-radius:1px;">${esc(badgeLabel)}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#6f675b;">${Number(p.min_pct || 0).toFixed(0)}% Min</span>
+              </div>
+              <div style="font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:12.5px;line-height:1.15;color:#181512;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">
+                ${esc(p.name)}
+              </div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#4a443b;">
+                ${esc(p.cls || '—')} • ${esc(p.ht || '—')}${p.num ? ` • #${esc(p.num)}` : ''}
+              </div>
             </div>
           </div>
+          <div style="margin-top:5px;">
+            ${archetypeBadgeHtml(p, { compact: true, showInfo: true })}
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:5px;padding-top:4px;border-top:1px solid rgba(31,27,23,0.16);font-family:'JetBrains Mono',monospace;font-size:10px;">
+            <span style="font-weight:700;color:#181512;">${Number(p.pts || 0).toFixed(1)}p / ${Number(p.treb || 0).toFixed(1)}r / ${Number(p.ast || 0).toFixed(1)}a</span>
+            <span style="font-weight:800;color:${Number(p.bpm) >= 0 ? '#065f46' : '#9f1239'};">BPM ${sign(p.bpm, 1)}</span>
+          </div>
         </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:5px;padding-top:4px;border-top:1px solid rgba(31,27,23,0.16);font-family:'JetBrains Mono',monospace;font-size:10px;">
-          <span style="font-weight:700;color:#181512;">${Number(p.pts || 0).toFixed(1)}p / ${Number(p.treb || 0).toFixed(1)}r / ${Number(p.ast || 0).toFixed(1)}a</span>
-          <span style="font-weight:800;color:${Number(p.bpm) >= 0 ? '#065f46' : '#9f1239'};">BPM ${sign(p.bpm, 1)}</span>
-        </div>
-      </div>
-    `;
+      `;
+    };
 
     const bySlot = {};
     starters.forEach((s) => { bySlot[s.slot] = s.player; });
@@ -1320,24 +1561,17 @@
     return `
       <div class="space-y-3.5" style="--court-pri:${esc(pri)};--court-trim:${esc(trim)};">
         <div class="cbb-court-shell">
-          <!-- Half-Court SVG in Team Colors (Hoop at Top, Half-Court at Bottom) -->
           <svg class="cbb-court-svg" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true">
-            <!-- Outer baseline/sideline accent tint -->
             <rect x="0" y="0" width="800" height="500" fill="${esc(pri)}" fill-opacity="0.10" />
-            <!-- Painted Key / Lane -->
             <rect x="304" y="0" width="192" height="212" fill="${esc(pri)}" fill-opacity="0.80" stroke="${esc(trim)}" stroke-width="3" />
-            <!-- Free Throw Circle -->
             <circle cx="400" cy="212" r="68" fill="none" stroke="${esc(trim)}" stroke-width="3" />
             <path d="M 332 212 A 68 68 0 0 1 468 212" fill="${esc(pri)}" fill-opacity="0.22" stroke="${esc(trim)}" stroke-width="2.5" stroke-dasharray="7 6" />
-            <!-- Backboard, Rim & Restricted Area Arc -->
             <line x1="364" y1="24" x2="436" y2="24" stroke="#faf6ec" stroke-width="4" />
             <circle cx="400" cy="37" r="9" fill="none" stroke="#f97316" stroke-width="3" />
             <path d="M 358 37 A 42 42 0 0 0 442 37" fill="none" stroke="${esc(trim)}" stroke-width="2.5" />
-            <!-- NCAA 3-Point Arc (with corner straightaways) -->
             <line x1="68" y1="0" x2="68" y2="112" stroke="${esc(pri)}" stroke-width="3.5" stroke-opacity="0.85" />
             <line x1="732" y1="0" x2="732" y2="112" stroke="${esc(pri)}" stroke-width="3.5" stroke-opacity="0.85" />
             <path d="M 68 112 A 340 285 0 0 0 732 112" fill="none" stroke="${esc(pri)}" stroke-width="3.5" stroke-opacity="0.85" />
-            <!-- Half-Court Line & Center Jump Circle Bottom Arc -->
             <line x1="0" y1="498" x2="800" y2="498" stroke="${esc(pri)}" stroke-width="6" />
             <path d="M 320 500 A 80 65 0 0 1 480 500" fill="${esc(pri)}" fill-opacity="0.22" stroke="${esc(pri)}" stroke-width="3" />
           </svg>
@@ -1353,7 +1587,6 @@
           </div>
         </div>
 
-        <!-- BENCH ROTATION UNDER STARTING LINEUP -->
         <div class="space-y-2">
           <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(31,27,23,0.28);padding-bottom:4px;font-family:'JetBrains Mono',monospace;">
             <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#4a443b;">
@@ -1380,6 +1613,9 @@
     normalizePlayer,
     findByTeamAndName,
     avatarHtml,
+    archetypeBadgeHtml,
+    openArchetypeLegend,
+    closeArchetypeLegend,
     showHoverTip,
     moveHoverTip,
     hideHoverTip,
