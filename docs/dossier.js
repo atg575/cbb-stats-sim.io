@@ -3,12 +3,14 @@
   'use strict';
 
   const STATE = {
-  raw: null,
-  teamMap: new Map(),
-  idMap: new Map(),
-  statRanks: new Map(),
-  loadingPromise: null,
-  activeTeam: null
+    raw: null,
+    teamMap: new Map(),
+    idMap: new Map(),
+    statRanks: new Map(),
+    loadingPromise: null,
+    activeTeam: null,
+    viewMode: 'lineup',       // 'lineup' (default) | 'drivers'
+    qualifiedOnly: true       // default to Qualified Only
   };
 
   const esc = (s) => String(s ?? '')
@@ -480,64 +482,25 @@
     return STATE.teamMap.get(key.toLowerCase()) || STATE.idMap.get(key) || null;
   }
 
-  async function openDossier(teamInput) {
-    ensureFonts();
-    ensureStyles();
-    const modal = ensureModalDOM();
+  function setDossierView(mode) {
+    STATE.viewMode = mode === 'drivers' ? 'drivers' : 'lineup';
+    if (STATE.activeTeam) renderDossierBody(STATE.activeTeam);
+  }
 
-    const ok = await ensureDataLoaded();
-    if (!ok) return;
+  function setDossierQualOnly(checked) {
+    STATE.qualifiedOnly = Boolean(checked);
+    if (STATE.activeTeam) renderDossierBody(STATE.activeTeam);
+  }function setDossierView(mode) {
+    STATE.viewMode = mode === 'drivers' ? 'drivers' : 'lineup';
+    if (STATE.activeTeam) renderDossierBody(STATE.activeTeam);
+  }
 
-    const t = resolveTeam(teamInput);
-    if (!t) return;
+  function setDossierQualOnly(checked) {
+    STATE.qualifiedOnly = Boolean(checked);
+    if (STATE.activeTeam) renderDossierBody(STATE.activeTeam);
+  }
 
-    STATE.activeTeam = t;
-
-    const logoWrap = document.getElementById('d-logo-wrap');
-    const logoImg = document.getElementById('d-logo-img');
-    const activeLogo = (window.CbbMarks ? window.CbbMarks.getLogo(t) : t.logo) || '';
-    if (activeLogo && logoWrap && logoImg) {
-      logoImg.src = activeLogo;
-      logoImg.alt = `${t.team} logo`;
-      logoWrap.classList.remove('hidden');
-    } else if (logoWrap) {
-      logoWrap.classList.add('hidden');
-    }
-
-    const mascotBg = document.getElementById('d-mascot-bg');
-    if (mascotBg) {
-      const wmUrl = window.CbbMarks ? window.CbbMarks.getMascotWatermark(t) : '';
-      mascotBg.innerHTML = wmUrl
-        ? `<img src="${esc(wmUrl)}" alt="" loading="lazy" onerror="this.remove()" />`
-        : '';
-    }
-
-    const scriptWrap = document.getElementById('d-script-wrap');
-    if (scriptWrap) {
-      const scriptMarkup = window.CbbMarks
-        ? window.CbbMarks.renderScriptHtml(t, { height: 26, align: 'left' })
-        : '';
-      scriptWrap.innerHTML = scriptMarkup;
-      scriptWrap.classList.toggle('hidden', !scriptMarkup);
-    }
-
-    const ext = STATE.raw.external_rankings || {};
-    const netRk = ext.net?.[t.team];
-    const apRk = ext.ap?.[t.team];
-
-    document.getElementById('d-name').textContent = t.espn_name || t.team;
-    document.getElementById('d-sub').textContent =
-      `${t.conf || 'D1'} • Record: ${num(t.w)}-${num(t.l)} (${(num(t.wl_pct) * 100).toFixed(1)}%) • Proj Conf: ${t.proj_conf_wl || 'N/A'}`;
-
-    document.getElementById('d-badges').innerHTML = `
-      <span class="d-stamp d-stamp-all">AV Poll #${t.av_rk}</span>
-      <span class="d-stamp d-stamp-sienna">Consensus #${t.con_rk}</span>
-      <span class="d-stamp d-stamp-blue">Live #${t.live_rk}</span>
-      ${netRk ? `<span class="d-stamp d-stamp-muted">${esc(ext.net_label || 'NET')} #${netRk}</span>` : ''}
-      ${apRk ? `<span class="d-stamp d-stamp-total">${apRk <= 25 ? 'AP #' + apRk : 'AP RV'}</span>` : ''}
-      ${num(t.inj_delta_pct) < 0 ? `<span class="d-stamp d-stamp-wrong">Injury Δ ${num(t.inj_delta_pct).toFixed(2)}%</span>` : ''}
-    `;
-
+  function renderDossierBody(t) {
     const { keyStats, summary } = buildWhyRankAnalysis(t);
     const resume = getTeamResumeGames(t.team);
 
@@ -571,6 +534,102 @@
     const secondaryLink = curPage === 'ratings.html'
       ? `<a href="bracket.html" class="d-btn-secondary px-3 py-1.5 text-xs d-mono font-bold transition">2027 Bracket →</a>`
       : `<a href="ratings.html" class="d-btn-secondary px-3 py-1.5 text-xs d-mono font-bold transition">Open Full Ratings →</a>`;
+
+    const roster = window.CbbPlayerDossier ? window.CbbPlayerDossier.getTeamRoster(t.team) : [];
+    const lineupReady = Boolean(window.CbbPlayerDossier && roster.length > 0);
+
+    const viewSwitcherHtml = `
+      <div class="flex flex-wrap items-center justify-between gap-2 d-rule-b pb-2.5">
+        <div class="inline-flex p-0.5 border border-[#1f1b17]/40 bg-[#181512]/5 rounded-sm gap-0.5">
+          <button type="button" onclick="window.CbbDossier.setView('lineup')"
+                  class="px-3 py-1 text-[11px] d-mono font-bold uppercase cursor-pointer ${STATE.viewMode === 'lineup' ? 'bg-[#181512] text-[#f3ede0]' : 'text-[#4a443b] hover:text-[#181512]'}">
+            🏀 Starting Lineup &amp; Bench
+          </button>
+          <button type="button" onclick="window.CbbDossier.setView('drivers')"
+                  class="px-3 py-1 text-[11px] d-mono font-bold uppercase cursor-pointer ${STATE.viewMode === 'drivers' ? 'bg-[#181512] text-[#f3ede0]' : 'text-[#4a443b] hover:text-[#181512]'}">
+            Why #${t.av_rk}? &amp; Resume
+          </button>
+        </div>
+        ${STATE.viewMode === 'lineup' ? `
+          <label class="inline-flex items-center gap-1.5 text-[11px] d-mono font-bold d-sub cursor-pointer">
+            <input type="checkbox" ${STATE.qualifiedOnly ? 'checked' : ''}
+                   onchange="window.CbbDossier.setQualOnly(this.checked)" style="accent-color:#9a3412;" />
+            <span>Qualified Only</span>
+          </label>
+        ` : `<span class="text-[10.5px] d-mono d-muted">AV Poll Net Score: <strong class="d-ink">${num(t.net_score) >= 0 ? '+' : ''}${num(t.net_score).toFixed(2)}</strong></span>`}
+      </div>
+    `;
+
+    const driversSectionHtml = `
+      <section class="space-y-3.5 d-rule-b pb-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <span class="text-[10px] d-mono font-bold uppercase tracking-[0.14em] d-sienna">Rating Drivers &amp; Resume Breakdown</span>
+            <h3 class="d-headline font-black text-xl sm:text-2xl leading-tight">Why #${t.av_rk}?</h3>
+          </div>
+          <span class="text-[10.5px] d-mono d-muted">AV Poll Net Score: <strong class="d-ink">${num(t.net_score) >= 0 ? '+' : ''}${num(t.net_score).toFixed(2)}</strong></span>
+        </div>
+
+        <p class="d-editorial italic text-sm sm:text-[15px] d-sub leading-snug">${esc(summary)}</p>
+
+        <div>
+          <div class="text-[10px] d-mono font-bold uppercase tracking-[0.14em] d-muted mb-1.5">
+            Key Contributing Stats (National Rank out of ${STATE.raw.teams.length})
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            ${keyStats.map((st) => {
+              const tagCls = st.tone === 'strength' ? 'd-stamp-all' : (st.tone === 'drag' ? 'd-stamp-wrong' : 'd-stamp-muted');
+              const tagLbl = st.tone === 'strength' ? 'STRENGTH' : (st.tone === 'drag' ? 'DRAG' : 'NEUTRAL');
+              const valCls = st.tone === 'strength' ? 'd-green' : (st.tone === 'drag' ? 'd-red' : 'd-ink');
+              return `
+                <div class="d-stat-box p-2.5 flex flex-col justify-between space-y-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-[10px] d-mono font-bold uppercase d-sub truncate">${esc(st.label)}</span>
+                    <span class="d-stamp d-stamp-sm ${tagCls}">${tagLbl}</span>
+                  </div>
+                  <div class="flex items-baseline justify-between gap-2 d-mono">
+                    <span class="text-base font-extrabold ${valCls}">${esc(st.valStr)}</span>
+                    <span class="text-xs font-bold d-ink">#${st.rk}</span>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="pt-1">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+            <span class="text-[10px] d-mono font-bold uppercase tracking-[0.14em] d-muted">Season Resume • Click any opponent to inspect</span>
+            <span class="text-[10px] d-mono d-muted">${esc(loggedNote)}</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 d-rule-t">
+            <div class="md:pr-4 d-md-rule-r pt-2 pb-3 md:pb-0">
+              <div class="text-[10px] d-mono font-extrabold uppercase tracking-[0.14em] d-green pb-1 d-rule-b">▲ Top Wins</div>
+              <div class="d-divide">
+                ${resume.topWins.length
+                  ? resume.topWins.map((g) => renderResumeRow(g, true)).join('')
+                  : `<div class="py-2.5 text-xs d-editorial italic d-muted">No logged D1 wins yet.</div>`}
+              </div>
+            </div>
+
+            <div class="md:pl-4 pt-2 d-rule-soft-t md:border-t-0">
+              <div class="text-[10px] d-mono font-extrabold uppercase tracking-[0.14em] d-red pb-1 d-rule-b">▼ Worst Losses</div>
+              <div class="d-divide">
+                ${resume.worstLosses.length
+                  ? resume.worstLosses.map((g) => renderResumeRow(g, false)).join('')
+                  : `<div class="py-2.5 text-xs d-editorial italic d-muted">${num(t.l) === 0 ? 'Undefeated so far.' : 'No logged D1 losses yet.'}</div>`}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const activePanelHtml = STATE.viewMode === 'lineup'
+      ? (lineupReady
+          ? `<section class="d-rule-b pb-4">${window.CbbPlayerDossier.renderLineupCourtHtml(t, roster, { qualifiedOnly: STATE.qualifiedOnly })}</section>`
+          : `<div class="d-stat-box p-6 text-center text-xs d-mono d-muted">Loading team roster &amp; court colors...</div>`)
+      : driversSectionHtml;
 
     document.getElementById('d-content').innerHTML = `
       <!-- RATING PROFILES -->
@@ -624,97 +683,104 @@
         </div>
       </div>
 
-      <!-- WHY #<AV_RK>? -->
-      <section class="space-y-3.5 d-rule-b pb-4">
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <span class="text-[10px] d-mono font-bold uppercase tracking-[0.14em] d-sienna">Rating Drivers &amp; Resume Breakdown</span>
-            <h3 class="d-headline font-black text-xl sm:text-2xl leading-tight">Why #${t.av_rk}?</h3>
-          </div>
-          <span class="text-[10.5px] d-mono d-muted">AV Poll Net Score: <strong class="d-ink">${num(t.net_score) >= 0 ? '+' : ''}${num(t.net_score).toFixed(2)}</strong></span>
-        </div>
-
-        <p class="d-editorial italic text-sm sm:text-[15px] d-sub leading-snug">
-          ${esc(summary)}
-        </p>
-
-        <div>
-          <div class="text-[10px] d-mono font-bold uppercase tracking-[0.14em] d-muted mb-1.5">
-            Key Contributing Stats (National Rank out of ${STATE.raw.teams.length})
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            ${keyStats.map((st) => {
-              const tagCls = st.tone === 'strength'
-                ? 'd-stamp-all'
-                : (st.tone === 'drag' ? 'd-stamp-wrong' : 'd-stamp-muted');
-              const tagLbl = st.tone === 'strength' ? 'STRENGTH' : (st.tone === 'drag' ? 'DRAG' : 'NEUTRAL');
-              const valCls = st.tone === 'strength' ? 'd-green' : (st.tone === 'drag' ? 'd-red' : 'd-ink');
-              return `
-                <div class="d-stat-box p-2.5 flex flex-col justify-between space-y-1">
-                  <div class="flex items-center justify-between gap-1">
-                    <span class="text-[10px] d-mono font-bold uppercase d-sub truncate">${esc(st.label)}</span>
-                    <span class="d-stamp d-stamp-sm ${tagCls}">${tagLbl}</span>
-                  </div>
-                  <div class="flex items-baseline justify-between gap-2 d-mono">
-                    <span class="text-base font-extrabold ${valCls}">${esc(st.valStr)}</span>
-                    <span class="text-xs font-bold d-ink">#${st.rk}</span>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-
-        <!-- TOP WINS & WORST LOSSES -->
-        <div class="pt-1">
-          <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
-            <span class="text-[10px] d-mono font-bold uppercase tracking-[0.14em] d-muted">Season Resume • Click any opponent to inspect</span>
-            <span class="text-[10px] d-mono d-muted">${esc(loggedNote)}</span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 d-rule-t">
-            <div class="md:pr-4 d-md-rule-r pt-2 pb-3 md:pb-0">
-              <div class="text-[10px] d-mono font-extrabold uppercase tracking-[0.14em] d-green pb-1 d-rule-b">
-                ▲ Top Wins
-              </div>
-              <div class="d-divide">
-                ${resume.topWins.length
-                  ? resume.topWins.map((g) => renderResumeRow(g, true)).join('')
-                  : `<div class="py-2.5 text-xs d-editorial italic d-muted">No logged D1 wins yet.</div>`}
-              </div>
-            </div>
-
-            <div class="md:pl-4 pt-2 d-rule-soft-t md:border-t-0">
-              <div class="text-[10px] d-mono font-extrabold uppercase tracking-[0.14em] d-red pb-1 d-rule-b">
-                ▼ Worst Losses
-              </div>
-              <div class="d-divide">
-                ${resume.worstLosses.length
-                  ? resume.worstLosses.map((g) => renderResumeRow(g, false)).join('')
-                  : `<div class="py-2.5 text-xs d-editorial italic d-muted">${num(t.l) === 0 ? 'Undefeated so far.' : 'No logged D1 losses yet.'}</div>`}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      ${viewSwitcherHtml}
+      ${activePanelHtml}
 
       <!-- ACTION FOOTER -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
         <span class="text-[10.5px] d-mono d-muted">Press Esc or click outside to close</span>
         <div class="flex flex-wrap items-center gap-2">
+          <a href="teams.html?team=${encodeURIComponent(t.team)}" class="d-btn-secondary px-3 py-1.5 text-xs d-mono font-bold transition">
+            Team Roster →
+          </a>
           <a href="schedule.html?team=${encodeURIComponent(t.team)}" class="d-btn-secondary px-3 py-1.5 text-xs d-mono font-bold transition">
             Full Schedule →
           </a>
           ${secondaryLink}
-          <a href="simulator.html?a=${encodeURIComponent(t.team)}" class="d-btn-primary px-3.5 py-1.5 text-xs d-mono font-bold transition">
+          <a href="teams.html?a=${encodeURIComponent(t.team)}&tab=compare" class="d-btn-primary px-3.5 py-1.5 text-xs d-mono font-bold transition">
             Sim Matchup →
           </a>
         </div>
       </div>
     `;
+  }
 
+  async function openDossier(teamInput) {
+    ensureFonts();
+    ensureStyles();
+    const modal = ensureModalDOM();
+
+    const ok = await ensureDataLoaded();
+    if (!ok) return;
+
+    const t = resolveTeam(teamInput);
+    if (!t) return;
+
+    STATE.activeTeam = t;
+    STATE.viewMode = 'lineup';
+    STATE.qualifiedOnly = true;
+
+    const logoWrap = document.getElementById('d-logo-wrap');
+    const logoImg = document.getElementById('d-logo-img');
+    const activeLogo = (window.CbbMarks ? window.CbbMarks.getLogo(t) : t.logo) || '';
+    if (activeLogo && logoWrap && logoImg) {
+      logoImg.src = activeLogo;
+      logoImg.alt = `${t.team} logo`;
+      logoWrap.classList.remove('hidden');
+    } else if (logoWrap) {
+      logoWrap.classList.add('hidden');
+    }
+
+    const mascotBg = document.getElementById('d-mascot-bg');
+    if (mascotBg) {
+      const wmUrl = window.CbbMarks ? window.CbbMarks.getMascotWatermark(t) : '';
+      mascotBg.innerHTML = wmUrl
+        ? `<img src="${esc(wmUrl)}" alt="" loading="lazy" onerror="this.remove()" />`
+        : '';
+    }
+
+    const scriptWrap = document.getElementById('d-script-wrap');
+    if (scriptWrap) {
+      const scriptMarkup = window.CbbMarks
+        ? window.CbbMarks.renderScriptHtml(t, { height: 26, align: 'left' })
+        : '';
+      scriptWrap.innerHTML = scriptMarkup;
+      scriptWrap.classList.toggle('hidden', !scriptMarkup);
+    }
+
+    const ext = STATE.raw.external_rankings || {};
+    const netRk = ext.net?.[t.team];
+    const apRk = ext.ap?.[t.team];
+
+    document.getElementById('d-name').textContent = t.espn_name || t.team;
+    document.getElementById('d-sub').textContent =
+      `${t.conf || 'D1'} • Record: ${num(t.w)}-${num(t.l)} (${(num(t.wl_pct) * 100).toFixed(1)}%) • Proj Conf: ${t.proj_conf_wl || 'N/A'}`;
+
+    document.getElementById('d-badges').innerHTML = `
+      <span class="d-stamp d-stamp-all">AV Poll #${t.av_rk}</span>
+      <span class="d-stamp d-stamp-sienna">Consensus #${t.con_rk}</span>
+      <span class="d-stamp d-stamp-blue">Live #${t.live_rk}</span>
+      ${netRk ? `<span class="d-stamp d-stamp-muted">${esc(ext.net_label || 'NET')} #${netRk}</span>` : ''}
+      ${apRk ? `<span class="d-stamp d-stamp-total">${apRk <= 25 ? 'AP #' + apRk : 'AP RV'}</span>` : ''}
+      ${num(t.inj_delta_pct) < 0 ? `<span class="d-stamp d-stamp-wrong">Injury Δ ${num(t.inj_delta_pct).toFixed(2)}%</span>` : ''}
+    `;
+
+    renderDossierBody(t);
     modal.classList.remove('hidden');
     modal.classList.add('flex');
+
+    // Hydrate players.json + ESPN colors if not loaded yet on this page
+    if (window.CbbPlayerDossier) {
+      const hasRoster = window.CbbPlayerDossier.getTeamRoster(t.team).length > 0;
+      if (!hasRoster || !t.color) {
+        Promise.all([
+          window.CbbPlayerDossier.ensureLoaded(),
+          window.CbbPlayerDossier.ensureTeamColors()
+        ]).then(() => {
+          if (STATE.activeTeam === t) renderDossierBody(t);
+        });
+      }
+    }
   }
 
   function closeDossier() {
@@ -728,20 +794,22 @@
       legacy.classList.add('hidden');
       legacy.classList.remove('flex');
     }
+    if (window.CbbPlayerDossier?.hideHoverTip) window.CbbPlayerDossier.hideHoverTip();
   }
 
   window.addEventListener('cbb:markschange', () => {
-  const modal = document.getElementById('cbb-dossier-modal');
-  if (modal && !modal.classList.contains('hidden') && STATE.activeTeam) {
-    openDossier(STATE.activeTeam);
-  }
+    const modal = document.getElementById('cbb-dossier-modal');
+    if (modal && !modal.classList.contains('hidden') && STATE.activeTeam) {
+      openDossier(STATE.activeTeam);
+    }
   });
 
-  // Expose public API & override legacy modal handlers
   window.CbbDossier = {
     init: indexData,
     open: openDossier,
-    close: closeDossier
+    close: closeDossier,
+    setView: setDossierView,
+    setQualOnly: setDossierQualOnly
   };
   window.openTeamModalByName = openDossier;
   window.openTeamModal = openDossier;

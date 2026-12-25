@@ -790,6 +790,7 @@
       rows.push({
         name: a.athlete?.shortName || a.athlete?.displayName || 'Player',
         fullName: a.athlete?.displayName || a.athlete?.shortName || 'Player',
+        athleteId,
         headshot,
         jersey: a.athlete?.jersey || '',
         pos: a.athlete?.position?.abbreviation || '',
@@ -1269,8 +1270,11 @@
     ].filter(Boolean).join(' • ');
 
     return `
-      <div class="gd-popper-card ${isWinSide ? 'gd-popper-win' : 'gd-popper-watch'} p-3 flex items-start gap-3">
-        <div class="gd-player-portrait">${portraitHtml}</div>
+      <div class="gd-popper-card ${isWinSide ? 'gd-popper-win' : 'gd-popper-watch'} p-3 flex items-start gap-3 cursor-pointer"
+           onmouseenter="window.CbbPlayerDossier?.showHoverTip(event, null, '${escJs(teamName)}', '${escJs(p.fullName || p.name)}', '${escJs(p.athleteId || '')}')"
+           onmousemove="window.CbbPlayerDossier?.moveHoverTip(event)"
+           onmouseleave="window.CbbPlayerDossier?.hideHoverTip()"
+           onclick="const hit=window.CbbPlayerDossier?.findByTeamAndName('${escJs(teamName)}','${escJs(p.fullName || p.name)}','${escJs(p.athleteId || '')}'); if(hit){window.CbbPlayerDossier.hideHoverTip(); window.openPlayerDossier(hit.slug);}">
 
         <div class="flex-1 min-w-0 space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-1.5">
@@ -1635,6 +1639,7 @@
     }
 
     const side = STATE.activeBoxSide;
+    const boxTeamName = side === 0 ? game.t1 : game.t2;
     const rows = parsed.players[side] || [];
     const teamSt = parsed.teamStats ? parsed.teamStats[side] : null;
     const isAdv = STATE.statMode === 'advanced';
@@ -1644,6 +1649,13 @@
     const fmtPct = (v) => (v === null || isNaN(v) ? '—' : `${v.toFixed(1)}%`);
 
     const renderPlayerRow = (p) => {
+      const tipAttrs = `
+        onmouseenter="window.CbbPlayerDossier?.showHoverTip(event, null, '${escJs(boxTeamName)}', '${escJs(p.fullName || p.name)}', '${escJs(p.athleteId || '')}')"
+        onmousemove="window.CbbPlayerDossier?.moveHoverTip(event)"
+        onmouseleave="window.CbbPlayerDossier?.hideHoverTip()"
+        onclick="const hit=window.CbbPlayerDossier?.findByTeamAndName('${escJs(boxTeamName)}','${escJs(p.fullName || p.name)}','${escJs(p.athleteId || '')}'); if(hit){window.CbbPlayerDossier.hideHoverTip(); window.openPlayerDossier(hit.slug);}"
+        class="cursor-pointer"
+      `;
       const nameCell = `
         <td class="whitespace-nowrap">
           <span class="font-bold gd-ink">${esc(p.name)}</span>
@@ -1651,7 +1663,7 @@
         </td>`;
       if (isAdv) {
         return `
-          <tr>
+          <tr ${tipAttrs}>
             ${nameCell}
             <td class="text-right gd-mono">${p.min}</td>
             <td class="text-right gd-mono font-bold">${p.pts}</td>
@@ -1665,7 +1677,7 @@
           </tr>`;
       }
       return `
-        <tr>
+        <tr ${tipAttrs}>
           ${nameCell}
           <td class="text-right gd-mono">${p.min}</td>
           <td class="text-right gd-mono font-extrabold">${p.pts}</td>
@@ -2129,6 +2141,7 @@ function extractEspnChannels(comp) {
     if (window.closeTeamModal) window.closeTeamModal();
 
     await ensureDataLoaded();
+    if (window.CbbPlayerDossier?.ensureLoaded) window.CbbPlayerDossier.ensureLoaded();
 
     // Enrich with full game record (predictions & scores) from data.json if caller passed minimal {d, t1, t2}
     const matched = findGameInRaw(gameInput);
@@ -2170,6 +2183,7 @@ function extractEspnChannels(comp) {
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
+    if (window.CbbPlayerDossier?.hideHoverTip) window.CbbPlayerDossier.hideHoverTip();
   }
 
   function setStatMode(mode) {

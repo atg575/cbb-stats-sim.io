@@ -1387,11 +1387,19 @@ def attach_team_logos(teams, prev_teams=None):
         for t in (prev_teams or [])
         if t.get("team") and t.get("abbr")
     }
+    # Inside attach_team_logos() — preserve cached colors first:
+    prev_color_map = {t["team"]: t.get("color", "") for t in (prev_teams or []) if t.get("team") and t.get("color")}
+    prev_alt_map = {t["team"]: t.get("alt_color", "") for t in (prev_teams or []) if t.get("team") and t.get("alt_color")}
     for t in teams:
         if t["team"] in prev_logo_map:
             t["logo"] = prev_logo_map[t["team"]]
         if t["team"] in prev_abbr_map:
             t["abbr"] = prev_abbr_map[t["team"]]
+        if t["team"] in prev_color_map:
+            t["color"] = prev_color_map[t["team"]]
+        if t["team"] in prev_alt_map:
+            t["alt_color"] = prev_alt_map[t["team"]]            
+            
 
     if os.environ.get("SKIP_BRACKETOLOGY_SYNC") == "1" and len(prev_logo_map) >= 300:
         return
@@ -1412,9 +1420,14 @@ def attach_team_logos(teams, prev_teams=None):
         }
         logo_map = {}
         abbr_map = {}
+        color_map = {}
+        alt_color_map = {}
 
         for entry in espn_teams:
             tm = entry.get("team", {})
+            tm = entry.get("team", {})
+            pri_col = (tm.get("color") or "").strip().lstrip("#")
+            alt_col = (tm.get("alternateColor") or "").strip().lstrip("#")
             tid = tm.get("id")
             abbr = (tm.get("abbreviation") or "").strip().lower()
             logos = tm.get("logos") or []
@@ -1445,6 +1458,11 @@ def attach_team_logos(teams, prev_teams=None):
                     logo_map[canon] = logo_url
                 if abbr and canon not in abbr_map:
                     abbr_map[canon] = abbr
+                if pri_col and canon not in color_map:
+                    color_map[canon] = f"#{pri_col}"
+                if alt_col and canon not in alt_color_map:
+                    alt_color_map[canon] = f"#{alt_col}" 
+                
 
         matched = 0
         for t in teams:
@@ -1453,6 +1471,10 @@ def attach_team_logos(teams, prev_teams=None):
                 matched += 1
             if t["team"] in abbr_map:
                 t["abbr"] = abbr_map[t["team"]]
+            if t["team"] in color_map:
+                t["color"] = color_map[t["team"]]
+            if t["team"] in alt_color_map:
+                t["alt_color"] = alt_color_map[t["team"]]
         print(f"[Logos Sync] Attached ESPN logos to {matched}/{len(teams)} teams.")
     except Exception as exc:
         print(f"[Logos Sync] Skipped ({exc}); keeping cached logos.")

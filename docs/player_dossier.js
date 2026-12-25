@@ -531,6 +531,7 @@
   // 4. OPEN & RENDER PLAYER DOSSIER
   // -------------------------------------------------------------------------
   async function openPlayerDossier(playerInput) {
+    hideHoverTip()
     ensureFonts();
     ensureStyles();
     const modal = ensureModalDOM();
@@ -798,9 +799,495 @@
     }
   }
 
+  // -------------------------------------------------------------------------
+  // 5. SHARED HOVER CARD, TEAM COLOR RESOLVER & HALF-COURT LINEUP BUILDER
+  // -------------------------------------------------------------------------
+  const COLOR_CACHE = new Map();
+  let espnColorsPromise = null;
+
+  function normPName(name) {
+    return String(name || '')
+      .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/['.-]/g, ' ')
+      .replace(/\b(jr|sr|ii|iii|iv|v)\b/g, '')
+      .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function pNameKeys(name) {
+    const n = normPName(name);
+    if (!n) return [];
+    const parts = n.split(' ');
+    const keys = [n];
+    if (parts.length >= 2) {
+      keys.push(`${parts[0][0]} ${parts[parts.length - 1]}`);
+      keys.push(`${parts[0]} ${parts[parts.length - 1]}`);
+    }
+    return keys;
+  }
+
+  function findByTeamAndName(teamName, playerName, athleteId) {
+    if (!STATE.playersPayload) return null;
+    if (athleteId) {
+      const aid = String(athleteId);
+      for (const p of STATE.playerBySlug.values()) {
+        if (p.espn_id && String(p.espn_id) === aid) return p;
+      }
+    }
+    const rosterRaw = STATE.playersPayload.rosters?.[teamName] || [];
+    const roster = rosterRaw.map((r) => normalizePlayer(r, teamName, STATE.playersPayload.meta));
+    const targetKeys = new Set(pNameKeys(playerName));
+    for (const p of roster) {
+      const pKeys = pNameKeys(p.name);
+      if (pKeys.some((k) => targetKeys.has(k))) return p;
+    }
+    // Last-name unique fallback within same team (handles ESPN shortened names like "J. Smith")
+    const parts = normPName(playerName).split(' ');
+    const last = parts[parts.length - 1];
+    if (last && last.length >= 3) {
+      const hits = roster.filter((p) => normPName(p.name).split(' ').pop() === last);
+      if (hits.length === 1) return hits[0];
+    }
+    return null;
+  }
+
+  function headshotUrl(p) {
+    return p?.espn_id
+      ? `https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/${encodeURIComponent(p.espn_id)}.png`
+      : '';
+  }
+
+  function avatarHtml(p, teamObj, sizeCls = 'w-9 h-9') {
+    const fbLogo = (window.CbbMarks ? window.CbbMarks.getLogo(teamObj) : teamObj?.logo) || '';
+    const src = headshotUrl(p);
+    const initials = esc((p?.name || 'P').split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase());
+    if (src) {
+      const onErr = fbLogo
+        ? `this.onerror=null;this.className='w-3/4 h-3/4 object-contain';this.src='${escJs(fbLogo)}'`
+        : `this.onerror=null;this.outerHTML='<span class=\\'text-[10px] font-mono font-bold text-[#6f675b]\\'>${initials}</span>'`;
+      return `<span class="${sizeCls} rounded-sm border border-[#1f1b17]/35 bg-[#faf6ec] overflow-hidden inline-flex items-center justify-center shrink-0">
+        <img src="${esc(src)}" alt="" loading="lazy" class="w-full h-full object-cover object-top" onerror="${onErr}" />
+      </span>`;
+    }
+    return fbLogo
+      ? `<span class="${sizeCls} rounded-sm border border-[#1f1b17]/25 bg-[#faf6ec] p-0.5 inline-flex items-center justify-center shrink-0"><img src="${esc(fbLogo)}" alt="" class="w-full h-full object-contain opacity-85" /></span>`
+      : `<span class="${sizeCls} rounded-sm border border-[#1f1b17]/25 bg-[#eae1ce] inline-flex items-center justify-center shrink-0 text-[10px] font-mono font-bold text-[#4a443b]">${initials}</span>`;
+  }
+
+  function ensureHoverTipEl() {
+    let tip = document.getElementById('cbb-player-hover-tip');
+    if (tip) return tip;
+    tip = document.createElement('div');
+    tip.id = 'cbb-player-hover-tip';
+    tip.style.cssText = [
+      'position:fixed', 'z-index:90', 'pointer-events:none', 'display:none',
+      'width:316px', 'padding:12px', 'background:#faf6ec', 'color:#181512',
+      'border:1px solid #1f1b17', 'border-radius:2px',
+      'box-shadow:-4px -4px 0 0 #eae1ce, 0 18px 38px -8px rgba(10,9,8,0.55)'
+    ].join(';');
+    document.body.appendChild(tip);
+    return tip;
+  }
+
+  function moveHoverTip(e) {
+    const tip = document.getElementById('cbb-player-hover-tip');
+    if (!tip || tip.style.display === 'none') return;
+    const pad = 16;
+    const w = tip.offsetWidth || 316;
+    const h = tip.offsetHeight || 230;
+    let x = e.clientX + pad;
+    let y = e.clientY + pad;
+    if (x + w > window.innerWidth - 10) x = e.clientX - w - pad;
+    if (y + h > window.innerHeight - 10) y = window.innerHeight - h - 10;
+    tip.style.left = `${Math.max(8, x)}px`;
+    tip.style.top = `${Math.max(8, y)}px`;
+  }
+
+  function hideHoverTip() {
+    const tip = document.getElementById('cbb-player-hover-tip');
+    if (tip) tip.style.display = 'none';
+  }
+
+  function showHoverTip(e, slugOrPlayer, teamName, fallbackName, athleteId) {
+    let p = null;
+    if (slugOrPlayer && typeof slugOrPlayer === 'object') {
+      p = STATE.playerBySlug.get(slugOrPlayer.slug) || normalizePlayer(slugOrPlayer, slugOrPlayer.team || teamName, STATE.playersPayload?.meta);
+    } else if (slugOrPlayer) {
+      p = STATE.playerBySlug.get(String(slugOrPlayer)) || STATE.playerByPid.get(String(slugOrPlayer));
+    }
+    if (!p && teamName && fallbackName) {
+      p = findByTeamAndName(teamName, fallbackName, athleteId);
+    }
+    if (!p) return;
+
+    const tip = ensureHoverTipEl();
+    const tObj = STATE.teamMap.get(String(p.team || '').toLowerCase());
+    const sign = (v, d = 1) => v != null ? `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(d)}` : '—';
+    const topStr = p.strengths?.[0];
+    const topWk = p.weaknesses?.[0];
+
+    tip.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(31,27,23,0.22);">
+        ${avatarHtml(p, tObj, 'w-12 h-12')}
+        <div style="min-width:0;flex:1;">
+          <div style="font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:14.5px;line-height:1.15;color:#181512;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+            ${esc(p.name)}${p.num ? ` <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6f675b;">#${esc(p.num)}</span>` : ''}
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4a443b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">
+            ${esc(p.team)} • ${esc(p.role)} • ${esc(p.cls || '—')} ${esc(p.ht || '')}
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#9a3412;font-weight:700;margin-top:2px;">
+            ${Number(p.mpg || 0).toFixed(1)} MPG (${Number(p.min_pct || 0).toFixed(0)}% Min) • ${p.g}G
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 0;border-bottom:1px solid rgba(31,27,23,0.18);font-family:'JetBrains Mono',monospace;text-align:center;">
+        <div style="background:#f3ede0;border:1px solid rgba(31,27,23,0.2);padding:4px 2px;">
+          <div style="font-size:8.5px;text-transform:uppercase;color:#6f675b;font-weight:700;">Avg GmSc</div>
+          <div style="font-size:13.5px;font-weight:800;color:#181512;">${p.gmsc != null ? Number(p.gmsc).toFixed(1) : '—'}</div>
+          <div style="font-size:8.5px;color:#6f675b;">${p.nat_rk?.gmsc ? '#' + p.nat_rk.gmsc + ' D1' : '—'}</div>
+        </div>
+        <div style="background:#f3ede0;border:1px solid rgba(31,27,23,0.2);padding:4px 2px;">
+          <div style="font-size:8.5px;text-transform:uppercase;color:#6f675b;font-weight:700;">BPM</div>
+          <div style="font-size:13.5px;font-weight:800;color:${Number(p.bpm) >= 0 ? '#065f46' : '#9f1239'};">${sign(p.bpm, 1)}</div>
+          <div style="font-size:8.5px;color:#6f675b;">${p.nat_rk?.bpm ? '#' + p.nat_rk.bpm + ' D1' : '—'}</div>
+        </div>
+        <div style="background:#f3ede0;border:1px solid rgba(31,27,23,0.2);padding:4px 2px;">
+          <div style="font-size:8.5px;text-transform:uppercase;color:#6f675b;font-weight:700;">EM BPR</div>
+          <div style="font-size:13.5px;font-weight:800;color:${Number(p.em_bpr) >= 0 ? '#075985' : '#9f1239'};">${sign(p.em_bpr, 2)}</div>
+          <div style="font-size:8.5px;color:#6f675b;">${p.em_rk ? '#' + p.em_rk + ' EM' : '—'}</div>
+        </div>
+      </div>
+
+      <div style="padding-top:7px;font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.55;">
+        <div style="display:flex;justify-content:space-between;gap:8px;">
+          <span style="color:#4a443b;">Season Avg</span>
+          <strong style="color:#181512;">${Number(p.pts || 0).toFixed(1)} PTS • ${Number(p.treb || 0).toFixed(1)} REB • ${Number(p.ast || 0).toFixed(1)} AST</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:8px;">
+          <span style="color:#4a443b;">Efficiency</span>
+          <strong style="color:#181512;">ORtg ${p.o_rtg != null ? Number(p.o_rtg).toFixed(1) : '—'} • eFG ${p.e_fg != null ? Number(p.e_fg).toFixed(1) + '%' : '—'} • USG ${p.usage != null ? Number(p.usage).toFixed(0) + '%' : '—'}</strong>
+        </div>
+        ${p.em_obpr != null ? `
+        <div style="display:flex;justify-content:space-between;gap:8px;">
+          <span style="color:#4a443b;">EvanMiya</span>
+          <strong style="color:#181512;">OBPR ${sign(p.em_obpr, 2)} • DBPR ${sign(p.em_dbpr, 2)}</strong>
+        </div>` : ''}
+        ${topStr ? `<div style="color:#065f46;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">▲ ${esc(topStr.label)} (${Math.round(topStr.pos_pct)}th pct)</div>` : ''}
+        ${topWk ? `<div style="color:#9f1239;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">▼ ${esc(topWk.label)} (${Math.round(topWk.pos_pct)}th pct)</div>` : ''}
+      </div>
+    `;
+
+    tip.style.display = 'block';
+    moveHoverTip(e);
+  }
+
+  // Live ESPN Team Color fallback cache (used if data.json hasn't been rebuilt with color/alt_color yet)
+  async function ensureTeamColors() {
+    if (COLOR_CACHE.size > 0) return;
+    if (!espnColorsPromise) {
+      espnColorsPromise = fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams?limit=500')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          const list = d?.sports?.[0]?.leagues?.[0]?.teams || [];
+          list.forEach((entry) => {
+            const tm = entry?.team;
+            if (!tm || !tm.color) return;
+            const c = { primary: `#${String(tm.color).replace('#', '')}`, alt: tm.alternateColor ? `#${String(tm.alternateColor).replace('#', '')}` : '#faf6ec' };
+            [tm.displayName, tm.location, tm.shortDisplayName, tm.abbreviation].filter(Boolean).forEach((k) => {
+              COLOR_CACHE.set(String(k).toLowerCase(), c);
+            });
+          });
+        })
+        .catch(() => {});
+    }
+    return espnColorsPromise;
+  }
+
+  function getTeamColors(teamObj) {
+    if (teamObj?.color) {
+      return {
+        primary: teamObj.color.startsWith('#') ? teamObj.color : `#${teamObj.color}`,
+        alt: teamObj.alt_color ? (teamObj.alt_color.startsWith('#') ? teamObj.alt_color : `#${teamObj.alt_color}`) : '#faf6ec'
+      };
+    }
+    const keys = [teamObj?.espn_name, teamObj?.team, teamObj?.abbr].filter(Boolean).map((x) => String(x).toLowerCase());
+    for (const k of keys) {
+      if (COLOR_CACHE.has(k)) return COLOR_CACHE.get(k);
+    }
+    return { primary: '#9a3412', alt: '#1e4e68' };
+  }
+
+  function hexLuminance(hex) {
+    const h = String(hex || '#9a3412').replace('#', '');
+    if (h.length !== 6) return 0.3;
+    const r = parseInt(h.slice(0, 2), 16) / 255;
+    const g = parseInt(h.slice(2, 4), 16) / 255;
+    const b = parseInt(h.slice(4, 6), 16) / 255;
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function parseHeightInches(ht) {
+    const m = String(ht || '').match(/^(\d)\s*[-']\s*(\d{1,2})/);
+    return m ? (parseInt(m[1], 10) * 12 + parseInt(m[2], 10)) : 76;
+  }
+
+  function assignStartingFormation(players) {
+    // Average starting 5 = top 5 players by % of team minutes played (tie-break: MPG, then BPM)
+    const byMin = [...players].sort((a, b) =>
+      ((b.min_pct || 0) - (a.min_pct || 0)) || ((b.mpg || 0) - (a.mpg || 0)) || ((b.bpm ?? -99) - (a.bpm ?? -99))
+    );
+    const startersRaw = byMin.slice(0, 5);
+    const starterPids = new Set(startersRaw.map((p) => p.pid));
+
+    // Bench sorted by BPM descending
+    const bench = players
+      .filter((p) => !starterPids.has(p.pid))
+      .sort((a, b) => ((b.qualified ? 1 : 0) - (a.qualified ? 1 : 0)) || ((b.bpm ?? -999) - (a.bpm ?? -999)));
+
+    const roleRank = {
+      'Pure PG': 1.0, 'Scoring PG': 1.3, 'Combo G': 1.85,
+      'Wing G': 2.55, 'Wing F': 3.25,
+      'Stretch 4': 3.9, 'PF/C': 4.5, 'C': 5.0
+    };
+    const posScore = (p) => {
+      const base = roleRank[p.role] || ({ Guard: 1.5, Wing: 2.9, Big: 4.5 }[p.pos_group] || 3.0);
+      const htAdj = (parseHeightInches(p.ht) - 76) * 0.11;
+      const astAdj = -(Number(p.ast_pct || 12) - 12) * 0.015;
+      return base + htAdj + astAdj;
+    };
+
+    const sorted5 = [...startersRaw].sort((a, b) => posScore(a) - posScore(b));
+    const slots = ['PG', 'SG', 'SF', 'PF', 'C'];
+    const starters = sorted5.map((p, idx) => ({ slot: slots[idx] || p.pos, player: p }));
+    return { starters, bench };
+  }
+
+  function ensureCourtStyles() {
+    if (document.getElementById('cbb-court-styles')) return;
+    const st = document.createElement('style');
+    st.id = 'cbb-court-styles';
+    st.textContent = `
+      .cbb-court-shell {
+        position: relative;
+        width: 100%;
+        border-radius: 3px;
+        overflow: hidden;
+        padding: 16px 14px 18px;
+        border: 3px solid var(--court-pri, #9a3412);
+        box-shadow: inset 0 0 0 2px var(--court-trim, #faf6ec), 0 8px 24px -8px rgba(10,9,8,0.45);
+        background-color: #dfbe89;
+        background-image:
+          repeating-linear-gradient(90deg, rgba(135,88,35,0.08) 0px, rgba(135,88,35,0.08) 22px, rgba(255,244,218,0.08) 22px, rgba(255,244,218,0.08) 44px),
+          repeating-linear-gradient(0deg, rgba(110,70,25,0.05) 0px, rgba(110,70,25,0.05) 1px, transparent 1px, transparent 90px);
+      }
+      .cbb-court-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .cbb-court-mascot {
+        position: absolute;
+        left: 50%;
+        top: 52%;
+        transform: translate(-50%, -50%);
+        width: min(210px, 34%);
+        height: min(210px, 52%);
+        object-fit: contain;
+        opacity: 0.28;
+        mix-blend-mode: multiply;
+        filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
+        pointer-events: none;
+        user-select: none;
+        z-index: 1;
+      }
+      .cbb-court-grid {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: auto auto auto;
+        gap: 12px 14px;
+        align-items: center;
+        min-height: 365px;
+      }
+      .cbb-slot-pf { grid-column: 1; grid-row: 1; justify-self: end; }
+      .cbb-slot-c  { grid-column: 3; grid-row: 1; justify-self: start; }
+      .cbb-slot-sf { grid-column: 1; grid-row: 2; justify-self: start; }
+      .cbb-slot-sg { grid-column: 3; grid-row: 2; justify-self: end; }
+      .cbb-slot-pg { grid-column: 2; grid-row: 3; justify-self: center; }
+
+      .cbb-court-card {
+        width: 100%;
+        max-width: 215px;
+        background: rgba(250, 246, 236, 0.94);
+        border: 1.5px solid #1f1b17;
+        border-top: 3.5px solid var(--court-pri, #9a3412);
+        border-radius: 2px;
+        padding: 7px 8px;
+        color: #181512;
+        cursor: pointer;
+        box-shadow: -3px 3px 0 rgba(24, 21, 18, 0.25);
+        transition: transform 0.14s ease, box-shadow 0.14s ease;
+      }
+      .cbb-court-card:hover {
+        transform: translateY(-2px);
+        box-shadow: -4px 6px 0 rgba(24, 21, 18, 0.34);
+      }
+      .cbb-bench-card {
+        background: rgba(250, 246, 236, 0.88);
+        border: 1px solid rgba(31, 27, 23, 0.35);
+        border-left: 3px solid var(--court-pri, #9a3412);
+        border-radius: 2px;
+        padding: 7px 8px;
+        color: #181512;
+        cursor: pointer;
+        transition: background-color 0.14s ease, transform 0.12s ease;
+      }
+      .cbb-bench-card:hover {
+        background: #faf6ec;
+        transform: translateY(-1px);
+      }
+      @media (max-width: 640px) {
+        .cbb-court-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          min-height: auto;
+        }
+        .cbb-slot-pf, .cbb-slot-c, .cbb-slot-sf, .cbb-slot-sg { grid-column: auto; grid-row: auto; justify-self: stretch; }
+        .cbb-slot-pg { grid-column: 1 / -1; grid-row: auto; justify-self: center; }
+        .cbb-court-card { max-width: 100%; }
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function renderLineupCourtHtml(teamObj, rawRoster, opts = {}) {
+    ensureCourtStyles();
+    const qualOnly = opts.qualifiedOnly !== false;
+    const posFilter = opts.posFilter || 'ALL';
+    const meta = STATE.playersPayload?.meta || {};
+    const teamName = teamObj?.team || '';
+
+    let allNorm = (rawRoster || []).map((r) => normalizePlayer(r, teamName, meta));
+    let filtered = qualOnly ? allNorm.filter((p) => p.qualified) : allNorm;
+    // Safety net: if a team has <5 qualified players early season, fall back to top 5 by min_pct for the court
+    const courtPool = filtered.length >= 5 ? filtered : allNorm;
+    const { starters, bench: rawBench } = assignStartingFormation(courtPool);
+
+    const bench = posFilter === 'ALL'
+      ? rawBench
+      : rawBench.filter((p) => p.pos_group === posFilter);
+
+    const colors = getTeamColors(teamObj);
+    const priIsLight = hexLuminance(colors.primary) > 0.72;
+    const pri = priIsLight ? (hexLuminance(colors.alt) < 0.72 ? colors.alt : '#9a3412') : colors.primary;
+    const trim = hexLuminance(colors.alt) > 0.42 ? colors.alt : '#faf6ec';
+    const mascotSrc = teamObj?.mascot_logo || teamObj?.alt_logo || teamObj?.logo || '';
+
+    const sign = (v, d = 1) => v != null ? `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(d)}` : '—';
+
+    const cardHtml = (p, badgeLabel, isBench = false) => `
+      <div class="${isBench ? 'cbb-bench-card' : 'cbb-court-card'}"
+           style="--court-pri:${esc(pri)};"
+           onclick="window.CbbPlayerDossier.hideHoverTip(); window.openPlayerDossier('${escJs(p.slug)}');"
+           onmouseenter="window.CbbPlayerDossier.showHoverTip(event, '${escJs(p.slug)}')"
+           onmousemove="window.CbbPlayerDossier.moveHoverTip(event)"
+           onmouseleave="window.CbbPlayerDossier.hideHoverTip()">
+        <div style="display:flex;align-items:center;gap:7px;">
+          ${avatarHtml(p, teamObj, isBench ? 'w-9 h-9' : 'w-10 h-10')}
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:800;padding:1px 4px;background:${esc(pri)};color:#faf6ec;border-radius:1px;">${esc(badgeLabel)}</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#6f675b;">${Number(p.min_pct || 0).toFixed(0)}% Min</span>
+            </div>
+            <div style="font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:12.5px;line-height:1.15;color:#181512;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">
+              ${esc(p.name)}
+            </div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#4a443b;">
+              ${esc(p.cls || '—')} • ${esc(p.ht || '—')}${p.num ? ` • #${esc(p.num)}` : ''}
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:5px;padding-top:4px;border-top:1px solid rgba(31,27,23,0.16);font-family:'JetBrains Mono',monospace;font-size:10px;">
+          <span style="font-weight:700;color:#181512;">${Number(p.pts || 0).toFixed(1)}p / ${Number(p.treb || 0).toFixed(1)}r / ${Number(p.ast || 0).toFixed(1)}a</span>
+          <span style="font-weight:800;color:${Number(p.bpm) >= 0 ? '#065f46' : '#9f1239'};">BPM ${sign(p.bpm, 1)}</span>
+        </div>
+      </div>
+    `;
+
+    const bySlot = {};
+    starters.forEach((s) => { bySlot[s.slot] = s.player; });
+
+    return `
+      <div class="space-y-3.5" style="--court-pri:${esc(pri)};--court-trim:${esc(trim)};">
+        <div class="cbb-court-shell">
+          <!-- Half-Court SVG in Team Colors (Hoop at Top, Half-Court at Bottom) -->
+          <svg class="cbb-court-svg" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Outer baseline/sideline accent tint -->
+            <rect x="0" y="0" width="800" height="500" fill="${esc(pri)}" fill-opacity="0.10" />
+            <!-- Painted Key / Lane -->
+            <rect x="304" y="0" width="192" height="212" fill="${esc(pri)}" fill-opacity="0.80" stroke="${esc(trim)}" stroke-width="3" />
+            <!-- Free Throw Circle -->
+            <circle cx="400" cy="212" r="68" fill="none" stroke="${esc(trim)}" stroke-width="3" />
+            <path d="M 332 212 A 68 68 0 0 1 468 212" fill="${esc(pri)}" fill-opacity="0.22" stroke="${esc(trim)}" stroke-width="2.5" stroke-dasharray="7 6" />
+            <!-- Backboard, Rim & Restricted Area Arc -->
+            <line x1="364" y1="24" x2="436" y2="24" stroke="#faf6ec" stroke-width="4" />
+            <circle cx="400" cy="37" r="9" fill="none" stroke="#f97316" stroke-width="3" />
+            <path d="M 358 37 A 42 42 0 0 0 442 37" fill="none" stroke="${esc(trim)}" stroke-width="2.5" />
+            <!-- NCAA 3-Point Arc (with corner straightaways) -->
+            <line x1="68" y1="0" x2="68" y2="112" stroke="${esc(pri)}" stroke-width="3.5" stroke-opacity="0.85" />
+            <line x1="732" y1="0" x2="732" y2="112" stroke="${esc(pri)}" stroke-width="3.5" stroke-opacity="0.85" />
+            <path d="M 68 112 A 340 285 0 0 0 732 112" fill="none" stroke="${esc(pri)}" stroke-width="3.5" stroke-opacity="0.85" />
+            <!-- Half-Court Line & Center Jump Circle Bottom Arc -->
+            <line x1="0" y1="498" x2="800" y2="498" stroke="${esc(pri)}" stroke-width="6" />
+            <path d="M 320 500 A 80 65 0 0 1 480 500" fill="${esc(pri)}" fill-opacity="0.22" stroke="${esc(pri)}" stroke-width="3" />
+          </svg>
+
+          ${mascotSrc ? `<img src="${esc(mascotSrc)}" alt="" class="cbb-court-mascot" onerror="this.style.display='none'" />` : ''}
+
+          <div class="cbb-court-grid">
+            ${bySlot.PF ? `<div class="cbb-slot-pf">${cardHtml(bySlot.PF, 'PF')}</div>` : ''}
+            ${bySlot.C  ? `<div class="cbb-slot-c">${cardHtml(bySlot.C, 'C')}</div>` : ''}
+            ${bySlot.SF ? `<div class="cbb-slot-sf">${cardHtml(bySlot.SF, 'SF')}</div>` : ''}
+            ${bySlot.SG ? `<div class="cbb-slot-sg">${cardHtml(bySlot.SG, 'SG')}</div>` : ''}
+            ${bySlot.PG ? `<div class="cbb-slot-pg">${cardHtml(bySlot.PG, 'PG')}</div>` : ''}
+          </div>
+        </div>
+
+        <!-- BENCH ROTATION UNDER STARTING LINEUP -->
+        <div class="space-y-2">
+          <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(31,27,23,0.28);padding-bottom:4px;font-family:'JetBrains Mono',monospace;">
+            <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#4a443b;">
+              Bench Rotation (${bench.length}) • Sorted by BPM
+            </span>
+            <span style="font-size:9.5px;color:#6f675b;">Hover card for GmSc / BPR • Click for Player Dossier</span>
+          </div>
+          ${bench.length ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              ${bench.map((p) => cardHtml(p, p.pos, true)).join('')}
+            </div>
+          ` : `<div style="font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:12px;color:#6f675b;padding:6px 0;">No additional ${qualOnly ? 'qualified ' : ''}bench players match this filter.</div>`}
+        </div>
+      </div>
+    `;
+  }
+
   window.CbbPlayerDossier = {
     init: indexPlayers,
+    ensureLoaded: ensurePlayersLoaded,
+    ensureTeamColors,
+    getTeamColors,
+    getTeamRoster: (teamName) => STATE.playersPayload?.rosters?.[teamName] || [],
     normalizePlayer,
+    findByTeamAndName,
+    avatarHtml,
+    showHoverTip,
+    moveHoverTip,
+    hideHoverTip,
+    renderLineupCourtHtml,
     open: openPlayerDossier,
     close: closePlayerDossier,
     setMetric: (m) => { if (STATE.activePlayer) renderHistoryChart(STATE.activePlayer, m); }

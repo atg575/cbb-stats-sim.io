@@ -886,6 +886,12 @@ const CHANNEL_DOMAIN_HINTS = {
     getMode, setMode, showScripts, setShowScripts, showMascotBg, setShowMascotBg,
     getLogo, renderScriptHtml, getMascotWatermark
   };
+
+  if (window.CbbPlayerDossier || document.querySelector('script[src*="player_dossier.js"]')) return;
+  const s = document.createElement('script');
+  s.src = 'player_dossier.js';
+  s.defer = true;
+  document.body.appendChild(s);
 })();
 })();
 })();
