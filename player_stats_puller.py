@@ -1224,6 +1224,206 @@ def compute_rankings_and_scouting(players, min_games=3, min_pct=15.0):
         "pos_pools": pos_pool_sizes,
     }
 
+AURA_TIERS = [
+    # (min_impact_pct, tier_id, tier_name)
+    (99.0, 5, "MYTHIC"),
+    (96.0, 4, "HALL OF FAME"),
+    (88.0, 3, "GOLD"),
+    (70.0, 2, "SILVER"),
+    (40.0, 1, "BRONZE"),
+    (0.0,  0, "STANDARD"),
+]
+
+
+def _pick_archetype_name(p):
+    """Build a 2K-style '[Modifier] [Core Archetype]' from positional percentiles."""
+    pos = p["pos_group"]
+    pct = p.get("pos_pct") or {}
+    g = lambda k: pct.get(k, 50.0)
+
+    off_elite = (g("o_rtg") >= 72 and (g("porpag") >= 75 or g("obpm") >= 75))
+    def_elite = (g("dporpag") >= 78 or g("dbpm") >= 78 or g("em_dbpr") >= 78)
+    lockdown = (g("dporpag") >= 86 or g("dbpm") >= 86 or g("stl_pct") >= 88 or g("blk_pct") >= 88)
+    two_way = off_elite and def_elite
+
+    is_shooter = (p.get("three_pa_pg") or 0) >= 2.2 and (g("three_p_pct") >= 72 or (p.get("three_p_pct") or 0) >= 37.5)
+    is_sniper = (p.get("three_pa_pg") or 0) >= 3.5 and (g("three_p_pct") >= 82 or (p.get("three_p_pct") or 0) >= 39.5)
+    is_slasher = (g("rim_pct") >= 72 or g("two_p_pct") >= 75) and ((p.get("rim_att_pg") or 0) >= 2.2 or g("ftr") >= 75)
+    is_passer = g("ast_pct") >= 78
+    is_high_usg = g("usage") >= 74
+    is_three_level = is_shooter and is_slasher and is_high_usg
+
+    if pos == "Guard":
+        if is_passer and g("to_pct") >= 65:
+            core = "Floor General"
+        elif is_three_level:
+            core = "3-Level Shot Creator"
+        elif is_sniper:
+            core = "Sharpshooter"
+        elif is_passer and is_slasher:
+            core = "Slashing Playmaker"
+        elif is_shooter and def_elite:
+            core = "3&D Guard"
+        elif is_high_usg and g("ts_pct") >= 68:
+            core = "Shot Creator"
+        elif is_slasher:
+            core = "Slashing Guard"
+        elif lockdown and not off_elite:
+            core = "Perimeter Lockdown"
+        elif is_passer:
+            core = "Playmaking Guard"
+        else:
+            core = "Combo Guard"
+
+        # Prefix without redundancy
+        if two_way and "3&D" not in core and "Lockdown" not in core:
+            return f"2-Way {core}"
+        if is_passer and "Floor General" not in core and "Playmak" not in core:
+            return f"Diming {core}"
+        if is_shooter and "Sharp" not in core and "3&D" not in core and "3-Level" not in core:
+            return f"Floor-Spacing {core}"
+        return core
+
+    if pos == "Wing":
+        if is_three_level:
+            core = "3-Level Scorer"
+        elif is_shooter and def_elite:
+            core = "3&D Wing"
+        elif is_passer and is_high_usg:
+            core = "Point Forward"
+        elif is_sniper:
+            core = "Sharpshooting Wing"
+        elif is_slasher and g("orb_pct") >= 72:
+            core = "Slashing Rebounder"
+        elif is_slasher:
+            core = "Slashing Wing"
+        elif lockdown and not off_elite:
+            core = "Lockdown Defender"
+        elif g("drb_pct") >= 78 and g("bpm") >= 65:
+            core = "All-Around Wing"
+        else:
+            core = "Glue Wing"
+
+        if two_way and "3&D" not in core and "Lockdown" not in core:
+            return f"2-Way {core}"
+        if is_passer and "Point" not in core:
+            return f"Diming {core}"
+        if lockdown and "3&D" in core:
+            return "Lockdown 3&D Wing"
+        return core
+
+    # Bigs (Stretch 4 / PF / C)
+    is_stretch = (p.get("three_pa_pg") or 0) >= 1.5 and (p.get("three_p_pct") or 0) >= 34.0
+    is_rim_prot = g("blk_pct") >= 78
+    is_glass = g("orb_pct") >= 78 or g("drb_pct") >= 80
+    is_post_finisher = g("two_p_pct") >= 75 or g("rim_pct") >= 75
+    is_point_big = g("ast_pct") >= 82
+
+    if is_stretch and is_rim_prot:
+        core = "Stretch Rim Protector"
+    elif is_stretch and is_glass:
+        core = "Glass-Cleaning Stretch"
+    elif is_stretch:
+        core = "Stretch Big"
+    elif is_point_big and is_post_finisher:
+        core = "Playmaking Paint Hub"
+    elif is_rim_prot and is_post_finisher and is_high_usg:
+        core = "Paint Beast"
+    elif is_rim_prot and is_glass:
+        core = "Glass-Cleaning Anchor"
+    elif is_rim_prot:
+        core = "Rim Protector"
+    elif is_glass and is_post_finisher:
+        core = "Interior Finisher"
+    elif is_glass:
+        core = "Glass Cleaner"
+    elif is_post_finisher:
+        core = "Post Scorer"
+    else:
+        core = "Energy Big"
+
+    if is_point_big and "Playmaking" not in core:
+        return f"Diming {core}"
+    if two_way and "Rim Protector" not in core and "Anchor" not in core:
+        return f"2-Way {core}"
+    if two_way and ("Rim Protector" in core or "Anchor" in core):
+        return f"2-Way {core}"
+    return core
+
+
+def compute_archetypes_and_aura(players):
+    """
+    Computes a 0-99 composite national Aura score (blending BPM, PORPAGATU!,
+    D-PORPAGATU!, Avg GmSc, and EvanMiya BPR) + 2K archetype & tier for every player.
+    """
+    qualified = [p for p in players if p.get("qualified")]
+    n_q = len(qualified)
+
+    # Convert each core impact metric to a national percentile (0-100) across qualified D-I players
+    impact_metrics = [
+        ("bpm",     0.30),
+        ("porpag",  0.25),
+        ("em_bpr",  0.22),
+        ("gmsc",    0.13),
+        ("dporpag", 0.10),
+    ]
+    nat_pcts = defaultdict(dict)
+    for m, _w in impact_metrics:
+        ranks, pcts, _n = _rank_cohort(qualified, m, True)
+        for pid, pct in pcts.items():
+            nat_pcts[pid][m] = pct
+
+    # Raw weighted impact score for each qualified player, then re-rank to exact 0-100 percentile
+    raw_scores = []
+    for p in qualified:
+        pid = p["pid"]
+        w_sum = 0.0
+        val_sum = 0.0
+        for m, w in impact_metrics:
+            if m in nat_pcts[pid]:
+                val_sum += nat_pcts[pid][m] * w
+                w_sum += w
+        score = (val_sum / w_sum) if w_sum > 0 else 50.0
+        raw_scores.append((pid, score))
+
+    raw_scores.sort(key=lambda x: x[1], reverse=True)
+    aura_pct_map = {}
+    for idx, (pid, _sc) in enumerate(raw_scores, start=1):
+        aura_pct_map[pid] = round(((n_q - idx) / max(1, n_q - 1)) * 100.0, 2) if n_q > 1 else 100.0
+
+    for p in players:
+        if not p.get("qualified"):
+            p["arch_name"] = f"Developing {p['pos_group']}"
+            p["aura_tier"] = 0
+            p["aura_label"] = "STANDARD"
+            p["aura_score"] = 0
+            continue
+
+        pct = aura_pct_map.get(p["pid"], 50.0)
+        # Map percentile onto a crisp 2K-style 60-99 Aura Rating (top ~35 hit 95-99)
+        if pct >= 99.0:
+            aura_ovr = min(99, 95 + int(round((pct - 99.0) * 4.0)))
+        elif pct >= 96.0:
+            aura_ovr = 90 + int(round(((pct - 96.0) / 3.0) * 4.0))
+        elif pct >= 88.0:
+            aura_ovr = 84 + int(round(((pct - 88.0) / 8.0) * 5.0))
+        elif pct >= 70.0:
+            aura_ovr = 77 + int(round(((pct - 70.0) / 18.0) * 6.0))
+        elif pct >= 40.0:
+            aura_ovr = 70 + int(round(((pct - 40.0) / 30.0) * 6.0))
+        else:
+            aura_ovr = max(60, 60 + int(round((pct / 40.0) * 9.0)))
+
+        tier_id, tier_name = 0, "STANDARD"
+        for min_pct, tid, tname in AURA_TIERS:
+            if pct >= min_pct:
+                tier_id, tier_name = tid, tname
+                break
+
+        p["arch_name"] = _pick_archetype_name(p)
+        p["aura_tier"] = tier_id
+        p["aura_label"] = tier_name
+        p["aura_score"] = aura_ovr
 
 # ---------------------------------------------------------------------------
 # 5. Season-Long Daily National Rank History + Split Per-Team Output
@@ -1417,6 +1617,7 @@ def build_compact_frontend_payload(players, pool_meta, today_iso):
             "str": st_c,
             "wk": wk_c,
             "rks": rks,
+            "arch": [p["arch_name"], p["aura_tier"], p["aura_score"]],
         })
 
     for roster in by_team.values():
@@ -1524,6 +1725,7 @@ def main():
 
     # 4. Rankings, Scouting & History
     pool_meta = compute_rankings_and_scouting(players, min_games=args.min_games, min_pct=args.min_pct)
+    compute_archetypes_and_aura(players)
     data_hist_path = os.path.join(base_dir, "data", "player_rank_history.json")
     history_payload = update_rank_history(players, data_hist_path, today_iso, lookback_days=7)
 

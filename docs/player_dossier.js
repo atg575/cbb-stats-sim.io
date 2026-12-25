@@ -52,6 +52,28 @@
 
   const HISTORY_TABS = ['bpm', 'em_bpr', 'gmsc', 'porpag', 'dporpag', 'pts', 'treb', 'ast', 'o_rtg', 'e_fg', 'three_p_pct', 'ast_pct', 'to_pct', 'drb_pct', 'blk_pct'];
 
+  const AURA_META = {
+    5: { label: 'MYTHIC',       icon: '✦', cls: 'cbb-aura-5' },
+    4: { label: 'HALL OF FAME', icon: '★', cls: 'cbb-aura-4' },
+    3: { label: 'GOLD',         icon: '◆', cls: 'cbb-aura-3' },
+    2: { label: 'SILVER',       icon: '◈', cls: 'cbb-aura-2' },
+    1: { label: 'BRONZE',       icon: '◇', cls: 'cbb-aura-1' },
+    0: { label: 'STANDARD',     icon: '•', cls: 'cbb-aura-0' }
+  };
+
+  function archetypeBadgeHtml(p, compact = false) {
+    ensureCourtStyles()
+    const tier = Math.max(0, Math.min(5, Number(p?.aura_tier || 0)));
+    const meta = AURA_META[tier] || AURA_META[0];
+    const name = p?.arch_name || p?.role || 'Player';
+    const ovr = p?.aura_score ? ` • ${p.aura_score}` : '';
+    return `<span class="cbb-arch-pill ${meta.cls} ${compact ? 'cbb-arch-sm' : ''}" title="${esc(meta.label)} Tier Archetype${ovr}">
+      <span>${meta.icon}</span>
+      <span>${esc(name)}</span>
+      ${(!compact && tier >= 1) ? `<span class="cbb-arch-tier">${esc(meta.label)}${ovr}</span>` : ''}
+    </span>`;
+  }
+
   const esc = (s) => String(s ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -123,6 +145,9 @@
       nat_rk: natRk,
       pos_rk: posRk,
       pos_pct: posPct,
+      arch_name: raw.arch_name || (Array.isArray(raw.arch) ? raw.arch[0] : `${raw.role || raw.pos_group}`),
+      aura_tier: raw.aura_tier !== undefined ? Number(raw.aura_tier) : (Array.isArray(raw.arch) ? Number(raw.arch[1]) : 0),
+      aura_score: raw.aura_score !== undefined ? Number(raw.aura_score) : (Array.isArray(raw.arch) ? Number(raw.arch[2]) : 0),
       strengths: raw.strengths || expandTags(raw.str, true),
       weaknesses: raw.weaknesses || expandTags(raw.wk, false),
       rk_summary: rkSummary,
@@ -568,12 +593,12 @@
 
     if (logoWrap && logoImg) {
       if (headshotUrl) {
-        logoWrap.className = 'w-16 h-16 pd-logo-box shrink-0 flex items-center justify-center overflow-hidden';
+        logoWrap.className = `w-16 h-16 pd-logo-box shrink-0 flex items-center justify-center overflow-hidden cbb-aura-ring-${p.aura_tier || 0}`;
         logoImg.className = 'w-full h-full object-cover object-top';
         logoImg.onerror = () => {
           logoImg.onerror = null;
           if (activeLogo) {
-            logoWrap.className = 'w-14 h-14 p-1.5 pd-logo-box shrink-0 flex items-center justify-center';
+            logoWrap.className = `w-14 h-14 p-1.5 pd-logo-box shrink-0 flex items-center justify-center cbb-aura-ring-${p.aura_tier || 0}`;
             logoImg.className = 'w-full h-full object-contain';
             logoImg.src = activeLogo;
           } else {
@@ -584,7 +609,7 @@
         logoImg.alt = p.name;
         logoWrap.classList.remove('hidden');
       } else if (activeLogo) {
-        logoWrap.className = 'w-14 h-14 p-1.5 pd-logo-box shrink-0 flex items-center justify-center';
+        logoWrap.className = `w-14 h-14 p-1.5 pd-logo-box shrink-0 flex items-center justify-center cbb-aura-ring-${p.aura_tier || 0}`;
         logoImg.className = 'w-full h-full object-contain';
         logoImg.src = activeLogo;
         logoImg.alt = p.team;
@@ -612,6 +637,7 @@
     const bprRk = p.em_rk || p.nat_rk?.em_bpr;
     document.getElementById('pd-badges').innerHTML = `
       <span class="pd-stamp pd-stamp-sienna">${esc(p.pos_group)} • ${esc(p.pos)}</span>
+      ${archetypeBadgeHtml(p)}
       ${bpmRk ? `<span class="pd-stamp pd-stamp-all">BPM Nat'l #${bpmRk}</span>` : ''}
       ${p.em_bpr != null ? `<span class="pd-stamp pd-stamp-blue">EM BPR ${p.em_bpr >= 0 ? '+' : ''}${p.em_bpr.toFixed(2)}${bprRk ? ` (#${bprRk})` : ''}</span>` : ''}
       ${p.gmsc != null ? `<span class="pd-stamp pd-stamp-total">Avg GmSc ${p.gmsc.toFixed(1)}</span>` : ''}
@@ -929,7 +955,7 @@
 
     tip.innerHTML = `
       <div style="display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(31,27,23,0.22);">
-        ${avatarHtml(p, tObj, 'w-12 h-12')}
+        ${avatarHtml(p, tObj, `w-12 h-12 cbb-aura-ring-${p.aura_tier || 0}`)}
         <div style="min-width:0;flex:1;">
           <div style="font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:14.5px;line-height:1.15;color:#181512;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
             ${esc(p.name)}${p.num ? ` <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6f675b;">#${esc(p.num)}</span>` : ''}
@@ -937,6 +963,7 @@
           <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4a443b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">
             ${esc(p.team)} • ${esc(p.role)} • ${esc(p.cls || '—')} ${esc(p.ht || '')}
           </div>
+          <div style="margin-top:4px;">${archetypeBadgeHtml(p, true)}</div>
           <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#9a3412;font-weight:700;margin-top:2px;">
             ${Number(p.mpg || 0).toFixed(1)} MPG (${Number(p.min_pct || 0).toFixed(0)}% Min) • ${p.g}G
           </div>
@@ -1074,6 +1101,67 @@
     const st = document.createElement('style');
     st.id = 'cbb-court-styles';
     st.textContent = `
+
+        @keyframes cbbMythicPulse {
+        0%, 100% { box-shadow: 0 0 10px rgba(180, 83, 9, 0.55), 0 0 22px rgba(154, 52, 18, 0.42), inset 0 0 0 1px rgba(254, 243, 199, 0.65); }
+        50%      { box-shadow: 0 0 16px rgba(217, 119, 6, 0.85), 0 0 32px rgba(159, 18, 57, 0.55), inset 0 0 0 1px rgba(254, 243, 199, 0.9); }
+      }
+      @keyframes cbbHofPulse {
+        0%, 100% { box-shadow: 0 0 8px rgba(107, 45, 92, 0.42), 0 0 16px rgba(147, 51, 234, 0.28); }
+        50%      { box-shadow: 0 0 14px rgba(147, 51, 234, 0.62), 0 0 24px rgba(192, 132, 252, 0.34); }
+      }
+
+      /* Archetype Pills — Scale in foil, contrast & glow by Aura Tier */
+      .cbb-arch-pill {
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 3px 8px; border-radius: 2px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+        line-height: 1.25; white-space: nowrap;
+      }
+      .cbb-arch-sm { padding: 1.5px 5px; font-size: 8.8px; gap: 3px; }
+      .cbb-arch-tier {
+        padding-left: 5px; margin-left: 2px;
+        border-left: 1px solid currentColor; opacity: 0.92; font-size: 9.5px;
+      }
+
+      .cbb-arch-pill.cbb-aura-5 {
+        background: linear-gradient(135deg, #7c2d12 0%, #9f1239 48%, #b45309 100%) !important;
+        color: #fef3c7 !important; border: 1.5px solid #f59e0b !important;
+        animation: cbbMythicPulse 2.6s ease-in-out infinite;
+      }
+      .cbb-arch-pill.cbb-aura-4 {
+        background: linear-gradient(135deg, #4c1d95 0%, #6b2d5c 100%) !important;
+        color: #f5f3ff !important; border: 1.5px solid #c084fc !important;
+        animation: cbbHofPulse 3.2s ease-in-out infinite;
+      }
+      .cbb-arch-pill.cbb-aura-3 {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
+        color: #78350f !important; border: 1.5px solid #b45309 !important;
+        box-shadow: 0 0 10px rgba(217, 119, 6, 0.36);
+      }
+      .cbb-arch-pill.cbb-aura-2 {
+        background: #e2e8f0 !important; color: #1e3a5f !important;
+        border: 1px solid #64748b !important;
+        box-shadow: 0 0 6px rgba(30, 78, 104, 0.22);
+      }
+      .cbb-arch-pill.cbb-aura-1 {
+        background: #f3e4d3 !important; color: #7c2d12 !important;
+        border: 1px solid #b45309 !important;
+      }
+      .cbb-arch-pill.cbb-aura-0 {
+        background: #e8e0ce !important; color: #5c5449 !important;
+        border: 1px solid #a89f8d !important;
+      }
+
+      /* Scaling Portrait & Court-Card Aura Rings */
+      .cbb-aura-ring-5 { border: 2px solid #f59e0b !important; animation: cbbMythicPulse 2.6s ease-in-out infinite; }
+      .cbb-aura-ring-4 { border: 2px solid #9333ea !important; animation: cbbHofPulse 3.2s ease-in-out infinite; }
+      .cbb-aura-ring-3 { border: 2px solid #d97706 !important; box-shadow: 0 0 10px rgba(217, 119, 6, 0.42); }
+      .cbb-aura-ring-2 { border: 1.5px solid #475569 !important; box-shadow: 0 0 5px rgba(71, 85, 105, 0.25); }
+      .cbb-aura-ring-1 { border: 1.5px solid #9a3412 !important; }
+      .cbb-aura-ring-0 { border: 1px solid rgba(31, 27, 23, 0.30) !important; }
+
       .cbb-court-shell {
         position: relative;
         width: 100%;
@@ -1196,14 +1284,15 @@
     const sign = (v, d = 1) => v != null ? `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(d)}` : '—';
 
     const cardHtml = (p, badgeLabel, isBench = false) => `
-      <div class="${isBench ? 'cbb-bench-card' : 'cbb-court-card'}"
-           style="--court-pri:${esc(pri)};"
-           onclick="window.CbbPlayerDossier.hideHoverTip(); window.openPlayerDossier('${escJs(p.slug)}');"
-           onmouseenter="window.CbbPlayerDossier.showHoverTip(event, '${escJs(p.slug)}')"
-           onmousemove="window.CbbPlayerDossier.moveHoverTip(event)"
-           onmouseleave="window.CbbPlayerDossier.hideHoverTip()">
-        <div style="display:flex;align-items:center;gap:7px;">
-          ${avatarHtml(p, teamObj, isBench ? 'w-9 h-9' : 'w-10 h-10')}
+  <div class="${isBench ? 'cbb-bench-card' : 'cbb-court-card'} ${p.aura_tier >= 3 ? `cbb-aura-ring-${p.aura_tier}` : ''}"
+       style="--court-pri:${esc(pri)};"
+       onclick="window.CbbPlayerDossier.hideHoverTip(); window.openPlayerDossier('${escJs(p.slug)}');"
+       onmouseenter="window.CbbPlayerDossier.showHoverTip(event, '${escJs(p.slug)}')"
+       onmousemove="window.CbbPlayerDossier.moveHoverTip(event)"
+       onmouseleave="window.CbbPlayerDossier.hideHoverTip()">
+    <div style="display:flex;align-items:center;gap:7px;">
+      ${avatarHtml(p, teamObj, `${isBench ? 'w-9 h-9' : 'w-10 h-10'} cbb-aura-ring-${p.aura_tier || 0}`)}
+          cbb-aura-ring-${p.aura_tier || 0}
           <div style="min-width:0;flex:1;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
               <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:800;padding:1px 4px;background:${esc(pri)};color:#faf6ec;border-radius:1px;">${esc(badgeLabel)}</span>
@@ -1212,6 +1301,7 @@
             <div style="font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:12.5px;line-height:1.15;color:#181512;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">
               ${esc(p.name)}
             </div>
+            ${archetypeBadgeHtml(p, true)}
             <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#4a443b;">
               ${esc(p.cls || '—')} • ${esc(p.ht || '—')}${p.num ? ` • #${esc(p.num)}` : ''}
             </div>
