@@ -1584,6 +1584,21 @@ def extract_teams_from_json(master_json_path):
             "continuity": num(r.get("continuity"), 1, None) if r.get("continuity") is not None else None,
             "win_conf_pct": clean_str(r.get("win_conf_pct")),
             "proj_conf_wl": clean_str(r.get("proj_conf_wl")),
+            "poss": num(r.get("Possessions"), 2),
+            "opp_poss": num(r.get("Opp Possessions"), 2),
+            "pace": num(r.get("Pace"), 2),
+            "ortg_raw": num(r.get("ORtg"), 2),
+            "opp_ortg_raw": num(r.get("Opp ORtg"), 2),
+            "two_pa": num(r.get("2PA"), 2),
+            "three_pa": num(r.get("3PA"), 2),
+            "opp_two_pa": num(r.get("Opp 2PA"), 2),
+            "opp_three_pa": num(r.get("Opp 3PA"), 2),
+            "opp_two_pct": pct_val(r.get("Opp 2P%"), 1),
+            "opp_three_pct": pct_val(r.get("Opp 3P%"), 1),
+            "pf": num(r.get("PF"), 2),
+            "opp_pf": num(r.get("Opp PF"), 2),
+            "kp_tempo": num(r.get("Adj. Tempo"), 1),
+            "hca": num(r.get("HCA"), 2, 3.2),
         })
 
     for i, t in enumerate(sorted(teams, key=lambda x: x["con_net"], reverse=True), 1):
@@ -1946,7 +1961,7 @@ def main():
     )
 
     # Quick check that all 4 site pages exist in docs/
-    expected_pages = ["index.html", "ratings.html", "schedule.html", "models.html", "climate.html", "bracket.html"]
+    expected_pages = ["index.html", "ratings.html", "teams.html", "schedule.html", "models.html", "climate.html", "bracket.html"]
     missing = [p for p in expected_pages if not os.path.isfile(os.path.join(out_dir, p))]
     if missing:
         print(f"[Build] Note: Missing HTML pages in {out_dir}: {', '.join(missing)}")

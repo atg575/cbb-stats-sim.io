@@ -88,6 +88,14 @@ jobs:
         if: steps.post_freshness.outputs.ready == 'true'
         run: python3 batch_sim.py
 
+      - name: 2b. Pull player stats (Torvik + EvanMiya + ESPN) & update rank history
+        if: steps.post_freshness.outputs.ready == 'true'
+        continue-on-error: true
+        env:
+          EVANMIYA_EMAIL: ${{ secrets.EVANMIYA_EMAIL }}
+          EVANMIYA_PASSWORD: ${{ secrets.EVANMIYA_PASSWORD }}
+        run: python3 player_stats_puller.py
+
       - name: 3. Build docs/data.json (full sync)
         if: steps.post_freshness.outputs.ready == 'true'
         run: python3 build_pages_site.py
@@ -97,7 +105,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/raw/ data/stats_master.json data/sims/ docs/data.json docs/rank_history.json
+          git add data/raw/ data/stats_master.json data/sims/ \
+            data/players_master.json data/player_rank_history.json \
+            docs/data.json docs/rank_history.json \
+            docs/players.json docs/player_history/
           if ! git diff --cached --quiet; then
             git commit -m "Morning CBB update ($(date '+%Y-%m-%d'))"
             git pull --rebase origin main

@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teams &amp; Rosters • The Consensus CBB</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: { slate: { 850: '#151e2e', 925: '#0b1120' } }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #0b1120; color: #f1f5f9; font-family: 'Inter', sans-serif; }
+    .mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+  </style>
+  <link rel="stylesheet" href="broadsheet.css" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
+
+  <!-- TOP HEADER & MULTI-PAGE NAVIGATION (synced automatically by broadsheet.js) -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-10 h-10 p-1.5 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shrink-0">
+          <img src="favicon.png" alt="The Consensus CBB Logo" class="w-full h-full object-contain" />
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">CBB 2026-27 Analytics &amp; Simulation Hub</h1>
+            <span id="header-counts-badge" class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold mono-num">365 D1 Teams</span>
+          </div>
+          <p id="site-last-updated" class="text-xs text-slate-400 mono-num">theconsensuscbb.com • 2026-27 Season</p>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 gap-1" aria-label="Main Navigation"></nav>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <div class="flex items-center bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/80">
+          <button id="theme-btn-auto" type="button" onclick="setThemeMode('auto')" class="px-2 py-1 rounded-md text-[11px] font-bold transition bg-orange-500 text-white">Auto</button>
+          <button id="theme-btn-light" type="button" onclick="setThemeMode('light')" class="px-2 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white">Light</button>
+          <button id="theme-btn-dark" type="button" onclick="setThemeMode('dark')" class="px-2 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div id="data-load-banner" class="hidden rounded-xl px-4 py-3 border border-amber-500/40 bg-amber-500/10 text-xs text-amber-200 mono-num">
+      Loading teams &amp; 2026-27 D-I rosters...
+    </div>
+
+    <!-- SUB-TAB SWITCHER + GLOBAL PLAYER SEARCH -->
+    <div class="bg-slate-900 rounded-2xl p-3 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="tab-btn-roster" type="button" onclick="setTeamsTab('roster')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-orange-500 text-white shadow">
+          Team Rosters &amp; Player Stats
+        </button>
+        <button id="tab-btn-compare" type="button" onclick="setTeamsTab('compare')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white hover:bg-slate-800">
+          Head-to-Head Comparison &amp; 100k Sim
+        </button>
+      </div>
+
+      <!-- Global Player Search -->
+      <div class="relative w-full sm:w-72">
+        <input id="global-player-search" type="text" oninput="handleGlobalPlayerSearch()" placeholder="Jump to any D-I player dossier..."
+               class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-orange-500" />
+        <div id="global-player-results" class="hidden absolute right-0 left-0 top-full mt-1 z-30 max-h-72 overflow-y-auto border border-[#1f1b17] bg-[#faf6ec] text-[#181512] shadow-xl divide-y divide-[#1f1b17]/15"></div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: TEAM ROSTER & PLAYER STATS EXPLORER                            -->
+    <!-- ===================================================================== -->
+    <section id="tab-roster" class="space-y-5">
+      <!-- Team Selector Bar -->
+      <div class="bg-slate-900 rounded-2xl p-4 border border-slate-800 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+        <div class="md:col-span-3">
+          <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">Conference Filter</label>
+          <select id="roster-conf-select" onchange="populateTeamSelectors()" class="w-full px-3 py-2 rounded-lg text-xs"></select>
+        </div>
+        <div class="md:col-span-5">
+          <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">Select Division I Team</label>
+          <select id="roster-team-select" onchange="selectTeam(this.value)" class="w-full px-3 py-2 rounded-lg text-xs font-bold"></select>
+        </div>
+        <div class="md:col-span-4 flex flex-wrap items-center gap-2 justify-end">
+          <button type="button" onclick="openCurrentTeamDossier()" class="px-3 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 cursor-pointer">
+            Team Dossier →
+          </button>
+          <button type="button" onclick="sendTeamToCompare()" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-orange-500 text-white cursor-pointer">
+            Compare &amp; Sim Team →
+          </button>
+        </div>
+      </div>
+
+      <!-- Selected Team Header Card -->
+      <div id="roster-team-banner" class="bg-slate-900 rounded-2xl p-5 border border-slate-800"></div>
+
+      <!-- Roster Controls -->
+      <div class="bg-slate-900 rounded-2xl p-3.5 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button data-pos="ALL" onclick="setRosterPosFilter('ALL')" class="pos-pill px-3 py-1 rounded text-xs font-bold bg-orange-500 text-white">All</button>
+          <button data-pos="Guard" onclick="setRosterPosFilter('Guard')" class="pos-pill px-3 py-1 rounded text-xs font-bold bg-slate-800 text-slate-300">Guards</button>
+          <button data-pos="Wing" onclick="setRosterPosFilter('Wing')" class="pos-pill px-3 py-1 rounded text-xs font-bold bg-slate-800 text-slate-300">Wings</button>
+          <button data-pos="Big" onclick="setRosterPosFilter('Big')" class="pos-pill px-3 py-1 rounded text-xs font-bold bg-slate-800 text-slate-300">Bigs</button>
+          <label class="ml-2 inline-flex items-center gap-1.5 text-xs mono-num text-slate-400 cursor-pointer">
+            <input id="roster-qual-only" type="checkbox" onchange="renderRosterTable()" />
+            <span>Qualified Only</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] mono-num text-slate-400">Click any player for full Dossier &amp; Season Ranks</span>
+          <div class="inline-flex p-0.5 rounded border border-slate-700 bg-slate-950">
+            <button id="roster-view-basic" type="button" onclick="setRosterStatView('basic')" class="px-2.5 py-1 rounded text-[11px] font-bold bg-orange-500 text-white">Basic</button>
+            <button id="roster-view-adv" type="button" onclick="setRosterStatView('advanced')" class="px-2.5 py-1 rounded text-[11px] font-bold text-slate-400">Advanced</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roster Table -->
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead id="roster-thead"></thead>
+            <tbody id="roster-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: HEAD-TO-HEAD TEAM COMPARISON & 100K MATCHUP SIMULATOR          -->
+    <!-- ===================================================================== -->
+    <section id="tab-compare" class="space-y-5 hidden">
+      <!-- Matchup Picker + Iteration Controls -->
+      <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-end">
+          <div class="md:col-span-5">
+            <label class="block text-[10.5px] font-bold uppercase tracking-wider text-orange-400 mb-1">Team A (Away / Left)</label>
+            <select id="cmp-team-a" onchange="handleCompareSelectionChange()" class="w-full px-3 py-2 rounded-lg text-sm font-bold"></select>
+          </div>
+          <div class="md:col-span-1 flex justify-center">
+            <button type="button" onclick="swapCompareTeams()" title="Swap Teams" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700 cursor-pointer">⇄</button>
+          </div>
+          <div class="md:col-span-5">
+            <label class="block text-[10.5px] font-bold uppercase tracking-wider text-sky-400 mb-1">Team B (Home / Right)</label>
+            <select id="cmp-team-b" onchange="handleCompareSelectionChange()" class="w-full px-3 py-2 rounded-lg text-sm font-bold"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end pt-3 border-t border-slate-800">
+          <div class="lg:col-span-3">
+            <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">Venue / HCA</label>
+            <select id="cmp-venue" class="w-full px-3 py-2 rounded-lg text-xs">
+              <option value="neutral">Neutral Court (0.0 HCA)</option>
+              <option value="homeB">At Team B (KenPom HCA)</option>
+              <option value="homeA">At Team A (KenPom HCA)</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-3">
+            <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">Simulation Model</label>
+            <select id="cmp-model" class="w-full px-3 py-2 rounded-lg text-xs">
+              <option value="Live Morey Z">Live Morey Z</option>
+              <option value="Consensus Morey Z">Consensus Morey Z</option>
+              <option value="Live Log5">Live Log5</option>
+              <option value="Consensus Log5">Consensus Log5</option>
+              <option value="Adj. Eff.">Adj. Eff.</option>
+              <option value="Base">Base (SRS)</option>
+              <option value="ALL">Run All 6 Models</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-4">
+            <div class="flex items-center justify-between mb-1">
+              <label for="cmp-iters" class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Iterations (Default 100k)</label>
+              <div class="flex gap-1 mono-num text-[10px]">
+                <button type="button" onclick="setIterations(10000)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 cursor-pointer">10k</button>
+                <button type="button" onclick="setIterations(25000)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 cursor-pointer">25k</button>
+                <button type="button" onclick="setIterations(100000)" class="px-1.5 py-0.5 rounded bg-orange-500 text-white cursor-pointer">100k</button>
+                <button type="button" onclick="setIterations(250000)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 cursor-pointer">250k</button>
+              </div>
+            </div>
+            <input id="cmp-iters" type="number" min="1000" max="500000" step="5000" value="100000" class="w-full px-3 py-2 rounded-lg text-xs font-bold" />
+          </div>
+
+          <div class="lg:col-span-2">
+            <button id="cmp-run-btn" type="button" onclick="runMatchupSimulation()" class="w-full px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-orange-500 text-white cursor-pointer">
+              ▶ Simulate
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="sim-progress-wrap" class="hidden space-y-1">
+          <div class="flex justify-between text-[11px] mono-num text-slate-400">
+            <span id="sim-progress-label">Running Monte Carlo simulation...</span>
+            <span id="sim-progress-pct">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 overflow-hidden rounded">
+            <div id="sim-progress-bar" class="h-full bg-orange-500 transition-all duration-100" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulation Results Banner + Margin Histogram -->
+      <div id="sim-results-panel" class="space-y-4"></div>
+
+      <!-- Side-by-Side Team Profile Comparison (Tale of the Tape) -->
+      <div id="cmp-tale-of-tape" class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-4"></div>
+
+      <!-- Side-by-Side Roster / Positional Matchup -->
+      <div id="cmp-roster-matchup" class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-4"></div>
+    </section>
+  </main>
+
+  <script>
+    let RAW_DATA = { teams: [], games: [], external_rankings: {} };
+    let PLAYERS_DATA = { meta: {}, rosters: {} };
+    let ALL_PLAYERS_FLAT = [];
+    let LEAGUE_AVG = {};
+    let SIM_WORKER = null;
+    let SIM_RUN_ID = 0;
+    let MARGIN_CHART = null;
+    const PLAYER_MAP = new Map();
+    const STATE = {
+      activeTab: 'roster',
+      selectedTeam: '',
+      rosterPos: 'ALL',
+      rosterView: 'basic',
+      rosterSortCol: 'bpm',
+      rosterSortAsc: false,
+      teamA: '',
+      teamB: '',
+      themeMode: localStorage.getItem('cbb_theme_mode') || 'auto'
+    };
+
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const escJs = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    const getLogo = (t) => (window.CbbMarks ? window.CbbMarks.getLogo(t) : t?.logo) || '';
+    const findTeam = (name) => RAW_DATA.teams.find((t) => t.team === name) || RAW_DATA.teams[0];
+
+    function setThemeMode(mode) {
+      STATE.themeMode = mode;
+      localStorage.setItem('cbb_theme_mode', mode);
+      const hr = new Date().getHours();
+      const isDark = mode === 'dark' || (mode === 'auto' && (hr < 7 || hr >= 19));
+      document.documentElement.classList.toggle('dark', isDark);
+      ['auto', 'light', 'dark'].forEach((m) => {
+        const b = document.getElementById('theme-btn-' + m);
+        if (b) b.className = m === mode
+          ? 'px-2 py-1 rounded-md text-[11px] font-bold transition bg-orange-500 text-white'
+          : 'px-2 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white';
+      });
+    }
+
+    function computeLeagueAverages(teams) {
+      const mean = (fn, fb) => {
+        const vals = teams.map(fn).filter((v) => typeof v === 'number' && Number.isFinite(v) && v > 0);
+        return vals.length ? vals.reduce((s, x) => s + x, 0) / vals.length : fb;
+      };
+      const toD = (v) => (v > 1 ? v / 100 : v);
+      return {
+        poss: mean((t) => t.poss || t.pace || t.con_tempo, 68.5),
+        pace: mean((t) => t.pace || t.con_tempo, 68.5),
+        rawO: mean((t) => t.ortg_raw || (t.ppg && t.con_tempo ? (t.ppg / t.con_tempo) * 100 : 0), 105.5),
+        rawD: mean((t) => t.opp_ortg_raw || (t.opp_ppg && t.con_tempo ? (t.opp_ppg / t.con_tempo) * 100 : 0), 105.5),
+        liveO: mean((t) => t.live_ortg, 105.5),
+        liveD: mean((t) => t.live_drtg, 105.5),
+        conO: mean((t) => t.con_ortg, 105.5),
+        conD: mean((t) => t.con_drtg, 105.5),
+        kpO: mean((t) => t.kp_ortg, 105.5),
+        kpD: mean((t) => t.kp_drtg, 105.5),
+        twoPa: mean((t) => t.two_pa, 35.5),
+        threePa: mean((t) => t.three_pa, 23.0),
+        twoPct: mean((t) => toD(t.two_pct), 0.51),
+        threePct: mean((t) => toD(t.three_pct), 0.34),
+        ftPct: mean((t) => toD(t.ft_pct), 0.72),
+        tovPct: mean((t) => toD(t.tov_pct), 0.165),
+        orbPct: mean((t) => toD(t.orb_pct), 0.30),
+        ftr: mean((t) => toD(t.ftr), 0.33),
+        pf: mean((t) => t.pf, 17.5),
+        hca: mean((t) => t.hca, 3.2)
+      };
+    }
+
+    // -----------------------------------------------------------------------
+    // TAB SWITCHING & GLOBAL PLAYER SEARCH
+    // -----------------------------------------------------------------------
+    function setTeamsTab(tab) {
+      STATE.activeTab = tab;
+      document.getElementById('tab-roster').classList.toggle('hidden', tab !== 'roster');
+      document.getElementById('tab-compare').classList.toggle('hidden', tab !== 'compare');
+      document.getElementById('tab-btn-roster').className = tab === 'roster'
+        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-orange-500 text-white shadow'
+        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white hover:bg-slate-800';
+      document.getElementById('tab-btn-compare').className = tab === 'compare'
+        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-orange-500 text-white shadow'
+        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white hover:bg-slate-800';
+
+      if (tab === 'compare' && STATE.teamA && STATE.teamB) {
+        renderTaleOfTape();
+        renderPositionalMatchup();
+      }
+    }
+
+    function handleGlobalPlayerSearch() {
+      const q = (document.getElementById('global-player-search').value || '').trim().toLowerCase();
+      const box = document.getElementById('global-player-results');
+      if (q.length < 2) { box.classList.add('hidden'); return; }
+
+      const hits = ALL_PLAYERS_FLAT
+        .filter((p) => p.name.toLowerCase().includes(q) || p.team.toLowerCase().includes(q))
+        .slice(0, 12);
+
+      if (!hits.length) {
+        box.innerHTML = `<div class="p-2.5 text-xs mono-num text-[#6f675b]">No matching players found.</div>`;
+      } else {
+        box.innerHTML = hits.map((p) => `
+          <div onclick="document.getElementById('global-player-results').classList.add('hidden'); window.openPlayerDossier('${escJs(p.slug)}');"
+               class="px-3 py-2 cursor-pointer hover:bg-[#eae1ce] flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-bold truncate">${esc(p.name)} <span class="text-[10px] mono-num text-[#6f675b]">${esc(p.pos)} • ${esc(p.cls)}</span></div>
+              <div class="text-[10.5px] mono-num text-[#4a443b]">${esc(p.team)}</div>
+            </div>
+            <div class="mono-num text-[11px] font-bold text-[#9a3412] shrink-0">${Number(p.pts || 0).toFixed(1)} PPG</div>
+          </div>
+        `).join('');
+      }
+      box.classList.remove('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const box = document.getElementById('global-player-results');
+      if (box && !e.target.closest('#global-player-search') && !e.target.closest('#global-player-results')) {
+        box.classList.add('hidden');
+      }
+    });
+
+    // -----------------------------------------------------------------------
+    // TAB 1: TEAM ROSTER & PLAYER STATS
+    // -----------------------------------------------------------------------
+    function populateTeamSelectors() {
+      const conf = document.getElementById('roster-conf-select').value;
+      const teams = (conf === 'ALL' ? RAW_DATA.teams : RAW_DATA.teams.filter((t) => t.conf === conf))
+        .slice()
+        .sort((a, b) => a.team.localeCompare(b.team));
+
+      const sel = document.getElementById('roster-team-select');
+      sel.innerHTML = teams.map((t) => `<option value="${esc(t.team)}">${esc(t.team)} (#${t.av_rk} AV • ${t.w}-${t.l})</option>`).join('');
+
+      if (!teams.some((t) => t.team === STATE.selectedTeam)) {
+        STATE.selectedTeam = teams[0]?.team || RAW_DATA.teams[0]?.team || '';
+      }
+      sel.value = STATE.selectedTeam;
+      renderSelectedTeamRoster();
+    }
+
+    function selectTeam(teamName) {
+      STATE.selectedTeam = teamName;
+      renderSelectedTeamRoster();
+    }
+
+    function openCurrentTeamDossier() {
+      if (window.openTeamModalByName && STATE.selectedTeam) window.openTeamModalByName(STATE.selectedTeam);
+    }
+
+    function sendTeamToCompare() {
+      STATE.teamA = STATE.selectedTeam;
+      if (STATE.teamB === STATE.teamA) {
+        STATE.teamB = RAW_DATA.teams.find((t) => t.team !== STATE.teamA)?.team || STATE.teamA;
+      }
+      document.getElementById('cmp-team-a').value = STATE.teamA;
+      document.getElementById('cmp-team-b').value = STATE.teamB;
+      setTeamsTab('compare');
+      runMatchupSimulation();
+    }
+
+    function setRosterPosFilter(pos) {
+      STATE.rosterPos = pos;
+      document.querySelectorAll('.pos-pill').forEach((btn) => {
+        const on = btn.dataset.pos === pos;
+        btn.className = on
+          ? 'pos-pill px-3 py-1 rounded text-xs font-bold bg-orange-500 text-white'
+          : 'pos-pill px-3 py-1 rounded text-xs font-bold bg-slate-800 text-slate-300';
+      });
+      renderRosterTable();
+    }
+
+    function setRosterStatView(view) {
+      STATE.rosterView = view;
+      document.getElementById('roster-view-basic').className = view === 'basic'
+        ? 'px-2.5 py-1 rounded text-[11px] font-bold bg-orange-500 text-white'
+        : 'px-2.5 py-1 rounded text-[11px] font-bold text-slate-400';
+      document.getElementById('roster-view-adv').className = view === 'advanced'
+        ? 'px-2.5 py-1 rounded text-[11px] font-bold bg-orange-500 text-white'
+        : 'px-2.5 py-1 rounded text-[11px] font-bold text-slate-400';
+      renderRosterTable();
+    }
+
+    function sortRosterBy(col) {
+      if (STATE.rosterSortCol === col) STATE.rosterSortAsc = !STATE.rosterSortAsc;
+      else {
+        STATE.rosterSortCol = col;
+        STATE.rosterSortAsc = ['name', 'pos_group', 'to_pct'].includes(col);
+      }
+      renderRosterTable();
+    }
+
+    function renderSelectedTeamRoster() {
+      const t = findTeam(STATE.selectedTeam);
+      if (!t) return;
+      const logo = getLogo(t);
+      const roster = (PLAYERS_DATA.rosters[t.team] || []).map((r) => window.CbbPlayerDossier.normalizePlayer(r, t.team, PLAYERS_DATA.meta));
+      const qualCount = roster.filter((p) => p.qualified).length;
+      const scriptHtml = window.CbbMarks ? window.CbbMarks.renderScriptHtml(t, { height: 22, align: 'left', extraClass: 'mb-1' }) : '';
+
+      document.getElementById('roster-team-banner').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-4 min-w-0">
+            ${logo ? `<div class="w-16 h-16 p-1.5 border border-[#1f1b17]/30 bg-[#faf6ec] flex items-center justify-center shrink-0"><img src="${esc(logo)}" alt="" class="w-full h-full object-contain" /></div>` : ''}
+            <div class="min-w-0">
+              ${scriptHtml}
+              <h2 class="text-2xl font-black leading-tight">${esc(t.espn_name || t.team)}</h2>
+              <div class="text-xs mono-num text-slate-400 mt-0.5">
+                ${esc(t.conf)} • ${t.w}-${t.l} • ${roster.length} Rostered Players (${qualCount} Qualified) • Avg Ht: ${t.avg_ht ? t.avg_ht.toFixed(1) + '"' : '—'}
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mono-num text-xs">
+            <div class="bg-slate-950/70 px-3 py-2 border border-slate-800"><div class="text-[10px] text-slate-400 uppercase">AV Poll</div><div class="font-extrabold text-emerald-400 text-base">#${t.av_rk}</div></div>
+            <div class="bg-slate-950/70 px-3 py-2 border border-slate-800"><div class="text-[10px] text-slate-400 uppercase">Consensus</div><div class="font-extrabold text-orange-400 text-base">${t.con_net >= 0 ? '+' : ''}${t.con_net.toFixed(1)} <span class="text-[10px]">#${t.con_rk}</span></div></div>
+            <div class="bg-slate-950/70 px-3 py-2 border border-slate-800"><div class="text-[10px] text-slate-400 uppercase">Live Net</div><div class="font-extrabold text-sky-400 text-base">${t.live_net >= 0 ? '+' : ''}${t.live_net.toFixed(1)} <span class="text-[10px]">#${t.live_rk}</span></div></div>
+            <div class="bg-slate-950/70 px-3 py-2 border border-slate-800"><div class="text-[10px] text-slate-400 uppercase">Tempo</div><div class="font-extrabold text-white text-base">${Number(t.live_tempo || t.con_tempo).toFixed(1)}</div></div>
+          </div>
+        </div>
+      `;
+
+      renderRosterTable();
+    }
+
+    function renderRosterTable() {
+      const t = findTeam(STATE.selectedTeam);
+      if (!t) return;
+      const qualOnly = document.getElementById('roster-qual-only')?.checked;
+      let list = (PLAYERS_DATA.rosters[t.team] || []).map((r) =>
+        window.CbbPlayerDossier.normalizePlayer(r, t.team, PLAYERS_DATA.meta)
+      );
+
+      if (STATE.rosterPos !== 'ALL') list = list.filter((p) => p.pos_group === STATE.rosterPos);
+      if (qualOnly) list = list.filter((p) => p.qualified);
+
+      const dir = STATE.rosterSortAsc ? 1 : -1;
+      list.sort((a, b) => {
+        if (STATE.rosterSortCol === 'bpm' && !STATE.rosterSortAsc) {
+          const qDiff = (b.qualified ? 1 : 0) - (a.qualified ? 1 : 0);
+          if (qDiff !== 0) return qDiff;
+        }
+        let va = a[STATE.rosterSortCol], vb = b[STATE.rosterSortCol];
+        if (va == null) va = STATE.rosterSortAsc ? 99999 : -99999;
+        if (vb == null) vb = STATE.rosterSortAsc ? 99999 : -99999;
+        return typeof va === 'string' ? va.localeCompare(vb) * dir : (va - vb) * dir;
+      });
+
+      const sIcon = (c) => STATE.rosterSortCol === c ? (STATE.rosterSortAsc ? ' ▲' : ' ▼') : '';
+      const f1 = (v, suffix = '') => v != null ? `${Number(v).toFixed(1)}${suffix}` : '—';
+      const fSign = (v, d = 1) => v != null ? `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(d)}` : '—';
+      const head = document.getElementById('roster-thead');
+      const body = document.getElementById('roster-tbody');
+
+      if (STATE.rosterView === 'basic') {
+        head.innerHTML = `<tr>
+          <th onclick="sortRosterBy('name')" class="cursor-pointer text-left">Player${sIcon('name')}</th>
+          <th onclick="sortRosterBy('pos_group')" class="cursor-pointer text-left">Pos${sIcon('pos_group')}</th>
+          <th class="text-left">Cl / Ht</th>
+          <th onclick="sortRosterBy('g')" class="cursor-pointer text-right">G${sIcon('g')}</th>
+          <th onclick="sortRosterBy('mpg')" class="cursor-pointer text-right">MPG${sIcon('mpg')}</th>
+          <th onclick="sortRosterBy('pts')" class="cursor-pointer text-right">PPG${sIcon('pts')}</th>
+          <th onclick="sortRosterBy('treb')" class="cursor-pointer text-right">RPG${sIcon('treb')}</th>
+          <th onclick="sortRosterBy('ast')" class="cursor-pointer text-right">APG${sIcon('ast')}</th>
+          <th onclick="sortRosterBy('fg_pct')" class="cursor-pointer text-right">FG%${sIcon('fg_pct')}</th>
+          <th onclick="sortRosterBy('three_p_pct')" class="cursor-pointer text-right">3P%${sIcon('three_p_pct')}</th>
+          <th onclick="sortRosterBy('gmsc')" class="cursor-pointer text-right">GmSc${sIcon('gmsc')}</th>
+          <th onclick="sortRosterBy('em_bpr')" class="cursor-pointer text-right text-sky-400">EM BPR${sIcon('em_bpr')}</th>
+          <th onclick="sortRosterBy('bpm')" class="cursor-pointer text-right text-orange-400">BPM${sIcon('bpm')}</th>
+        </tr>`;
+
+        body.innerHTML = list.map((p) => `
+          <tr onclick="hidePlayerTip(); window.openPlayerDossier('${escJs(p.slug)}')"
+              onmouseenter="showPlayerTip(event, '${escJs(p.slug)}')"
+              onmousemove="movePlayerTip(event)"
+              onmouseleave="hidePlayerTip()"
+              class="hover:bg-slate-800/70 cursor-pointer transition">
+            <td>
+              <div class="flex items-center gap-2.5">
+                ${playerAvatarHtml(p, 'w-8 h-8')}
+                <div>
+                  <div class="font-bold text-white">${esc(p.name)} ${p.num ? `<span class="text-[10px] mono-num text-slate-500">#${esc(p.num)}</span>` : ''}</div>
+                  <div class="text-[10px] mono-num text-slate-500">${esc(p.role)}${p.strengths?.[0] ? ` • ★ ${esc(p.strengths[0].label.split(' ')[0])}` : ''}</div>
+                </div>
+              </div>
+            </td>
+            <td class="mono-num font-bold text-orange-400">${esc(p.pos)} <span class="text-[10px] text-slate-500 font-normal">(${esc(p.pos_group[0])})</span></td>
+            <td class="mono-num text-slate-400">${esc(p.cls || '—')} • ${esc(p.ht || '—')}</td>
+            <td class="mono-num text-right">${p.g}</td>
+            <td class="mono-num text-right">${f1(p.mpg)}</td>
+            <td class="mono-num text-right font-bold text-white">${f1(p.pts)}${p.nat_rk?.pts ? ` <span class="text-[10px] text-slate-500">#${p.nat_rk.pts}</span>` : ''}</td>
+            <td class="mono-num text-right">${f1(p.treb)}</td>
+            <td class="mono-num text-right">${f1(p.ast)}</td>
+            <td class="mono-num text-right">${f1(p.fg_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.three_p_pct, '%')}</td>
+            <td class="mono-num text-right font-semibold">${f1(p.gmsc)}</td>
+            <td class="mono-num text-right font-bold ${Number(p.em_bpr) >= 0 ? 'text-sky-400' : 'text-rose-400'}">${fSign(p.em_bpr, 2)}</td>
+            <td class="mono-num text-right font-extrabold ${Number(p.bpm) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+              ${fSign(p.bpm, 1)}${p.nat_rk?.bpm ? ` <span class="text-[10px] text-slate-500">#${p.nat_rk.bpm}</span>` : ''}
+            </td>
+          </tr>
+        `).join('') || `<tr><td colspan="13" class="p-6 text-center text-xs mono-num text-slate-400">No players match the current filter.</td></tr>`;
+      } else {
+        head.innerHTML = `<tr>
+          <th onclick="sortRosterBy('name')" class="cursor-pointer text-left">Player${sIcon('name')}</th>
+          <th onclick="sortRosterBy('pos_group')" class="cursor-pointer text-left">Pos${sIcon('pos_group')}</th>
+          <th onclick="sortRosterBy('min_pct')" class="cursor-pointer text-right">Min%${sIcon('min_pct')}</th>
+          <th onclick="sortRosterBy('o_rtg')" class="cursor-pointer text-right">ORtg${sIcon('o_rtg')}</th>
+          <th onclick="sortRosterBy('usage')" class="cursor-pointer text-right">USG%${sIcon('usage')}</th>
+          <th onclick="sortRosterBy('e_fg')" class="cursor-pointer text-right">eFG%${sIcon('e_fg')}</th>
+          <th onclick="sortRosterBy('ast_pct')" class="cursor-pointer text-right">AST%${sIcon('ast_pct')}</th>
+          <th onclick="sortRosterBy('to_pct')" class="cursor-pointer text-right">TOV%${sIcon('to_pct')}</th>
+          <th onclick="sortRosterBy('drb_pct')" class="cursor-pointer text-right">DRB%${sIcon('drb_pct')}</th>
+          <th onclick="sortRosterBy('blk_pct')" class="cursor-pointer text-right">BLK%${sIcon('blk_pct')}</th>
+          <th onclick="sortRosterBy('gmsc')" class="cursor-pointer text-right">GmSc${sIcon('gmsc')}</th>
+          <th onclick="sortRosterBy('em_bpr')" class="cursor-pointer text-right text-sky-400">EM BPR${sIcon('em_bpr')}</th>
+          <th class="text-right">OBPR / DBPR</th>
+          <th onclick="sortRosterBy('bpm')" class="cursor-pointer text-right text-orange-400">BPM${sIcon('bpm')}</th>
+        </tr>`;
+
+        body.innerHTML = list.map((p) => `
+          <tr onclick="hidePlayerTip(); window.openPlayerDossier('${escJs(p.slug)}')"
+              onmouseenter="showPlayerTip(event, '${escJs(p.slug)}')"
+              onmousemove="movePlayerTip(event)"
+              onmouseleave="hidePlayerTip()"
+              class="hover:bg-slate-800/70 cursor-pointer transition">
+            <td>
+              <div class="flex items-center gap-2.5">
+                ${playerAvatarHtml(p, 'w-8 h-8')}
+                <div>
+                  <div class="font-bold text-white">${esc(p.name)}</div>
+                  <div class="text-[10px] mono-num text-slate-500">${esc(p.role)}</div>
+                </div>
+              </div>
+            </td>
+            <td class="mono-num font-bold text-orange-400">${esc(p.pos)}</td>
+            <td class="mono-num text-right">${f1(p.min_pct, '%')}</td>
+            <td class="mono-num text-right font-bold text-emerald-400">${f1(p.o_rtg)}</td>
+            <td class="mono-num text-right">${f1(p.usage, '%')}</td>
+            <td class="mono-num text-right">${f1(p.e_fg, '%')}</td>
+            <td class="mono-num text-right">${f1(p.ast_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.to_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.drb_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.blk_pct, '%')}</td>
+            <td class="mono-num text-right font-semibold">${f1(p.gmsc)}</td>
+            <td class="mono-num text-right font-bold ${Number(p.em_bpr) >= 0 ? 'text-sky-400' : 'text-rose-400'}">${fSign(p.em_bpr, 2)}</td>
+            <td class="mono-num text-right text-slate-400">${fSign(p.em_obpr, 1)} / ${fSign(p.em_dbpr, 1)}</td>
+            <td class="mono-num text-right font-extrabold ${Number(p.bpm) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+              ${fSign(p.bpm, 1)}${p.nat_rk?.bpm ? ` <span class="text-[10px] text-slate-500">#${p.nat_rk.bpm}</span>` : ''}
+            </td>
+          </tr>
+        `).join('') || `<tr><td colspan="14" class="p-6 text-center text-xs mono-num text-slate-400">No players match the current filter.</td></tr>`;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // TAB 2: HEAD-TO-HEAD COMPARISON & 100K MONTE CARLO SIMULATOR
+    // -----------------------------------------------------------------------
+    function setIterations(n) {
+      document.getElementById('cmp-iters').value = n;
+    }
+
+    function swapCompareTeams() {
+      const a = document.getElementById('cmp-team-a').value;
+      const b = document.getElementById('cmp-team-b').value;
+      document.getElementById('cmp-team-a').value = b;
+      document.getElementById('cmp-team-b').value = a;
+      handleCompareSelectionChange();
+    }
+
+    function handleCompareSelectionChange() {
+      STATE.teamA = document.getElementById('cmp-team-a').value;
+      STATE.teamB = document.getElementById('cmp-team-b').value;
+      renderTaleOfTape();
+      renderPositionalMatchup();
+    }
+
+    function ensureWorker() {
+      if (SIM_WORKER) return SIM_WORKER;
+      SIM_WORKER = new Worker(`js/matchup_worker.js?v=${Date.now()}`);
+      SIM_WORKER.onmessage = ({ data }) => {
+        if (data.runId !== SIM_RUN_ID) return;
+        const pWrap = document.getElementById('sim-progress-wrap');
+        const pBar = document.getElementById('sim-progress-bar');
+        const pPct = document.getElementById('sim-progress-pct');
+        const pLbl = document.getElementById('sim-progress-label');
+
+        if (data.type === 'progress') {
+          const pct = Math.min(100, Math.round((data.done / data.total) * 100));
+          pWrap.classList.remove('hidden');
+          pBar.style.width = `${pct}%`;
+          pPct.textContent = `${pct}%`;
+          pLbl.textContent = data.label || 'Simulating...';
+        } else if (data.type === 'done') {
+          pWrap.classList.add('hidden');
+          document.getElementById('cmp-run-btn').disabled = false;
+          document.getElementById('cmp-run-btn').textContent = '▶ Simulate';
+          renderSimResults(data);
+        }
+      };
+      return SIM_WORKER;
+    }
+
+    function runMatchupSimulation() {
+      const tA = findTeam(document.getElementById('cmp-team-a').value);
+      const tB = findTeam(document.getElementById('cmp-team-b').value);
+      if (!tA || !tB) return;
+
+      STATE.teamA = tA.team;
+      STATE.teamB = tB.team;
+      renderTaleOfTape();
+      renderPositionalMatchup();
+
+      const rawIters = parseInt(document.getElementById('cmp-iters').value, 10);
+      const iterations = Math.max(1000, Math.min(500000, Number.isFinite(rawIters) ? rawIters : 100000));
+      document.getElementById('cmp-iters').value = iterations;
+
+      const venue = document.getElementById('cmp-venue').value;
+      const model = document.getElementById('cmp-model').value;
+
+      SIM_RUN_ID++;
+      const btn = document.getElementById('cmp-run-btn');
+      btn.disabled = true;
+      btn.textContent = 'Simulating...';
+      document.getElementById('sim-progress-wrap').classList.remove('hidden');
+      document.getElementById('sim-progress-bar').style.width = '5%';
+
+      ensureWorker().postMessage({
+        runId: SIM_RUN_ID,
+        teamARaw: tA,
+        teamBRaw: tB,
+        leagueAvg: LEAGUE_AVG,
+        venue,
+        model,
+        iterations
+      });
+    }
+
+    function renderSimResults(msg) {
+      const tA = findTeam(STATE.teamA);
+      const tB = findTeam(STATE.teamB);
+      const p = msg.primary;
+      const aFav = p.wpA >= p.wpB;
+      const venueLbl = document.getElementById('cmp-venue').selectedOptions[0].textContent;
+
+      const allModelsHtml = msg.mode === 'ALL' ? `
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-3 border-t border-slate-800">
+          ${Object.entries(msg.allModels).map(([mName, r]) => {
+            const pick = r.wpA >= r.wpB ? tA.team : tB.team;
+            const wp = Math.max(r.wpA, r.wpB).toFixed(1);
+            return `
+              <div class="bg-slate-950/70 p-2.5 border border-slate-800 space-y-1">
+                <div class="text-[10px] mono-num font-bold text-slate-400 truncate">${esc(mName)}</div>
+                <div class="text-xs font-extrabold text-white truncate">${esc(pick)}</div>
+                <div class="text-[11px] mono-num text-orange-400 font-bold">${wp}% • ${r.psA.toFixed(0)}-${r.psB.toFixed(0)}</div>
+                <div class="text-[10px] mono-num text-slate-500">OT ${r.otPct}% • ${r.cert}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+
+      const boxHtml = p.boxStats ? `
+        <div class="overflow-x-auto border border-slate-800">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-left">Projected Box Avg (${p.iterations.toLocaleString()} Sims • ${esc(p.model)})</th>
+                <th class="text-right">${esc(tA.team)}</th>
+                <th class="text-right">${esc(tB.team)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="font-bold">Points / Est. ORtg</td><td class="text-right mono-num font-bold">${p.boxStats[0].pts} (${p.boxStats[0].ortg})</td><td class="text-right mono-num font-bold">${p.boxStats[1].pts} (${p.boxStats[1].ortg})</td></tr>
+              <tr><td>FG (eFG%)</td><td class="text-right mono-num">${p.boxStats[0].fgm}-${p.boxStats[0].fga} (${p.boxStats[0].efgPct}%)</td><td class="text-right mono-num">${p.boxStats[1].fgm}-${p.boxStats[1].fga} (${p.boxStats[1].efgPct}%)</td></tr>
+              <tr><td>3-Pointers</td><td class="text-right mono-num">${p.boxStats[0].tpm}-${p.boxStats[0].tpa} (${p.boxStats[0].threePct}%)</td><td class="text-right mono-num">${p.boxStats[1].tpm}-${p.boxStats[1].tpa} (${p.boxStats[1].threePct}%)</td></tr>
+              <tr><td>Free Throws</td><td class="text-right mono-num">${p.boxStats[0].ftm}-${p.boxStats[0].fta} (${p.boxStats[0].ftPct}%)</td><td class="text-right mono-num">${p.boxStats[1].ftm}-${p.boxStats[1].fta} (${p.boxStats[1].ftPct}%)</td></tr>
+              <tr><td>Rebounds (ORB / DRB)</td><td class="text-right mono-num">${p.boxStats[0].trb} (${p.boxStats[0].orb}/${p.boxStats[0].drb})</td><td class="text-right mono-num">${p.boxStats[1].trb} (${p.boxStats[1].orb}/${p.boxStats[1].drb})</td></tr>
+              <tr><td>Turnovers / Fouls</td><td class="text-right mono-num">${p.boxStats[0].tov} TO • ${p.boxStats[0].pf} PF</td><td class="text-right mono-num">${p.boxStats[1].tov} TO • ${p.boxStats[1].pf} PF</td></tr>
+            </tbody>
+          </table>
+        </div>
+      ` : '';
+
+      document.getElementById('sim-results-panel').innerHTML = `
+        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono-num text-slate-400 border-b border-slate-800 pb-2">
+            <span class="font-bold text-orange-400">● ${esc(msg.mode === 'ALL' ? '6-Model Consensus Suite (Showing Live Morey Z Distribution)' : p.model)}</span>
+            <span>${p.iterations.toLocaleString()} iterations in ${msg.elapsedMs} ms • ${esc(venueLbl)} • ~${p.nPoss} poss</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
+            <div class="md:col-span-4 flex items-center gap-3">
+              ${getLogo(tA) ? `<img src="${esc(getLogo(tA))}" class="w-12 h-12 object-contain shrink-0" />` : ''}
+              <div>
+                <div class="text-lg font-black">${esc(tA.team)}</div>
+                <div class="text-xs mono-num text-slate-400">AV #${tA.av_rk} • ${tA.w}-${tA.l}</div>
+                <div class="text-2xl font-extrabold mono-num ${aFav ? 'text-emerald-400' : 'text-slate-300'}">${p.wpA.toFixed(1)}% <span class="text-base font-bold">(${p.psA.toFixed(1)})</span></div>
+              </div>
+            </div>
+
+            <div class="md:col-span-3 text-center space-y-1.5 mono-num">
+              <div class="text-xs uppercase font-bold text-orange-400">Projected Line</div>
+              <div class="text-xl font-extrabold text-white">
+                ${aFav ? esc(tA.team) : esc(tB.team)} -${Math.abs(p.avgMargin).toFixed(1)}
+              </div>
+              <div class="text-[11px] text-slate-400">
+                O/U ${(p.psA + p.psB).toFixed(1)} • OT ${p.otPct}% • 2OT ${p.doubleOtPct}%
+              </div>
+              <div class="w-full h-3 bg-slate-800 flex overflow-hidden rounded">
+                <div style="width:${p.wpA}%;background:#9a3412;"></div>
+                <div style="width:${p.wpB}%;background:#1e4e68;"></div>
+              </div>
+            </div>
+
+            <div class="md:col-span-4 flex items-center gap-3 md:flex-row-reverse md:text-right">
+              ${getLogo(tB) ? `<img src="${esc(getLogo(tB))}" class="w-12 h-12 object-contain shrink-0" />` : ''}
+              <div>
+                <div class="text-lg font-black">${esc(tB.team)}</div>
+                <div class="text-xs mono-num text-slate-400">AV #${tB.av_rk} • ${tB.w}-${tB.l}</div>
+                <div class="text-2xl font-extrabold mono-num ${!aFav ? 'text-emerald-400' : 'text-slate-300'}">${p.wpB.toFixed(1)}% <span class="text-base font-bold">(${p.psB.toFixed(1)})</span></div>
+              </div>
+            </div>
+          </div>
+
+          ${allModelsHtml}
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
+            <div class="bg-slate-950/60 p-3 border border-slate-800">
+              <div class="text-[11px] mono-num font-bold uppercase text-slate-400 mb-2">
+                Margin of Victory Distribution (${esc(tA.team)} − ${esc(tB.team)})
+              </div>
+              <div style="height:210px;"><canvas id="sim-margin-chart"></canvas></div>
+            </div>
+            <div>${boxHtml}</div>
+          </div>
+        </div>
+      `;
+
+      // Render Margin Distribution Histogram (-35 to +35)
+      const canvas = document.getElementById('sim-margin-chart');
+      if (canvas && typeof Chart !== 'undefined') {
+        if (MARGIN_CHART) MARGIN_CHART.destroy();
+        const labels = [], values = [], colors = [];
+        for (let m = -35; m <= 35; m++) {
+          if (m === 0) continue;
+          labels.push(m > 0 ? `+${m}` : `${m}`);
+          values.push(Number(((p.marginBuckets[m + 60] / p.iterations) * 100).toFixed(2)));
+          colors.push(m > 0 ? '#9a3412' : '#1e4e68');
+        }
+        MARGIN_CHART = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 0 }] },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: (items) => {
+                    const m = parseInt(items[0].label, 10);
+                    return m > 0 ? `${tA.team} by ${m}` : `${tB.team} by ${Math.abs(m)}`;
+                  },
+                  label: (ctx) => `${ctx.parsed.y.toFixed(2)}% of simulations`
+                }
+              }
+            },
+            scales: {
+              x: { ticks: { maxTicksLimit: 11, font: { family: 'JetBrains Mono', size: 10 } } },
+              y: { ticks: { callback: (v) => `${v}%`, font: { family: 'JetBrains Mono', size: 10 } } }
+            }
+          }
+        });
+      }
+    }
+
+    function renderTaleOfTape() {
+      const tA = findTeam(STATE.teamA);
+      const tB = findTeam(STATE.teamB);
+      if (!tA || !tB) return;
+
+      const metrics = [
+        ['AV Poll Net Score', tA.net_score, tB.net_score, 'desc', (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}`],
+        ['Consensus ORtg / DRtg', tA.con_ortg, tB.con_ortg, 'desc', (v, t) => `${t.con_ortg.toFixed(1)} / ${t.con_drtg.toFixed(1)}`],
+        ['Live Net Rtg (Inj-Adj)', tA.live_net, tB.live_net, 'desc', (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}`],
+        ['Effective FG% (eFG%)', tA.efg_pct, tB.efg_pct, 'desc', (v) => `${v.toFixed(1)}%`],
+        ['Shot Defense (Opp eFG%)', tA.opp_efg_pct, tB.opp_efg_pct, 'asc', (v) => `${v.toFixed(1)}%`],
+        ['Turnover Rate (TOV%)', tA.tov_pct, tB.tov_pct, 'asc', (v) => `${v.toFixed(1)}%`],
+        ['Off. Rebound % (ORB%)', tA.orb_pct, tB.orb_pct, 'desc', (v) => `${v.toFixed(1)}%`],
+        ['Free Throw Rate (FTr)', tA.ftr, tB.ftr, 'desc', (v) => `${v.toFixed(1)}%`],
+        ['Tempo (Live)', tA.live_tempo, tB.live_tempo, null, (v) => `${v.toFixed(1)}`],
+        ['Avg Height / Experience', tA.avg_ht, tB.avg_ht, 'desc', (v, t) => `${v ? v.toFixed(1) + '"' : '—'} • ${t.exp != null ? t.exp.toFixed(1) + 'y' : '—'}`]
+      ];
+
+      document.getElementById('cmp-tale-of-tape').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+          <h3 class="text-lg font-black">Head-to-Head Tale of the Tape</h3>
+          <span class="text-xs mono-num text-slate-400">Green indicates matchup advantage</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-left cursor-pointer hover:underline" onclick="window.openTeamModalByName('${escJs(tA.team)}')">${esc(tA.team)} (#${tA.av_rk})</th>
+                <th class="text-center">Metric</th>
+                <th class="text-right cursor-pointer hover:underline" onclick="window.openTeamModalByName('${escJs(tB.team)}')">${esc(tB.team)} (#${tB.av_rk})</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${metrics.map(([lbl, vA, vB, dir, fmt]) => {
+                let cA = '', cB = '';
+                if (dir && vA !== vB) {
+                  const aWin = dir === 'desc' ? vA > vB : vA < vB;
+                  cA = aWin ? 'font-extrabold text-emerald-400' : 'text-slate-400';
+                  cB = !aWin ? 'font-extrabold text-emerald-400' : 'text-slate-400';
+                }
+                return `<tr>
+                  <td class="mono-num ${cA}">${fmt(vA, tA)}</td>
+                  <td class="text-center font-semibold text-slate-400">${esc(lbl)}</td>
+                  <td class="text-right mono-num ${cB}">${fmt(vB, tB)}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderPositionalMatchup() {
+      const tA = findTeam(STATE.teamA);
+      const tB = findTeam(STATE.teamB);
+      if (!tA || !tB) return;
+
+      const sortRot = (teamName) => (PLAYERS_DATA.rosters[teamName] || [])
+        .map((r) => window.CbbPlayerDossier.normalizePlayer(r, teamName, PLAYERS_DATA.meta))
+        .sort((a, b) => ((b.qualified ? 1 : 0) - (a.qualified ? 1 : 0)) || ((b.bpm ?? -999) - (a.bpm ?? -999)))
+        .slice(0, 8);
+
+      const rA = sortRot(tA.team);
+      const rB = sortRot(tB.team);
+
+      const renderCol = (teamName, players) => `
+        <div class="space-y-1.5">
+          <div class="text-xs mono-num font-extrabold uppercase text-orange-400 pb-1 border-b border-slate-800">${esc(teamName)} Top 8 by BPM</div>
+          ${players.map((p) => `
+            <div onclick="hidePlayerTip(); window.openPlayerDossier('${escJs(p.slug)}')"
+                 onmouseenter="showPlayerTip(event, '${escJs(p.slug)}')"
+                 onmousemove="movePlayerTip(event)"
+                 onmouseleave="hidePlayerTip()"
+                 class="p-2 border border-slate-800/70 hover:bg-slate-800/60 cursor-pointer flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                ${playerAvatarHtml(p, 'w-8 h-8')}
+                <div class="min-w-0">
+                  <div class="font-bold truncate">${esc(p.name)} <span class="text-[10px] mono-num text-orange-400">${esc(p.pos)}</span></div>
+                  <div class="text-[10px] mono-num text-slate-400">${esc(p.ht || '—')} • ${Number(p.mpg || 0).toFixed(1)} MPG • GmSc ${p.gmsc != null ? p.gmsc.toFixed(1) : '—'}</div>
+                </div>
+              </div>
+              <div class="text-right mono-num shrink-0">
+                <div class="font-extrabold">${Number(p.pts || 0).toFixed(1)}p / ${Number(p.treb || 0).toFixed(1)}r / ${Number(p.ast || 0).toFixed(1)}a</div>
+                <div class="text-[10px] text-slate-400">
+                  BPM <strong class="${Number(p.bpm) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.bpm != null ? (p.bpm >= 0 ? '+' : '') + p.bpm.toFixed(1) : '—'}</strong>
+                  ${p.em_bpr != null ? ` • BPR <strong class="text-sky-400">${p.em_bpr >= 0 ? '+' : ''}${p.em_bpr.toFixed(1)}</strong>` : ''}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('cmp-roster-matchup').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+          <h3 class="text-lg font-black">Rotation &amp; Roster Comparison</h3>
+          <span class="text-xs mono-num text-slate-400">Hover for scouting card • Click for full Player Dossier</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${renderCol(tA.team, rA)}
+          ${renderCol(tB.team, rB)}
+        </div>
+      `;
+    }
+
+    function playerHeadshotUrl(p) {
+      return p?.espn_id
+        ? `https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/${encodeURIComponent(p.espn_id)}.png`
+        : '';
+    }
+
+    function playerAvatarHtml(p, sizeCls = 'w-8 h-8') {
+      const t = findTeam(p.team);
+      const fbLogo = getLogo(t);
+      const src = playerHeadshotUrl(p);
+      const initials = esc((p.name || 'P').split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase());
+      if (src) {
+        const onErr = fbLogo
+          ? `this.onerror=null;this.className='w-5 h-5 object-contain';this.src='${escJs(fbLogo)}'`
+          : `this.onerror=null;this.outerHTML='<span class=\\'text-[10px] mono-num font-bold text-[#6f675b]\\'>${initials}</span>'`;
+        return `<span class="${sizeCls} rounded-sm border border-[#1f1b17]/30 bg-[#faf6ec] overflow-hidden inline-flex items-center justify-center shrink-0">
+          <img src="${esc(src)}" alt="" loading="lazy" class="w-full h-full object-cover object-top" onerror="${onErr}" />
+        </span>`;
+      }
+      return fbLogo
+        ? `<span class="${sizeCls} rounded-sm border border-[#1f1b17]/25 bg-[#faf6ec] p-0.5 inline-flex items-center justify-center shrink-0"><img src="${esc(fbLogo)}" alt="" class="w-full h-full object-contain opacity-80" /></span>`
+        : `<span class="${sizeCls} rounded-sm border border-[#1f1b17]/25 bg-[#eae1ce] inline-flex items-center justify-center shrink-0 text-[10px] mono-num font-bold">${initials}</span>`;
+    }
+
+    function showPlayerTip(e, slug) {
+      const p = PLAYER_MAP.get(slug);
+      const tip = document.getElementById('player-hover-tip');
+      if (!p || !tip) return;
+
+      const sign = (v, d = 1) => v != null ? `${v >= 0 ? '+' : ''}${Number(v).toFixed(d)}` : '—';
+      const topStr = p.strengths?.[0];
+      const topWk = p.weaknesses?.[0];
+
+      tip.innerHTML = `
+        <div class="flex items-center gap-2.5 pb-2 border-b border-[#1f1b17]/25">
+          ${playerAvatarHtml(p, 'w-12 h-12')}
+          <div class="min-w-0 flex-1">
+            <div class="font-extrabold text-sm leading-tight truncate" style="font-family:'Playfair Display',Georgia,serif;">
+              ${esc(p.name)} ${p.num ? `<span class="text-[10px] mono-num text-[#6f675b]">#${esc(p.num)}</span>` : ''}
+            </div>
+            <div class="text-[10.5px] mono-num text-[#4a443b] truncate">${esc(p.team)} • ${esc(p.role)} • ${esc(p.cls || '—')} ${esc(p.ht || '')}</div>
+            <div class="text-[10px] mono-num text-[#9a3412] font-bold mt-0.5">
+              ${Number(p.mpg || 0).toFixed(1)} MPG (${Number(p.min_pct || 0).toFixed(0)}% Min) • ${p.g}G
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 py-2 mono-num text-center border-b border-[#1f1b17]/20">
+          <div class="bg-[#f3ede0] border border-[#1f1b17]/20 py-1 px-1">
+            <div class="text-[9px] uppercase text-[#6f675b] font-bold">Avg GmSc</div>
+            <div class="text-sm font-extrabold text-[#181512]">${p.gmsc != null ? p.gmsc.toFixed(1) : '—'}</div>
+            <div class="text-[9px] text-[#6f675b]">${p.nat_rk?.gmsc ? '#' + p.nat_rk.gmsc + ' D1' : '—'}</div>
+          </div>
+          <div class="bg-[#f3ede0] border border-[#1f1b17]/20 py-1 px-1">
+            <div class="text-[9px] uppercase text-[#6f675b] font-bold">BPM</div>
+            <div class="text-sm font-extrabold ${Number(p.bpm) >= 0 ? 'text-[#065f46]' : 'text-[#9f1239]'}">${sign(p.bpm, 1)}</div>
+            <div class="text-[9px] text-[#6f675b]">${p.nat_rk?.bpm ? '#' + p.nat_rk.bpm + ' D1' : '—'}</div>
+          </div>
+          <div class="bg-[#f3ede0] border border-[#1f1b17]/20 py-1 px-1">
+            <div class="text-[9px] uppercase text-[#6f675b] font-bold">EM BPR</div>
+            <div class="text-sm font-extrabold ${Number(p.em_bpr) >= 0 ? 'text-[#075985]' : 'text-[#9f1239]'}">${sign(p.em_bpr, 2)}</div>
+            <div class="text-[9px] text-[#6f675b]">${p.em_rk ? '#' + p.em_rk + ' EM' : '—'}</div>
+          </div>
+        </div>
+
+        <div class="pt-2 space-y-1 text-[10.5px] mono-num">
+          <div class="flex justify-between">
+            <span class="text-[#4a443b]">Box Line</span>
+            <span class="font-bold text-[#181512]">${Number(p.pts || 0).toFixed(1)} PTS • ${Number(p.treb || 0).toFixed(1)} REB • ${Number(p.ast || 0).toFixed(1)} AST</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#4a443b]">Efficiency</span>
+            <span class="font-bold text-[#181512]">ORtg ${p.o_rtg != null ? p.o_rtg.toFixed(1) : '—'} • eFG ${p.e_fg != null ? p.e_fg.toFixed(1) + '%' : '—'} • USG ${p.usage != null ? p.usage.toFixed(0) + '%' : '—'}</span>
+          </div>
+          ${p.em_obpr != null ? `
+          <div class="flex justify-between">
+            <span class="text-[#4a443b]">EvanMiya Split</span>
+            <span class="font-bold text-[#181512]">OBPR ${sign(p.em_obpr, 2)} • DBPR ${sign(p.em_dbpr, 2)}</span>
+          </div>` : ''}
+          ${topStr ? `<div class="text-[10px] text-[#065f46] font-bold truncate pt-0.5">▲ Strength: ${esc(topStr.label)} (${Math.round(topStr.pos_pct)}th pct)</div>` : ''}
+          ${topWk ? `<div class="text-[10px] text-[#9f1239] font-bold truncate">▼ Watch: ${esc(topWk.label)} (${Math.round(topWk.pos_pct)}th pct)</div>` : ''}
+        </div>
+      `;
+
+      tip.classList.remove('hidden');
+      movePlayerTip(e);
+    }
+
+    function movePlayerTip(e) {
+      const tip = document.getElementById('player-hover-tip');
+      if (!tip || tip.classList.contains('hidden')) return;
+      const pad = 16;
+      const w = tip.offsetWidth || 320;
+      const h = tip.offsetHeight || 220;
+      let x = e.clientX + pad;
+      let y = e.clientY + pad;
+      if (x + w > window.innerWidth - 10) x = e.clientX - w - pad;
+      if (y + h > window.innerHeight - 10) y = window.innerHeight - h - 10;
+      tip.style.left = `${Math.max(8, x)}px`;
+      tip.style.top = `${Math.max(8, y)}px`;
+    }
+
+    function hidePlayerTip() {
+      const tip = document.getElementById('player-hover-tip');
+      if (tip) tip.classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // BOOTSTRAP
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', async () => {
+      setThemeMode(STATE.themeMode);
+      const banner = document.getElementById('data-load-banner');
+      banner.classList.remove('hidden');
+
+      try {
+        const [dResp, pResp] = await Promise.all([
+          fetch(`data.json?v=${Date.now()}`, { cache: 'no-store' }),
+          fetch(`players.json?v=${Date.now()}`, { cache: 'no-store' })
+        ]);
+        if (!dResp.ok) throw new Error(`data.json HTTP ${dResp.status}`);
+        if (!pResp.ok) throw new Error(`players.json HTTP ${pResp.status} (run player_stats_puller.py)`);
+
+        RAW_DATA = await dResp.json();
+        PLAYERS_DATA = await pResp.json();
+        banner.classList.add('hidden');
+      } catch (err) {
+        banner.textContent = `Load error: ${err.message}`;
+        return;
+      }
+
+      // Compute AV ranks & league averages
+      RAW_DATA.teams.forEach((t) => {
+        if (typeof t.net_score !== 'number') t.net_score = Number((((t.con_net || 0) + (t.live_net || 0)) / 2).toFixed(2));
+      });
+      [...RAW_DATA.teams].sort((a, b) => b.net_score - a.net_score).forEach((t, i) => { if (!t.av_rk) t.av_rk = i + 1; });
+      LEAGUE_AVG = computeLeagueAverages(RAW_DATA.teams);
+
+      if (window.CbbDossier) window.CbbDossier.init(RAW_DATA);
+      if (window.CbbGameDossier) window.CbbGameDossier.init(RAW_DATA);
+      if (window.CbbPlayerDossier) window.CbbPlayerDossier.init(PLAYERS_DATA, RAW_DATA.teams);
+
+      ALL_PLAYERS_FLAT = [];
+      PLAYER_MAP.clear();
+      Object.entries(PLAYERS_DATA.rosters || {}).forEach(([tName, arr]) => {
+        arr.forEach((r) => {
+          const np = window.CbbPlayerDossier.normalizePlayer(r, tName, PLAYERS_DATA.meta);
+          ALL_PLAYERS_FLAT.push(np);
+          PLAYER_MAP.set(np.slug, np);
+        });
+      });
+      ALL_PLAYERS_FLAT.sort((a, b) => ((b.qualified ? 1 : 0) - (a.qualified ? 1 : 0)) || ((b.bpm ?? -999) - (a.bpm ?? -999)));
+
+      const badge = document.getElementById('header-counts-badge');
+      if (badge) badge.textContent = `${RAW_DATA.teams.length} D1 Teams • ${ALL_PLAYERS_FLAT.length.toLocaleString()} Players`;
+
+      // Populate conference & team dropdowns
+      const confs = Array.from(new Set(RAW_DATA.teams.map((t) => t.conf).filter(Boolean))).sort();
+      document.getElementById('roster-conf-select').innerHTML =
+        `<option value="ALL">All ${confs.length} Conferences (${RAW_DATA.teams.length})</option>` +
+        confs.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+
+      const alphaTeams = [...RAW_DATA.teams].sort((a, b) => a.team.localeCompare(b.team));
+      const optHtml = alphaTeams.map((t) => `<option value="${esc(t.team)}">${esc(t.team)} (#${t.av_rk} AV • ${t.w}-${t.l})</option>`).join('');
+      document.getElementById('cmp-team-a').innerHTML = optHtml;
+      document.getElementById('cmp-team-b').innerHTML = optHtml;
+
+      const byAv = [...RAW_DATA.teams].sort((a, b) => a.av_rk - b.av_rk);
+      const params = new URLSearchParams(window.location.search);
+      STATE.selectedTeam = params.get('team') || byAv[0]?.team || '';
+      STATE.teamA = params.get('a') || params.get('team') || byAv[0]?.team || '';
+      STATE.teamB = params.get('b') || byAv.find((t) => t.team !== STATE.teamA)?.team || byAv[1]?.team || '';
+
+      document.getElementById('cmp-team-a').value = STATE.teamA;
+      document.getElementById('cmp-team-b').value = STATE.teamB;
+
+      populateTeamSelectors();
+
+      if (params.get('tab') === 'compare' || (params.get('a') && params.get('b'))) {
+        setTeamsTab('compare');
+        runMatchupSimulation();
+      } else if (params.get('player')) {
+        window.openPlayerDossier(params.get('player'));
+      }
+
+      window.addEventListener('cbb:markschange', () => {
+        renderSelectedTeamRoster();
+        if (STATE.activeTab === 'compare') renderTaleOfTape();
+      });
+    });
+  </script>
+
+  <script src="broadsheet.js"></script>
+  <script src="dossier.js"></script>
+  <script src="game_dossier.js"></script>
+  <script src="player_dossier.js"></script>
+
+  <!-- FLOATING PLAYER HOVER TOOLTIP -->
+  <div id="player-hover-tip"
+       class="pointer-events-none fixed z-50 hidden w-80 p-3 border border-[#1f1b17] bg-[#faf6ec] text-[#181512] shadow-2xl"
+       style="border-radius:2px; box-shadow:-4px -4px 0 0 #eae1ce, 0 18px 36px -8px rgba(10,9,8,0.52);">
+  </div>
+</body>
+</html>

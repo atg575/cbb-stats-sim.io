@@ -19,6 +19,7 @@ def run_master_scraper():
         "elo_ratings.py",
         "cbbref_stat_puller.py",
         "compute_stats.py",
+        "player_stats_puller.py"
     ]
     if os.environ.get("SKIP_SITE_BUILD") != "1":
         scripts.append("build_pages_site.py")
