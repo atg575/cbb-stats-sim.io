@@ -26,7 +26,8 @@
     to_pct:      { label: 'TOV%',  full: 'Turnover Rate (Lower = Better)', fmt: (v) => `${v.toFixed(1)}%` },
     drb_pct:     { label: 'DRB%',  full: 'Defensive Rebound %',       fmt: (v) => `${v.toFixed(1)}%` },
     blk_pct:     { label: 'BLK%',  full: 'Block Rate',                fmt: (v) => `${v.toFixed(1)}%` },
-    porpag:      { label: 'PORPAG',full: 'Points Over Replacement',   fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
+    porpag:      { label: 'PORPAGATU!',   full: 'PORPAGATU! (Off. Pts Over Replacement)', fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
+    dporpag:     { label: 'D-PORPAGATU!', full: 'D-PORPAGATU! (Def. Pts Over Replacement)', fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
     bpm:         { label: 'BPM',   full: 'Box Plus-Minus',            fmt: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}` },
     ts_pct:      { label: 'TS%',   full: 'True Shooting %',           fmt: (v) => `${v.toFixed(1)}%` },
     two_p_pct:   { label: '2P%',   full: '2-Point %',                 fmt: (v) => `${v.toFixed(1)}%` },
@@ -49,7 +50,7 @@
     Big:   ['two_p_pct', 'rim_pct', 'orb_pct', 'drb_pct', 'blk_pct', 'dbpm']
   };
 
-  const HISTORY_TABS = ['bpm', 'em_bpr', 'gmsc', 'pts', 'treb', 'ast', 'o_rtg', 'e_fg', 'three_p_pct', 'ast_pct', 'to_pct', 'drb_pct', 'blk_pct', 'porpag'];
+  const HISTORY_TABS = ['bpm', 'em_bpr', 'gmsc', 'porpag', 'dporpag', 'pts', 'treb', 'ast', 'o_rtg', 'e_fg', 'three_p_pct', 'ast_pct', 'to_pct', 'drb_pct', 'blk_pct'];
 
   const esc = (s) => String(s ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -662,11 +663,12 @@
 
         <div class="md:pl-5 pt-3.5 md:pt-0 pd-rule-soft-t md:border-t-0 space-y-2">
           <div class="text-[10px] pd-mono font-extrabold uppercase tracking-[0.14em] pd-blue">Efficiency &amp; Impact Profile</div>
-          <div class="grid grid-cols-4 gap-2 pd-mono">
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 pd-mono">
             <div><div class="text-[10px] pd-muted uppercase">ORtg</div><div class="text-lg font-extrabold pd-green">${p.o_rtg != null ? p.o_rtg.toFixed(1) : '—'}</div>${rkTag('o_rtg')}</div>
             <div><div class="text-[10px] pd-muted uppercase">USG%</div><div class="text-lg font-extrabold pd-ink">${p.usage != null ? p.usage.toFixed(1) + '%' : '—'}</div>${rkTag('usage')}</div>
             <div><div class="text-[10px] pd-muted uppercase">BPM</div><div class="text-lg font-extrabold ${Number(p.bpm) >= 0 ? 'pd-green' : 'pd-red'}">${p.bpm != null ? (p.bpm >= 0 ? '+' : '') + p.bpm.toFixed(1) : '—'}</div>${rkTag('bpm')}</div>
-            <div><div class="text-[10px] pd-muted uppercase">PORPAG</div><div class="text-lg font-extrabold pd-blue">${p.porpag != null ? (p.porpag >= 0 ? '+' : '') + p.porpag.toFixed(1) : '—'}</div>${rkTag('porpag')}</div>
+            <div><div class="text-[9.5px] pd-muted uppercase">PORPAGATU!</div><div class="text-lg font-extrabold pd-blue">${p.porpag != null ? (p.porpag >= 0 ? '+' : '') + p.porpag.toFixed(1) : '—'}</div>${rkTag('porpag')}</div>
+            <div><div class="text-[9.5px] pd-muted uppercase">D-PORPAGATU!</div><div class="text-lg font-extrabold pd-blue">${p.dporpag != null ? (p.dporpag >= 0 ? '+' : '') + p.dporpag.toFixed(1) : '—'}</div>${rkTag('dporpag')}</div>
           </div>
           <div class="text-[11px] pd-sub pd-mono pt-2 pd-rule-soft-t">
             GmSc <strong class="pd-ink">${p.gmsc != null ? p.gmsc.toFixed(1) : '—'}</strong>
@@ -967,6 +969,10 @@
         <div style="display:flex;justify-content:space-between;gap:8px;">
           <span style="color:#4a443b;">Efficiency</span>
           <strong style="color:#181512;">ORtg ${p.o_rtg != null ? Number(p.o_rtg).toFixed(1) : '—'} • eFG ${p.e_fg != null ? Number(p.e_fg).toFixed(1) + '%' : '—'} • USG ${p.usage != null ? Number(p.usage).toFixed(0) + '%' : '—'}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:8px;">
+          <span style="color:#4a443b;">Torvik Impact</span>
+          <strong style="color:#181512;">PORPAGATU! ${sign(p.porpag, 1)} • D-PORPAGATU! ${sign(p.dporpag, 1)}</strong>
         </div>
         ${p.em_obpr != null ? `
         <div style="display:flex;justify-content:space-between;gap:8px;">

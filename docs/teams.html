@@ -825,15 +825,17 @@
         head.innerHTML = `<tr>
           <th onclick="sortRosterBy('name')" class="cursor-pointer text-left">Player${sIcon('name')}</th>
           <th onclick="sortRosterBy('pos_group')" class="cursor-pointer text-left">Pos${sIcon('pos_group')}</th>
-          <th class="text-left">Cl / Ht</th>
-          <th onclick="sortRosterBy('g')" class="cursor-pointer text-right">G${sIcon('g')}</th>
-          <th onclick="sortRosterBy('mpg')" class="cursor-pointer text-right">MPG${sIcon('mpg')}</th>
-          <th onclick="sortRosterBy('pts')" class="cursor-pointer text-right">PPG${sIcon('pts')}</th>
-          <th onclick="sortRosterBy('treb')" class="cursor-pointer text-right">RPG${sIcon('treb')}</th>
-          <th onclick="sortRosterBy('ast')" class="cursor-pointer text-right">APG${sIcon('ast')}</th>
-          <th onclick="sortRosterBy('fg_pct')" class="cursor-pointer text-right">FG%${sIcon('fg_pct')}</th>
-          <th onclick="sortRosterBy('three_p_pct')" class="cursor-pointer text-right">3P%${sIcon('three_p_pct')}</th>
+          <th onclick="sortRosterBy('min_pct')" class="cursor-pointer text-right">Min%${sIcon('min_pct')}</th>
+          <th onclick="sortRosterBy('o_rtg')" class="cursor-pointer text-right">ORtg${sIcon('o_rtg')}</th>
+          <th onclick="sortRosterBy('usage')" class="cursor-pointer text-right">USG%${sIcon('usage')}</th>
+          <th onclick="sortRosterBy('e_fg')" class="cursor-pointer text-right">eFG%${sIcon('e_fg')}</th>
+          <th onclick="sortRosterBy('ast_pct')" class="cursor-pointer text-right">AST%${sIcon('ast_pct')}</th>
+          <th onclick="sortRosterBy('to_pct')" class="cursor-pointer text-right">TOV%${sIcon('to_pct')}</th>
+          <th onclick="sortRosterBy('drb_pct')" class="cursor-pointer text-right">DRB%${sIcon('drb_pct')}</th>
+          <th onclick="sortRosterBy('blk_pct')" class="cursor-pointer text-right">BLK%${sIcon('blk_pct')}</th>
           <th onclick="sortRosterBy('gmsc')" class="cursor-pointer text-right">GmSc${sIcon('gmsc')}</th>
+          <th onclick="sortRosterBy('porpag')" class="cursor-pointer text-right text-sky-400">PORPAGATU!${sIcon('porpag')}</th>
+          <th onclick="sortRosterBy('dporpag')" class="cursor-pointer text-right text-sky-400">D-PORPAGATU!${sIcon('dporpag')}</th>
           <th onclick="sortRosterBy('em_bpr')" class="cursor-pointer text-right text-sky-400">EM BPR${sIcon('em_bpr')}</th>
           <th onclick="sortRosterBy('bpm')" class="cursor-pointer text-right text-orange-400">BPM${sIcon('bpm')}</th>
         </tr>`;
@@ -848,27 +850,29 @@
               <div class="flex items-center gap-2.5">
                 ${window.CbbPlayerDossier.avatarHtml(p, t, 'w-8 h-8')}
                 <div>
-                  <div class="font-bold text-white">${esc(p.name)} ${p.num ? `<span class="text-[10px] mono-num text-slate-500">#${esc(p.num)}</span>` : ''}</div>
-                  <div class="text-[10px] mono-num text-slate-500">${esc(p.role)}${p.strengths?.[0] ? ` • ★ ${esc(p.strengths[0].label.split(' ')[0])}` : ''}</div>
+                  <div class="font-bold text-white">${esc(p.name)}</div>
+                  <div class="text-[10px] mono-num text-slate-500">${esc(p.role)}</div>
                 </div>
               </div>
             </td>
-            <td class="mono-num font-bold text-orange-400">${esc(p.pos)} <span class="text-[10px] text-slate-500 font-normal">(${esc(p.pos_group[0])})</span></td>
-            <td class="mono-num text-slate-400">${esc(p.cls || '—')} • ${esc(p.ht || '—')}</td>
-            <td class="mono-num text-right">${p.g}</td>
-            <td class="mono-num text-right">${f1(p.mpg)}</td>
-            <td class="mono-num text-right font-bold text-white">${f1(p.pts)}${p.nat_rk?.pts ? ` <span class="text-[10px] text-slate-500">#${p.nat_rk.pts}</span>` : ''}</td>
-            <td class="mono-num text-right">${f1(p.treb)}</td>
-            <td class="mono-num text-right">${f1(p.ast)}</td>
-            <td class="mono-num text-right">${f1(p.fg_pct, '%')}</td>
-            <td class="mono-num text-right">${f1(p.three_p_pct, '%')}</td>
+            <td class="mono-num font-bold text-orange-400">${esc(p.pos)}</td>
+            <td class="mono-num text-right">${f1(p.min_pct, '%')}</td>
+            <td class="mono-num text-right font-bold text-emerald-400">${f1(p.o_rtg)}</td>
+            <td class="mono-num text-right">${f1(p.usage, '%')}</td>
+            <td class="mono-num text-right">${f1(p.e_fg, '%')}</td>
+            <td class="mono-num text-right">${f1(p.ast_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.to_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.drb_pct, '%')}</td>
+            <td class="mono-num text-right">${f1(p.blk_pct, '%')}</td>
             <td class="mono-num text-right font-semibold">${f1(p.gmsc)}</td>
+            <td class="mono-num text-right font-bold text-sky-400">${fSign(p.porpag, 2)}</td>
+            <td class="mono-num text-right font-bold text-sky-400">${fSign(p.dporpag, 2)}</td>
             <td class="mono-num text-right font-bold ${Number(p.em_bpr) >= 0 ? 'text-sky-400' : 'text-rose-400'}">${fSign(p.em_bpr, 2)}</td>
             <td class="mono-num text-right font-extrabold ${Number(p.bpm) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
               ${fSign(p.bpm, 1)}${p.nat_rk?.bpm ? ` <span class="text-[10px] text-slate-500">#${p.nat_rk.bpm}</span>` : ''}
             </td>
           </tr>
-        `).join('') || `<tr><td colspan="13" class="p-6 text-center text-xs mono-num text-slate-400">No players match the current filter.</td></tr>`;
+        `).join('') || `<tr><td colspan="15" class="p-6 text-center text-xs mono-num text-slate-400">No players match the current filter.</td></tr>`;
       } else {
         head.innerHTML = `<tr>
           <th onclick="sortRosterBy('name')" class="cursor-pointer text-left">Player${sIcon('name')}</th>

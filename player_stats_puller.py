@@ -155,7 +155,8 @@ NATIONAL_RANK_SPECS = {
     "stl_pct":     (True,  None),
     "blk_pct":     (True,  None),
     "ftr":         (True,  lambda p: p["fga_pg"] >= 3.0),
-    "porpag":      (True,  None),
+    "porpag":      (True,  None),   # PORPAGATU!
+    "dporpag":     (True,  None),   # D-PORPAGATU!
     "bpm":         (True,  None),
     "obpm":        (True,  None),
     "dbpm":        (True,  None),
@@ -171,6 +172,8 @@ HISTORY_METRICS = [
     "bpm",
     "em_bpr",
     "gmsc",
+    "porpag",
+    "dporpag",
     "pts",
     "treb",
     "ast",
@@ -181,7 +184,6 @@ HISTORY_METRICS = [
     "to_pct",
     "drb_pct",
     "blk_pct",
-    "porpag",
 ]
 
 POSITION_SCOUTING_RUBRIC = {
@@ -213,6 +215,7 @@ POSITION_SCOUTING_RUBRIC = {
         ("dbpm",        "Perimeter Defense (DBPM)", True,  None,
          "Strong point-of-attack and team defensive impact",
          "Targeted defensively on the perimeter"),
+         ("dporpag", "Defensive Impact (D-PORPAGATU!)", True, None, "High-value defensive playmaker relative to replacement", "Below-average defensive value per adjusted game")
     ],
     "Wing": [
         ("e_fg",        "Shot Making (eFG%)",       True,  lambda p: p["fga_pg"] >= 4.0,
@@ -242,6 +245,7 @@ POSITION_SCOUTING_RUBRIC = {
         ("bpm",         "Two-Way Impact (BPM)",     True,  None,
          "High-impact two-way contributor across the box score",
          "Negative overall box-score impact on the floor"),
+         ("dporpag", "Defensive Impact (D-PORPAGATU!)", True, None, "High-value defensive playmaker relative to replacement", "Below-average defensive value per adjusted game")
     ],
     "Big": [
         ("two_p_pct",   "Interior Finishing (2P%)", True,  lambda p: p["two_pa_pg"] >= 2.5,
@@ -268,6 +272,7 @@ POSITION_SCOUTING_RUBRIC = {
         ("dbpm",        "Anchor Defense (DBPM)",    True,  None,
          "High-impact defensive anchor in the frontcourt",
          "Defensive liability in ball-screen or post coverage"),
+        ("dporpag", "Defensive Impact (D-PORPAGATU!)", True, None, "High-value defensive playmaker relative to replacement", "Below-average defensive value per adjusted game"),
         ("to_pct",      "Post Ball Security (TOV%)", False, None,
          "Clean hands and smart passing out of the post",
          "Turnover-prone when doubled or making reads"),
